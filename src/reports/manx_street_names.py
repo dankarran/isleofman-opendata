@@ -2,6 +2,7 @@ import os
 import json
 import html
 import geopandas
+from shapely.geometry import shape, Polygon
 from shapely.ops import unary_union
 from src.helpers import log
 
@@ -16,6 +17,7 @@ they have a Manx name (name:gv) in OpenStreetMap.
 osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
 boundaries_file = osm_dir + "sources/manual/admin_boundaries.geojson"
+places_file = osm_dir + "outputs/named-places/named-places.geojson"
 
 # Footways, cycleways and paths are left out unless they already have a Manx
 # name. Every other named highway type is included.
@@ -29,7 +31,15 @@ def include_way(props):
 # Road pieces shorter than this inside a boundary are left out (edge slivers)
 MIN_LENGTH_M = 10
 
-# Places to build pages for, matched to boundaries by their OSM id.
+# Padding added around a village outline so roads along its edge are included
+AREA_BUFFER_M = 25
+# Default radius around a village's centre point when it has no boundary or outline
+DEFAULT_RADIUS_M = 600
+
+# Places to build pages for. The area for each comes from, in order of preference:
+#   boundary: an administrative boundary (town/village commissioners' area)
+#   area: the place=* outline mapped in OSM (a closed way)
+#   node: the place=* point, with a circle of radius_m around it
 PLACES = [
     {"slug": "douglas", "name": "Douglas", "boundary": "relation/1061138"},
     {"slug": "ramsey", "name": "Ramsey", "boundary": "relation/1061132"},
@@ -38,6 +48,17 @@ PLACES = [
     {"slug": "port-st-mary", "name": "Port St Mary", "boundary": "relation/1034178"},
     {"slug": "castletown", "name": "Castletown", "boundary": "relation/1031319"},
     {"slug": "laxey", "name": "Laxey", "boundary": "relation/1061137"},
+    {"slug": "onchan", "name": "Onchan", "boundary": "relation/1061142"},
+    {"slug": "glen-vine", "name": "Glen Vine", "area": "way/38336588"},
+    {"slug": "colby", "name": "Colby", "area": "way/60499872"},
+    {"slug": "bride", "name": "Bride", "area": "way/81765835"},
+    {"slug": "andreas", "name": "Andreas", "area": "way/83352983"},
+    {"slug": "kirk-michael", "name": "Kirk Michael", "area": "way/114185354"},
+    {"slug": "ballasalla", "name": "Ballasalla", "node": "node/1287831031", "radius_m": 900},
+    {"slug": "ballabeg", "name": "Ballabeg", "node": "node/283519563", "radius_m": 550},
+    {"slug": "sulby", "name": "Sulby", "node": "node/967364100"},
+    {"slug": "st-johns", "name": "St John's", "node": "node/283504450"},
+    {"slug": "jurby", "name": "Jurby", "node": "node/4498568404"},
 ]
 
 # Tags copied onto each road for the map popups
@@ -64,26 +85,64 @@ def manx_street_names(output_dir):
         features = [f for f in json.load(fp)["features"] if include_way(f["properties"])]
     highways = geopandas.GeoDataFrame.from_features(features, crs=4326)
 
-    boundaries = geopandas.read_file(boundaries_file)
+    with open(boundaries_file) as fp:
+        boundaries = {f["properties"].get("@id"): f for f in json.load(fp)["features"]}
+    with open(places_file) as fp:
+        osm_places = {f"{f['properties']['osm_type']}/{f['properties']['osm_id']}": f
+                      for f in json.load(fp)["features"]}
 
     summaries = []
     for place in sorted(PLACES, key=lambda p: p["name"]):
-        match = boundaries[boundaries["@id"] == place["boundary"]]
-        if match.empty:
-            log(f"Boundary {place['boundary']} for {place['name']} not found, skipping")
+        area = place_area(place, boundaries, osm_places)
+        if area is None:
+            log(f"No area found for {place['name']}, skipping")
             continue
-        boundary = match.iloc[0]
+        geometry, name_gv, area_note = area
 
-        # spatial index lookup; much faster than testing every way against the boundary
-        idx = highways.sindex.query(boundary.geometry, predicate="intersects")
+        # spatial index lookup; much faster than testing every way against the area
+        idx = highways.sindex.query(geometry, predicate="intersects")
         roads = highways.iloc[sorted(idx)].copy()
-        roads = clip_to_boundary(roads, boundary.geometry)
-        summary = build_place(output_dir, place, boundary, roads)
+        roads = clip_to_boundary(roads, geometry)
+        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads)
         summaries.append(summary)
         log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
             f"{summary['manx_pct']}% of road length has name:gv")
 
     write_place_index(output_dir, summaries)
+
+
+def place_area(place, boundaries, osm_places):
+    """The area for a place: (geometry, Manx name, description of the area)."""
+    if "boundary" in place:
+        feature = boundaries.get(place["boundary"])
+        if not feature:
+            return None
+        return (shape(feature["geometry"]), feature["properties"].get("name:gv", ""),
+                "Administrative boundary")
+
+    key = place.get("area") or place.get("node")
+    feature = osm_places.get(key)
+    if not feature:
+        return None
+    geometry = shape(feature["geometry"])
+    name_gv = feature["properties"].get("name:gv") or ""
+
+    if "area" in place:
+        # place outlines come through as closed lines
+        if geometry.geom_type == "LineString":
+            geometry = Polygon(geometry.coords)
+        return (buffer_m(geometry, AREA_BUFFER_M), name_gv,
+                f"Village outline mapped in OpenStreetMap, plus {AREA_BUFFER_M} m")
+
+    radius = place.get("radius_m", DEFAULT_RADIUS_M)
+    return (buffer_m(geometry, radius), name_gv,
+            f"Within {radius} m of the village centre (no boundary mapped)")
+
+
+def buffer_m(geometry, metres):
+    """Buffer a WGS84 geometry by a distance in metres."""
+    series = geopandas.GeoSeries([geometry], crs=4326).to_crs(32630)
+    return series.buffer(metres).to_crs(4326).iloc[0]
 
 
 def clip_to_boundary(roads, boundary_geometry):
@@ -109,7 +168,7 @@ def linemerge_parts(geometry):
     return unary_union(lines)
 
 
-def build_place(output_dir, place, boundary, roads):
+def build_place(output_dir, place, geometry, name_gv, area_note, roads):
     features = []
     for _, row in roads.iterrows():
         props = {tag: row[tag] for tag in TAGS if tag in row and isinstance(row[tag], str) and row[tag]}
@@ -130,7 +189,8 @@ def build_place(output_dir, place, boundary, roads):
     summary = {
         "slug": place["slug"],
         "name": place["name"],
-        "name_gv": boundary.get("name:gv") if isinstance(boundary.get("name:gv"), str) else "",
+        "name_gv": name_gv,
+        "area_note": area_note,
         "ways": len(features),
         "names": len(names),
         "manx_names": len(manx_names),
@@ -140,7 +200,7 @@ def build_place(output_dir, place, boundary, roads):
 
     data = {
         "place": summary,
-        "boundary": round_geometry(boundary.geometry.__geo_interface__),
+        "boundary": round_geometry(geometry.__geo_interface__),
         "roads": {"type": "FeatureCollection", "features": features},
     }
 
@@ -182,6 +242,7 @@ def place_html(summary, data):
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Manx street names</a></p>
     <h1>{title}</h1>
     <p id="stats"></p>
+    <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>
   </header>
   <div class="layout">
     <aside>
