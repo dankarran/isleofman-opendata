@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man open data</title>
+  <meta name="description" content="New data products built from open data for the Isle of Man.">
+  <link rel="stylesheet" href="reports/assets/style.css">
+  <style>
+    .page h2 { font-size: 1.15rem; margin: 1.8em 0 0.5em; }
+    .lede { font-size: 1.05rem; color: #444; max-width: 44rem; }
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem;
+             grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+    .cards li { border: 1px solid #ddd; border-radius: 6px; padding: 0.8rem 1rem; }
+    .cards li a { font-weight: 600; }
+    .cards li p { margin: 0.3em 0 0; font-size: 0.9rem; color: #555; }
+    .plain { padding-left: 1.2em; }
+    .plain li { margin: 0.2em 0; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Isle of Man open data</h1>
+    <p class="lede">This project takes open data for the Isle of Man and creates new data products from it:
+      cleaned and combined datasets, plus reports built on top of them.
+      The data and code live on <a href="https://github.com/dankarran/isleofman-opendata">GitHub</a>.</p>
+
+    <h2 id="reports">Reports</h2>
+    <ul class="cards">
+      <li>
+        <a href="reports/manx-street-names/index.html">Manx street names</a>
+        <p>For each town and village, a map of named streets coloured by whether they have a Manx name
+          (<code>name:gv</code>) in OpenStreetMap.</p>
+      </li>
+    </ul>
+
+    <h2 id="datasets">Datasets</h2>
+    <ul class="plain">
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/companies/">Companies</a></li>
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">Land transactions</a></li>
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/planning-applications/">Planning applications</a></li>
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/registered-buildings/">Registered buildings</a></li>
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/">OpenStreetMap</a></li>
+      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/microsoft/global-ml-building-footprints/">Microsoft Global ML Building Footprints</a></li>
+    </ul>
+
+    <h2 id="sources">Open data providers</h2>
+    <ul class="plain">
+      <li><a href="https://www.gov.im/about-the-government/government/open-data/">Isle of Man Government</a></li>
+      <li><a href="https://www.openstreetmap.org/#map=10/54.2283/-4.5792">OpenStreetMap</a></li>
+      <li><a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a></li>
+    </ul>
+
+    <footer>
+      <p>Contains public sector information licensed under the
+        <a href="https://www.gov.im/about-this-site/open-government-licence/">Isle of Man Open Government Licence</a>.
+        Contains data from OpenStreetMap licensed under the
+        <a href="https://www.openstreetmap.org/copyright">Open Database License</a>.
+        Contains data from Microsoft licensed under the Open Data Commons
+        <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a> (ODbL).</p>
+    </footer>
+  </main>
+</body>
+</html>

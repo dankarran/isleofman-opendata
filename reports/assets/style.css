@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #222;
+  line-height: 1.4;
+}
+a { color: #0b5cad; }
+h1 { margin: 0.2em 0; font-size: 1.5rem; }
+.crumbs { margin: 0; font-size: 0.85rem; }
+.muted { color: #777; font-size: 0.85em; }
+
+.page { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+table { border-collapse: collapse; }
+th, td { text-align: left; padding: 0.3em 0.8em 0.3em 0; border-bottom: 1px solid #eee; }
+.num { text-align: right; }
+
+/* Map pages */
+.map-page { display: flex; flex-direction: column; height: 100vh; }
+.map-page header { padding: 0.6rem 1rem; border-bottom: 1px solid #ddd; }
+.map-page header p { margin: 0; }
+.layout { flex: 1; display: flex; min-height: 0; }
+aside { width: 20rem; display: flex; flex-direction: column; border-right: 1px solid #ddd; }
+#map { flex: 1; }
+
+.legend { padding: 0.6rem 1rem; font-size: 0.9rem; border-bottom: 1px solid #eee; }
+.legend div { display: flex; align-items: center; gap: 0.5em; }
+.legend .muted { margin-left: auto; }
+.swatch { display: inline-block; width: 1.4em; height: 0.35em; border-radius: 2px; }
+
+#filter { margin: 0.6rem 1rem; padding: 0.4em; font: inherit; }
+#streets { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+#streets li { display: flex; gap: 0.6em; align-items: baseline; padding: 0.35em 1rem; cursor: pointer; font-size: 0.9rem; }
+#streets li:hover { background: #f3f6fa; }
+#streets li[hidden] { display: none; }
+#streets li .muted { margin-left: auto; }
+#streets .gv { color: #555; font-style: italic; }
+.dot { flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; }
+li.complete .dot { background: #1a9641; }
+li.partial .dot { background: #fdae61; }
+li.none .dot { background: #d7191c; }
+
+.leaflet-popup-content table { font-size: 0.85rem; margin-top: 0.4em; }
+.leaflet-popup-content th { color: #666; font-weight: normal; padding-right: 0.8em; }
+.leaflet-popup-content .status { font-weight: 600; }
+.leaflet-popup-content .links { margin: 0.5em 0 0; }
+
+@media (max-width: 700px) {
+  .layout { flex-direction: column-reverse; }
+  aside { width: auto; height: 40%; border-right: 0; border-top: 1px solid #ddd; }
+}
