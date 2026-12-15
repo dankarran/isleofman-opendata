@@ -1,0 +1,59 @@
+name: Publish reports to GitHub Pages
+
+# Copies reports/ from main onto the gh-pages branch, which also holds the
+# site's overview page (index.html). Runs when reports change, or by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "reports/**"
+      - ".github/workflows/publish-reports.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-reports
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          path: main
+
+      - name: Check out gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+
+      - name: Copy reports
+        run: |
+          rsync -a --delete main/reports/ site/reports/
+
+          # The data directory isn't published, so link to it on GitHub.
+          repo_url="https://github.com/${GITHUB_REPOSITORY}/tree/main/data/"
+          find site/reports -name '*.html' -exec \
+            perl -pi -e "s#(href|src)=\"(\.\./)+data/#\$1=\"${repo_url}#g" {} +
+
+          # Link the reports index back to the site's home page.
+          perl -0pi -e 's#<main class="page">\n(?!\s*<p class="crumbs">)#<main class="page">\n    <p class="crumbs"><a href="../index.html">Isle of Man open data</a></p>\n#' \
+            site/reports/index.html
+
+      - name: Commit and push
+        working-directory: site
+        run: |
+          git add -A reports
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update reports from ${GITHUB_SHA::7}"
+          git push
