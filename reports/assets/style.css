@@ -71,3 +71,22 @@ tr.osm-only .dot { background: #7b3294; }
   .layout { flex-direction: column-reverse; }
   aside { width: auto; height: 40%; border-right: 0; border-top: 1px solid #ddd; }
 }
+
+/* Postcodes */
+#levels label { display: flex; align-items: baseline; gap: 0.4em; padding: 0.1em 0; cursor: pointer; }
+#levels .muted { margin-left: 0; }
+#levels .count { margin-left: auto; }
+.districts li { cursor: default; }
+.districts li > div { flex: 1; min-width: 0; }
+.districts li:hover { cursor: pointer; }
+.districts .stats { font-size: 0.8rem; color: #555; margin-top: 0.15em; }
+.districts .sectors { font-size: 0.8rem; color: #777; margin-top: 0.25em; }
+.districts .sectors button { font: inherit; font-size: 0.75rem; padding: 0 0.45em; margin: 0.1em 0.15em 0 0;
+  border: 1px solid #ccc; border-radius: 3px; background: #fff; cursor: pointer; }
+.districts .sectors button:hover { background: #e8f0fa; border-color: #0b5cad; }
+.pc-label { background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: none; font-weight: 600; font-size: 0.9rem; padding: 0 4px; }
+.pc-label::before { display: none; }
+.districts-table { font-size: 0.9rem; }
+.sector-tables { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.sector-tables h3 { margin: 0.5em 0 0.2em; font-size: 1rem; }
+.sector-tables table { font-size: 0.85rem; }
