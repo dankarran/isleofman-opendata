@@ -28,6 +28,7 @@ aside { width: 20rem; display: flex; flex-direction: column; border-right: 1px s
 .swatch { display: inline-block; width: 1.4em; height: 0.35em; border-radius: 2px; }
 
 #filter { margin: 0.6rem 1rem; padding: 0.4em; font: inherit; }
+.items { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 #streets { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
 #streets li { display: flex; gap: 0.6em; align-items: baseline; padding: 0.35em 1rem; cursor: pointer; font-size: 0.9rem; }
 #streets li:hover { background: #f3f6fa; }
@@ -43,6 +44,28 @@ li.none .dot { background: #d7191c; }
 .leaflet-popup-content th { color: #666; font-weight: normal; padding-right: 0.8em; }
 .leaflet-popup-content .status { font-weight: 600; }
 .leaflet-popup-content .links { margin: 0.5em 0 0; }
+
+/* Registered buildings */
+.page.wide { max-width: 80rem; }
+h2 { margin-top: 1.5em; font-size: 1.2rem; }
+.items li { display: flex; gap: 0.6em; align-items: baseline; padding: 0.35em 1rem; cursor: pointer; font-size: 0.9rem; }
+.items li:hover { background: #f3f6fa; }
+.items li[hidden] { display: none; }
+.items li.no-location { opacity: 0.7; }
+.legend .dot { display: inline-block; }
+.rb-popup h4 { margin: 0.8em 0 0; font-size: 0.85rem; color: #444; }
+.rb-popup .gv { color: #555; font-style: italic; }
+.rb-popup .desc { margin: 0.3em 0 0; }
+.rb-popup .thumb { display: block; max-width: 100%; max-height: 200px; margin-top: 0.5em; border-radius: 3px; }
+.rb-popup td { vertical-align: top; }
+.rb-table { font-size: 0.85rem; }
+.rb-table td { vertical-align: top; }
+.rb-table .dot { display: inline-block; margin-right: 0.4em; }
+tr.wikidata .dot { background: #1a9641; }
+tr.mapped .dot { background: #fdae61; }
+tr.unmapped .dot { background: #d7191c; }
+tr.deregistered .dot { background: #8c8c8c; }
+tr.osm-only .dot { background: #7b3294; }
 
 @media (max-width: 700px) {
   .layout { flex-direction: column-reverse; }
