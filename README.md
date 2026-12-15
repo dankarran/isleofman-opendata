@@ -13,6 +13,12 @@ This project aims to take open data for the Isle of Man and create new data prod
 
 See individual README files in relevant part of `data` directory for further details.
 
+## Reports
+
+Static HTML pages built from the datasets, in the `reports` directory (open `reports/index.html`, or serve the repository with `python3 -m http.server`).
+
+  * Manx street names: for each town and village, a map of named streets (footways, cycleways and paths only if they already have a Manx name), coloured by whether they have a Manx name (`name:gv`) in OpenStreetMap. Places are listed in `src/reports/manx_street_names.py`.
+
 ## Open data providers
 
   * [Isle of Man Government](https://www.gov.im/about-the-government/government/open-data/)
@@ -67,6 +73,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 *   `--planning-applications`: Run the full Planning Applications update.
 *   `--openstreetmap`: Run the full OpenStreetMap update.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
+*   `--reports`: Regenerate the HTML reports in `reports/`.
 
 **Granular task updates:**
 
