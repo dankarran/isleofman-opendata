@@ -240,6 +240,8 @@ def map_html(summary, data):
     <p class="crumbs"><a href="../index.html">Reports</a></p>
     <h1>Postcodes</h1>
     <p>{html.escape(stats_text(summary))} <a href="districts.html">Table of districts and sectors</a></p>
+    <p class="muted">Click anywhere on the map to see the nearest postcode, and to add a missing address in
+      OpenStreetMap or leave a note for mappers.</p>
   </header>
   <div class="layout">
     <aside>

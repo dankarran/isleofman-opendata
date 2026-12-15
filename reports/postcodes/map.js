@@ -32,6 +32,41 @@ DATA.points.forEach((p) => new Set(prefixes(p[2])).forEach((k) => { featureCount
 // km² below 1 km² as hectares
 const area = (km2) => km2 >= 1 ? `${Math.round(km2 * 10) / 10} km²` : `${Math.max(0.1, Math.round(km2 * 1000) / 10)} ha`;
 
+// Links for filling gaps at a spot: edit it in OpenStreetMap or leave a note there
+const OSM = "https://www.openstreetmap.org";
+const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+
+// Nearest address to a spot, as [point row, distance in metres]
+function nearestAddress(latlng) {
+  const kx = Math.cos(latlng.lat * Math.PI / 180);
+  let best = null, bestD = Infinity;
+  DATA.points.forEach((p) => {
+    const dy = p[0] - latlng.lat, dx = (p[1] - latlng.lng) * kx;
+    const d = dx * dx + dy * dy;
+    if (d < bestD) { bestD = d; best = p; }
+  });
+  return best ? [best, Math.sqrt(bestD) * 111320] : null;
+}
+
+function spotDetails(latlng) {
+  const lat = latlng.lat.toFixed(6), lon = latlng.lng.toFixed(6);
+  const view = `#map=19/${lat}/${lon}`;
+  let out = `<h4>This spot</h4>`;
+  const near = nearestAddress(latlng);
+  if (near) {
+    const [p, d] = near;
+    const distance = d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(1)} km`;
+    out += `<p class="desc">Nearest address with a postcode: <strong>${esc(p[2])}</strong>, ${distance} away` +
+      (p[3] ? ` (${esc(p[3])})` : "") + `</p>`;
+  }
+  return out + `<p class="links">${ext(`${OSM}/edit${view}`, "Edit in OSM")} · ` +
+    `${ext(`${OSM}/note/new?lat=${lat}&lon=${lon}${view}`, "Add an OSM note")}</p>`;
+}
+
+function openPopup(latlng, html) {
+  L.popup({maxWidth: 320}).setLatLng(latlng).setContent(`<div class="pc-popup">${html}</div>`).openOn(map);
+}
+
 function boundaryPopup(level, f) {
   let out = `<strong>${esc(f.code)}</strong><table>`;
   if (level.key !== "area") out += `<tr><th>Postcodes</th><td>${fmt(postcodeCount[f.code] || 0)}</td></tr>`;
@@ -51,7 +86,10 @@ DATA.levels.forEach((level) => {
       style: {color: colour, weight: level.key === "district" ? 2.5 : 1.5, fillColor: colour, fillOpacity: 0.15},
       pointToLayer: (_, latlng) => L.circleMarker(latlng, {radius: 5}),
     });
-    layer.bindPopup(() => boundaryPopup(level, f));
+    layer.on("click", (e) => {
+      L.DomEvent.stopPropagation(e);
+      openPopup(e.latlng, boundaryPopup(level, f) + spotDetails(e.latlng));
+    });
     if (level.key === "district") {
       layer.bindTooltip(f.code, {permanent: true, direction: "center", className: "pc-label"});
     } else {
@@ -67,13 +105,18 @@ DATA.levels.forEach((level) => {
 const points = L.layerGroup();
 DATA.points.forEach(([lat, lon, postcode, label, osm]) => {
   const marker = L.circleMarker([lat, lon], {radius: 3.5, color: "#fff", weight: 1, fillColor: colourFor(postcode), fillOpacity: 0.9});
-  marker.bindPopup(() => {
+  marker.on("click", (e) => {
+    L.DomEvent.stopPropagation(e);
     const type = OSM_TYPES[osm[0]], id = osm.slice(1);
-    return `<strong>${esc(postcode)}</strong>` + (label ? `<br>${esc(label)}` : "") +
-      `<p class="links"><a href="https://www.openstreetmap.org/${type}/${id}" target="_blank" rel="noopener">OSM ${type} ${id}</a></p>`;
+    openPopup([lat, lon], `<strong>${esc(postcode)}</strong>` + (label ? `<br>${esc(label)}` : "") +
+      `<p class="links">${ext(`${OSM}/${type}/${id}`, `OSM ${type} ${id}`)} · ` +
+      `${ext(`${OSM}/edit?${type}=${id}`, "Edit in OSM")}</p>`);
   });
   points.addLayer(marker);
 });
+
+// Anywhere else on the map: links to add what's missing there
+map.on("click", (e) => openPopup(e.latlng, spotDetails(e.latlng)));
 
 let currentLevel = null;
 let showPoints = true;
