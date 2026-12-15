@@ -45,10 +45,38 @@ jobs:
           perl -0pi -e 's#<main class="page">\n(?!\s*<p class="crumbs">)#<main class="page">\n    <p class="crumbs"><a href="../index.html">Isle of Man open data</a></p>\n#' \
             site/reports/index.html
 
+      - name: Update report cards on the home page
+        run: |
+          python3 - <<'EOF'
+          import html, json, re
+
+          with open("main/reports/reports.json") as fp:
+              reports = json.load(fp)
+
+          cards = "\n".join(
+              f'      <li>\n'
+              f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r["title"])}</a>\n'
+              f'        <p>{r["summary"]}</p>\n'
+              f'      </li>'
+              for r in reports
+          )
+
+          path = "site/index.html"
+          with open(path) as fp:
+              page = fp.read()
+          # the card list that follows the Reports heading
+          pattern = re.compile(r'(<h2 id="reports">.*?<ul class="cards">\n).*?(\n\s*</ul>)', re.S)
+          page, count = pattern.subn(lambda m: m.group(1) + cards + m.group(2), page, count=1)
+          if not count:
+              raise SystemExit("Reports card list not found in index.html")
+          with open(path, "w") as fp:
+              fp.write(page)
+          EOF
+
       - name: Commit and push
         working-directory: site
         run: |
-          git add -A reports
+          git add -A reports index.html
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

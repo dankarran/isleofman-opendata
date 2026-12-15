@@ -1,4 +1,5 @@
 import os
+import json
 from src.helpers import log, prompt
 from src.reports.manx_street_names import manx_street_names
 from src.reports.registered_buildings import registered_buildings
@@ -15,12 +16,17 @@ REPORTS = [
         "slug": "manx-street-names",
         "title": "Manx street names",
         "description": "Which roads in each town and village have a Manx name (name:gv) in OpenStreetMap.",
+        # summary: longer HTML text for the card on the site's home page
+        "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name "
+                   "(<code>name:gv</code>) in OpenStreetMap.",
         "build": manx_street_names,
     },
     {
         "slug": "registered-buildings",
         "title": "Registered buildings",
         "description": "The Protected Buildings Register, how much of it is mapped in OpenStreetMap, with details from Wikidata.",
+        "summary": "A map and table of the Protected Buildings Register, showing which buildings are mapped in "
+                   "OpenStreetMap, with pictures and details from Wikidata.",
         "build": registered_buildings,
     },
 ]
@@ -66,3 +72,12 @@ def write_index():
 """
     with open(os.path.join(reports_dir, "index.html"), "w") as fp:
         fp.write(html)
+
+    # The publish workflow builds the report cards on the site's home page from this
+    listing = [
+        {"slug": r["slug"], "title": r["title"], "summary": r.get("summary") or r["description"]}
+        for r in REPORTS
+    ]
+    with open(os.path.join(reports_dir, "reports.json"), "w") as fp:
+        json.dump(listing, fp, ensure_ascii=False, indent=2)
+        fp.write("\n")
