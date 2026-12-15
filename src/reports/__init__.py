@@ -3,6 +3,7 @@ import json
 from src.helpers import log, prompt
 from src.reports.manx_street_names import manx_street_names
 from src.reports.registered_buildings import registered_buildings
+from src.reports.postcodes import postcodes
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -28,6 +29,14 @@ REPORTS = [
         "summary": "A map and table of the Protected Buildings Register, showing which buildings are mapped in "
                    "OpenStreetMap, with pictures and details from Wikidata.",
         "build": registered_buildings,
+    },
+    {
+        "slug": "postcodes",
+        "title": "Postcodes",
+        "description": "Postcode districts, sectors and postcodes as mapped in OpenStreetMap, with a summary of each district.",
+        "summary": "A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, "
+                   "with a summary of each district.",
+        "build": postcodes,
     },
 ]
 
