@@ -1,6 +1,7 @@
 import os
 from src.helpers import log, prompt
 from src.reports.manx_street_names import manx_street_names
+from src.reports.registered_buildings import registered_buildings
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -15,6 +16,12 @@ REPORTS = [
         "title": "Manx street names",
         "description": "Which roads in each town and village have a Manx name (name:gv) in OpenStreetMap.",
         "build": manx_street_names,
+    },
+    {
+        "slug": "registered-buildings",
+        "title": "Registered buildings",
+        "description": "The Protected Buildings Register, how much of it is mapped in OpenStreetMap, with details from Wikidata.",
+        "build": registered_buildings,
     },
 ]
 
