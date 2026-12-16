@@ -458,36 +458,6 @@
     },
     {
       "type": "Feature",
-      "id": 8328949334,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.484132,
-          54.148702
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housename": "Britannia House",
-        "addr:postcode": "IM1 1JD",
-        "addr:street": "Athol Street",
-        "description": "TBS Internet is a digital certificate aggregator and is specialized in digital signature solutions.",
-        "email": "marianne.bonjour@tbs-internet.co.uk",
-        "name": "TBS Internet Ltd",
-        "office": "company",
-        "opening_hours": "Mo-Fr 09:00-17:00",
-        "phone": "+44-1624-640369",
-        "website": "https://www.tbs-certificates.co.uk/",
-        "osm_id": 8328949334,
-        "lon": -4.484132,
-        "lat": 54.148702,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/8328949334"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9235558642,
       "geometry": {
         "type": "Point",
@@ -776,9 +746,9 @@
         "addr:city": "Ballasalla",
         "addr:country": "IM",
         "addr:housename": "Portland House",
-        "addr:postbox": "PO Box 1",
         "addr:postcode": "IM99 6AB",
         "addr:street": "Station Road",
+        "contact:pobox": "PO Box 1",
         "name": "UHY Crossleys",
         "office": "accountant",
         "website": "https://www.crossleys.com",
@@ -1639,6 +1609,26 @@
     },
     {
       "type": "Feature",
+      "id": 14006832347,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.473393,
+          54.148515
+        ]
+      },
+      "properties": {
+        "name": "Island Escapes",
+        "office": "estate_agent",
+        "osm_id": 14006832347,
+        "lon": -4.473393,
+        "lat": 54.148515,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14006832347"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 59286000,
       "geometry": {
         "type": "LineString",
@@ -2232,7 +2222,7 @@
         "name": "Port Erin Commissioners",
         "office": "government",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "website": "http://www.porterin.gov.im",
+        "website": "https://www.porterin.gov.im/",
         "osm_id": 60048699,
         "lon": -4.755532853498085,
         "lat": 54.08709946718783,
@@ -3818,7 +3808,7 @@
         "name:en": "Douglas City Council Operational Service Centre",
         "name:gv": "Coyrle Ard-Valley Ghoolish",
         "office": "government",
-        "website": "http://www.douglas.gov.im/",
+        "website": "https://www.douglas.gov.im/",
         "osm_id": 92057077,
         "lon": -4.529612897408401,
         "lat": 54.15324228003677,
@@ -5798,7 +5788,7 @@
         "name": "Complete Care",
         "office": "healthcare",
         "opening_hours": "Mo-Fr 09:00-14:30",
-        "phone": "+44 1624 674119;+44 1624 308459",
+        "phone": "+44 1624 674119;+44 7624 308459",
         "source": "Isle of Man Government aerial imagery (2001);Bing;Survey",
         "website": "https://completecare.im/",
         "osm_id": 246812757,
@@ -6303,6 +6293,7 @@
         "building:colour": "grey",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "name": "Cowley Groves",
         "office": "estate_agent",
         "shop": "estate_agent",
@@ -7527,7 +7518,7 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.392265,
+            -4.392267,
             54.362282
           ],
           [
@@ -7535,15 +7526,15 @@
             54.362254
           ],
           [
-            -4.392195,
-            54.362201
+            -4.392196,
+            54.3622
           ],
           [
-            -4.39231,
-            54.362227
+            -4.392307,
+            54.362228
           ],
           [
-            -4.392265,
+            -4.392267,
             54.362282
           ]
         ]
@@ -7561,8 +7552,8 @@
         "phone": "+44 7624 402990",
         "website": "http://mcmiom.com",
         "osm_id": 761468432,
-        "lon": -4.39223260869115,
-        "lat": 54.36224079908001,
+        "lon": -4.3922315,
+        "lat": 54.362241000000004,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/761468432"
       }
@@ -7869,6 +7860,48 @@
     },
     {
       "type": "Feature",
+      "id": 981865615,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.453608,
+            54.175538
+          ],
+          [
+            -4.453419,
+            54.17543
+          ],
+          [
+            -4.453515,
+            54.175372
+          ],
+          [
+            -4.453704,
+            54.17548
+          ],
+          [
+            -4.453608,
+            54.175538
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "The Chapel",
+        "building": "church",
+        "building:use": "office",
+        "name": "Bittylicious",
+        "office": "financial",
+        "website": "https://bittylicious.com",
+        "osm_id": 981865615,
+        "lon": -4.4535615,
+        "lat": 54.17545500000001,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/981865615"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1005856346,
       "geometry": {
         "type": "LineString",
@@ -7985,6 +8018,7 @@
         "addr:postcode": "IM4 4QB",
         "addr:street": "Estate Road",
         "building": "industrial",
+        "check_date": "2026-08-27",
         "contact:phone": "+44 1624 695250",
         "contact:website": "https://www.prospero.im/",
         "name": "The Prospero Group",
@@ -8100,7 +8134,7 @@
         "name": "Corletts",
         "office": "yes",
         "official_name": "Corlett Building Materials",
-        "website": "http://www.corletts.im/",
+        "website": "https://www.corletts.im/",
         "osm_id": 1057981257,
         "lon": -4.662237352930141,
         "lat": 54.207276998937566,
@@ -8745,11 +8779,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:housename": "Bourne House",
+        "addr:housenumber": "97",
+        "addr:street": "Woodbourne Road",
         "building": "yes",
         "name": "Bourne House",
         "office": "adoption_agency",
         "operator": "The Children's Centre",
         "source": "streetside",
+        "source:addr:housenumber": "mapillary;interpolation",
         "osm_id": 1147121332,
         "lon": -4.486071439880002,
         "lat": 54.16014870162067,
@@ -9590,6 +9629,8 @@
         "building": "yes",
         "name": "Black Grace Cowley",
         "office": "estate_agent",
+        "opening_hours": "Mo-Fr 09:00-17:00; Sa 10:00-16:00; Su off",
+        "phone": "+44 1624 845696",
         "postal_code": "IM5 1HE",
         "website": "https://www.blackgracecowley.com/",
         "wheelchair": "yes",
@@ -9640,6 +9681,8 @@
         "building": "yes",
         "name": "Cains Gordon Bell",
         "office": "lawyer",
+        "phone": "+44 1624 811311",
+        "website": "https://www.cainsgb.co.im/",
         "osm_id": 1194879904,
         "lon": -4.694938026127369,
         "lat": 54.22277825209557,
@@ -10629,6 +10672,68 @@
         "lat": 54.17577824663046,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1493985809"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1569403861,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.532668,
+            54.154622
+          ],
+          [
+            -4.532535,
+            54.154574
+          ],
+          [
+            -4.532677,
+            54.154439
+          ],
+          [
+            -4.53281,
+            54.154488
+          ],
+          [
+            -4.532765,
+            54.15453
+          ],
+          [
+            -4.532815,
+            54.154592
+          ],
+          [
+            -4.532672,
+            54.154628
+          ],
+          [
+            -4.532668,
+            54.154622
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "Marquis House",
+        "addr:place": "Isle of Man Business Park",
+        "building": "yes",
+        "building:levels": "3",
+        "email": "enquiries@boalco.com",
+        "level": "1",
+        "name": "Boal & Co Pensions",
+        "office": "financial",
+        "opening_hours": "Mo-Fr 09:00-17:00; PH closed",
+        "phone": "+44 1624 606606",
+        "website": "https://www.boalco.com",
+        "wheelchair": "designated",
+        "osm_id": 1569403861,
+        "lon": -4.532690416472646,
+        "lat": 54.15454192784213,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1569403861"
       }
     }
   ]

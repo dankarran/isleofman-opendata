@@ -40,6 +40,7 @@
         "name": "Braaid Timber Shelter",
         "public_transport": "platform",
         "ref": "1301",
+        "shelter": "yes",
         "osm_id": 455297055,
         "lon": -4.574137,
         "lat": 54.15448,
@@ -558,11 +559,15 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Prospect Terrace",
         "public_transport": "platform",
         "ref": "891085020128",
+        "shelter": "yes",
+        "tactile_paving": "no",
         "osm_id": 685338692,
         "lon": -4.484684,
         "lat": 54.154986,
@@ -1868,6 +1873,7 @@
         "name": "Higher Foxdale Industrial Estate",
         "public_transport": "platform",
         "ref": "1501",
+        "shelter": "yes",
         "osm_id": 1069461316,
         "lon": -4.635127,
         "lat": 54.169283,
@@ -3519,11 +3525,14 @@
         ]
       },
       "properties": {
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Port St Mary School",
         "public_transport": "platform",
         "ref": "904",
+        "shelter": "yes",
+        "tactile_paving": "yes",
         "osm_id": 3683451917,
         "lon": -4.74015,
         "lat": 54.07811,
@@ -3614,6 +3623,8 @@
         "name": "Port St Mary Harbour",
         "public_transport": "platform",
         "ref": "909",
+        "shelter": "yes",
+        "tactile_paving": "no",
         "osm_id": 3684680318,
         "lon": -4.737665,
         "lat": 54.071599,
@@ -3943,6 +3954,7 @@
         "name": "Southlands",
         "public_transport": "platform",
         "ref": "891085000808",
+        "shelter": "yes",
         "osm_id": 3686505246,
         "lon": -4.746129,
         "lat": 54.084623,
@@ -4255,11 +4267,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Plantation Road",
         "public_transport": "platform",
         "ref": "911",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 3732646875,
         "lon": -4.741132,
         "lat": 54.078426,
@@ -4301,12 +4317,16 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "yes",
         "bus": "yes",
+        "check_date:shelter": "2026-09-07",
         "highway": "bus_stop",
         "name": "Cooil Road / B & Q",
         "public_transport": "platform",
         "ref": "1106",
         "shelter": "yes",
+        "tactile_paving": "no",
         "osm_id": 3732747937,
         "lon": -4.530592,
         "lat": 54.150721,
@@ -4457,6 +4477,8 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Regent Street",
@@ -4676,6 +4698,8 @@
         "bus": "yes",
         "highway": "bus_stop",
         "public_transport": "platform",
+        "shelter": "yes",
+        "tactile_paving": "no",
         "osm_id": 4142689500,
         "lon": -4.384916,
         "lat": 54.320566,
@@ -4700,6 +4724,7 @@
         "note": "Served in both directions, SW-bound buses do a clockwise loop via the car park service road",
         "public_transport": "platform",
         "ref": "2801",
+        "shelter": "yes",
         "osm_id": 4142773579,
         "lon": -4.512385,
         "lat": 54.316156,
@@ -5592,11 +5617,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Westmoreland Road No.19",
         "public_transport": "platform",
         "ref": "136",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9179912263,
         "lon": -4.487165,
         "lat": 54.150993,
@@ -5806,6 +5835,7 @@
       },
       "properties": {
         "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Victoria Road / Princes Road",
@@ -6209,11 +6239,13 @@
         ]
       },
       "properties": {
+        "bench": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "New Castletown Road",
         "public_transport": "platform",
         "ref": "209",
+        "shelter": "yes",
         "osm_id": 9180212070,
         "lon": -4.51006,
         "lat": 54.15261,
@@ -7164,6 +7196,7 @@
         ]
       },
       "properties": {
+        "bench": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Cooil Road / Close Fletcher",
@@ -7535,11 +7568,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Higher Foxdale / Baltic Hotel",
         "public_transport": "platform",
         "ref": "1503",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9182522833,
         "lon": -4.639584,
         "lat": 54.170832,
@@ -7605,11 +7642,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Ard Jekyll Car Park Exit",
         "public_transport": "platform",
         "ref": "1506",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9182522836,
         "lon": -4.616843,
         "lat": 54.169737,
@@ -7628,11 +7669,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Opposite Springfield Rise",
         "public_transport": "platform",
         "ref": "1507",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9182522837,
         "lon": -4.631153,
         "lat": 54.169098,
@@ -7651,11 +7696,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Springfield Rise",
         "public_transport": "platform",
         "ref": "1508",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9182522838,
         "lon": -4.631438,
         "lat": 54.169202,
@@ -7927,11 +7976,16 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "mapillary": "1147575130580737",
         "name": "Braddan School",
         "public_transport": "platform",
         "ref": "1703",
+        "shelter": "yes",
+        "tactile_paving": "no",
         "osm_id": 9182578876,
         "lon": -4.506541,
         "lat": 54.165361,
@@ -7952,6 +8006,7 @@
       "properties": {
         "bus": "yes",
         "highway": "bus_stop",
+        "mapillary": "1147575130580737",
         "name": "Braddan School Layby",
         "public_transport": "platform",
         "ref": "1704",
@@ -10802,11 +10857,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "The Promenade / Stanley Road",
         "public_transport": "platform",
         "ref": "2415",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9189749127,
         "lon": -4.692026,
         "lat": 54.223995,
@@ -10843,19 +10903,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.689614,
-          54.224612
+          -4.689601,
+          54.22459
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "The Promenade / Walpole Road",
         "public_transport": "platform",
         "ref": "2417",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9189749129,
-        "lon": -4.689614,
-        "lat": 54.224612,
+        "lon": -4.689601,
+        "lat": 54.22459,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9189749129"
       }
@@ -11300,8 +11365,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.486417,
-          54.16836
+          -4.485884,
+          54.168544
         ]
       },
       "properties": {
@@ -11311,8 +11376,8 @@
         "public_transport": "platform",
         "ref": "3102",
         "osm_id": 9189767069,
-        "lon": -4.486417,
-        "lat": 54.16836,
+        "lon": -4.485884,
+        "lat": 54.168544,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9189767069"
       }
@@ -13266,11 +13331,13 @@
         ]
       },
       "properties": {
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Glen Mona Church Hall",
         "public_transport": "platform",
         "ref": "3702",
+        "shelter": "yes",
         "osm_id": 9190053163,
         "lon": -4.376886,
         "lat": 54.271492,
@@ -14238,11 +14305,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "National Sports Centre car park",
         "public_transport": "platform",
         "ref": "40106",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9190239209,
         "lon": -4.503777,
         "lat": 54.152025,
@@ -14409,6 +14481,7 @@
         "name": "Foxdale School",
         "public_transport": "platform",
         "ref": "40129",
+        "shelter": "yes",
         "osm_id": 9190239216,
         "lon": -4.635352,
         "lat": 54.169461,
@@ -14899,11 +14972,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Ramsey Plaza Station",
         "public_transport": "platform",
         "ref": "3817",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9190296608,
         "lon": -4.381583,
         "lat": 54.320802,
@@ -15407,11 +15485,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "May Hill / The Oaks",
         "public_transport": "platform",
         "ref": "3841",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9190416791,
         "lon": -4.382642,
         "lat": 54.318509,
@@ -15430,11 +15513,14 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Lheaney Road / Karville",
         "public_transport": "platform",
         "ref": "3842",
+        "shelter": "no",
         "osm_id": 9190416792,
         "lon": -4.382762,
         "lat": 54.316822,
@@ -15453,11 +15539,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Queens Drive / Eskdale",
         "public_transport": "platform",
         "ref": "3843",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9190416793,
         "lon": -4.380036,
         "lat": 54.316876,
@@ -15545,8 +15636,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.384094,
-          54.335652
+          -4.38401,
+          54.335651
         ]
       },
       "properties": {
@@ -15556,8 +15647,8 @@
         "public_transport": "platform",
         "ref": "3863",
         "osm_id": 9190416797,
-        "lon": -4.384094,
-        "lat": 54.335652,
+        "lon": -4.38401,
+        "lat": 54.335651,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9190416797"
       }
@@ -15665,11 +15756,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Queens Pier Road / West Side",
         "public_transport": "platform",
         "ref": "3893",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9190416802,
         "lon": -4.380549,
         "lat": 54.318305,
@@ -16641,8 +16736,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.64253,
-          54.177666
+          -4.642446,
+          54.177651
         ]
       },
       "properties": {
@@ -16652,8 +16747,8 @@
         "public_transport": "platform",
         "ref": "11501",
         "osm_id": 9190536440,
-        "lon": -4.64253,
-        "lat": 54.177666,
+        "lon": -4.642446,
+        "lat": 54.177651,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9190536440"
       }
@@ -16947,30 +17042,6 @@
     },
     {
       "type": "Feature",
-      "id": 9192577856,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.523162,
-          54.152907
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Hill Top Rise",
-        "public_transport": "platform",
-        "ref": "12102",
-        "shelter": "yes",
-        "osm_id": 9192577856,
-        "lon": -4.523162,
-        "lat": 54.152907,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/9192577856"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9192577857,
       "geometry": {
         "type": "Point",
@@ -17067,54 +17138,6 @@
     },
     {
       "type": "Feature",
-      "id": 9192577861,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.522875,
-          54.152632
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Opposite Hilltop View",
-        "public_transport": "platform",
-        "ref": "12107",
-        "shelter": "yes",
-        "osm_id": 9192577861,
-        "lon": -4.522875,
-        "lat": 54.152632,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/9192577861"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 9192577862,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.522099,
-          54.151848
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Ballaquark",
-        "public_transport": "platform",
-        "ref": "12108",
-        "shelter": "yes",
-        "osm_id": 9192577862,
-        "lon": -4.522099,
-        "lat": 54.151848,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/9192577862"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9192577863,
       "geometry": {
         "type": "Point",
@@ -17143,8 +17166,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.631915,
-          54.218724
+          -4.631927,
+          54.218732
         ]
       },
       "properties": {
@@ -17155,8 +17178,8 @@
         "ref": "12502",
         "shelter": "yes",
         "osm_id": 9192577864,
-        "lon": -4.631915,
-        "lat": 54.218724,
+        "lon": -4.631927,
+        "lat": 54.218732,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9192577864"
       }
@@ -19507,29 +19530,6 @@
     },
     {
       "type": "Feature",
-      "id": 9193106493,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.376234,
-          54.319919
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Queens Promenade Opposite Marine Gardens",
-        "public_transport": "platform",
-        "ref": "3887",
-        "osm_id": 9193106493,
-        "lon": -4.376234,
-        "lat": 54.319919,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/9193106493"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9193106494,
       "geometry": {
         "type": "Point",
@@ -19585,11 +19585,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Queens Pier Road / East Side",
         "public_transport": "platform",
         "ref": "3890",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9193106496,
         "lon": -4.380537,
         "lat": 54.318475,
@@ -21026,6 +21031,8 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
@@ -21033,6 +21040,8 @@
         "operator": "Bus Vannin",
         "public_transport": "platform",
         "ref": "20102",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9195333333,
         "lon": -4.499578,
         "lat": 54.152556,
@@ -21109,21 +21118,26 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.480125,
-          54.159053
+          -4.479872,
+          54.158835
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Ballaquayle Road / Stanley Terrace",
         "operator": "Bus Vannin",
         "public_transport": "platform",
         "ref": "20121",
+        "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 9195333336,
-        "lon": -4.480125,
-        "lat": 54.159053,
+        "lon": -4.479872,
+        "lat": 54.158835,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/9195333336"
       }
@@ -21222,6 +21236,7 @@
         "operator": "Bus Vannin",
         "public_transport": "platform",
         "ref": "20126",
+        "shelter": "yes",
         "osm_id": 9195333340,
         "lon": -4.486215,
         "lat": 54.157539,
@@ -22637,13 +22652,17 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
+        "lit": "no",
         "name": "Bus stop Creg Malin",
         "operator": "Bus Vannis",
         "public_transport": "platform",
         "shelter": "no",
+        "tactile_paving": "no",
         "osm_id": 10012441501,
         "lon": -4.689965,
         "lat": 54.224454,
@@ -22735,6 +22754,7 @@
         "bus": "yes",
         "highway": "bus_stop",
         "public_transport": "platform",
+        "shelter": "no",
         "osm_id": 11063506640,
         "lon": -4.748948,
         "lat": 54.085091,
@@ -22761,6 +22781,7 @@
         "name": "Peel Promenade, Yacht Club",
         "public_transport": "platform",
         "shelter": "no",
+        "tactile_paving": "yes",
         "osm_id": 11076921059,
         "lon": -4.696358,
         "lat": 54.224413,
@@ -22846,6 +22867,50 @@
         "lat": 54.156792,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/13316395229"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13749696278,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.516759,
+          54.363498
+        ]
+      },
+      "properties": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "osm_id": 13749696278,
+        "lon": -4.516759,
+        "lat": 54.363498,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/13749696278"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14032110513,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.522955,
+          54.15305
+        ]
+      },
+      "properties": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "osm_id": 14032110513,
+        "lon": -4.522955,
+        "lat": 54.15305,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14032110513"
       }
     }
   ]

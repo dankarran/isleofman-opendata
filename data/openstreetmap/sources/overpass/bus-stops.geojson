@@ -34,7 +34,8 @@
         "highway": "bus_stop",
         "name": "Braaid Timber Shelter",
         "public_transport": "platform",
-        "ref": "1301"
+        "ref": "1301",
+        "shelter": "yes"
       }
     },
     {
@@ -453,11 +454,15 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Prospect Terrace",
         "public_transport": "platform",
-        "ref": "891085020128"
+        "ref": "891085020128",
+        "shelter": "yes",
+        "tactile_paving": "no"
       }
     },
     {
@@ -1512,7 +1517,8 @@
         "highway": "bus_stop",
         "name": "Higher Foxdale Industrial Estate",
         "public_transport": "platform",
-        "ref": "1501"
+        "ref": "1501",
+        "shelter": "yes"
       }
     },
     {
@@ -2854,11 +2860,14 @@
         ]
       },
       "properties": {
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Port St Mary School",
         "public_transport": "platform",
-        "ref": "904"
+        "ref": "904",
+        "shelter": "yes",
+        "tactile_paving": "yes"
       }
     },
     {
@@ -2928,7 +2937,9 @@
         "highway": "bus_stop",
         "name": "Port St Mary Harbour",
         "public_transport": "platform",
-        "ref": "909"
+        "ref": "909",
+        "shelter": "yes",
+        "tactile_paving": "no"
       }
     },
     {
@@ -3187,7 +3198,8 @@
         "highway": "bus_stop",
         "name": "Southlands",
         "public_transport": "platform",
-        "ref": "891085000808"
+        "ref": "891085000808",
+        "shelter": "yes"
       }
     },
     {
@@ -3435,11 +3447,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Plantation Road",
         "public_transport": "platform",
-        "ref": "911"
+        "ref": "911",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -3471,12 +3487,16 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "yes",
         "bus": "yes",
+        "check_date:shelter": "2026-09-07",
         "highway": "bus_stop",
         "name": "Cooil Road / B & Q",
         "public_transport": "platform",
         "ref": "1106",
-        "shelter": "yes"
+        "shelter": "yes",
+        "tactile_paving": "no"
       }
     },
     {
@@ -3597,6 +3617,8 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Regent Street",
@@ -3775,7 +3797,9 @@
       "properties": {
         "bus": "yes",
         "highway": "bus_stop",
-        "public_transport": "platform"
+        "public_transport": "platform",
+        "shelter": "yes",
+        "tactile_paving": "no"
       }
     },
     {
@@ -3794,7 +3818,8 @@
         "name": "Wildlife Park (NE & SW bound)",
         "note": "Served in both directions, SW-bound buses do a clockwise loop via the car park service road",
         "public_transport": "platform",
-        "ref": "2801"
+        "ref": "2801",
+        "shelter": "yes"
       }
     },
     {
@@ -4512,11 +4537,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Westmoreland Road No.19",
         "public_transport": "platform",
-        "ref": "136"
+        "ref": "136",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -4681,6 +4710,7 @@
       },
       "properties": {
         "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Victoria Road / Princes Road",
@@ -5004,11 +5034,13 @@
         ]
       },
       "properties": {
+        "bench": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "New Castletown Road",
         "public_transport": "platform",
-        "ref": "209"
+        "ref": "209",
+        "shelter": "yes"
       }
     },
     {
@@ -5764,6 +5796,7 @@
         ]
       },
       "properties": {
+        "bench": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Cooil Road / Close Fletcher",
@@ -6055,11 +6088,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Higher Foxdale / Baltic Hotel",
         "public_transport": "platform",
-        "ref": "1503"
+        "ref": "1503",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -6110,11 +6147,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Ard Jekyll Car Park Exit",
         "public_transport": "platform",
-        "ref": "1506"
+        "ref": "1506",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -6128,11 +6169,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Opposite Springfield Rise",
         "public_transport": "platform",
-        "ref": "1507"
+        "ref": "1507",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -6146,11 +6191,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Springfield Rise",
         "public_transport": "platform",
-        "ref": "1508"
+        "ref": "1508",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -6362,11 +6411,16 @@
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "mapillary": "1147575130580737",
         "name": "Braddan School",
         "public_transport": "platform",
-        "ref": "1703"
+        "ref": "1703",
+        "shelter": "yes",
+        "tactile_paving": "no"
       }
     },
     {
@@ -6382,6 +6436,7 @@
       "properties": {
         "bus": "yes",
         "highway": "bus_stop",
+        "mapillary": "1147575130580737",
         "name": "Braddan School Layby",
         "public_transport": "platform",
         "ref": "1704"
@@ -8657,11 +8712,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "The Promenade / Stanley Road",
         "public_transport": "platform",
-        "ref": "2415"
+        "ref": "2415",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -8688,16 +8748,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.689614,
-          54.224612
+          -4.689601,
+          54.22459
         ]
       },
       "properties": {
+        "bench": "yes",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "The Promenade / Walpole Road",
         "public_transport": "platform",
-        "ref": "2417"
+        "ref": "2417",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -9050,8 +9115,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.486417,
-          54.16836
+          -4.485884,
+          54.168544
         ]
       },
       "properties": {
@@ -10631,11 +10696,13 @@
         ]
       },
       "properties": {
+        "bin": "yes",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Glen Mona Church Hall",
         "public_transport": "platform",
-        "ref": "3702"
+        "ref": "3702",
+        "shelter": "yes"
       }
     },
     {
@@ -11403,11 +11470,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "National Sports Centre car park",
         "public_transport": "platform",
-        "ref": "40106"
+        "ref": "40106",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -11538,7 +11610,8 @@
         "highway": "bus_stop",
         "name": "Foxdale School",
         "public_transport": "platform",
-        "ref": "40129"
+        "ref": "40129",
+        "shelter": "yes"
       }
     },
     {
@@ -11929,11 +12002,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Ramsey Plaza Station",
         "public_transport": "platform",
-        "ref": "3817"
+        "ref": "3817",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -12327,11 +12405,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "May Hill / The Oaks",
         "public_transport": "platform",
-        "ref": "3841"
+        "ref": "3841",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -12345,11 +12428,14 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Lheaney Road / Karville",
         "public_transport": "platform",
-        "ref": "3842"
+        "ref": "3842",
+        "shelter": "no"
       }
     },
     {
@@ -12363,11 +12449,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Queens Drive / Eskdale",
         "public_transport": "platform",
-        "ref": "3843"
+        "ref": "3843",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -12435,8 +12526,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.384094,
-          54.335652
+          -4.38401,
+          54.335651
         ]
       },
       "properties": {
@@ -12530,11 +12621,15 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
         "name": "Queens Pier Road / West Side",
         "public_transport": "platform",
-        "ref": "3893"
+        "ref": "3893",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -13301,8 +13396,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.64253,
-          54.177666
+          -4.642446,
+          54.177651
         ]
       },
       "properties": {
@@ -13542,25 +13637,6 @@
     },
     {
       "type": "Feature",
-      "id": 9192577856,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.523162,
-          54.152907
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Hill Top Rise",
-        "public_transport": "platform",
-        "ref": "12102",
-        "shelter": "yes"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9192577857,
       "geometry": {
         "type": "Point",
@@ -13637,44 +13713,6 @@
     },
     {
       "type": "Feature",
-      "id": 9192577861,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.522875,
-          54.152632
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Opposite Hilltop View",
-        "public_transport": "platform",
-        "ref": "12107",
-        "shelter": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 9192577862,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.522099,
-          54.151848
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Stevenson Way / Ballaquark",
-        "public_transport": "platform",
-        "ref": "12108",
-        "shelter": "yes"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9192577863,
       "geometry": {
         "type": "Point",
@@ -13698,8 +13736,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.631915,
-          54.218724
+          -4.631927,
+          54.218732
         ]
       },
       "properties": {
@@ -15557,24 +15595,6 @@
     },
     {
       "type": "Feature",
-      "id": 9193106493,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.376234,
-          54.319919
-        ]
-      },
-      "properties": {
-        "bus": "yes",
-        "highway": "bus_stop",
-        "name": "Queens Promenade Opposite Marine Gardens",
-        "public_transport": "platform",
-        "ref": "3887"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9193106494,
       "geometry": {
         "type": "Point",
@@ -15620,11 +15640,16 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Queens Pier Road / East Side",
         "public_transport": "platform",
-        "ref": "3890"
+        "ref": "3890",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -16766,13 +16791,17 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
         "name": "Peel Road / Mile End Court",
         "operator": "Bus Vannin",
         "public_transport": "platform",
-        "ref": "20102"
+        "ref": "20102",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -16834,18 +16863,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.480125,
-          54.159053
+          -4.479872,
+          54.158835
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
+        "lit": "yes",
         "name": "Ballaquayle Road / Stanley Terrace",
         "operator": "Bus Vannin",
         "public_transport": "platform",
-        "ref": "20121"
+        "ref": "20121",
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -16926,7 +16960,8 @@
         "name": "Woodbourne Road / Hilary Road Shelter",
         "operator": "Bus Vannin",
         "public_transport": "platform",
-        "ref": "20126"
+        "ref": "20126",
+        "shelter": "yes"
       }
     },
     {
@@ -18042,13 +18077,17 @@
         ]
       },
       "properties": {
+        "bench": "no",
+        "bin": "no",
         "bus": "yes",
         "departures_board": "no",
         "highway": "bus_stop",
+        "lit": "no",
         "name": "Bus stop Creg Malin",
         "operator": "Bus Vannis",
         "public_transport": "platform",
-        "shelter": "no"
+        "shelter": "no",
+        "tactile_paving": "no"
       }
     },
     {
@@ -18119,7 +18158,8 @@
       "properties": {
         "bus": "yes",
         "highway": "bus_stop",
-        "public_transport": "platform"
+        "public_transport": "platform",
+        "shelter": "no"
       }
     },
     {
@@ -18140,7 +18180,8 @@
         "lit": "yes",
         "name": "Peel Promenade, Yacht Club",
         "public_transport": "platform",
-        "shelter": "no"
+        "shelter": "no",
+        "tactile_paving": "yes"
       }
     },
     {
@@ -18203,6 +18244,40 @@
       "properties": {
         "bus": "yes",
         "fixme": "check on the ground / compare with stop marked slightly to the north",
+        "highway": "bus_stop",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13749696278,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.516759,
+          54.363498
+        ]
+      },
+      "properties": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14032110513,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.522955,
+          54.15305
+        ]
+      },
+      "properties": {
+        "bus": "yes",
         "highway": "bus_stop",
         "public_transport": "platform",
         "shelter": "yes"

@@ -181,6 +181,7 @@
       },
       "properties": {
         "amenity": "post_box",
+        "check_date:collection_times": "2026-09-08",
         "collection_times": "Mo-Fr 10:00",
         "name": "The Point",
         "post_box:type": "pillar",
@@ -296,7 +297,7 @@
       "properties": {
         "amenity": "post_box",
         "check_date": "2022-08-24",
-        "collection_times": "Mo-Sa 06:30; Mo-Fr 16:45;",
+        "collection_times": "Mo-Sa 06:30; Mo-Fr 16:45",
         "name": "Ballawattleworth Shops",
         "ref": "181",
         "royal_cypher": "EIIR",
@@ -733,7 +734,8 @@
       "properties": {
         "amenity": "post_box",
         "post_box:type": "lamp",
-        "ref": "33"
+        "ref": "33",
+        "royal_cypher": "EIIR"
       }
     },
     {
@@ -1071,13 +1073,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.696729,
-          54.220362
+          -4.696643,
+          54.220352
         ]
       },
       "properties": {
         "amenity": "post_box",
-        "ref": "171"
+        "post_box:type": "wall",
+        "ref": "171",
+        "royal_cypher": "VR"
       }
     },
     {
@@ -1186,7 +1190,7 @@
       },
       "properties": {
         "amenity": "post_box",
-        "collection_times": "Mo-Sa 06:30; Mo-Fr 16:45;",
+        "collection_times": "Mo-Sa 06:30; Mo-Fr 16:45",
         "name": "Ballawattleworth",
         "ref": "271",
         "source": "survey"
@@ -1551,7 +1555,7 @@
       },
       "properties": {
         "amenity": "post_box",
-        "collection_times": "Mo-Fr 11:30; Sa 10:30;",
+        "collection_times": "Mo-Fr 11:30; Sa 10:30",
         "mapillary": "917177185570918",
         "name": "Cregneash",
         "operator": "Isle of Man Post Office",
@@ -1723,6 +1727,8 @@
       },
       "properties": {
         "amenity": "post_box",
+        "collection_times": "Mo-Fr 10:00",
+        "royal_cypher": "EIIR",
         "source": "pre-import backup"
       }
     },
@@ -1916,7 +1922,7 @@
       },
       "properties": {
         "amenity": "post_box",
-        "collection_times": "Mo-Fr 11:30; Sa 10:30;",
+        "collection_times": "Mo-Fr 11:30; Sa 10:30",
         "mapillary": "295007155416632",
         "name": "The Howe",
         "operator": "Isle of Man Post Office",
@@ -2014,6 +2020,7 @@
       },
       "properties": {
         "amenity": "post_box",
+        "check_date:collection_times": "2026-08-26",
         "collection_times": "Mo-Fr 10:00",
         "name": "Shore Road",
         "post_box:type": "lamp",
@@ -2098,6 +2105,7 @@
         "collection_times": "Mo-Fr 10:00",
         "colour": "red",
         "manufacturer": "W.T.Allen & Co London",
+        "manufacturer:wikidata": "Q120765006",
         "name": "Swing Bridge",
         "operator": "Isle of Man Post Office",
         "operator:en": "Isle of Man Post Office",
@@ -2305,7 +2313,8 @@
       },
       "properties": {
         "amenity": "post_box",
-        "check_date": "2024-06-22",
+        "check_date": "2026-08-26",
+        "check_date:collection_times": "2026-08-26",
         "collection_times": "Mo 10:00,15:30; Tu-Fr 15:30",
         "colour": "red",
         "manufacturer": "Carron company Stirlingshire",
@@ -2429,20 +2438,6 @@
         "amenity": "post_box",
         "post_box:type": "wall",
         "royal_cypher": "GR"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 2185578332,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.382338,
-          54.316816
-        ]
-      },
-      "properties": {
-        "amenity": "post_box"
       }
     },
     {
@@ -2708,6 +2703,10 @@
       },
       "properties": {
         "amenity": "post_box",
+        "operator": "Isle of Man Post Office",
+        "operator:en": "Isle of Man Post Office",
+        "operator:gv": "Oik Postagh Ellan Vannin",
+        "operator:wikidata": "Q3432267",
         "post_box:type": "pillar",
         "royal_cypher": "EVIIR",
         "royal_cypher:wikidata": "Q33102324"
@@ -2840,6 +2839,7 @@
       },
       "properties": {
         "amenity": "post_box",
+        "post_box:type": "lamp",
         "source": "mapillary"
       }
     },
@@ -3089,6 +3089,8 @@
       },
       "properties": {
         "amenity": "post_box",
+        "collection_times": "Mo 10:00; Tu-Fr 17:00",
+        "royal_cypher": "EIIR",
         "source": "mapillary"
       }
     },
@@ -3104,6 +3106,8 @@
       },
       "properties": {
         "amenity": "post_box",
+        "collection_times": "Tu-Fr 17:00; Mo 10:00; Sa,Su off",
+        "royal_cypher": "EIIR",
         "source": "mapillary;streetside"
       }
     },
@@ -3441,6 +3445,7 @@
         "collection_times": "Mo-Fr 10:00",
         "colour": "red",
         "manufacturer": "W.T.Allen & Co Ltd London",
+        "manufacturer:wikidata": "Q120765006",
         "mapillary": "121337036931802",
         "name": "School Hill",
         "post_box:mounting": "brick_pillar",
@@ -3461,7 +3466,8 @@
       },
       "properties": {
         "amenity": "post_box",
-        "check_date": "2024-06-21",
+        "check_date": "2026-09-08",
+        "check_date:collection_times": "2026-09-08",
         "collection_times": "Mo 06:00,17:00; Tu-Fr 17:00",
         "colour": "red",
         "manufacturer": "McDowall, Steven & Co Ltd London & Falkirk",
@@ -3893,9 +3899,11 @@
       },
       "properties": {
         "amenity": "post_box",
-        "check_date": "2024-06-22",
-        "collection_times": "Mo-Fr 06:00,16:45; Sa 06:45,12:00",
+        "check_date": "2026-11-03",
+        "check_date:collection_times": "2026-11-03",
+        "collection_times": "Mo-Fr 06:00,16:45",
         "colour": "red",
+        "indoor": "no",
         "name": "Spar Box",
         "operator": "Isle of Man Post Office",
         "operator:en": "Isle of Man Post Office",
@@ -3903,6 +3911,7 @@
         "operator:wikidata": "Q3432267",
         "post_box:apertures": "1",
         "post_box:type": "pillar",
+        "ref": "SPAR BOX",
         "royal_cypher": "no"
       }
     },
@@ -3952,9 +3961,11 @@
         "collection_times": "Mo-Fr 06:00,18:00",
         "colour": "red",
         "note": "No name or ref on the ground",
-        "operator": "Isle of Man Post",
-        "post_box:type": "meter",
+        "operator": "Isle of Man Post Office",
+        "post_box:design": "parcel",
+        "post_box:type": "pillar",
         "royal_cypher": "CIIIR",
+        "royal_cypher:wikidata": "Q114242600",
         "source": "survey"
       }
     },
@@ -4065,6 +4076,55 @@
         "amenity": "post_box",
         "post_box:type": "lamp",
         "source": "survey;streetside"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006818984,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.47377,
+          54.148562
+        ]
+      },
+      "properties": {
+        "amenity": "post_box",
+        "collection_times": "Mo-Fr 10:00",
+        "ref": "261",
+        "royal_cypher": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14014541004,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.46623,
+          54.173451
+        ]
+      },
+      "properties": {
+        "access": "private",
+        "amenity": "post_box",
+        "post_box:type": "pillar",
+        "source": "social media"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14355163464,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.381244,
+          54.31668
+        ]
+      },
+      "properties": {
+        "amenity": "post_box",
+        "collection_times": "Tu-Fr 10:00, Mo 09:00, Mo 17:00"
       }
     }
   ]

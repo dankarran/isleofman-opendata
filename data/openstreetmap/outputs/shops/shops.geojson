@@ -144,7 +144,7 @@
         "brand:wikipedia": "en:The Entertainer (retailer)",
         "name": "The Entertainer",
         "shop": "toys",
-        "website": "https://www.thetoyshop.com/store/Douglas",
+        "website": "https://www.thetoyshop.com/store/douglas",
         "osm_id": 480468839,
         "lon": -4.47957,
         "lat": 54.152717,
@@ -193,7 +193,9 @@
         "addr:housenumber": "12",
         "addr:postcode": "IM5 1HE",
         "addr:street": "Atholl Place",
+        "contact:facebook": "https://www.facebook.com/elainesflowersiom/",
         "name": "Elaine's Flowers",
+        "opening_hours": "Mo 08:30-13:00; Tu 08:30-17:00; We 09:00-15:00; Th 08:30-17:00; Fr 08:30-17:00; Sa 08:30-15:00; Su off",
         "phone": "+44 1624 842882",
         "shop": "florist",
         "source": "http://www.flickr.com/photos/stephen_downes/299532637",
@@ -286,26 +288,6 @@
         "lat": 54.161768,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/502471259"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 549539696,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.691616,
-          54.223949
-        ]
-      },
-      "properties": {
-        "name": "Empire Garage",
-        "shop": "car_repair",
-        "osm_id": 549539696,
-        "lon": -4.691616,
-        "lat": 54.223949,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/549539696"
       }
     },
     {
@@ -406,7 +388,7 @@
         "atm": "yes",
         "brand": "Co-op Food",
         "brand:wikidata": "Q3277439",
-        "check_date": "2024-07-15",
+        "check_date": "2026-09-08",
         "name": "Co-op Food",
         "opening_hours": "08:00-22:00",
         "operator": "The Co-operative Group",
@@ -494,7 +476,8 @@
         "addr:postcode": "IM1 3AL",
         "addr:street": "Woodbourne Road",
         "addr:substreet": "Prospect Terrace",
-        "shop": "vacant",
+        "name": "Eden",
+        "shop": "beauty",
         "osm_id": 685338712,
         "lon": -4.48469,
         "lat": 54.155211,
@@ -982,9 +965,9 @@
         "addr:postcode": "IM2 1HE",
         "addr:street": "New Castletown Road",
         "name": "Mylchreests Group",
-        "phone": "01624 623481",
+        "phone": "+44 1624 623481",
         "shop": "car",
-        "website": "http://www.mylchreests.com",
+        "website": "https://mylchreests.com/",
         "osm_id": 1069288852,
         "lon": -4.505548,
         "lat": 54.154674,
@@ -1057,6 +1040,7 @@
         "addr:postcode": "IM8 1LE",
         "brand": "Tesco Express",
         "brand:wikidata": "Q98456772",
+        "check_date:opening_hours": "2026-10-22",
         "name": "Tesco Express",
         "opening_hours": "Mo-Su 07:00-22:00",
         "operator": "Tesco",
@@ -1334,6 +1318,7 @@
         "brand": "Joe Jennings",
         "brand:wikidata": "Q113499916",
         "name": "Joe Jennings",
+        "opening_hours": "Mo-Sa 10:00-18:30; Su 11:00-18:00",
         "shop": "bookmaker",
         "osm_id": 2935278200,
         "lon": -4.379892,
@@ -1540,16 +1525,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.405269,
-          54.232093
+          -4.405238,
+          54.232018
         ]
       },
       "properties": {
         "name": "Ticket Office",
         "shop": "ticket",
         "osm_id": 4360589612,
-        "lon": -4.405269,
-        "lat": 54.232093,
+        "lon": -4.405238,
+        "lat": 54.232018,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/4360589612"
       }
@@ -1990,11 +1975,13 @@
         "addr:postcode": "IM8 2EE",
         "addr:street": "Parsonage Road",
         "amenity": "bar",
+        "check_date": "2026-11-05",
+        "check_date:opening_hours": "2026-11-05",
         "craft": "distillery",
         "name": "The Fynoderee Distillery",
+        "opening_hours": "We,Th 12:00-17:00; Su-Tu off",
         "phone": "+441624812756",
         "shop": "alcohol",
-        "survey:date": "2022-09-23",
         "website": "https://fynoderee.com/",
         "osm_id": 10048314648,
         "lon": -4.38159,
@@ -2609,8 +2596,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.386662,
-          54.321929
+          -4.382464,
+          54.321823
         ]
       },
       "properties": {
@@ -2618,8 +2605,8 @@
         "shop": "hairdresser",
         "source": "note",
         "osm_id": 10766945205,
-        "lon": -4.386662,
-        "lat": 54.321929,
+        "lon": -4.382464,
+        "lat": 54.321823,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10766945205"
       }
@@ -2697,31 +2684,6 @@
         "lat": 54.154309,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10782024752"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10829691485,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.378955,
-          54.32092
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "13",
-        "addr:place": "Saint Paul's Square",
-        "fixme": "shop type?",
-        "name": "Sandra Jane",
-        "shop": "yes",
-        "osm_id": 10829691485,
-        "lon": -4.378955,
-        "lat": 54.32092,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10829691485"
       }
     },
     {
@@ -2857,6 +2819,31 @@
     },
     {
       "type": "Feature",
+      "id": 10829691491,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.379648,
+          54.320868
+        ]
+      },
+      "properties": {
+        "addr:city": "Ramsey",
+        "addr:country": "IM",
+        "addr:housenumber": "10",
+        "addr:place": "Saint Paul's Square",
+        "addr:postcode": "IM8 1LE",
+        "shop": "vacant",
+        "source:addr": "Isle of Man Government Companies Registry",
+        "osm_id": 10829691491,
+        "lon": -4.379648,
+        "lat": 54.320868,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/10829691491"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 10829691492,
       "geometry": {
         "type": "Point",
@@ -2870,9 +2857,11 @@
         "addr:country": "IM",
         "addr:housenumber": "4",
         "addr:place": "Saint Paul's Square",
-        "name": "Quality Cleaners Ramsey",
+        "laundry_service": "yes",
+        "name": "Ramsey Laundrette",
+        "opening_hours": "Mo-Su 08:30-19:30",
+        "self_service": "yes",
         "shop": "laundry",
-        "source:addr:housenumber": "Isle of Man Government Companies Registry",
         "osm_id": 10829691492,
         "lon": -4.379349,
         "lat": 54.320466,
@@ -2917,36 +2906,14 @@
         "addr:city": "Ramsey",
         "addr:country": "IM",
         "addr:place": "Saint Paul's Square",
-        "name": "B & Ms",
-        "shop": "pastry",
+        "name": "Lily Moore",
+        "second_hand": "yes",
+        "shop": "charity",
         "osm_id": 10829691494,
         "lon": -4.379504,
         "lat": 54.320666,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10829691494"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10829691495,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.379532,
-          54.320707
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:place": "Saint Paul's Square",
-        "description": "Dry cleaners",
-        "shop": "dry_cleaning",
-        "osm_id": 10829691495,
-        "lon": -4.379532,
-        "lat": 54.320707,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10829691495"
       }
     },
     {
@@ -2963,8 +2930,12 @@
         "addr:city": "Ramsey",
         "addr:country": "IM",
         "addr:place": "Saint Paul's Square",
-        "name": "Auld and New",
-        "shop": "trade",
+        "addr:unit": "Unit 7",
+        "clothes": "vintage",
+        "name": "Oogies",
+        "opening_hours": "Tu-Fr 10:00-16:00,Sa 10:00-17:00",
+        "second_hand": "yes",
+        "shop": "clothes",
         "osm_id": 10829691497,
         "lon": -4.37959,
         "lat": 54.320787,
@@ -3024,30 +2995,6 @@
         "lat": 54.148728,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10852484597"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10852813630,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.475653,
-          54.14887
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "7-11",
-        "addr:street": "Walpole Avenue",
-        "name": "Drewry's",
-        "shop": "hairdresser",
-        "osm_id": 10852813630,
-        "lon": -4.475653,
-        "lat": 54.14887,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10852813630"
       }
     },
     {
@@ -3734,16 +3681,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.696819,
-          54.224417
+          -4.696756,
+          54.224373
         ]
       },
       "properties": {
         "self_service": "yes",
         "shop": "laundry",
         "osm_id": 12090361222,
-        "lon": -4.696819,
-        "lat": 54.224417,
+        "lon": -4.696756,
+        "lat": 54.224373,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/12090361222"
       }
@@ -4337,6 +4284,7 @@
         "clothes": "children",
         "name": "Spark a Rainbow",
         "note": "Kids clothes and coffee shop",
+        "opening_hours": "Mo-Sa 10:30-16:30",
         "shop": "clothes",
         "osm_id": 12465463037,
         "lon": -4.379464,
@@ -4455,6 +4403,86 @@
         "lat": 54.173785,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/13612613113"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006816997,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.473572,
+          54.148534
+        ]
+      },
+      "properties": {
+        "name": "Duke Travel",
+        "shop": "travel_agency",
+        "osm_id": 14006816997,
+        "lon": -4.473572,
+        "lat": 54.148534,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14006816997"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006828031,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.473465,
+          54.148524
+        ]
+      },
+      "properties": {
+        "name": "RNLI Shop",
+        "shop": "gift",
+        "osm_id": 14006828031,
+        "lon": -4.473465,
+        "lat": 54.148524,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14006828031"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006830806,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.473285,
+          54.148482
+        ]
+      },
+      "properties": {
+        "name": "2D/3D Prints",
+        "shop": "copyshop",
+        "osm_id": 14006830806,
+        "lon": -4.473285,
+        "lat": 54.148482,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14006830806"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14167362838,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.478643,
+          54.149604
+        ]
+      },
+      "properties": {
+        "name": "Wallis",
+        "shop": "clothes",
+        "osm_id": 14167362838,
+        "lon": -4.478643,
+        "lat": 54.149604,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14167362838"
       }
     },
     {
@@ -6516,16 +6544,20 @@
             54.207593
           ],
           [
-            -4.635512,
-            54.207735
+            -4.635499,
+            54.207739
           ],
           [
-            -4.635437,
-            54.207873
+            -4.63542,
+            54.207871
           ],
           [
-            -4.635567,
-            54.207897
+            -4.635409,
+            54.207889
+          ],
+          [
+            -4.635552,
+            54.207916
           ],
           [
             -4.635545,
@@ -6571,8 +6603,8 @@
         "website": "https://tynwaldmills.com/",
         "wheelchair": "limited",
         "osm_id": 60691999,
-        "lon": -4.635037846725575,
-        "lat": 54.20801599224146,
+        "lon": -4.6350349017711014,
+        "lat": 54.20801785930342,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/60691999"
       }
@@ -7666,44 +7698,48 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.687169,
-            54.221843
+            -4.687159,
+            54.221858
           ],
           [
-            -4.687154,
-            54.221867
+            -4.686889,
+            54.22229
           ],
           [
-            -4.686921,
-            54.222256
+            -4.686346,
+            54.222173
           ],
           [
-            -4.686415,
-            54.222152
+            -4.68639,
+            54.222104
           ],
           [
-            -4.686641,
-            54.221777
+            -4.686401,
+            54.222107
           ],
           [
-            -4.686794,
-            54.221808
+            -4.686595,
+            54.221797
           ],
           [
-            -4.686817,
-            54.22177
+            -4.686751,
+            54.22183
           ],
           [
-            -4.686934,
-            54.221795
+            -4.686784,
+            54.221778
           ],
           [
-            -4.687139,
-            54.221837
+            -4.686898,
+            54.221802
           ],
           [
-            -4.687169,
-            54.221843
+            -4.687104,
+            54.221846
+          ],
+          [
+            -4.687159,
+            54.221858
           ]
         ]
       },
@@ -7724,8 +7760,8 @@
         "website": "https://www.tesco.com/store-locator/peel/derby-road",
         "wheelchair": "yes",
         "osm_id": 68245524,
-        "lon": -4.686793668927191,
-        "lat": 54.22200122035804,
+        "lon": -4.6867557684447325,
+        "lat": 54.22202330114128,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/68245524"
       }
@@ -9201,6 +9237,7 @@
         "building:colour": "white",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "name": "Hospice Shop",
         "old_name": "Motorsport Merchandise",
         "operator": "Hospice Care",
@@ -9688,24 +9725,24 @@
             54.151434
           ],
           [
-            -4.487526,
-            54.151342
+            -4.487508,
+            54.151358
           ],
           [
-            -4.48767,
-            54.151248
+            -4.487652,
+            54.151264
           ],
           [
-            -4.487722,
-            54.15126
+            -4.487704,
+            54.151276
           ],
           [
-            -4.487903,
-            54.151301
+            -4.487885,
+            54.151317
           ],
           [
-            -4.487889,
-            54.151311
+            -4.48787,
+            54.151326
           ],
           [
             -4.487861,
@@ -9731,8 +9768,8 @@
         "shop": "car_repair",
         "source": "Isle of Man Government aerial imagery (2001)",
         "osm_id": 82674370,
-        "lon": -4.487713142431901,
-        "lat": 54.15133180527629,
+        "lon": -4.487695752223143,
+        "lat": 54.151343095404386,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/82674370"
       }
@@ -11148,7 +11185,7 @@
         "building": "yes",
         "building:levels": "1",
         "contact:facebook": "https://www.facebook.com/porthairinn/",
-        "contact:phone": "+44 1624 375980",
+        "contact:phone": "+44 7624 375980",
         "female": "yes",
         "male": "yes",
         "name": "Port Hair Inn",
@@ -12207,75 +12244,6 @@
     },
     {
       "type": "Feature",
-      "id": 102635560,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.380317,
-            54.32118
-          ],
-          [
-            -4.38033,
-            54.321171
-          ],
-          [
-            -4.380296,
-            54.321158
-          ],
-          [
-            -4.38026,
-            54.321176
-          ],
-          [
-            -4.380289,
-            54.321195
-          ],
-          [
-            -4.380327,
-            54.321233
-          ],
-          [
-            -4.380359,
-            54.321269
-          ],
-          [
-            -4.380412,
-            54.321226
-          ],
-          [
-            -4.380317,
-            54.32118
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "1",
-        "addr:postcode": "IM8 1JW",
-        "addr:street": "Bourne Place",
-        "building": "yes",
-        "contact:email": "thrivefarmsiom@protonmail.com",
-        "contact:facebook": "https://www.facebook.com/ThriveFarmsIOM/",
-        "contact:phone": "+44 7624 341038",
-        "contact:website": "https://thrivefarmsiom.com/",
-        "contact:whatsapp": "+44 7624 341038",
-        "name": "Thrive Farms",
-        "opening_hours": "We-Fr 10:00-13:00, Sa 10:00-15:00",
-        "shop": "farm",
-        "source": "Bing",
-        "source:addr:postcode": "Isle of Man Government Planning Applications",
-        "source:addr:street": "nls",
-        "osm_id": 102635560,
-        "lon": -4.380335298696632,
-        "lat": 54.32120808468142,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/102635560"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 102635562,
       "geometry": {
         "type": "LineString",
@@ -12311,6 +12279,7 @@
         "building": "yes",
         "charity": "lifeboat",
         "name": "Royal National Lifeboat Institute",
+        "opening_hours": "Mo-Sa 10:00-16:00",
         "operator:type": "charitable",
         "shop": "gift",
         "source": "Bing",
@@ -12596,6 +12565,7 @@
         "building": "yes",
         "fixme": "check housenumber, 1 and 3 Market Hill seem to be on the opposite side of the road",
         "name": "Travel World Ramsey",
+        "opening_hours": "Mo-Fr 08:30-17:00",
         "shop": "travel_agency",
         "source": "survey",
         "website": "https://www.travelworld.im",
@@ -13244,55 +13214,6 @@
     },
     {
       "type": "Feature",
-      "id": 102856114,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.384071,
-            54.322218
-          ],
-          [
-            -4.384169,
-            54.322223
-          ],
-          [
-            -4.384154,
-            54.322336
-          ],
-          [
-            -4.384054,
-            54.322332
-          ],
-          [
-            -4.384071,
-            54.322218
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "66",
-        "addr:postcode": "IM8 1AJ",
-        "addr:street": "Parliament Street",
-        "amenity": "restaurant",
-        "building": "yes",
-        "contact:email": "Rumbababookings@gmail.com",
-        "contact:phone": "+44 1624 264917",
-        "contact:website": "https://rumbabas.im/",
-        "name": "Rum Baba's",
-        "shop": "vacant",
-        "source:addr:postcode": "Isle of Man Government Companies Registry",
-        "osm_id": 102856114,
-        "lon": -4.384111816467512,
-        "lat": 54.322277502534824,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/102856114"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 102856128,
       "geometry": {
         "type": "LineString",
@@ -13492,62 +13413,6 @@
     },
     {
       "type": "Feature",
-      "id": 102856154,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.384227,
-            54.322226
-          ],
-          [
-            -4.384289,
-            54.322228
-          ],
-          [
-            -4.384277,
-            54.322323
-          ],
-          [
-            -4.38427,
-            54.322377
-          ],
-          [
-            -4.38422,
-            54.322375
-          ],
-          [
-            -4.384221,
-            54.322363
-          ],
-          [
-            -4.384209,
-            54.322362
-          ],
-          [
-            -4.384227,
-            54.322226
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "68a",
-        "addr:postcode": "IM8 1AJ",
-        "addr:street": "Parliament Street",
-        "building": "yes",
-        "name": "Pink Seaweed",
-        "shop": "art;craft",
-        "osm_id": 102856154,
-        "lon": -4.384248864242983,
-        "lat": 54.32230097187054,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/102856154"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 102856158,
       "geometry": {
         "type": "LineString",
@@ -13640,7 +13505,7 @@
         "name": "The Snug",
         "shop": "stove",
         "source": "Bing",
-        "website": "http://www.thesnuglimited.com/",
+        "website": "https://www.thesnuglimited.com/",
         "osm_id": 102856160,
         "lon": -4.384752982815656,
         "lat": 54.32232449797429,
@@ -14328,11 +14193,8 @@
         "addr:postcode": "IM8 1AQ",
         "addr:street": "Parliament Street",
         "building": "yes",
-        "name": "Sarah's Designer Flowers",
-        "shop": "florist",
-        "source": "survey",
-        "website": "https://www.flowersiom.com/",
-        "wheelchair": "no",
+        "name": "Pink Seaweed",
+        "shop": "gift",
         "osm_id": 102890381,
         "lon": -4.384618499999998,
         "lat": 54.322099,
@@ -14463,9 +14325,9 @@
         "addr:postcode": "IM8 2EL",
         "addr:street": "Albert Road",
         "building": "retail",
-        "fixme": "Is this still Raymotors? Mapillary (2021) imagery suggest the building may have changed hands.",
-        "name": "Raymotors",
-        "shop": "car",
+        "name": "Ramsey Automotive Centre",
+        "service:vehicle:car_parts": "yes",
+        "shop": "car_repair",
         "wheelchair": "limited",
         "osm_id": 102890406,
         "lon": -4.38633884257282,
@@ -15457,53 +15319,6 @@
     },
     {
       "type": "Feature",
-      "id": 146907368,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.696144,
-            54.222966
-          ],
-          [
-            -4.696125,
-            54.222974
-          ],
-          [
-            -4.696081,
-            54.222994
-          ],
-          [
-            -4.696001,
-            54.222933
-          ],
-          [
-            -4.696064,
-            54.222905
-          ],
-          [
-            -4.696144,
-            54.222966
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Peel",
-        "addr:country": "IM",
-        "addr:housenumber": "1",
-        "addr:street": "Castle Street",
-        "building": "yes",
-        "name": "Beyond Beauty",
-        "shop": "beauty",
-        "osm_id": 146907368,
-        "lon": -4.696072484117092,
-        "lat": 54.22294946268766,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/146907368"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 146907369,
       "geometry": {
         "type": "LineString",
@@ -15547,45 +15362,55 @@
     },
     {
       "type": "Feature",
-      "id": 146972134,
+      "id": 146910946,
       "geometry": {
         "type": "LineString",
         "coordinates": [
           [
-            -4.694414,
-            54.222707
+            -4.696311,
+            54.222212
           ],
           [
-            -4.694329,
-            54.222708
+            -4.69625,
+            54.222228
           ],
           [
-            -4.694326,
-            54.222623
+            -4.696234,
+            54.222248
           ],
           [
-            -4.694411,
-            54.222622
+            -4.696242,
+            54.222314
           ],
           [
-            -4.694414,
-            54.222707
+            -4.696358,
+            54.2223
+          ],
+          [
+            -4.696348,
+            54.222248
+          ],
+          [
+            -4.696311,
+            54.222212
           ]
         ]
       },
       "properties": {
         "addr:city": "Peel",
-        "addr:country": "IM",
-        "addr:housenumber": "12",
-        "addr:street": "Michael Street",
+        "addr:housenumber": "6",
+        "addr:postcode": "IM5 1AZ",
+        "addr:street": "Patrick Street",
         "building": "yes",
-        "name": "Tates Traditional Butchers",
-        "shop": "butcher",
-        "osm_id": 146972134,
-        "lon": -4.694370000000001,
-        "lat": 54.222665000000006,
+        "opening_hours": "Mo-Sa 10:00-17:00",
+        "phone": "+44 7624 201712",
+        "shop": "fireplace",
+        "website": "https://www.facebook.com/PeelFireplaces/",
+        "osm_id": 146910946,
+        "lon": -4.696293340497792,
+        "lat": 54.22226795142253,
         "osm_type": "way",
-        "osm_url": "https://osm.org/way/146972134"
+        "osm_url": "https://osm.org/way/146910946"
       }
     },
     {
@@ -15644,12 +15469,12 @@
             54.222705
           ],
           [
-            -4.694414,
-            54.222707
+            -4.694329,
+            54.222708
           ],
           [
-            -4.694411,
-            54.222622
+            -4.694326,
+            54.222623
           ],
           [
             -4.694476,
@@ -15665,13 +15490,16 @@
         "addr:city": "Peel",
         "addr:country": "IM",
         "addr:housenumber": "12",
+        "addr:postcode": "IM5 1HB",
         "addr:street": "Michael Street",
         "building": "yes",
         "name": "Tates Traditional Butchers",
+        "opening_hours": "Tu-Sa 08:00-17:00",
         "shop": "butcher",
+        "website": "https://www.tatesbutchers.com",
         "osm_id": 146972145,
-        "lon": -4.694445041845833,
-        "lat": 54.22266414790693,
+        "lon": -4.694402440019343,
+        "lat": 54.22266459605674,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146972145"
       }
@@ -15725,6 +15553,7 @@
         "building": "yes",
         "building:use": "commercial",
         "name": "JAC Stores",
+        "opening_hours": "Mo-Sa 09:00-17:30; Su 11:00-16:00",
         "shop": "hardware",
         "website": "https://shop.jacstores.co.uk/",
         "wheelchair": "yes",
@@ -15733,52 +15562,6 @@
         "lat": 54.22284487679578,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146972155"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 146980699,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.693588,
-            54.22289
-          ],
-          [
-            -4.693555,
-            54.222813
-          ],
-          [
-            -4.693568,
-            54.222797
-          ],
-          [
-            -4.693631,
-            54.222793
-          ],
-          [
-            -4.693669,
-            54.222881
-          ],
-          [
-            -4.693588,
-            54.22289
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Peel",
-        "addr:country": "IM",
-        "addr:street": "Michael Street",
-        "building": "yes",
-        "name": "Allkinds",
-        "shop": "second_hand",
-        "osm_id": 146980699,
-        "lon": -4.693611316208802,
-        "lat": 54.22284238282573,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/146980699"
       }
     },
     {
@@ -15883,8 +15666,8 @@
         "brand": "Co-op Food",
         "brand:wikidata": "Q3277439",
         "building": "yes",
-        "check_date": "2024-07-15",
-        "check_date:opening_hours": "2024-07-15",
+        "check_date": "2026-08-25",
+        "check_date:opening_hours": "2026-08-25",
         "name": "Co-op Food",
         "opening_hours": "Mo-Su 08:00-22:00",
         "operator": "The Co-operative Group",
@@ -15947,8 +15730,11 @@
         "addr:street": "Michael Street",
         "amenity": "cafe",
         "building": "yes",
+        "contact:facebook": "https://www.facebook.com/crankyscoffee/",
         "cuisine": "coffee_shop",
-        "name": "Tyred and Cranky",
+        "name": "Cranky's Coffee",
+        "opening_hours": "We,Th-Sa 10:00-15:00; Mo,Tu,Su off",
+        "outdoor_seating": "no",
         "service:bicycle:repair": "yes",
         "shop": "bicycle",
         "osm_id": 146980706,
@@ -15956,6 +15742,53 @@
         "lat": 54.22284141148044,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146980706"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 146980721,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.694697,
+            54.222746
+          ],
+          [
+            -4.694581,
+            54.222754
+          ],
+          [
+            -4.694594,
+            54.222827
+          ],
+          [
+            -4.694716,
+            54.222818
+          ],
+          [
+            -4.694697,
+            54.222746
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:housenumber": "7a",
+        "addr:postcode": "IM5 1HA",
+        "addr:street": "Michael Street",
+        "building": "yes",
+        "craft": "bakery",
+        "email": "juliettes@myyahoo.com",
+        "name": "Juliette's",
+        "phone": "+447624427108",
+        "shop": "bakery",
+        "website": "https://www.juliettes.net",
+        "osm_id": 146980721,
+        "lon": -4.694647173712878,
+        "lat": 54.22278681346542,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/146980721"
       }
     },
     {
@@ -15997,8 +15830,10 @@
         "addr:street": "Michael Street",
         "building": "yes",
         "name": "Hospice",
+        "opening_hours": "Mo-Sa 10:00-16:00; Su off",
         "shop": "charity",
         "toilets": "no",
+        "website": "https://www.hospice.org.im",
         "osm_id": 146980725,
         "lon": -4.693471709716145,
         "lat": 54.222930724734375,
@@ -16051,6 +15886,7 @@
         "brand": "Tesco Express",
         "brand:wikidata": "Q98456772",
         "building": "yes",
+        "check_date:opening_hours": "2026-08-25",
         "name": "Tesco Express",
         "opening_hours": "Mo-Su 07:00-22:00",
         "operator": "Tesco",
@@ -16102,6 +15938,7 @@
         "addr:housenumber": "5",
         "addr:street": "Michael Street",
         "building": "yes",
+        "contact:facebook": "https://www.facebook.com/p/Celtic-Gold-100063075439765/",
         "name": "Celtic Gold",
         "opening_hours": "Mo-Sa 09:00-17:00",
         "shop": "jewelry",
@@ -16171,10 +16008,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:postcode": "IM5 1NB",
+        "addr:street": "Bridge Street",
         "building": "yes",
+        "contact:facebook": "https://www.facebook.com/MarcusAndreaHair/",
         "hairdresser": "barber",
         "name": "Andrea Barbers",
+        "opening_hours": "Tu,Th,Fr 09:15-18:00; We 09:15-19:00; Sa 09:00-15:00; Mo,Su off; PH off",
+        "phone": "+44 7624 386130",
         "shop": "hairdresser",
+        "website": "https://www.fresha.com/a/andrea-barbers-peel-bridge-street-2-cj64xrdb",
         "osm_id": 147183325,
         "lon": -4.691862311934276,
         "lat": 54.222918482641056,
@@ -16222,6 +16066,7 @@
         "brand:wikipedia": "en:Spar (retailer)",
         "building": "yes",
         "name": "Spar",
+        "opening_hours": "Mo-Sa 07:00-21:00; Su 08:00-21:00",
         "shop": "convenience",
         "website": "https://www.spar.co.uk/store-locator/hal18989-spar-peel",
         "wheelchair": "yes",
@@ -16513,7 +16358,7 @@
         "addr:postcode": "IM5 1PY",
         "addr:street": "Close Quane",
         "building": "yes",
-        "contact:mobile": "07624226600",
+        "contact:mobile": "+44 7624 226600",
         "name": "Sugar & Spice Bakery",
         "opening_hours": "09:00-20:00",
         "shop": "bakery",
@@ -19577,52 +19422,6 @@
     },
     {
       "type": "Feature",
-      "id": 280860907,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.483199,
-            54.151867
-          ],
-          [
-            -4.483166,
-            54.151821
-          ],
-          [
-            -4.483017,
-            54.151861
-          ],
-          [
-            -4.48305,
-            54.151905
-          ],
-          [
-            -4.483199,
-            54.151867
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "46",
-        "addr:street": "Bucks Road",
-        "building": "yes",
-        "disused:amenity": "restaurant",
-        "disused:cuisine": "thai",
-        "disused:name": "Chaba",
-        "shop": "vacant",
-        "source": "Isle of Man Government aerial imagery (2001);survey",
-        "osm_id": 280860907,
-        "lon": -4.483108266387728,
-        "lat": 54.151863397910944,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/280860907"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 292928216,
       "geometry": {
         "type": "LineString",
@@ -19744,6 +19543,7 @@
         "addr:postcode": "IM4 7NH",
         "addr:street": "Mines Road",
         "building": "retail",
+        "check_date": "2026-09-09",
         "contact:facebook": "https://www.facebook.com/laxeyandlonanheritagetrust/",
         "name": "Laxey & Lonan Heritage Trust Gift Shop",
         "operator": "Laxey & Lonan Heritage Trust",
@@ -20907,66 +20707,6 @@
     },
     {
       "type": "Feature",
-      "id": 415157488,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.478809,
-            54.152543
-          ],
-          [
-            -4.479147,
-            54.152552
-          ],
-          [
-            -4.479145,
-            54.152598
-          ],
-          [
-            -4.479103,
-            54.152602
-          ],
-          [
-            -4.478848,
-            54.152598
-          ],
-          [
-            -4.478848,
-            54.152572
-          ],
-          [
-            -4.478809,
-            54.152571
-          ],
-          [
-            -4.478809,
-            54.152543
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "92",
-        "addr:postcode": "IM1 2EP",
-        "addr:street": "Strand Street",
-        "building": "retail",
-        "building:colour": "grey",
-        "building:levels": "2",
-        "name": "Gadget Mann",
-        "shop": "electronics",
-        "source": "Bing;photograph",
-        "source:addr": "Isle of Man Government Companies Registry",
-        "osm_id": 415157488,
-        "lon": -4.47897711292697,
-        "lat": 54.152572096705505,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/415157488"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 415157491,
       "geometry": {
         "type": "LineString",
@@ -21113,7 +20853,7 @@
         "building:levels": "4",
         "building:material": "plaster",
         "contact:email": "mali@gooduuuu.com",
-        "contact:mobile": "+447624270818",
+        "contact:mobile": "+44 7624 270818",
         "contact:phone": "+441624451030",
         "name": "Yun's Hairstyle and Beauty Salon",
         "shop": "beauty;hairdresser;",
@@ -21218,7 +20958,7 @@
         "building:colour": "white",
         "building:levels": "4",
         "building:material": "plaster",
-        "name": "Vienna Hair Design",
+        "name": "Keune",
         "shop": "hairdresser",
         "osm_id": 415157510,
         "lon": -4.478818955412513,
@@ -21807,9 +21547,11 @@
       },
       "properties": {
         "addr:country": "IM",
+        "addr:housename": "Isle of Health",
         "addr:housenumber": "4",
         "addr:street": "Marina Road",
-        "shop": "vacant",
+        "phone": "+44 7624 364243",
+        "shop": "yes",
         "source": "photo;survey",
         "osm_id": 416526309,
         "lon": -4.478707687991184,
@@ -22457,7 +22199,7 @@
         "building:colour": "white",
         "building:levels": "3",
         "building:material": "plaster",
-        "name": "Richmond Travel",
+        "name": "Mann Link Travel",
         "shop": "travel_agency",
         "source": "Bing;photograph",
         "osm_id": 417401602,
@@ -22628,11 +22370,9 @@
         "addr:housenumber": "48-50",
         "addr:postcode": "IM1 2EL",
         "addr:street": "Strand Street",
-        "brand": "WHSmith",
-        "brand:wikidata": "Q1548712",
         "brand:wikipedia": "en:WHSmith",
         "building": "retail",
-        "name": "WHSmith",
+        "name": "TG Jones",
         "opening_hours": "Mo-Fr 08:00-17:30; Sa 09:00-17:30; Su 11:00-16:30",
         "postal_code": "IM1 2EL",
         "shop": "newsagent",
@@ -22785,7 +22525,7 @@
         "name": "Mountain Warehouse",
         "shop": "outdoor",
         "source": "Bing;photograph",
-        "website": "https://www.mountainwarehouse.com/stores/iom/douglas/",
+        "website": "https://www.mountainwarehouse.com/stores/iom/isle-of-man/",
         "osm_id": 417401621,
         "lon": -4.478896435478611,
         "lat": 54.151941236207136,
@@ -22940,6 +22680,7 @@
         "brand": "Holland & Barrett",
         "brand:wikidata": "Q5880870",
         "brand:wikipedia": "en:Holland & Barrett",
+        "check_date": "2026-09-09",
         "name": "Holland & Barrett",
         "shop": "health_food",
         "website": "https://www.hollandandbarrett.com/",
@@ -23108,7 +22849,7 @@
         "building:material": "brick",
         "name": "CeX",
         "shop": "electronics",
-        "website": "https://uk.webuy.com/site/storeDetail?branchId=3060",
+        "website": "https://uk.webuy.com/site/storeDetail/?branchId=3060",
         "osm_id": 419052352,
         "lon": -4.478446021189401,
         "lat": 54.149933353481394,
@@ -23145,10 +22886,8 @@
         ]
       },
       "properties": {
-        "name": "Clucas",
-        "phone": "+44 1624 673644",
-        "shop": "florist",
-        "website": "http://www.clucasflorist.com",
+        "name": "Salmon Shoe Repairs & Key Cutting",
+        "shop": "shoe_repair",
         "osm_id": 419052356,
         "lon": -4.478446030547298,
         "lat": 54.149875487814036,
@@ -23194,6 +22933,7 @@
         "building:colour": "grey",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "name": "Cowley Groves",
         "office": "estate_agent",
         "shop": "estate_agent",
@@ -23204,113 +22944,6 @@
         "lat": 54.14939146920469,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/419052357"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 419052359,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.478548,
-            54.149852
-          ],
-          [
-            -4.478339,
-            54.149865
-          ],
-          [
-            -4.478328,
-            54.149824
-          ],
-          [
-            -4.478543,
-            54.149819
-          ],
-          [
-            -4.478548,
-            54.149852
-          ]
-        ]
-      },
-      "properties": {
-        "description": "\"Aesthetics, Beauty, Hair, Medical\"",
-        "name": "No 52",
-        "phone": "+44 1624 617452",
-        "shop": "beauty",
-        "osm_id": 419052359,
-        "lon": -4.4784375323558345,
-        "lat": 54.14983987252761,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/419052359"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 419052360,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.478574,
-            54.149962
-          ],
-          [
-            -4.478589,
-            54.149961
-          ],
-          [
-            -4.478601,
-            54.150007
-          ],
-          [
-            -4.478592,
-            54.150008
-          ],
-          [
-            -4.47854,
-            54.150012
-          ],
-          [
-            -4.478543,
-            54.150024
-          ],
-          [
-            -4.478328,
-            54.150044
-          ],
-          [
-            -4.478313,
-            54.149986
-          ],
-          [
-            -4.478339,
-            54.149984
-          ],
-          [
-            -4.478574,
-            54.149962
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "60",
-        "addr:street": "Duke Street",
-        "building": "retail",
-        "building:colour": "green",
-        "building:levels": "3",
-        "building:material": "plaster",
-        "name": "Pat-a-Cake",
-        "shop": "bakery",
-        "source": "Bing;photograph",
-        "osm_id": 419052360,
-        "lon": -4.478457105709366,
-        "lat": 54.150001407781374,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/419052360"
       }
     },
     {
@@ -23596,6 +23229,10 @@
             54.150933
           ],
           [
+            -4.479623,
+            54.150929
+          ],
+          [
             -4.479631,
             54.150928
           ],
@@ -23622,8 +23259,8 @@
         "shop": "hardware",
         "source": "Bing;photograph",
         "osm_id": 419070459,
-        "lon": -4.479334138184916,
-        "lat": 54.15090696802543,
+        "lon": -4.479334144627577,
+        "lat": 54.15090699100985,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/419070459"
       }
@@ -23687,67 +23324,6 @@
     },
     {
       "type": "Feature",
-      "id": 419070466,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.479047,
-            54.150954
-          ],
-          [
-            -4.479059,
-            54.151033
-          ],
-          [
-            -4.479612,
-            54.151009
-          ],
-          [
-            -4.479606,
-            54.150957
-          ],
-          [
-            -4.479536,
-            54.15096
-          ],
-          [
-            -4.479532,
-            54.150933
-          ],
-          [
-            -4.479047,
-            54.150954
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "27",
-        "addr:postcode": "IM1 2EF",
-        "addr:street": "Strand Street",
-        "brand": "Regatta Great Outdoors",
-        "brand:wikidata": "Q9305279",
-        "building": "retail",
-        "building:colour": "white",
-        "building:levels": "3",
-        "building:material": "plaster",
-        "name": "Regatta Great Outdoors",
-        "old_name": "Mountain Warehouse",
-        "opening_hours": "Mo-Sa 09:00-17:30; Su 10:30-16:30",
-        "shop": "outdoor",
-        "short_name": "Regatta",
-        "source": "Bing;photograph",
-        "osm_id": 419070466,
-        "lon": -4.479328665680771,
-        "lat": 54.15098298779405,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/419070466"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 419070468,
       "geometry": {
         "type": "LineString",
@@ -23793,6 +23369,7 @@
         "building:material": "plaster",
         "contact:website": "https://www.specsavers.co.uk/stores/isleofman",
         "name": "Specsavers",
+        "opening_hours": "Mo-Sa 09:00-17:30",
         "shop": "optician",
         "source": "Bing;photograph",
         "osm_id": 419070468,
@@ -23809,8 +23386,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.479059,
-            54.151033
+            -4.479047,
+            54.150954
           ],
           [
             -4.479068,
@@ -23825,12 +23402,12 @@
             54.151069
           ],
           [
-            -4.479612,
-            54.151009
+            -4.479623,
+            54.150929
           ],
           [
-            -4.479059,
-            54.151033
+            -4.479047,
+            54.150954
           ]
         ]
       },
@@ -23852,8 +23429,8 @@
         "source": "Bing;photograph",
         "website": "https://www.superdrug.com/store/douglas-iom",
         "osm_id": 419070471,
-        "lon": -4.479337884632199,
-        "lat": 54.15105278735026,
+        "lon": -4.479337694445207,
+        "lat": 54.15101182749621,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/419070471"
       }
@@ -23894,6 +23471,7 @@
         "building:colour": "white",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "contact:facebook": "https://www.facebook.com/thecreativeshop_iom/",
         "name": "The Creative Shop",
         "phone": "+44 1624 628618",
@@ -23958,7 +23536,7 @@
         "building:colour": "white",
         "building:levels": "3",
         "building:material": "plaster",
-        "check_date": "2024-07-29",
+        "check_date": "2026-09-09",
         "check_date:opening_hours": "2024-07-29",
         "contact:facebook": "https://facebook.com/HaysTravelDouglas",
         "name": "Hays Travel",
@@ -24617,10 +24195,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "47",
+        "addr:postcode": "IM1 2EJ",
         "addr:street": "Strand Street",
-        "name": "Ali's Gadget",
-        "postal_code": "IM1 2EJ",
+        "name": "Ali's Gadgets",
+        "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-16:30",
+        "phone": "+44 1624 679359",
         "shop": "gift",
+        "website": "https://alisgadgets.com",
         "osm_id": 419113941,
         "lon": -4.479324804244805,
         "lat": 54.15142178395851,
@@ -24971,6 +24552,7 @@
         "brand:wikidata": "Q2241604",
         "brand:wikipedia": "en:Pandora (jewelry)",
         "building": "retail",
+        "check_date": "2026-09-09",
         "name": "Pandora",
         "shop": "jewelry",
         "website": "https://stores.pandora.net/en-gb/gb-iom/douglas/pandora-jewellery-gb8bfed2ba.html",
@@ -26477,6 +26059,7 @@
         "building": "train_station",
         "light_rail": "yes",
         "name": "Derby Castle Terminus",
+        "name:en": "Derby Castle Terminus",
         "name:gv": "Kione-Stashoon Chashtal Derby",
         "network": "Manx Electric Railway",
         "nohousenumber": "yes",
@@ -26581,32 +26164,44 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.422632,
-            54.357397
+            -4.422648,
+            54.357385
           ],
           [
-            -4.422526,
-            54.357377
+            -4.422542,
+            54.357366
           ],
           [
-            -4.422679,
-            54.357104
+            -4.422695,
+            54.357092
           ],
           [
-            -4.422575,
-            54.357084
+            -4.422592,
+            54.357073
           ],
           [
-            -4.422607,
-            54.357027
+            -4.422633,
+            54.356998
           ],
           [
-            -4.422816,
-            54.357066
+            -4.422664,
+            54.356943
           ],
           [
-            -4.422632,
-            54.357397
+            -4.422731,
+            54.356956
+          ],
+          [
+            -4.422699,
+            54.357012
+          ],
+          [
+            -4.422841,
+            54.357039
+          ],
+          [
+            -4.422648,
+            54.357385
           ]
         ]
       },
@@ -26615,8 +26210,8 @@
         "building": "yes",
         "shop": "beauty",
         "osm_id": 475439588,
-        "lon": -4.422660379358817,
-        "lat": 54.357192790692565,
+        "lon": -4.422681468421566,
+        "lat": 54.35715227227378,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/475439588"
       }
@@ -27150,6 +26745,52 @@
         "lat": 54.154562027874874,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/872187556"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 889207962,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.615632,
+            54.225896
+          ],
+          [
+            -4.615363,
+            54.225928
+          ],
+          [
+            -4.615326,
+            54.225822
+          ],
+          [
+            -4.615595,
+            54.22579
+          ],
+          [
+            -4.615632,
+            54.225896
+          ]
+        ]
+      },
+      "properties": {
+        "addr:country": "IM",
+        "addr:housename": "Swiss Chalet",
+        "addr:place": "Glen Helen",
+        "addr:postcode": "IM4 3NP",
+        "alt_name": "Swiss House",
+        "building": "yes",
+        "name": "Isle of Man Farm Shop",
+        "shop": "farm",
+        "was:amenity": "cafe",
+        "website": "https://farmshop.im",
+        "osm_id": 889207962,
+        "lon": -4.615478999999998,
+        "lat": 54.225859,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/889207962"
       }
     },
     {
@@ -27838,7 +27479,7 @@
         ]
       },
       "properties": {
-        "building": "yes",
+        "building": "industrial",
         "name": "Waltons",
         "shop": "electronics",
         "website": "https://waltons.im",
@@ -28369,6 +28010,7 @@
         "addr:housenumber": "5",
         "addr:street": "Windsor Road",
         "building": "yes",
+        "check_date": "2026-09-08",
         "cuisine": "bulgarian",
         "name": "Bulgarian Food Shop Arbanasi",
         "opening_hours": "Tu-Sa 10:00-18:00, Su 10:00-17:00",
@@ -29136,7 +28778,8 @@
         "addr:street": "Market Place",
         "building": "yes",
         "name": "Shapp Miljan",
-        "shop": "yes",
+        "opening_hours": "\"Appointments Only\"",
+        "shop": "tattoo",
         "source": "survey",
         "wheelchair": "no",
         "osm_id": 1158486887,
@@ -29373,6 +29016,67 @@
     },
     {
       "type": "Feature",
+      "id": 1164180985,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.380036,
+            54.321193
+          ],
+          [
+            -4.379928,
+            54.321252
+          ],
+          [
+            -4.379965,
+            54.321286
+          ],
+          [
+            -4.380023,
+            54.32129
+          ],
+          [
+            -4.380125,
+            54.321276
+          ],
+          [
+            -4.38015,
+            54.321263
+          ],
+          [
+            -4.380036,
+            54.321193
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ramsey",
+        "addr:country": "IM",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM8 1JT",
+        "addr:street": "Market Hill",
+        "amenity": "ice_cream",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/gelatoryiom",
+        "indoor_seating": "yes",
+        "internet_access": "no",
+        "name": "Gelatory",
+        "opening_hours": "We-Fr 13:00-21:00; Sa,Su 11:00-21:00",
+        "outdoor_seating": "no",
+        "shop": "yes",
+        "source:addr": "Isle of Man Government Companies Registry",
+        "toilets": "no",
+        "website": "https://www.gelatory.store",
+        "osm_id": 1164180985,
+        "lon": -4.380037637953032,
+        "lat": 54.321251578773364,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1164180985"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1164186905,
       "geometry": {
         "type": "LineString",
@@ -29412,7 +29116,7 @@
         "animal": "dog",
         "building": "yes",
         "contact:facebook": "pawsforthoughtramsey",
-        "contact:phone": "+44 1624 350523",
+        "contact:phone": "+44 7624 350523",
         "name": "Paws for Thought",
         "shop": "pet_grooming",
         "osm_id": 1164186905,
@@ -29782,6 +29486,7 @@
         "addr:street": "Michael Street",
         "building": "yes",
         "name": "IJ & JM Mitchell, Newsagents",
+        "opening_hours": "Mo-Su 08:00-18:00",
         "shop": "newsagent",
         "source:addr:postcode": "Isle of Man Government Companies Registry",
         "osm_id": 1194879900,
@@ -30257,11 +29962,18 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:hamlet": "Eden Business Park Estate",
+        "addr:postcode": "IM4 2AF",
+        "addr:street": "The Cooil Road",
         "brand": "Yesss Electrical",
         "brand:wikidata": "Q91307483",
+        "email": "isleofman@yesss.co.uk",
         "name": "Yesss Electrical",
+        "phone": "+44 1624 675555",
         "shop": "electrical",
         "trade": "elecrician",
+        "unit": "A1-A4",
         "website": "https://www.yesss.co.uk/store/isle-of-man",
         "osm_id": 1205090672,
         "lon": -4.53581166553563,
@@ -30331,114 +30043,15 @@
         "building": "yes",
         "contact:facebook": "https://www.facebook.com/B4andafterltd/",
         "contact:phone": "+44 1624 668306",
+        "female:signed": "no",
+        "male:signed": "no",
         "name": "B4 and After Ltd",
         "shop": "hairdresser",
-        "unisex": "yes",
         "osm_id": 1206732764,
         "lon": -4.477973963239291,
         "lat": 54.15781354396024,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1206732764"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 1206737254,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.479114,
-            54.158432
-          ],
-          [
-            -4.47908,
-            54.158407
-          ],
-          [
-            -4.479017,
-            54.158435
-          ],
-          [
-            -4.4791,
-            54.158491
-          ],
-          [
-            -4.479157,
-            54.158468
-          ],
-          [
-            -4.479114,
-            54.158432
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:housenumber": "6",
-        "addr:street": "Victoria Road",
-        "building": "yes",
-        "name": "Stylers Unisex",
-        "shop": "hairdresser",
-        "osm_id": 1206737254,
-        "lon": -4.47908756232816,
-        "lat": 54.15844947805972,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1206737254"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 1206737255,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.479261,
-            54.158426
-          ],
-          [
-            -4.479207,
-            54.158448
-          ],
-          [
-            -4.479157,
-            54.158468
-          ],
-          [
-            -4.479114,
-            54.158432
-          ],
-          [
-            -4.479143,
-            54.15842
-          ],
-          [
-            -4.479164,
-            54.158411
-          ],
-          [
-            -4.479219,
-            54.158389
-          ],
-          [
-            -4.479261,
-            54.158426
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:housenumber": "2-4",
-        "addr:street": "Victoria Road",
-        "building": "yes",
-        "name": "Salt & Pepper",
-        "shop": "deli",
-        "osm_id": 1206737255,
-        "lon": -4.479187636420422,
-        "lat": 54.158428650488574,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1206737255"
       }
     },
     {
@@ -31501,64 +31114,64 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.429231,
-            54.367268
+            -4.429241,
+            54.367257
           ],
           [
-            -4.429386,
-            54.367275
+            -4.429396,
+            54.367263
           ],
           [
-            -4.429337,
-            54.367663
+            -4.429347,
+            54.367651
           ],
           [
-            -4.429189,
-            54.367656
+            -4.429199,
+            54.367645
           ],
           [
-            -4.429201,
+            -4.429211,
+            54.367546
+          ],
+          [
+            -4.429184,
+            54.367545
+          ],
+          [
+            -4.429182,
+            54.367558
+          ],
+          [
+            -4.429144,
             54.367557
           ],
           [
-            -4.429174,
-            54.367556
+            -4.429146,
+            54.36754
           ],
           [
-            -4.429172,
-            54.36757
+            -4.429107,
+            54.367539
           ],
           [
-            -4.429134,
-            54.367568
+            -4.429115,
+            54.367473
           ],
           [
-            -4.429136,
-            54.367551
+            -4.429194,
+            54.367476
           ],
           [
-            -4.429097,
-            54.36755
+            -4.429199,
+            54.367432
           ],
           [
-            -4.429105,
-            54.367484
+            -4.429219,
+            54.367433
           ],
           [
-            -4.429183,
-            54.367487
-          ],
-          [
-            -4.429189,
-            54.367443
-          ],
-          [
-            -4.429209,
-            54.367444
-          ],
-          [
-            -4.429231,
-            54.367268
+            -4.429241,
+            54.367257
           ]
         ]
       },
@@ -31573,8 +31186,8 @@
         "shop": "butcher",
         "website": "https://andreasmeats.com/",
         "osm_id": 1270952326,
-        "lon": -4.42925616632515,
-        "lat": 54.36747452466946,
+        "lon": -4.429266198350348,
+        "lat": 54.36746303287782,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1270952326"
       }
@@ -31811,7 +31424,7 @@
         "addr:housenumber": "68",
         "addr:street": "Parliament Street",
         "building": "yes",
-        "shop": "vacant",
+        "shop": "e-cigarette",
         "osm_id": 1278591686,
         "lon": -4.384188992380041,
         "lat": 54.32229249899759,
@@ -32089,16 +31702,16 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.487907,
-            54.15132
+            -4.487902,
+            54.151342
           ],
           [
-            -4.488048,
-            54.151392
+            -4.48803,
+            54.151408
           ],
           [
-            -4.488104,
-            54.15142
+            -4.488084,
+            54.151435
           ],
           [
             -4.487943,
@@ -32113,12 +31726,16 @@
             54.151331
           ],
           [
-            -4.487878,
-            54.15134
+            -4.48787,
+            54.151326
           ],
           [
-            -4.487907,
-            54.15132
+            -4.48788,
+            54.151332
+          ],
+          [
+            -4.487902,
+            54.151342
           ]
         ]
       },
@@ -32134,8 +31751,8 @@
         "name": "Spar",
         "shop": "convenience",
         "osm_id": 1291532800,
-        "lon": -4.487916525434458,
-        "lat": 54.15142091547359,
+        "lon": -4.487906428147771,
+        "lat": 54.151427459393204,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1291532800"
       }
@@ -32222,10 +31839,9 @@
         "addr:housenumber": "7",
         "addr:postcode": "IM2 3HH",
         "addr:street": "Bathurst Street",
-        "building": "house",
+        "building": "retail",
         "building:levels": "2",
         "contact:facebook": "https://www.facebook.com/TheDollytub/",
-        "house": "terrace",
         "name": "The Dolly Tub",
         "shop": "laundry",
         "osm_id": 1304426287,
@@ -32366,14 +31982,23 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:housename": "Manx Fish Pickles & Pates",
+        "addr:postcode": "IM5 1AR",
+        "addr:street": "East Quay",
         "amenity": "fast_food",
         "building": "kiosk",
         "changing_table": "no",
+        "contact:facebook": "https://www.facebook.com/p/Manx-Fish-Pickles-Pate-100078197234985/",
         "cuisine": "seafood",
+        "drive_through": "no",
         "indoor_seating": "no",
         "name": "Fish Bar",
+        "opening_hours": "Mo-Su 11:00-16:00",
+        "phone": "+44 7624 477837",
         "shop": "seafood",
         "toilets": "no",
+        "website": "https://www.manxfish4u.co.uk",
         "wheelchair": "yes",
         "osm_id": 1306229008,
         "lon": -4.697366500000001,
@@ -32631,9 +32256,9 @@
         "building": "yes",
         "contact:phone": "+44 1624 620000",
         "name": "GSF Car Parts",
-        "shop": "car_parts;wholesale",
+        "shop": "car_parts",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "wholesale": "car_parts",
+        "website": "https://gsfgroup.com/branch/gsf-car-parts-isle-of-man/",
         "osm_id": 1308483341,
         "lon": -4.480648099052386,
         "lat": 54.146487711556446,
@@ -33430,6 +33055,87 @@
         "lat": 54.322468600101125,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1493985857"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1554606164,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.696755,
+            54.224415
+          ],
+          [
+            -4.696782,
+            54.224416
+          ],
+          [
+            -4.69679,
+            54.224348
+          ],
+          [
+            -4.696719,
+            54.224346
+          ],
+          [
+            -4.696713,
+            54.224395
+          ],
+          [
+            -4.696755,
+            54.224415
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "self_service": "yes",
+        "shop": "laundry",
+        "osm_id": 1554606164,
+        "lon": -4.69675328356091,
+        "lat": 54.22437788932997,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1554606164"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1557855046,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.427189,
+            54.178806
+          ],
+          [
+            -4.427102,
+            54.178791
+          ],
+          [
+            -4.427122,
+            54.178749
+          ],
+          [
+            -4.427209,
+            54.178764
+          ],
+          [
+            -4.427189,
+            54.178806
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "shop": "yes",
+        "osm_id": 1557855046,
+        "lon": -4.427155500000001,
+        "lat": 54.1787775,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1557855046"
       }
     }
   ]

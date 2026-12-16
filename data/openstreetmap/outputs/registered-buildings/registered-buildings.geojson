@@ -13,14 +13,14 @@
       },
       "properties": {
         "addr:locality": "Memorial Gardens",
-        "amenity": "telephone",
         "booth": "K8",
         "covered": "booth",
         "listed_status": "Registered",
-        "phone": "+44 1624 812231",
         "ref:registered_building": "326",
         "source": "survey",
         "url:registered_building": "https://www.gov.im/media/1374325/326-notice-and-entry-summary-dec-21.pdf",
+        "was:amenity": "telephone",
+        "was:phone": "+44 1624 812231",
         "wikidata": "Q118188728",
         "osm_id": 283481208,
         "lon": -4.381193,
@@ -62,8 +62,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.46592,
-          54.178388
+          -4.465695,
+          54.178364
         ]
       },
       "properties": {
@@ -75,8 +75,8 @@
         "url:registered_building": "https://www.gov.im/media/1374319/325-notice-and-entry-summary-dec-21.pdf",
         "wikidata": "Q118188727",
         "osm_id": 283482754,
-        "lon": -4.46592,
-        "lat": 54.178388,
+        "lon": -4.465695,
+        "lat": 54.178364,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/283482754"
       }
@@ -180,6 +180,7 @@
         "addr:street": "Queens Road",
         "amenity": "public_bookcase",
         "booth": "K6",
+        "check_date": "2026-09-08",
         "colour": "red",
         "covered": "booth",
         "disused:amenity": "telephone",
@@ -188,7 +189,6 @@
         "mapillary": "136654515150728",
         "name": "Phurt le Moirrey Book Nook",
         "ref:registered_building": "330",
-        "survey:date": "2024-08-12",
         "url:registered_building": "https://www.gov.im/media/1374324/rb-330-k6-telephone-kiosk-queens-road.pdf",
         "wikidata": "Q118188732",
         "osm_id": 283514433,
@@ -640,6 +640,7 @@
       "properties": {
         "amenity": "telephone",
         "booth": "K6",
+        "check_date": "2026-07-17",
         "covered": "booth",
         "listed_status": "Registered",
         "ref:registered_building": "327",
@@ -665,6 +666,7 @@
       "properties": {
         "amenity": "telephone",
         "booth": "K6",
+        "check_date": "2026-07-17",
         "covered": "booth",
         "listed_status": "Registered",
         "ref:registered_building": "327",
@@ -910,8 +912,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.382336,
-            54.322432
+            -4.38231,
+            54.322455
           ],
           [
             -4.381727,
@@ -931,13 +933,15 @@
         "name": "Ramsey Swing Bridge",
         "oneway": "yes",
         "ref:registered_building": "338",
-        "surface": "paved",
+        "sidewalk:left": "no",
+        "sidewalk:right": "yes",
+        "surface": "asphalt",
         "url:registered_building": "https://www.gov.im/media/1382563/338-notice-and-entry-summary_compressed.pdf",
         "wikidata": "Q24996968",
         "wikipedia": "en:Ramsey Harbour Swing Bridge",
         "osm_id": 25988599,
-        "lon": -4.3820315,
-        "lat": 54.322677999999996,
+        "lon": -4.3820185,
+        "lat": 54.322689499999996,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25988599"
       }
@@ -1678,6 +1682,7 @@
         "architect:wikidata": "Q1443739",
         "architect:wikipedia": "en:Frank Matcham",
         "building": "yes",
+        "check_date": "2026-07-10",
         "fixme": "should probably keep Gaiety Theatre name, with VillaGaiety applying to wider complex?",
         "listed_status": "Registered",
         "name": "Villa Gaiety",
@@ -4324,7 +4329,7 @@
         "listed_status": "Registered",
         "name": "The Queens",
         "old_name": "Queens Hotel",
-        "phone": "01624 674438",
+        "phone": "+44 1624 674438",
         "ref:registered_building": "201",
         "source": "Isle of Man Government aerial imagery (2001)",
         "url:registered_building": "https://www.gov.im/media/632411/0500201regbldqueenshotel.pdf",
@@ -4937,7 +4942,7 @@
         "source": "Bing;photograph",
         "start_date": "~1900",
         "url:registered_building": "https://www.gov.im/media/632297/0500169regbldfreelibrary.pdf",
-        "website": "http://www.douglas.gov.im",
+        "website": "https://www.douglas.gov.im/",
         "wikidata": "Q118188669",
         "osm_id": 79143118,
         "lon": -4.480825352191142,
@@ -5433,12 +5438,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.464545,
-            54.166514
+            -4.464516,
+            54.166528
           ],
           [
-            -4.46444,
-            54.166418
+            -4.464399,
+            54.166426
           ],
           [
             -4.464629,
@@ -5449,16 +5454,16 @@
             54.16634
           ],
           [
-            -4.464776,
+            -4.46478,
             54.166423
           ],
           [
-            -4.464744,
-            54.166435
+            -4.464746,
+            54.166437
           ],
           [
-            -4.464545,
-            54.166514
+            -4.464516,
+            54.166528
           ]
         ]
       },
@@ -5475,8 +5480,8 @@
         "url:registered_building": "https://www.gov.im/media/1361802/register-entry-summary-horse-tram-stables.pdf",
         "wikidata": "Q118188697",
         "osm_id": 80822475,
-        "lon": -4.46460694121738,
-        "lat": 54.166420545214415,
+        "lon": -4.4645886216411075,
+        "lat": 54.166426550822074,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/80822475"
       }
@@ -5496,7 +5501,7 @@
             54.166551
           ],
           [
-            -4.46477,
+            -4.464771,
             54.166701
           ],
           [
@@ -5558,8 +5563,8 @@
         "url:registered_building": "https://www.gov.im/media/1361802/register-entry-summary-horse-tram-stables.pdf",
         "wikidata": "Q118188697",
         "osm_id": 80822481,
-        "lon": -4.464792338258219,
-        "lat": 54.16659989300006,
+        "lon": -4.4647923881354386,
+        "lat": 54.166599829553746,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/80822481"
       }
@@ -5801,7 +5806,7 @@
         "subject:wikidata": "Q2997515",
         "subject:wikipedia": "en:Cornelius Smelt",
         "url:registered_building": "https://www.gov.im/media/631709/rb33-smelt-memorial-scan.pdf",
-        "website": "http://www.isle-of-man.com/manxnotebook/towns/castltwn/smelt.htm",
+        "website": "https://www.isle-of-man.com/manxnotebook/towns/castltwn/smelt.htm",
         "wikidata": "Q39060700",
         "wikimedia_commons": "File:'The Square' Castletown - geograph.org.uk - 152348.jpg",
         "wikipedia": "en:Smelt Monument",
@@ -9234,6 +9239,7 @@
         "addr:street": "Queens Promenade",
         "amenity": "place_of_worship",
         "building": "church",
+        "check_date": "2026-10-04",
         "denomination": "roman_catholic",
         "listed_status": "Registered",
         "name": "Our Lady Star of Sea and Saint Maughold",
@@ -11590,24 +11596,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.697281,
-            54.22436
+            -4.697253,
+            54.224368
           ],
           [
-            -4.697125,
-            54.224354
+            -4.6971,
+            54.224362
           ],
           [
-            -4.697131,
-            54.224292
+            -4.697097,
+            54.224357
           ],
           [
-            -4.697287,
-            54.224298
+            -4.697104,
+            54.224302
           ],
           [
-            -4.697281,
-            54.22436
+            -4.697105,
+            54.224294
+          ],
+          [
+            -4.697269,
+            54.224301
+          ],
+          [
+            -4.697266,
+            54.224329
+          ],
+          [
+            -4.697258,
+            54.224329
+          ],
+          [
+            -4.697253,
+            54.224368
           ]
         ]
       },
@@ -11623,8 +11645,8 @@
         "url:registered_building": "https://www.gov.im/media/1373619/302-notice-and-entry-summary.pdf",
         "wikidata": "Q118188706",
         "osm_id": 146833053,
-        "lon": -4.697206,
-        "lat": 54.224326000000005,
+        "lon": -4.697182618709222,
+        "lat": 54.224330449190866,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146833053"
       }
@@ -11636,32 +11658,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.697349,
-            54.224295
+            -4.697325,
+            54.224299
           ],
           [
-            -4.697472,
-            54.224302
+            -4.697448,
+            54.224305
           ],
           [
-            -4.697455,
+            -4.697432,
+            54.224418
+          ],
+          [
+            -4.697312,
             54.224412
           ],
           [
-            -4.69728,
-            54.224403
+            -4.697315,
+            54.224389
           ],
           [
-            -4.697294,
-            54.224315
+            -4.697261,
+            54.224386
           ],
           [
-            -4.697346,
-            54.224317
+            -4.69727,
+            54.224319
           ],
           [
-            -4.697349,
-            54.224295
+            -4.697322,
+            54.224322
+          ],
+          [
+            -4.697325,
+            54.224299
           ]
         ]
       },
@@ -11679,8 +11709,8 @@
         "url:registered_building": "https://www.gov.im/media/1360605/rb270-registration.pdf",
         "wikidata": "Q118188801",
         "osm_id": 146833064,
-        "lon": -4.697377784579203,
-        "lat": 54.224354477319146,
+        "lon": -4.6973570467985315,
+        "lat": 54.224357145110964,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146833064"
       }
@@ -12052,6 +12082,7 @@
         "alt_name": "Cathedral Isle of Man",
         "amenity": "place_of_worship",
         "building": "cathedral",
+        "check_date": "2026-08-31",
         "denomination": "anglican",
         "diocese": "Diocese of Sodor and Man",
         "listed_status": "Registered",
@@ -14235,6 +14266,7 @@
         "source": "bing",
         "start_date": "1838",
         "url:registered_building": "https://www.gov.im/media/1348569/rb-171-a4.pdf",
+        "wikidata": "Q118188758",
         "osm_id": 349336143,
         "lon": -4.4889665481350995,
         "lat": 54.31993058225429,
@@ -17901,6 +17933,7 @@
         ]
       },
       "properties": {
+        "bridge:structure": "beam",
         "description:registered_building": "Stone Bridge over Sulby River, Bowring Road",
         "layer": "1",
         "listed_status": "Registered",
@@ -19971,11 +20004,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housename": "Woodland Towers",
+        "addr:postcode": "IM4 5BB",
         "addr:street": "Ashley Road",
         "alt_name": "Woodlands Towers",
         "building": "house",
         "listed_status": "Registered",
         "ref:registered_building": "133",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "url:registered_building": "https://www.gov.im/media/632771/0500133regbldwoodlandtowers.pdf",
         "wikidata": "Q118188789",
         "osm_id": 1151349399,

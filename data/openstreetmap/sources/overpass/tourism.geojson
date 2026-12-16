@@ -565,6 +565,7 @@
         "addr:street": "Andreas Road",
         "fee": "yes",
         "name": "The Grove Museum",
+        "name:en": "The Grove Museum",
         "name:gv": "Thie Tashtee 'Yn Chell'",
         "operator": "Manx National Heritage",
         "tourism": "museum",
@@ -974,31 +975,6 @@
     },
     {
       "type": "Feature",
-      "id": 476150244,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.469476,
-          54.16358
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "15-16",
-        "addr:postcode": "IM2 4NE",
-        "addr:street": "Queens Promenade",
-        "addr:substreet": "Palace Terrace",
-        "internet_access": "wlan",
-        "internet_access:fee": "no",
-        "name": "Penta Hotel",
-        "postal_code": "IM2 4NP",
-        "tourism": "hotel",
-        "website": "https://www.penta.im"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 476184704,
       "geometry": {
         "type": "Point",
@@ -1027,8 +1003,12 @@
         ]
       },
       "properties": {
-        "name": "Killeabraegga Cottage",
-        "tourism": "chalet",
+        "addr:street": "Sulby Glen Road",
+        "guest_house": "house",
+        "long_name": "Killeabraegga, Isle of Man Holiday Cottage",
+        "name": "Killeabraegga",
+        "rooms": "2",
+        "tourism": "guest_house",
         "website": "https://www.isleofmancottage.com/"
       }
     },
@@ -1365,49 +1345,6 @@
     },
     {
       "type": "Feature",
-      "id": 939199116,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.468655,
-          54.164109
-        ]
-      },
-      "properties": {
-        "fixme": "check if still exists",
-        "name": "Silvercraigs",
-        "phone": "01624 677776",
-        "tourism": "hotel"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 939199118,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.468746,
-          54.164052
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "26",
-        "addr:postcode": "IM2 4NF",
-        "addr:street": "Queens Promenade",
-        "addr:substreet": "Palace Terrace",
-        "children": "no",
-        "fixme": "check if still exists",
-        "name": "Inglewood",
-        "operator": "Cross Hotels Ltd",
-        "phone": "01624 674734",
-        "smoking": "no",
-        "tourism": "guest_house"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 1069323482,
       "geometry": {
         "type": "Point",
@@ -1421,6 +1358,7 @@
         "addr:housenumber": "15",
         "addr:street": "Ballaquayle Road",
         "addr:substreet": "Stanley View",
+        "check_date": "2026-07-10",
         "name": "Adelphi Hotel",
         "phone": "+44 1624 676591",
         "tourism": "hotel"
@@ -1802,7 +1740,8 @@
       },
       "properties": {
         "description": "Dark Sky Discovery Site",
-        "tourism": "viewpoint"
+        "tourism": "viewpoint",
+        "viewpoint": "dark_sky"
       }
     },
     {
@@ -1953,6 +1892,7 @@
         ]
       },
       "properties": {
+        "artist_name": "Nick Barlow",
         "name": "Lady Fenella",
         "tourism": "artwork"
       }
@@ -2290,8 +2230,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.449376,
-          54.262939
+          -4.458507,
+          54.257577
         ]
       },
       "properties": {
@@ -2458,20 +2398,6 @@
     },
     {
       "type": "Feature",
-      "id": 9217019709,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.409122,
-          54.327493
-        ]
-      },
-      "properties": {
-        "tourism": "picnic_site"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 9257779946,
       "geometry": {
         "type": "Point",
@@ -2497,22 +2423,6 @@
       },
       "properties": {
         "direction": "10",
-        "tourism": "viewpoint"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 9257779968,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.312526,
-          54.298162
-        ]
-      },
-      "properties": {
-        "description": "Maughold Head",
-        "direction": "50",
         "tourism": "viewpoint"
       }
     },
@@ -2959,6 +2869,7 @@
         ]
       },
       "properties": {
+        "check_date": "2026-07-13",
         "information": "map",
         "map_type": "information",
         "source": "mapillary",
@@ -4222,6 +4133,7 @@
         "amenity": "bench",
         "artist_name": "Nick Barlow",
         "artwork_type": "sculpture",
+        "backrest": "no",
         "material": "wood",
         "name": "Longboat Bench",
         "tourism": "artwork"
@@ -4241,6 +4153,7 @@
         "amenity": "bench",
         "artist_name": "Nick Barlow",
         "artwork_type": "sculpture",
+        "backrest": "no",
         "material": "wood",
         "name": "Longboat Bench",
         "tourism": "artwork"
@@ -4417,88 +4330,6 @@
     },
     {
       "type": "Feature",
-      "id": 12188621813,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.46964,
-          54.163507
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "name": "Regal",
-        "tourism": "hotel"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 12188621814,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.469347,
-          54.163653
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "17",
-        "addr:postcode": "IM2 4NE",
-        "addr:street": "Queens Promenade",
-        "addr:substreet": "Palace Terrace",
-        "name": "At Caledonia",
-        "tourism": "hotel",
-        "website": "https://www.caledonia.im"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 12188621815,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.469184,
-          54.163754
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "18-19",
-        "addr:postcode": "IM2 4NE",
-        "addr:street": "Queens Promenade",
-        "addr:substreet": "Palace Terrace",
-        "name": "Trevelyan",
-        "tourism": "hotel",
-        "website": "http://www.trevelyanhotel.co.uk"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 12188621816,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.468978,
-          54.163898
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "19-23",
-        "addr:postcode": "IM2 4NF",
-        "addr:street": "Queens Promenade",
-        "addr:substreet": "Palace Terrace",
-        "name": "Rutland",
-        "tourism": "hotel",
-        "website": "https://www.sleepwellhotels.com/rutland/"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 12189766747,
       "geometry": {
         "type": "Point",
@@ -4602,7 +4433,7 @@
         "addr:postcode": "IM2 4EA",
         "addr:street": "Castle Mona Avenue",
         "name": "Isle of Man Trike Tours",
-        "phone": "07624 492444",
+        "phone": "+44 7624 492444",
         "tourism": "tours",
         "tours": "trike",
         "website": "https://www.iomtriketours.com/"
@@ -4747,8 +4578,8 @@
       },
       "properties": {
         "artwork_type": "statue",
-        "fixme": "check statue",
-        "tourism": "artwork"
+        "tourism": "artwork",
+        "wheelchair": "yes"
       }
     },
     {
@@ -4834,6 +4665,292 @@
         "addr:postcode": "IM6 1AU",
         "name": "Willow Nook Cottages",
         "tourism": "chalet"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13743844470,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.339341,
+          54.284226
+        ]
+      },
+      "properties": {
+        "information": "map",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13827524944,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.503851,
+          54.127675
+        ]
+      },
+      "properties": {
+        "astronomy": "dark_sky",
+        "board_type": "astronomy",
+        "information": "board",
+        "name": "Dark Sky Discovery Site",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006790069,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.478413,
+          54.157987
+        ]
+      },
+      "properties": {
+        "name": "Athol House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006790070,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.473227,
+          54.148459
+        ]
+      },
+      "properties": {
+        "information": "office",
+        "name": "Cruise Passenger Information",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006813386,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.477779,
+          54.152753
+        ]
+      },
+      "properties": {
+        "information": "map",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14010793091,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.378358,
+          54.32299
+        ]
+      },
+      "properties": {
+        "artwork_type": "mural",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14019418347,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.481151,
+          54.160727
+        ]
+      },
+      "properties": {
+        "air_conditioning": "no",
+        "internet_access": "wlan",
+        "name": "Ashfield Guesthouse",
+        "tourism": "guest_house",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14020535690,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.466118,
+          54.173514
+        ]
+      },
+      "properties": {
+        "access": "private",
+        "booth": "K6",
+        "covered": "booth",
+        "disused:amenity": "telephone",
+        "information": "audioguide",
+        "note": "Disused K6 phone box re-purposed as audiovisual visitor guide",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14103792511,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.397325,
+          54.199061
+        ]
+      },
+      "properties": {
+        "board_type": "sight",
+        "information": "board",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14174336040,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.478466,
+          54.15411
+        ]
+      },
+      "properties": {
+        "name": "Downshire House",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14207352508,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.393725,
+          54.288743
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "name": "Crash Site",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14224741318,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.63347,
+          54.169357
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14232479561,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.487464,
+          54.152572
+        ]
+      },
+      "properties": {
+        "board_type": "history",
+        "information": "board",
+        "operator": "Douglas City Council",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14262127350,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.480566,
+          54.149933
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14274839582,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.362034,
+          54.280633
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14344978562,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.380527,
+          54.321317
+        ]
+      },
+      "properties": {
+        "information": "guidepost",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14344999393,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.380668,
+          54.321245
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "tourism": "information"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14364781525,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.379057,
+          54.321437
+        ]
+      },
+      "properties": {
+        "information": "board",
+        "tourism": "information"
       }
     },
     {
@@ -5717,8 +5834,8 @@
             54.228504
           ],
           [
-            -4.396978,
-            54.228789
+            -4.396927,
+            54.228783
           ],
           [
             -4.396912,
@@ -6073,6 +6190,7 @@
         "addr:postcode": "IM1 2RW",
         "addr:street": "Harris Promenade",
         "building": "yes",
+        "check_date": "2026-07-10",
         "name": "The Sefton",
         "postal_code": "IM1 2RW",
         "source": "Isle of Man Government aerial imagery (2001)",
@@ -6466,48 +6584,64 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.638599,
-            54.085959
+            -4.638623,
+            54.085962
           ],
           [
-            -4.638605,
-            54.086325
+            -4.638625,
+            54.086094
           ],
           [
-            -4.638362,
-            54.086326
+            -4.638629,
+            54.086329
           ],
           [
-            -4.638356,
-            54.086006
+            -4.638385,
+            54.08633
           ],
           [
-            -4.638382,
-            54.086006
+            -4.63838,
+            54.08601
           ],
           [
-            -4.638397,
-            54.085978
+            -4.6384,
+            54.08601
           ],
           [
-            -4.638449,
-            54.08597
+            -4.638404,
+            54.085993
           ],
           [
-            -4.638448,
-            54.085944
+            -4.63842,
+            54.085982
           ],
           [
-            -4.638506,
-            54.085943
+            -4.638432,
+            54.085975
           ],
           [
-            -4.638507,
-            54.085959
+            -4.638447,
+            54.085971
           ],
           [
-            -4.638599,
-            54.085959
+            -4.638472,
+            54.085968
+          ],
+          [
+            -4.638474,
+            54.085954
+          ],
+          [
+            -4.638526,
+            54.085954
+          ],
+          [
+            -4.63853,
+            54.085963
+          ],
+          [
+            -4.638623,
+            54.085962
           ]
         ]
       },
@@ -7184,6 +7318,7 @@
         "addr:country": "IM",
         "addr:street": "Station Road",
         "building": "yes",
+        "check_date": "2026-09-08",
         "fee": "yes",
         "museum": "railway",
         "name": "Isle of Man Railway Museum",
@@ -7201,216 +7336,224 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.755159,
-            54.085457
+            -4.755166,
+            54.085454
           ],
           [
-            -4.755735,
-            54.085488
+            -4.755746,
+            54.085485
           ],
           [
-            -4.755723,
-            54.085579
+            -4.755728,
+            54.085601
           ],
           [
-            -4.755525,
-            54.08557
+            -4.755531,
+            54.085592
           ],
           [
-            -4.755504,
-            54.08572
+            -4.755499,
+            54.085818
           ],
           [
-            -4.755776,
-            54.085732
+            -4.755596,
+            54.085822
           ],
           [
-            -4.755768,
-            54.085799
+            -4.755608,
+            54.085759
           ],
           [
-            -4.755951,
-            54.085807
+            -4.755771,
+            54.085769
           ],
           [
-            -4.755941,
-            54.085884
+            -4.755772,
+            54.085831
           ],
           [
-            -4.755899,
-            54.085882
+            -4.755955,
+            54.08584
           ],
           [
-            -4.755897,
-            54.085901
+            -4.755947,
+            54.085906
           ],
           [
-            -4.75586,
-            54.0859
+            -4.755904,
+            54.085904
           ],
           [
-            -4.755856,
-            54.085935
+            -4.755902,
+            54.085923
           ],
           [
-            -4.755793,
-            54.085932
+            -4.755865,
+            54.085922
           ],
           [
-            -4.755783,
-            54.086013
+            -4.755861,
+            54.085957
           ],
           [
-            -4.755757,
-            54.086011
+            -4.755798,
+            54.085954
           ],
           [
-            -4.755754,
-            54.086039
+            -4.755789,
+            54.086034
           ],
           [
-            -4.755726,
-            54.086038
+            -4.755763,
+            54.086033
           ],
           [
-            -4.755722,
-            54.086069
+            -4.755759,
+            54.086061
           ],
           [
-            -4.755696,
-            54.086068
+            -4.755731,
+            54.08606
           ],
           [
-            -4.755692,
-            54.086105
+            -4.755727,
+            54.086091
           ],
           [
-            -4.755666,
-            54.086104
+            -4.755702,
+            54.08609
           ],
           [
-            -4.755663,
-            54.086135
+            -4.755697,
+            54.086127
           ],
           [
-            -4.755641,
-            54.086134
+            -4.755672,
+            54.086126
           ],
           [
-            -4.755635,
-            54.086185
+            -4.755668,
+            54.086157
           ],
           [
-            -4.755577,
-            54.086182
+            -4.755646,
+            54.086156
           ],
           [
-            -4.755558,
-            54.086336
+            -4.75564,
+            54.086207
           ],
           [
-            -4.75558,
-            54.086337
+            -4.755583,
+            54.086204
           ],
           [
-            -4.755567,
-            54.086443
+            -4.755564,
+            54.086358
           ],
           [
-            -4.755455,
-            54.086439
+            -4.755586,
+            54.086359
           ],
           [
-            -4.755454,
-            54.086451
+            -4.755572,
+            54.086465
           ],
           [
-            -4.755507,
+            -4.755461,
+            54.086461
+          ],
+          [
+            -4.755459,
+            54.086473
+          ],
+          [
+            -4.755513,
+            54.086475
+          ],
+          [
+            -4.755578,
+            54.086517
+          ],
+          [
+            -4.755568,
+            54.086599
+          ],
+          [
+            -4.75549,
+            54.086643
+          ],
+          [
+            -4.755354,
+            54.086637
+          ],
+          [
+            -4.755277,
+            54.086591
+          ],
+          [
+            -4.755287,
+            54.086508
+          ],
+          [
+            -4.755359,
+            54.08647
+          ],
+          [
+            -4.75542,
+            54.086472
+          ],
+          [
+            -4.755422,
+            54.086458
+          ],
+          [
+            -4.755305,
             54.086453
           ],
           [
-            -4.755573,
-            54.086495
+            -4.755316,
+            54.086359
           ],
           [
-            -4.755562,
-            54.086577
+            -4.755289,
+            54.086358
           ],
           [
-            -4.755485,
-            54.086621
+            -4.755314,
+            54.086182
           ],
           [
-            -4.755348,
-            54.086615
+            -4.755408,
+            54.086185
           ],
           [
-            -4.755272,
-            54.086569
+            -4.755436,
+            54.085938
           ],
           [
-            -4.755282,
-            54.086486
+            -4.755343,
+            54.085934
           ],
           [
-            -4.755353,
-            54.086448
+            -4.755355,
+            54.085832
           ],
           [
-            -4.755415,
-            54.08645
+            -4.755303,
+            54.08583
           ],
           [
-            -4.755417,
-            54.086436
+            -4.755336,
+            54.085584
           ],
           [
-            -4.755299,
-            54.086431
+            -4.755152,
+            54.085575
           ],
           [
-            -4.755311,
-            54.086337
-          ],
-          [
-            -4.755284,
-            54.086336
-          ],
-          [
-            -4.755309,
-            54.08616
-          ],
-          [
-            -4.755403,
-            54.086163
-          ],
-          [
-            -4.75543,
-            54.085916
-          ],
-          [
-            -4.755337,
-            54.085912
-          ],
-          [
-            -4.75535,
-            54.08581
-          ],
-          [
-            -4.755298,
-            54.085808
-          ],
-          [
-            -4.75533,
-            54.085562
-          ],
-          [
-            -4.755147,
-            54.085553
-          ],
-          [
-            -4.755159,
-            54.085457
+            -4.755166,
+            54.085454
           ]
         ]
       },
@@ -8153,7 +8296,7 @@
         "postal_code": "IM9 6AG",
         "source": "Isle of Man Government aerial imagery (2001)",
         "tourism": "hotel",
-        "website": "http://www.balmoralporterin.co.uk"
+        "website": "https://www.balmoralporterin.co.uk/"
       }
     },
     {
@@ -8163,28 +8306,36 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.468907,
-            54.164433
+            -4.468945,
+            54.164439
           ],
           [
-            -4.468982,
-            54.16438
+            -4.469024,
+            54.164383
           ],
           [
-            -4.46874,
-            54.16426
+            -4.468834,
+            54.164307
           ],
           [
-            -4.468526,
-            54.164149
+            -4.468851,
+            54.164297
           ],
           [
-            -4.468494,
-            54.164185
+            -4.468564,
+            54.164175
           ],
           [
-            -4.46851,
-            54.164213
+            -4.468509,
+            54.164209
+          ],
+          [
+            -4.468504,
+            54.16423
+          ],
+          [
+            -4.468522,
+            54.164249
           ],
           [
             -4.468617,
@@ -8203,8 +8354,8 @@
             54.16438
           ],
           [
-            -4.468907,
-            54.164433
+            -4.468945,
+            54.164439
           ]
         ]
       },
@@ -8232,24 +8383,12 @@
             54.164474
           ],
           [
-            -4.468794,
-            54.164559
+            -4.468776,
+            54.164532
           ],
           [
-            -4.468853,
-            54.164518
-          ],
-          [
-            -4.468901,
-            54.16449
-          ],
-          [
-            -4.468842,
-            54.164452
-          ],
-          [
-            -4.468869,
-            54.164433
+            -4.468896,
+            54.164446
           ],
           [
             -4.468782,
@@ -8384,6 +8523,7 @@
         "addr:postcode": "IM2 4RA",
         "addr:street": "Central Promenade",
         "building": "yes",
+        "check_date": "2026-07-15",
         "internet_access": "wlan",
         "internet_access:fee": "customers",
         "name": "The Empress",
@@ -8448,12 +8588,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.47769,
+            -4.477682,
+            54.150393
+          ],
+          [
+            -4.477713,
+            54.150447
+          ],
+          [
+            -4.47808,
             54.150405
           ],
           [
-            -4.478038,
-            54.150355
+            -4.47805,
+            54.150347
+          ],
+          [
+            -4.478027,
+            54.15035
           ],
           [
             -4.477994,
@@ -8464,28 +8616,31 @@
             54.150266
           ],
           [
-            -4.47769,
-            54.150405
+            -4.477682,
+            54.150393
           ]
         ]
       },
       "properties": {
         "addr:city": "Douglas",
         "addr:country": "IM",
-        "addr:housename": "Admiral House",
-        "addr:housenumber": "12",
+        "addr:housename": "OPUL Boutique",
+        "addr:housenumber": "12-13",
         "addr:postcode": "IM1 2LX",
         "addr:street": "Loch Promenade",
         "award:AA": "3stars",
         "award:visit_isle_of_man": "3stars",
+        "brand": "Opul Solutions",
         "building": "yes",
         "building:colour": "lightyellow",
         "building:levels": "3",
-        "name": "Admiral House",
+        "email": "enquiries@opul.solutions",
+        "name": "OPUL Boutique",
+        "phone": "+44 20 4540 0392",
         "roof:levels": "1",
         "source": "Isle of Man Government aerial imagery (2001)",
         "tourism": "hotel",
-        "website": "http://www.admiralhouse.com/"
+        "website": "https://opul.solutions/"
       }
     },
     {
@@ -8672,8 +8827,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.477829,
-            54.150644
+            -4.47785,
+            54.150682
           ],
           [
             -4.477942,
@@ -8684,12 +8839,12 @@
             54.150848
           ],
           [
-            -4.478151,
-            54.150606
+            -4.478172,
+            54.150643
           ],
           [
-            -4.477829,
-            54.150644
+            -4.47785,
+            54.150682
           ]
         ]
       },
@@ -8763,24 +8918,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.477829,
-            54.150644
+            -4.47785,
+            54.150682
           ],
           [
-            -4.47769,
+            -4.477713,
+            54.150447
+          ],
+          [
+            -4.47808,
             54.150405
           ],
           [
-            -4.478038,
-            54.150355
+            -4.478172,
+            54.150643
           ],
           [
-            -4.478151,
-            54.150606
-          ],
-          [
-            -4.477829,
-            54.150644
+            -4.47785,
+            54.150682
           ]
         ]
       },
@@ -8794,8 +8949,7 @@
         "name": "Sugarland Hotel",
         "roof:levels": "1",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "tourism": "hotel",
-        "website": "http://www.gov.im/tourism/accommodation/properties/SV70%7B23CE477E-1C24-DE11-BB88-00155D016A2D%7D.qry?datefrom_Day=14&datefrom_Month=10&datefrom_Year=2010&nights=1&area=1&type=13&Type_Single=&Type_Twin=&Type_Double=&Type_Triple=&Type_FourOrMore=&facility="
+        "tourism": "hotel"
       }
     },
     {
@@ -9331,6 +9485,64 @@
         "operator": "Manx Wildlife Trust",
         "tourism": "information",
         "website": "https://www.gov.im/tourism/culture/attractions/scarlett_attract.xml"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101393009,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.748531,
+            54.084888
+          ],
+          [
+            -4.748679,
+            54.084913
+          ],
+          [
+            -4.748725,
+            54.084824
+          ],
+          [
+            -4.748676,
+            54.084815
+          ],
+          [
+            -4.748685,
+            54.084798
+          ],
+          [
+            -4.748641,
+            54.08479
+          ],
+          [
+            -4.748666,
+            54.084741
+          ],
+          [
+            -4.748608,
+            54.084732
+          ],
+          [
+            -4.748531,
+            54.084888
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Erin",
+        "addr:country": "IM",
+        "addr:housename": "West Lodge",
+        "addr:postcode": "IM9 6BD",
+        "addr:street": "Castletown Road",
+        "building": "yes",
+        "guest_house": "bed_and_breakfast",
+        "name": "West Lodge",
+        "phone": "+44 1624 832346",
+        "tourism": "guest_house",
+        "website": "https://westlodgeiom.com/"
       }
     },
     {
@@ -9989,24 +10201,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.751404,
-            54.079126
+            -4.751392,
+            54.079146
           ],
           [
-            -4.751315,
-            54.079124
+            -4.751302,
+            54.079145
           ],
           [
-            -4.751319,
-            54.078994
+            -4.751307,
+            54.079014
           ],
           [
-            -4.751409,
-            54.078995
+            -4.751397,
+            54.079015
           ],
           [
-            -4.751404,
-            54.079126
+            -4.751392,
+            54.079146
           ]
         ]
       },
@@ -10487,7 +10699,7 @@
         "postal_code": "IM7 5AT",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "tourism": "guest_house",
-        "website": "http://www.corvalley.com",
+        "website": "https://www.corvalley.com/",
         "wheelchair": "yes"
       }
     },
@@ -11176,7 +11388,7 @@
       "properties": {
         "name": "Peel Camping Park",
         "tourism": "camp_site",
-        "website": "https://www.peelonline.net/wheretostay/campsite.htm"
+        "website": "https://peelcampsite.com"
       }
     },
     {
@@ -11475,7 +11687,7 @@
         "name": "Keeling Holiday Apartment",
         "source": "Isle of Man Government aerial imagery (2001)",
         "tourism": "chalet",
-        "website": "http://www.keeling-im.com"
+        "website": "https://www.keeling-im.com/"
       }
     },
     {
@@ -12123,40 +12335,40 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.393359,
-            54.366143
+            -4.393364,
+            54.366133
           ],
           [
-            -4.393339,
-            54.366072
+            -4.393349,
+            54.366062
           ],
           [
-            -4.393541,
-            54.366053
+            -4.393551,
+            54.366047
           ],
           [
-            -4.39356,
-            54.366125
+            -4.393567,
+            54.366118
           ],
           [
-            -4.393458,
-            54.366134
+            -4.393464,
+            54.366126
           ],
           [
-            -4.393463,
-            54.36615
+            -4.393468,
+            54.366142
           ],
           [
-            -4.393418,
-            54.366155
+            -4.393423,
+            54.366145
           ],
           [
-            -4.393414,
-            54.366138
+            -4.393419,
+            54.366129
           ],
           [
-            -4.393359,
-            54.366143
+            -4.393364,
+            54.366133
           ]
         ]
       },
@@ -12166,7 +12378,7 @@
         "addr:housename": "Ballachrink Farm",
         "addr:postcode": "IM7 4AP",
         "addr:street": "Bride Road",
-        "building": "yes",
+        "building": "house",
         "name": "Ballachrink Bungalow",
         "phone": "+44 1624 880364",
         "tourism": "chalet",
@@ -12180,56 +12392,56 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.394385,
-            54.366091
+            -4.394373,
+            54.36607
           ],
           [
-            -4.394462,
-            54.366092
+            -4.394488,
+            54.366064
           ],
           [
-            -4.39446,
-            54.366155
+            -4.394497,
+            54.366127
           ],
           [
-            -4.394357,
-            54.366154
+            -4.394363,
+            54.366134
           ],
           [
-            -4.394357,
-            54.366144
+            -4.394361,
+            54.366124
           ],
           [
-            -4.394209,
-            54.366148
+            -4.39417,
+            54.366134
           ],
           [
-            -4.394204,
-            54.366062
-          ],
-          [
-            -4.394259,
-            54.366061
-          ],
-          [
-            -4.394258,
-            54.36605
-          ],
-          [
-            -4.394316,
+            -4.394158,
             54.366049
           ],
           [
-            -4.394316,
-            54.366059
+            -4.394242,
+            54.366044
           ],
           [
-            -4.394383,
-            54.366058
+            -4.394241,
+            54.366033
           ],
           [
-            -4.394385,
-            54.366091
+            -4.394301,
+            54.36603
+          ],
+          [
+            -4.394303,
+            54.36604
+          ],
+          [
+            -4.394368,
+            54.366037
+          ],
+          [
+            -4.394373,
+            54.36607
           ]
         ]
       },
@@ -12239,7 +12451,7 @@
         "addr:housename": "Ballachrink Farm",
         "addr:postcode": "IM7 4AP",
         "addr:street": "Bride Road",
-        "building": "yes",
+        "building": "house",
         "name": "Ballachrink Farm",
         "phone": "+44 1624 880364",
         "tourism": "guest_house",
@@ -13646,11 +13858,13 @@
       "properties": {
         "addr:city": "Jurby",
         "addr:country": "IM",
+        "addr:housename": "Isle of Man Motor Museum",
         "addr:postcode": "IM7 3BD",
-        "addr:street": "New Road",
         "building": "yes",
         "name": "Isle of Man Motor Museum",
         "tourism": "museum",
+        "website": "https://www.isleofmanmotormuseum.com/",
+        "wheelchair": "yes",
         "wikidata": "Q113363991"
       }
     },
@@ -13717,16 +13931,20 @@
             54.356845
           ],
           [
-            -4.422483,
-            54.356904
+            -4.422613,
+            54.356862
           ],
           [
-            -4.42294,
-            54.356992
+            -4.422764,
+            54.356863
           ],
           [
-            -4.422878,
-            54.3571
+            -4.423085,
+            54.35692
+          ],
+          [
+            -4.422985,
+            54.357131
           ],
           [
             -4.422854,
@@ -14091,7 +14309,6 @@
       "properties": {
         "artwork_type": "hill_figure",
         "barrier": "ditch",
-        "description": "Outline of a triskelion.",
         "man_made": "geoglyph",
         "subject:wikidata": "Q183534",
         "tourism": "artwork"
@@ -14812,8 +15029,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.749905,
-            54.078915
+            -4.749856,
+            54.07897
           ],
           [
             -4.749632,
@@ -14828,24 +15045,32 @@
             54.079608
           ],
           [
-            -4.750744,
-            54.079419
+            -4.750754,
+            54.07942
           ],
           [
-            -4.750924,
-            54.078957
+            -4.750859,
+            54.079095
           ],
           [
-            -4.750452,
-            54.07893
+            -4.750871,
+            54.079012
           ],
           [
-            -4.750372,
-            54.078928
+            -4.750522,
+            54.079001
           ],
           [
-            -4.749905,
-            54.078915
+            -4.750346,
+            54.07899
+          ],
+          [
+            -4.750294,
+            54.078987
+          ],
+          [
+            -4.749856,
+            54.07897
           ]
         ]
       },
@@ -15267,12 +15492,24 @@
             54.315126
           ],
           [
-            -4.484234,
-            54.315083
+            -4.484031,
+            54.315075
+          ],
+          [
+            -4.484178,
+            54.315144
+          ],
+          [
+            -4.484379,
+            54.315172
           ],
           [
             -4.484572,
             54.315148
+          ],
+          [
+            -4.48463,
+            54.315211
           ],
           [
             -4.484609,
@@ -15338,11 +15575,15 @@
       },
       "properties": {
         "access": "permit",
+        "caravans": "yes",
         "fee": "yes",
+        "image": "https://ichef.bbci.co.uk/ace/standard/976/cpsprodpb/2D2A/production/_128726511_sulbycladdaghmanxscenesbusy.jpg.webp",
         "informal": "yes",
         "name": "Sulby Claddagh",
         "operator": "Isle of Man Government",
+        "payment:prepaid": "yes",
         "reservation": "required",
+        "tents": "yes",
         "tourism": "camp_site",
         "website:booking": "https://www.gov.im/categories/leisure-and-entertainment/camping/"
       }
@@ -18874,7 +19115,7 @@
             54.242849
           ],
           [
-            -4.604104,
+            -4.604102,
             54.242811
           ],
           [
@@ -19414,6 +19655,113 @@
     },
     {
       "type": "Feature",
+      "id": 1150306158,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.662347,
+            54.075228
+          ],
+          [
+            -4.662358,
+            54.075235
+          ],
+          [
+            -4.662362,
+            54.07524
+          ],
+          [
+            -4.662365,
+            54.075245
+          ],
+          [
+            -4.662366,
+            54.075255
+          ],
+          [
+            -4.662361,
+            54.075266
+          ],
+          [
+            -4.66235,
+            54.075274
+          ],
+          [
+            -4.662335,
+            54.07528
+          ],
+          [
+            -4.662318,
+            54.075282
+          ],
+          [
+            -4.662302,
+            54.075281
+          ],
+          [
+            -4.662287,
+            54.075277
+          ],
+          [
+            -4.662275,
+            54.075271
+          ],
+          [
+            -4.662267,
+            54.075263
+          ],
+          [
+            -4.662263,
+            54.075254
+          ],
+          [
+            -4.662264,
+            54.075244
+          ],
+          [
+            -4.662271,
+            54.075235
+          ],
+          [
+            -4.662281,
+            54.075228
+          ],
+          [
+            -4.662296,
+            54.075223
+          ],
+          [
+            -4.662306,
+            54.075222
+          ],
+          [
+            -4.662316,
+            54.075221
+          ],
+          [
+            -4.662333,
+            54.075223
+          ],
+          [
+            -4.662347,
+            54.075228
+          ]
+        ]
+      },
+      "properties": {
+        "alt_name": "Witches Mill;The Windmill",
+        "building": "yes",
+        "building:part": "yes",
+        "guest_house": "guest_house",
+        "man_made": "windmill",
+        "name": "Windmill@WestRes",
+        "tourism": "guest_house",
+        "website": "https://westres.im/en/windmillwestres"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1152682075,
       "geometry": {
         "type": "LineString",
@@ -19560,6 +19908,7 @@
         "addr:postcode": "IM2 4EL",
         "addr:street": "Broadway",
         "building": "yes",
+        "check_date": "2026-07-10",
         "name": "Mannin Hotel",
         "tourism": "hotel",
         "website": "https://www.manninhotel.im/"
@@ -20385,6 +20734,7 @@
         "addr:street": "Broadway",
         "addr:substreet": "Sherwood Terrace",
         "building": "yes",
+        "check_date": "2026-07-10",
         "contact:facebook": "https://www.facebook.com/TheDevonianIOM/",
         "name": "The Devonian",
         "old_name": "Shaftesbury House",
@@ -20773,6 +21123,60 @@
       "properties": {
         "motorhome": "yes",
         "tourism": "caravan_site"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1288326660,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.490694,
+            54.155738
+          ],
+          [
+            -4.490592,
+            54.155745
+          ],
+          [
+            -4.490592,
+            54.155659
+          ],
+          [
+            -4.490625,
+            54.155657
+          ],
+          [
+            -4.490623,
+            54.155607
+          ],
+          [
+            -4.490695,
+            54.155606
+          ],
+          [
+            -4.490697,
+            54.155653
+          ],
+          [
+            -4.490694,
+            54.155738
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "Tre",
+        "addr:housenumber": "3",
+        "addr:postcode": "IM1 4ED",
+        "addr:street": "Alexander Drive",
+        "addr:substreet": "Westminster Terrace",
+        "building": "house",
+        "building:levels": "3",
+        "name": "Tre@Westminster_Residence",
+        "tourism": "guest_house"
       }
     },
     {
@@ -21682,6 +22086,457 @@
       "properties": {
         "building": "yes",
         "tourism": "chalet"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126328,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469893,
+            54.163663
+          ],
+          [
+            -4.46995,
+            54.163637
+          ],
+          [
+            -4.469889,
+            54.163586
+          ],
+          [
+            -4.469904,
+            54.163581
+          ],
+          [
+            -4.469711,
+            54.163426
+          ],
+          [
+            -4.469536,
+            54.163505
+          ],
+          [
+            -4.469622,
+            54.163569
+          ],
+          [
+            -4.469646,
+            54.16356
+          ],
+          [
+            -4.469832,
+            54.163692
+          ],
+          [
+            -4.469893,
+            54.163663
+          ]
+        ]
+      },
+      "properties": {
+        "access": "private",
+        "addr:city": "Douglas",
+        "addr:housenumber": "13-14",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "house": "terraced",
+        "name": "Regal",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126329,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469622,
+            54.163569
+          ],
+          [
+            -4.469602,
+            54.163579
+          ],
+          [
+            -4.469805,
+            54.163713
+          ],
+          [
+            -4.469738,
+            54.163748
+          ],
+          [
+            -4.469685,
+            54.163777
+          ],
+          [
+            -4.469521,
+            54.163669
+          ],
+          [
+            -4.469507,
+            54.163677
+          ],
+          [
+            -4.469376,
+            54.16359
+          ],
+          [
+            -4.469536,
+            54.163505
+          ],
+          [
+            -4.469622,
+            54.163569
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "15-16",
+        "addr:postcode": "IM2 4NE",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "house": "terraced",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Penta Hotel",
+        "postal_code": "IM2 4NP",
+        "tourism": "hotel",
+        "website": "https://www.penta.im"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126330,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469651,
+            54.163799
+          ],
+          [
+            -4.469579,
+            54.163832
+          ],
+          [
+            -4.469288,
+            54.163642
+          ],
+          [
+            -4.469376,
+            54.16359
+          ],
+          [
+            -4.469507,
+            54.163677
+          ],
+          [
+            -4.469493,
+            54.163687
+          ],
+          [
+            -4.469651,
+            54.163799
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "17",
+        "addr:postcode": "IM2 4NE",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "house": "terraced",
+        "name": "At Caledonia",
+        "tourism": "hotel",
+        "website": "https://www.caledonia.im"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126331,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469579,
+            54.163832
+          ],
+          [
+            -4.469537,
+            54.163855
+          ],
+          [
+            -4.469317,
+            54.163767
+          ],
+          [
+            -4.4693,
+            54.16378
+          ],
+          [
+            -4.469284,
+            54.163793
+          ],
+          [
+            -4.46946,
+            54.163865
+          ],
+          [
+            -4.46941,
+            54.163908
+          ],
+          [
+            -4.469094,
+            54.163778
+          ],
+          [
+            -4.469161,
+            54.163723
+          ],
+          [
+            -4.469288,
+            54.163642
+          ],
+          [
+            -4.469579,
+            54.163832
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "18-19",
+        "addr:postcode": "IM2 4NE",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "house": "terraced",
+        "name": "Trevelyan",
+        "tourism": "hotel",
+        "website": "https://www.trevelyanhotel.co.uk/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126333,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469329,
+            54.163966
+          ],
+          [
+            -4.469274,
+            54.164008
+          ],
+          [
+            -4.469232,
+            54.164043
+          ],
+          [
+            -4.469071,
+            54.163976
+          ],
+          [
+            -4.469057,
+            54.163988
+          ],
+          [
+            -4.468903,
+            54.163923
+          ],
+          [
+            -4.469031,
+            54.163829
+          ],
+          [
+            -4.469168,
+            54.163886
+          ],
+          [
+            -4.469158,
+            54.163894
+          ],
+          [
+            -4.469329,
+            54.163966
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "19-23",
+        "addr:postcode": "IM2 4NF",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "house": "terraced",
+        "name": "Rutland",
+        "tourism": "hotel",
+        "website": "https://www.sleepwellhotels.com/rutland/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126337,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.469086,
+            54.164217
+          ],
+          [
+            -4.469101,
+            54.164225
+          ],
+          [
+            -4.469049,
+            54.164265
+          ],
+          [
+            -4.468809,
+            54.164165
+          ],
+          [
+            -4.46879,
+            54.164178
+          ],
+          [
+            -4.468643,
+            54.16412
+          ],
+          [
+            -4.468712,
+            54.164069
+          ],
+          [
+            -4.469086,
+            54.164217
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "26",
+        "addr:postcode": "IM2 4NF",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "children": "no",
+        "fixme": "check if still exists",
+        "house": "terraced",
+        "name": "Inglewood",
+        "operator": "Cross Hotels Ltd",
+        "phone": "+44 1624 674734",
+        "smoking": "no",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1499126338,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.46879,
+            54.164178
+          ],
+          [
+            -4.46882,
+            54.164191
+          ],
+          [
+            -4.468799,
+            54.164209
+          ],
+          [
+            -4.46903,
+            54.164314
+          ],
+          [
+            -4.468981,
+            54.16435
+          ],
+          [
+            -4.468851,
+            54.164297
+          ],
+          [
+            -4.468564,
+            54.164175
+          ],
+          [
+            -4.468643,
+            54.16412
+          ],
+          [
+            -4.46879,
+            54.164178
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "27",
+        "addr:postcode": "IM2 4NF",
+        "addr:street": "Queens Promenade",
+        "addr:substreet": "Palace Terrace",
+        "building": "house",
+        "fixme": "check if still exists",
+        "house": "terraced",
+        "name": "Silvercraigs",
+        "phone": "+44 1624 677776",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1525145827,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.40933,
+            54.327587
+          ],
+          [
+            -4.409206,
+            54.327658
+          ],
+          [
+            -4.40901,
+            54.327486
+          ],
+          [
+            -4.409191,
+            54.327441
+          ],
+          [
+            -4.40933,
+            54.327587
+          ]
+        ]
+      },
+      "properties": {
+        "tourism": "picnic_site"
       }
     }
   ]

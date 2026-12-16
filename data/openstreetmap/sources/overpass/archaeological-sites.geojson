@@ -656,6 +656,7 @@
       "properties": {
         "historic": "archaeological_site",
         "name": "Old Tynwald Hill",
+        "name:en": "Old Tynwald Hill",
         "name:gv": "Cronk y Keeill Abban",
         "ref:GB:imher": "0723.00",
         "url:imher": "https://isleofmanher.im/report/8ba8fe3a-1f0b-415e-bea4-8276ab183ecd"
@@ -1085,25 +1086,6 @@
     },
     {
       "type": "Feature",
-      "id": 8494401216,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.652431,
-          54.178103
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "archaeological_site": "church",
-        "historic": "archaeological_site",
-        "name": "St Mary's Chapel and Burial Ground",
-        "name:gv": "Keeill Woirrey",
-        "note": "see https://manxkeeills.blog/2016/08/29/keeills-and-cake-keeill-woirrey-patrick/"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 8494916871,
       "geometry": {
         "type": "Point",
@@ -1232,7 +1214,7 @@
       "properties": {
         "archaeological_site": "cairn",
         "historic": "archaeological_site",
-        "name": "Clagh Height Burial Cairn",
+        "name": "Clagh Height (site of boundary cairn)",
         "ref:GB:imher": "0556.00",
         "url:imher": "https://isleofmanher.im/report/c23e13b5-6836-4b27-837b-45a5c9ca6139"
       }
@@ -1720,7 +1702,8 @@
         "name": "The Giant's Grave",
         "ref:GB:imher": "0934.00",
         "url:imher": "https://isleofmanher.im/report/38f14f12-bb6a-4974-aa4a-56303c4892ab",
-        "website": "https://culturevannin.im/exploremore/places/giants-grave-st-johns-717696/"
+        "website": "https://culturevannin.im/exploremore/places/giants-grave-st-johns-717696/",
+        "wikidata": "Q127163589"
       }
     },
     {
@@ -3391,7 +3374,7 @@
         ]
       },
       "properties": {
-        "alt_name": "Mull Circle",
+        "alt_name": "Lhiack ny Birragh",
         "archaeological_site": "megalith",
         "historic": "archaeological_site",
         "historic:civilization": "prehistoric",
@@ -4015,6 +3998,7 @@
         "archaeological_site": "church",
         "historic": "archaeological_site",
         "name": "St Bridget's Chapel",
+        "name:en": "St Bridget's Chapel",
         "name:gv": "Keeill Vreeshey"
       }
     },
@@ -4793,7 +4777,7 @@
         ]
       },
       "properties": {
-        "archaeological_site": "earthworks",
+        "archaeological_site": "earthwork",
         "historic": "archaeological_site"
       }
     },
@@ -5457,6 +5441,7 @@
         "archaeological_site": "cairn",
         "historic": "archaeological_site",
         "name": "Giant's Grave",
+        "name:en": "Giant's Grave",
         "name:gv": "Liaght ny Foawr",
         "ref:GB:imher": "0930.30",
         "wikidata": "Q15857797"
@@ -5721,8 +5706,10 @@
         ]
       },
       "properties": {
+        "access": "private",
         "archaeological_site": "cairn",
-        "historic": "archaeological_site"
+        "historic": "archaeological_site",
+        "name": "the Cairn"
       }
     },
     {
@@ -6483,6 +6470,79 @@
         "wikidata": "Q952936",
         "wikimedia_commons": "File:The Braaid - Isle of Man - kingsley - 21-APR-09.jpg",
         "wikipedia": "en:The Braaid"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1594280016,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.652278,
+            54.178103
+          ],
+          [
+            -4.652371,
+            54.178139
+          ],
+          [
+            -4.652461,
+            54.178161
+          ],
+          [
+            -4.652688,
+            54.178105
+          ],
+          [
+            -4.652517,
+            54.177916
+          ],
+          [
+            -4.652433,
+            54.177867
+          ],
+          [
+            -4.652306,
+            54.177913
+          ],
+          [
+            -4.652357,
+            54.177968
+          ],
+          [
+            -4.652378,
+            54.177997
+          ],
+          [
+            -4.652375,
+            54.178029
+          ],
+          [
+            -4.652366,
+            54.178057
+          ],
+          [
+            -4.652359,
+            54.178072
+          ],
+          [
+            -4.652347,
+            54.178086
+          ],
+          [
+            -4.652278,
+            54.178103
+          ]
+        ]
+      },
+      "properties": {
+        "access": "private",
+        "archaeological_site": "church",
+        "historic": "archaeological_site",
+        "name": "St Mary's Chapel and Burial Ground",
+        "name:gv": "Keeill Woirrey",
+        "note": "see https://manxkeeills.blog/2016/08/29/keeills-and-cake-keeill-woirrey-patrick/"
       }
     }
   ]

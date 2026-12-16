@@ -28,32 +28,6 @@
     },
     {
       "type": "Feature",
-      "id": 685338634,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.485238,
-          54.154184
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:housename": "Craigend",
-        "addr:housenumber": "1",
-        "addr:street": "Kensington Road",
-        "amenity": "dentist",
-        "healthcare": "dentist",
-        "name": "Craigend",
-        "phone": "01624613323",
-        "osm_id": 685338634,
-        "lon": -4.485238,
-        "lat": 54.154184,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/685338634"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 685338708,
       "geometry": {
         "type": "Point",
@@ -102,41 +76,12 @@
         "healthcare": "pharmacy",
         "name": "Kinrade's Pharmacy",
         "operator": "Edwin Kinrade",
-        "website": "http://www.kinradespharmacy.co.uk",
+        "website": "https://www.kinradespharmacy.co.uk/",
         "osm_id": 1069288889,
         "lon": -4.482063,
         "lat": 54.161272,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/1069288889"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 1666028132,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.756079,
-          54.086641
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:postcode": "IM9 6AL",
-        "addr:street": "Bridson Street",
-        "addr:unit": "10",
-        "amenity": "clinic",
-        "contact:phone": "+44 1624 835999",
-        "contact:website": "https://www.notonlybacks.com",
-        "emergency": "no",
-        "fixme": "Is this gone now?",
-        "healthcare": "clinic",
-        "name": "Not Only Backs Osteopathic Clinic",
-        "osm_id": 1666028132,
-        "lon": -4.756079,
-        "lat": 54.086641,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/1666028132"
       }
     },
     {
@@ -353,12 +298,8 @@
         "addr:postcode": "IM1 3PE",
         "addr:street": "Kensington Road",
         "amenity": "dentist",
-        "currency:XBT": "yes",
         "healthcare": "dentist",
         "name": "Tracey Bell Clinic",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+441624613323",
         "survey:date": "2022-09-24",
         "website": "https://www.traceybell.co.uk/",
@@ -556,6 +497,7 @@
         "dispensing": "yes",
         "healthcare": "pharmacy",
         "name": "Clear Pharmacy",
+        "opening_hours": "Mo-Fr 09:00-17:30",
         "website": "https://www.clearpharmacy.im",
         "osm_id": 10829691496,
         "lon": -4.379561,
@@ -797,8 +739,14 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Erin",
+        "addr:country": "IM",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM9 6AJ",
+        "addr:street": "Orchard Walk",
         "healthcare": "optometrist",
         "name": "Newby & Padley",
+        "website": "https://www.newbyandpadley.co.uk",
         "osm_id": 12456174199,
         "lon": -4.756068,
         "lat": 54.087006,
@@ -824,13 +772,9 @@
         "amenity": "pharmacy",
         "check_date": "2025-03-26",
         "check_date:currency:XBT": "2025-03-26",
-        "currency:XBT": "yes",
         "healthcare": "pharmacy",
         "name": "Karsons Pharmacy",
         "opening_hours": "Mo-Sa 09:00-18:00",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+44 1624 615150",
         "website": "https://karsonspharmacy.co.uk",
         "osm_id": 12703646051,
@@ -1423,12 +1367,66 @@
         "building": "yes",
         "healthcare": "pharmacy",
         "name": "Clear Pharmacy",
+        "opening_hours": "Mo-Fr 08:30-17:30; Sa 09:00-17:30; Su off",
         "website": "https://www.clearpharmacy.im/",
         "osm_id": 102785206,
         "lon": -4.3820010151248345,
         "lat": 54.321552442450475,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/102785206"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102856207,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.383972,
+            54.322128
+          ],
+          [
+            -4.384112,
+            54.322133
+          ],
+          [
+            -4.384121,
+            54.32202
+          ],
+          [
+            -4.384089,
+            54.322018
+          ],
+          [
+            -4.384096,
+            54.321965
+          ],
+          [
+            -4.383987,
+            54.321961
+          ],
+          [
+            -4.383972,
+            54.322128
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ramsey",
+        "addr:housenumber": "67",
+        "addr:postcode": "IM8 1AY",
+        "addr:street": "Parliament Street",
+        "amenity": "pharmacy",
+        "building": "yes",
+        "healthcare": "pharmacy",
+        "name": "Bakers Pharmacy",
+        "old_name": "The Island Floor Fitter Ltd",
+        "osm_id": 102856207,
+        "lon": -4.384046272721596,
+        "lat": 54.32204959108712,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/102856207"
       }
     },
     {
@@ -1831,6 +1829,7 @@
         "building": "yes",
         "healthcare": "pharmacy",
         "name": "Clear Pharmacy",
+        "opening_hours": "Mo-Fr 09:00-18:00",
         "website": "https://www.clearpharmacy.im/",
         "osm_id": 146972138,
         "lon": -4.694660722610058,
@@ -1883,8 +1882,10 @@
         "addr:street": "Atholl Place",
         "amenity": "pharmacy",
         "building": "yes",
+        "dispensing": "yes",
         "healthcare": "pharmacy",
         "name": "Cowley Pharmacy",
+        "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-17:00; Su 12:00-13:00 \"every other Sunday (see rota)\"",
         "phone": "+44 1624 842264",
         "toilets:wheelchair": "no",
         "wheelchair": "yes",
@@ -2659,6 +2660,7 @@
       "properties": {
         "building": "yes",
         "building:levels": "4",
+        "check_date": "2026-09-09",
         "contact:phone": "+44 1624 623001",
         "contact:website": "1dentalclinic.com",
         "healthcare": "dentist",
@@ -3507,6 +3509,51 @@
     },
     {
       "type": "Feature",
+      "id": 1154828178,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.486419,
+            54.154001
+          ],
+          [
+            -4.486322,
+            54.154016
+          ],
+          [
+            -4.486359,
+            54.1541
+          ],
+          [
+            -4.486456,
+            54.154086
+          ],
+          [
+            -4.486419,
+            54.154001
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "13",
+        "addr:postcode": "IM1 3ER",
+        "addr:street": "Kensington Road",
+        "amenity": "dentist",
+        "building": "yes",
+        "healthcare": "dentist",
+        "source": "mapillary",
+        "source:addr:housenumber": "Isle of Man Government Planning Applications",
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
+        "osm_id": 1154828178,
+        "lon": -4.486389109529717,
+        "lat": 54.154050716143516,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1154828178"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1158812323,
       "geometry": {
         "type": "LineString",
@@ -3754,6 +3801,74 @@
         "lat": 54.149091897423496,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1324194638"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1493985842,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.455836,
+            54.175823
+          ],
+          [
+            -4.455903,
+            54.175781
+          ],
+          [
+            -4.456043,
+            54.175858
+          ],
+          [
+            -4.455977,
+            54.1759
+          ],
+          [
+            -4.455979,
+            54.175939
+          ],
+          [
+            -4.455982,
+            54.175991
+          ],
+          [
+            -4.455797,
+            54.175994
+          ],
+          [
+            -4.455795,
+            54.175942
+          ],
+          [
+            -4.45579,
+            54.175852
+          ],
+          [
+            -4.455836,
+            54.175823
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
+        "addr:housenumber": "18b-21b",
+        "addr:place": "Village Walk",
+        "addr:postcode": "IM3 4EB",
+        "amenity": "pharmacy",
+        "brand": "Clear Pharmacy",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "Clear Pharmacy",
+        "opening_hours": "Mo-Fr 08:30-18:00; Sa 09:00-17:00",
+        "website": "https://www.clearpharmacy.im/",
+        "osm_id": 1493985842,
+        "lon": -4.455904204467293,
+        "lat": 54.17589857814779,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1493985842"
       }
     }
   ]

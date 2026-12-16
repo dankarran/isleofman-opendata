@@ -452,6 +452,7 @@
         "access": "yes",
         "defibrillator:location": "Located on the south-west corner of the Viking Offices",
         "emergency": "defibrillator",
+        "indoor": "no",
         "opening_hours": "24/7",
         "wheelchair": "yes",
         "osm_id": 10995862313,
@@ -627,7 +628,6 @@
         "defibrillator:location": "Outside wall to the left of public toilets entrance",
         "emergency": "defibrillator",
         "opening_hours": "24/7",
-        "phone": "+44",
         "wheelchair": "yes",
         "osm_id": 11217688877,
         "lon": -4.654309,
@@ -669,7 +669,6 @@
         "emergency": "defibrillator",
         "indoor": "no",
         "locked": "yes",
-        "phone": "999",
         "osm_id": 11945673094,
         "lon": -4.48402,
         "lat": 54.154813,
@@ -819,7 +818,6 @@
         "emergency": "defibrillator",
         "indoor": "no",
         "opening_hours": "24/7",
-        "phone": "999",
         "osm_id": 12141659309,
         "lon": -4.481824,
         "lat": 54.150838,
@@ -1074,6 +1072,68 @@
         "lat": 54.146882,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/13294773960"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14129491926,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.683358,
+          54.221298
+        ]
+      },
+      "properties": {
+        "access": "permissive",
+        "defibrillator:location": "on wall outside",
+        "emergency": "defibrillator",
+        "osm_id": 14129491926,
+        "lon": -4.683358,
+        "lat": 54.221298,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14129491926"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14137340832,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.733867,
+          54.07051
+        ]
+      },
+      "properties": {
+        "emergency": "defibrillator",
+        "indoor": "no",
+        "osm_id": 14137340832,
+        "lon": -4.733867,
+        "lat": 54.07051,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14137340832"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14354636491,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.695558,
+          54.221117
+        ]
+      },
+      "properties": {
+        "access": "yes",
+        "emergency": "defibrillator",
+        "indoor": "no",
+        "osm_id": 14354636491,
+        "lon": -4.695558,
+        "lat": 54.221117,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14354636491"
       }
     }
   ]

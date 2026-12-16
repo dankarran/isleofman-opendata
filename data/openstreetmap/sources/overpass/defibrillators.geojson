@@ -357,6 +357,7 @@
         "access": "yes",
         "defibrillator:location": "Located on the south-west corner of the Viking Offices",
         "emergency": "defibrillator",
+        "indoor": "no",
         "opening_hours": "24/7",
         "wheelchair": "yes"
       }
@@ -492,7 +493,6 @@
         "defibrillator:location": "Outside wall to the left of public toilets entrance",
         "emergency": "defibrillator",
         "opening_hours": "24/7",
-        "phone": "+44",
         "wheelchair": "yes"
       }
     },
@@ -523,8 +523,7 @@
       "properties": {
         "emergency": "defibrillator",
         "indoor": "no",
-        "locked": "yes",
-        "phone": "999"
+        "locked": "yes"
       }
     },
     {
@@ -638,8 +637,7 @@
         "defibrillator:location": "On the wall around the right hand corner from the main entrance to government offices",
         "emergency": "defibrillator",
         "indoor": "no",
-        "opening_hours": "24/7",
-        "phone": "999"
+        "opening_hours": "24/7"
       }
     },
     {
@@ -827,6 +825,53 @@
         ]
       },
       "properties": {
+        "emergency": "defibrillator",
+        "indoor": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14129491926,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.683358,
+          54.221298
+        ]
+      },
+      "properties": {
+        "access": "permissive",
+        "defibrillator:location": "on wall outside",
+        "emergency": "defibrillator"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14137340832,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.733867,
+          54.07051
+        ]
+      },
+      "properties": {
+        "emergency": "defibrillator",
+        "indoor": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14354636491,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.695558,
+          54.221117
+        ]
+      },
+      "properties": {
+        "access": "yes",
         "emergency": "defibrillator",
         "indoor": "no"
       }
