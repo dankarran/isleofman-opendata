@@ -116,3 +116,17 @@ tr.duplicate .dot, .pb-statuses .duplicate .dot { background: #7b3294; }
 tr.nonstandard .dot, .pb-statuses .nonstandard .dot { background: #fdae61; }
 tr.unsigned .dot, .pb-statuses .unsigned .dot { background: #8c8c8c; }
 tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
+
+/* TT course */
+.tt-items .mi { flex: none; width: 2.8em; text-align: right; margin: 0; }
+.tt-mile { background: #fff; border: 2px solid #d7191c; border-radius: 50%; color: #d7191c; font-size: 0.65rem;
+  font-weight: 700; line-height: 16px; text-align: center; box-sizing: border-box; }
+.leaflet-popup-content .gv { color: #555; font-style: italic; }
+.tt-table .dot, .tt-kinds .dot { display: inline-block; margin-right: 0.4em; }
+.tt-kinds { font-size: 0.9rem; }
+.tt-start .dot { background: #000; }
+.tt-milestone .dot { background: #1a9641; }
+.tt-milestone-missing .dot { background: #fdae61; }
+.tt-corner .dot { background: #0b5cad; }
+.tt-building .dot { background: #7b3294; }
+.tt-untagged .dot { background: #8c8c8c; }
