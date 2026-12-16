@@ -162,7 +162,7 @@ def write_outputs(sources):
         if "csv" in source["output_formats"]:
             columns = source.get("csv_columns", [])
             with open(output_dir + source["label"] + ".csv", "w", newline="") as fp:
-                writer = csv.writer(fp, quoting=csv.QUOTE_ALL)
+                writer = csv.writer(fp, quoting=csv.QUOTE_ALL, lineterminator="\n")
                 writer.writerow(["osm_id", "osm_type", "osm_url", "lat", "lon"] + columns)
                 for f in data["features"]:
                     p = f["properties"]
