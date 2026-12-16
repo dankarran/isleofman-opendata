@@ -43,7 +43,8 @@ AREA_BUFFER_M = 25
 DEFAULT_RADIUS_M = 600
 
 # Villages (places without an administrative boundary) also take in residential
-# streets up to this far from the village centre, to catch nearby estates. The
+# streets up to this far from the village centre, to catch nearby estates, and
+# streets from the core area carry on out to the same distance. The
 # extra reach is split halfway between neighbouring places and never goes into a
 # town's boundary, so no street is counted for two places.
 VILLAGE_REACH_M = 1000
@@ -133,10 +134,13 @@ def manx_street_names(output_dir):
             reach = village_reach(geometry, marker, others, town_areas)
             ring = reach.difference(geometry)
             if not ring.is_empty:
-                ring_roads = roads_in(highways[highways["highway"].isin(REACH_HIGHWAYS)], ring)
+                # residential streets, plus any street that carries on from the core
+                in_reach = highways["highway"].isin(REACH_HIGHWAYS) | highways["name"].isin(set(roads["name"]))
+                ring_roads = roads_in(highways[in_reach], ring)
                 roads = pandas.concat([roads, ring_roads])
             geometry = reach
-            area_note += f", plus residential streets within {VILLAGE_REACH_M / 1000:g} km of the village centre"
+            area_note += (f", plus residential streets and streets running on from it, "
+                          f"within {VILLAGE_REACH_M / 1000:g} km of the village centre")
 
         summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
         summaries.append(summary)
