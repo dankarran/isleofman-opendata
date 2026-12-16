@@ -130,3 +130,11 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .tt-corner .dot { background: #0b5cad; }
 .tt-building .dot { background: #7b3294; }
 .tt-untagged .dot { background: #8c8c8c; }
+
+/* Data source badges on the home page cards and the reports index */
+.badge { display: inline-block; padding: 0.05em 0.5em; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+  line-height: 1.5; white-space: nowrap; vertical-align: 0.1em; background: #eee; color: #444; }
+.badge-osm { background: #e3f1da; color: #2d6a1c; }
+.badge-wikidata { background: #dcebf6; color: #0b5583; }
+.badge-govim { background: #f8dfe2; color: #9b1b2a; }
+.cards li p.badges { margin: 0.35em 0 0; display: flex; flex-wrap: wrap; gap: 0.3em; }

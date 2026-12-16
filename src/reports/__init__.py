@@ -11,12 +11,22 @@ Reports: static HTML pages built from the processed datasets
 
 reports_dir = "reports/"
 
+# Where a report's data comes from, shown as badges on the home page cards and the reports index.
+# The key is used for the badge's colour (badge-<key> in assets/style.css).
+SOURCES = {
+    "osm": "OpenStreetMap",
+    "wikidata": "Wikidata",
+    "govim": "IoM Government",
+}
+
 # title: page headings and <title>; short_title: home page cards and the reports index
+# sources: keys of SOURCES, for the data the report is built from
 REPORTS = [
     {
         "slug": "manx-street-names",
         "title": manx_street_names.TITLE,
         "short_title": manx_street_names.SHORT_TITLE,
+        "sources": ["osm"],
         "description": "Which roads in each town and village have a Manx name (name:gv) in OpenStreetMap.",
         # summary: longer HTML text for the card on the site's home page
         "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name "
@@ -27,6 +37,7 @@ REPORTS = [
         "slug": "registered-buildings",
         "title": registered_buildings.TITLE,
         "short_title": registered_buildings.SHORT_TITLE,
+        "sources": ["govim", "osm", "wikidata"],
         "description": "The Protected Buildings Register, how much of it is mapped in OpenStreetMap, with details from Wikidata.",
         "summary": "A map and table of the Protected Buildings Register, showing which buildings are mapped in "
                    "OpenStreetMap, with pictures and details from Wikidata.",
@@ -36,6 +47,7 @@ REPORTS = [
         "slug": "postcodes",
         "title": postcodes.TITLE,
         "short_title": postcodes.SHORT_TITLE,
+        "sources": ["osm"],
         "description": "Postcode districts, sectors and postcodes as mapped in OpenStreetMap, with a summary of each district.",
         "summary": "A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, "
                    "with a summary of each district.",
@@ -45,6 +57,7 @@ REPORTS = [
         "slug": "postboxes",
         "title": postboxes.TITLE,
         "short_title": postboxes.SHORT_TITLE,
+        "sources": ["osm"],
         "description": "Postboxes in OpenStreetMap, with gaps in the numbering and boxes missing a ref.",
         "summary": "A map and table of postboxes in OpenStreetMap, flagging numbers missing from the sequence "
                    "(possibly unmapped boxes) and postboxes without a <code>ref</code>.",
@@ -54,6 +67,7 @@ REPORTS = [
         "slug": "tt-course",
         "title": tt_course.TITLE,
         "short_title": tt_course.SHORT_TITLE,
+        "sources": ["osm"],
         "description": "The TT Mountain Course in OpenStreetMap: its roads, and the corners and milestones along it.",
         "summary": "A map of the Snaefell Mountain Course with mile markers and the named corners, milestones and "
                    "other features along it, flagging gaps in the course and milestones missing from it.",
@@ -77,9 +91,13 @@ def reports(interactive=True):
     write_index()
 
 
+def badges_html(report):
+    return " ".join(f'<span class="badge badge-{key}">{SOURCES[key]}</span>' for key in report["sources"])
+
+
 def write_index():
     items = "\n".join(
-        f'      <li><a href="{r["slug"]}/index.html">{r["short_title"]}</a> - {r["description"]}'
+        f'      <li><a href="{r["slug"]}/index.html">{r["short_title"]}</a> {badges_html(r)} - {r["description"]}'
         + (f' <span class="muted">Updated {format_date(r["updated"]["date"])}</span>' if r.get("updated") else "")
         + '</li>'
         for r in REPORTS
@@ -108,6 +126,7 @@ def write_index():
     # The publish workflow builds the report cards on the site's home page from this
     listing = [
         {"slug": r["slug"], "title": r["title"], "short_title": r["short_title"], "summary": r.get("summary") or r["description"],
+         "sources": [{"key": key, "label": SOURCES[key]} for key in r["sources"]],
          **({"updated": r["updated"]["date"]} if r.get("updated") else {})}
         for r in REPORTS
     ]

@@ -4,6 +4,12 @@
     "title": "Manx street names",
     "short_title": "Manx street names",
     "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.",
+    "sources": [
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
+      }
+    ],
     "updated": "2026-12-15"
   },
   {
@@ -11,6 +17,20 @@
     "title": "Isle of Man Registered Buildings",
     "short_title": "Registered buildings",
     "summary": "A map and table of the Protected Buildings Register, showing which buildings are mapped in OpenStreetMap, with pictures and details from Wikidata.",
+    "sources": [
+      {
+        "key": "govim",
+        "label": "IoM Government"
+      },
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
+      },
+      {
+        "key": "wikidata",
+        "label": "Wikidata"
+      }
+    ],
     "updated": "2026-12-16"
   },
   {
@@ -18,6 +38,12 @@
     "title": "Isle of Man Postcodes",
     "short_title": "Postcodes",
     "summary": "A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, with a summary of each district.",
+    "sources": [
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
+      }
+    ],
     "updated": "2026-12-15"
   },
   {
@@ -25,6 +51,12 @@
     "title": "Isle of Man Postboxes",
     "short_title": "Postboxes",
     "summary": "A map and table of postboxes in OpenStreetMap, flagging numbers missing from the sequence (possibly unmapped boxes) and postboxes without a <code>ref</code>.",
+    "sources": [
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
+      }
+    ],
     "updated": "2026-12-15"
   },
   {
@@ -32,6 +64,12 @@
     "title": "Isle of Man TT Mountain Course",
     "short_title": "TT course",
     "summary": "A map of the Snaefell Mountain Course with mile markers and the named corners, milestones and other features along it, flagging gaps in the course and milestones missing from it.",
+    "sources": [
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
+      }
+    ],
     "updated": "2026-12-15"
   }
 ]

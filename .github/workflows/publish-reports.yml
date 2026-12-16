@@ -60,9 +60,20 @@ jobs:
               d = date.fromisoformat(r["updated"])
               return f'        <p class="updated">Updated {d.day} {d:%B %Y}</p>\n'
 
+          def badges(r):
+              # where the report's data comes from, coloured by badge-<key> in reports/assets/style.css
+              if not r.get("sources"):
+                  return ""
+              spans = " ".join(
+                  f'<span class="badge badge-{html.escape(s["key"])}">{html.escape(s["label"])}</span>'
+                  for s in r["sources"]
+              )
+              return f'        <p class="badges">{spans}</p>\n'
+
           cards = "\n".join(
               f'      <li>\n'
               f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>\n'
+              f'{badges(r)}'
               f'        <p>{r["summary"]}</p>\n'
               f'{updated(r)}'
               f'      </li>'
