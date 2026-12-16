@@ -30,14 +30,19 @@ map.fitBounds(boundary.getBounds());
 // Markers for the other places in the report, each linking to its page
 map.createPane("places");
 map.getPane("places").style.zIndex = 650;  // above the roads, below popups
+// Names show on hover only where the device can hover: on touch screens a hover
+// label makes iOS treat the first tap as a hover and swallow the click.
+const canHover = window.matchMedia("(hover: hover)").matches;
 (DATA.others || []).forEach((p) => {
   const label = p.name_gv && p.name_gv !== p.name ? `${p.name} / ${p.name_gv}` : p.name;
-  L.circleMarker([p.lat, p.lon], {
-    pane: "places", radius: 7, color: "#fff", weight: 2, fillColor: "#0b5cad", fillOpacity: 1,
+  const marker = L.circleMarker([p.lat, p.lon], {
+    pane: "places", radius: canHover ? 7 : 10, color: "#fff", weight: 2, fillColor: "#0b5cad", fillOpacity: 1,
   })
-    .bindTooltip(esc(label), {direction: "right", offset: [8, 0], className: "place-label", pane: "places"})
     .on("click", () => { window.location.href = `${p.slug}.html`; })
     .addTo(map);
+  if (canHover) {
+    marker.bindTooltip(esc(label), {direction: "right", offset: [8, 0], className: "place-label", pane: "places"});
+  }
 });
 
 function popup(p) {
