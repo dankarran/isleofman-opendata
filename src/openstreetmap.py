@@ -16,6 +16,7 @@ from html import unescape
 import requests
 from src.helpers import log, prompt
 from src import osm_pbf
+from src import osm_relations
 
 """
 OpenStreetMap data processing
@@ -93,6 +94,7 @@ def openstreetmap(interactive=True, download_source=default_download_source):
     data = load_data(sources, interactive, download_source)
     data = process_data(sources, data)
     write_data(sources, data)
+    osm_relations.write_outputs(sources.get("relations", []))
 
 
 def load_data(sources, interactive=True, download_source=default_download_source):
@@ -151,6 +153,17 @@ def update_files_geofabrik(sources):
         filepath = data_dir + "sources/overpass/" + source["label"] + ".geojson"
         open(filepath, "w").write(json.dumps(geojson_data, indent=2))
 
+    relation_sources = sources.get("relations", [])
+    if relation_sources:
+        log("    ", "Extracting", len(relation_sources), "relation datasets from", pbf_filepath)
+        results = osm_relations.extract_pbf(pbf_filepath, relation_sources)
+        for source in relation_sources:
+            if source["label"] in results:
+                try:
+                    osm_relations.save_source(source, results[source["label"]])
+                except Exception as error:
+                    log("    ", "ERROR:", source["label"], "-", error)
+
     write_timestamp("geofabrik", osm_pbf.pbf_timestamp(pbf_filepath))
 
 
@@ -181,6 +194,37 @@ def update_files_overpass(sources):
 
         except Exception as error:
             log("    ", "ERROR:", error)
+
+    for source in sources.get("relations", []):
+        try:
+            log("    ", "Downloading", source["label"], "(relation", str(source["relation_id"]) + ")")
+            elements = get_overpass_raw(osm_relations.overpass_query(source))
+            osm_relations.save_source(source, elements)
+
+        except Exception as error:
+            log("    ", "ERROR:", error)
+
+
+def get_overpass_raw(query):
+    """Elements from a complete Overpass QL query (with its own settings and out statements), retrying as get_overpass"""
+    log("    ", "Querying Overpass API for", query.replace("\n", " "))
+    api = OverpassAPI(user_agent="Isle of Man Open Data", timeout=180)
+    attempt = 0
+    while True:
+        try:
+            response = api._get_from_overpass(query)
+            return response.json()["elements"]
+
+        except (OverpassHTTPError, requests.exceptions.Timeout, requests.exceptions.ConnectionError) as error:
+            retryable = not isinstance(error, OverpassHTTPError) or error.status_code in overpass_retry_statuses
+            if not retryable or attempt >= len(overpass_retry_delays):
+                raise
+
+            delay = overpass_retry_delays[attempt]
+            attempt += 1
+            log("    ", "WARN:", error, "- retrying in", delay, "seconds",
+                "(attempt", attempt, "of", str(len(overpass_retry_delays)) + ")")
+            time.sleep(delay)
 
 
 def get_overpass(query, response_format="geojson", verbosity="geom"):
@@ -463,7 +507,7 @@ def print_datasets_markdown(interactive=True):
         }
     ]
 
-    combined_sources = sources["overpass"] + additional_sources
+    combined_sources = sources["overpass"] + additional_sources + sources.get("relations", [])
 
     groups = {}
 

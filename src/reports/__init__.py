@@ -1,7 +1,7 @@
 import os
 import json
 from src.helpers import log, prompt
-from src.reports import manx_street_names, registered_buildings, postcodes, postboxes
+from src.reports import manx_street_names, registered_buildings, postcodes, postboxes, tt_course
 from src.reports.updated import format_date
 
 """
@@ -49,6 +49,15 @@ REPORTS = [
         "summary": "A map and table of postboxes in OpenStreetMap, flagging numbers missing from the sequence "
                    "(possibly unmapped boxes) and postboxes without a <code>ref</code>.",
         "build": postboxes.postboxes,
+    },
+    {
+        "slug": "tt-course",
+        "title": tt_course.TITLE,
+        "short_title": tt_course.SHORT_TITLE,
+        "description": "The TT Mountain Course in OpenStreetMap: its roads, and the corners and milestones along it.",
+        "summary": "A map of the Snaefell Mountain Course with mile markers and the named corners, milestones and "
+                   "other features along it, flagging gaps in the course and milestones missing from it.",
+        "build": tt_course.tt_course,
     },
 ]
 

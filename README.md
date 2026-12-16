@@ -20,6 +20,7 @@ Static HTML pages built from the datasets, in the `reports` directory (open `rep
   * Manx street names: for each town and village, a map of named streets (footways, cycleways and paths only if they already have a Manx name), coloured by whether they have a Manx name (`name:gv`) in OpenStreetMap. Places are listed in `src/reports/manx_street_names.py`.
   * Postboxes: a map and tables of postboxes in OpenStreetMap, flagging numbers missing from the `ref` sequence (with nearby unnumbered postboxes that might fill them), postboxes without a `ref` (separating `ref:signed=no`), duplicate refs and refs that aren't numbers.
   * Registered buildings: a map and table of the gov.im Protected Buildings Register, showing which buildings are mapped in OpenStreetMap (`ref:registered_building`) and adding details from Wikidata (picture, inception, architect, Wikipedia links) through the OSM `wikidata` tag. Wikidata answers are cached in `data/wikidata/registered-buildings.json` so the report can be rebuilt offline.
+  * TT course: a map of the Isle of Man TT Mountain Course (OpenStreetMap relation 188240) with mile markers and the named corners, milestones and other features along it, measured from the start line, with tables of the course roads and features. Flags gaps in the course (roads missing from the relation), milestones beside the course that aren't in the relation, and untagged members.
 
 ## Open data providers
 
@@ -73,7 +74,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 
 *   `--land-transactions`: Run the Land Transactions update.
 *   `--planning-applications`: Run the full Planning Applications update.
-*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally.
+*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
 *   `--reports`: Regenerate the HTML reports in `reports/`.
 

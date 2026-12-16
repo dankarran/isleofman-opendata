@@ -31,6 +31,17 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
   * Registered buildings :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson)
   * Shops :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.geojson)
   * Tourism :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.geojson)
+  * Isle of Man TT Mountain Course :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.geojson)
+
+## TT Mountain Course
+
+Built from the [Snaefell Mountain Course relation](https://www.openstreetmap.org/relation/188240) rather than a tag query (see `relations` in `sources/sources.json` and `src/osm_relations.py`). The GeoJSON has:
+
+  * the course: the relation's roads joined in order into one line, starting at the start line, with the relation's tags and its length (`@distance_km`, `@distance_miles`). A `MultiLineString` means the roads don't all join up; `@gaps` says where
+  * each member of the relation in member order (`@sequence`): the roads (`@part` = `road`) and the corners, milestones, start line, grandstand and other features (`@part` = `feature`)
+  * milestones within 15 m of the course that aren't members of the relation (`@member` = `false`)
+
+Properties are the OpenStreetMap tags, plus `@type`, `@id`, `@member`, `@role`, the distance along the course from the start line (`@distance_km`, `@distance_miles`; for a road, to its midpoint) and, for features, the distance from the course (`@offset_m`). The CSV has one row per road and feature in order along the course.
 
 ## Open data provider
 

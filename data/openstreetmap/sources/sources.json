@@ -180,5 +180,18 @@
       "csv_columns": ["name", "name:en", "name:gv", "tourism", "wikidata", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
       "sort_columns": ["name", "osm_id"]
     }
+  ],
+  "relations": [
+    {
+      "label": "tt-course",
+      "title": "Isle of Man TT Mountain Course",
+      "relation_id": 188240,
+      "start_node": 283514446,
+      "nearby": [
+        {"query": "node['highway'='milestone']", "metres": 15}
+      ],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:gv", "alt_name", "old_name", "highway", "tourism", "place", "historic", "building", "ref", "description", "wikidata", "wikipedia", "fixme"]
+    }
   ]
 }
