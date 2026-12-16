@@ -69,7 +69,8 @@ WHOLE_ISLAND_PLACES = {"country", "archipelago"}
 
 # Parts of Manx place names: a place without name:gv whose name contains one of these (ignoring case) may
 # already be a Manx name, which could be copied to name:gv
-MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "ard", "bal", "-e-", "-y-", "ker", "knock", "dhoo", "gob", "cronk"]
+MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "voar", "ard", "bal", "-e-", "-y-", "-na-", "-ny-", " ny ", "ker",
+                 "knock", "dhoo", "gob", "cronk", "close", "croit", "poyll", "pooil", "gue"]
 
 
 def manx_elements(name):
@@ -288,7 +289,8 @@ SOURCES = ("""<p class="muted">Source: the OpenStreetMap
       with a <code>name</code>), points only: places mapped as areas are left out. Labels show the Manx name
       (<code>name:gv</code>) where there is one, otherwise the default name (<code>name</code>).
       A possible Manx name is a place without <code>name:gv</code> whose name contains one of """
-           + ", ".join(f"<code>{m}</code>" for m in MANX_ELEMENTS) + """. Some will be English names that
+           + ", ".join(f"<code>{m}</code>" if m.strip() == m else f"<code>&quot;{m}&quot;</code>"
+                       for m in MANX_ELEMENTS) + """. Some will be English names that
       happen to contain one, so check before copying a name to <code>name:gv</code>. Wikipedia links (English
       and Manx) come from the <a href="https://www.wikidata.org/">Wikidata</a> item in the place's
       <code>wikidata</code> tag.</p>""")
