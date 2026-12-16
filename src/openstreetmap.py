@@ -17,6 +17,7 @@ import requests
 from src.helpers import log, prompt
 from src import osm_pbf
 from src import osm_relations
+from src import osm_boundaries
 
 """
 OpenStreetMap data processing
@@ -95,6 +96,7 @@ def openstreetmap(interactive=True, download_source=default_download_source):
     data = process_data(sources, data)
     write_data(sources, data)
     osm_relations.write_outputs(sources.get("relations", []))
+    osm_boundaries.write_outputs(sources.get("boundaries", []))
 
 
 def load_data(sources, interactive=True, download_source=default_download_source):
@@ -164,6 +166,16 @@ def update_files_geofabrik(sources):
                 except Exception as error:
                     log("    ", "ERROR:", source["label"], "-", error)
 
+    boundary_sources = sources.get("boundaries", [])
+    if boundary_sources:
+        log("    ", "Extracting", len(boundary_sources), "boundary datasets from", pbf_filepath)
+        try:
+            results = osm_boundaries.extract_pbf(pbf_filepath, boundary_sources)
+            for source in boundary_sources:
+                osm_boundaries.save_source(source, results[source["label"]])
+        except Exception as error:
+            log("    ", "ERROR: boundaries -", error)
+
     write_timestamp("geofabrik", osm_pbf.pbf_timestamp(pbf_filepath))
 
 
@@ -200,6 +212,15 @@ def update_files_overpass(sources):
             log("    ", "Downloading", source["label"], "(relation", str(source["relation_id"]) + ")")
             elements = get_overpass_raw(osm_relations.overpass_query(source))
             osm_relations.save_source(source, elements)
+
+        except Exception as error:
+            log("    ", "ERROR:", error)
+
+    for source in sources.get("boundaries", []):
+        try:
+            log("    ", "Downloading", source["label"])
+            elements = get_overpass_raw(osm_boundaries.overpass_query(source))
+            osm_boundaries.save_source(source, osm_boundaries.from_overpass(source, elements))
 
         except Exception as error:
             log("    ", "ERROR:", error)
@@ -507,7 +528,8 @@ def print_datasets_markdown(interactive=True):
         }
     ]
 
-    combined_sources = sources["overpass"] + additional_sources + sources.get("relations", [])
+    combined_sources = (sources["overpass"] + additional_sources + sources.get("relations", [])
+                        + sources.get("boundaries", []))
 
     groups = {}
 

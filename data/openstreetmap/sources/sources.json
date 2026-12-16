@@ -181,6 +181,17 @@
       "sort_columns": ["name", "osm_id"]
     }
   ],
+  "boundaries": [
+    {
+      "label": "admin-boundaries",
+      "title": "Administrative boundaries (country, sheadings, parishes, towns and villages)",
+      "group": "Boundaries",
+      "tags": {"boundary": "administrative", "admin_level": null},
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:gv", "admin_level", "border_type", "ref", "wikidata", "wikipedia"]
+    }
+  ],
   "relations": [
     {
       "label": "tt-course",

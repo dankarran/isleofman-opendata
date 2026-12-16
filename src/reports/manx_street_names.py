@@ -22,7 +22,7 @@ SHORT_TITLE = TITLE
 
 osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
-boundaries_file = osm_dir + "sources/manual/admin_boundaries.geojson"
+boundaries_file = osm_dir + "outputs/admin-boundaries/admin-boundaries.geojson"
 places_file = osm_dir + "outputs/named-places/named-places.geojson"
 
 # Footways, cycleways and paths are left out unless they already have a Manx

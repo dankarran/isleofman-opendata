@@ -32,6 +32,12 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
   * Shops :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/shops/shops.geojson)
   * Tourism :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tourism/tourism.geojson)
   * Isle of Man TT Mountain Course :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/tt-course/tt-course.geojson)
+  * Boundaries
+    * Administrative boundaries (country, sheadings, parishes, towns and villages) :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson)
+
+## Administrative boundaries
+
+The `admin-boundaries` dataset is built from the boundary relations (`boundary=administrative`) rather than a tag query: each relation's ways are joined into a `MultiPolygon`, with the relation's tags and `@id` (such as `relation/1061138`). It holds the island (`admin_level=2`), the sheadings (`6`) and the parishes, with the towns and the villages that have their own commissioners as separate areas (`8`). Boundary datasets are listed under `boundaries` in `sources/sources.json`.
 
 ## TT Mountain Course
 
@@ -50,12 +56,6 @@ Properties are the OpenStreetMap tags, plus `@type`, `@id`, `@member`, `@role`, 
 ## Known issues
 
   * *Incomplete data* - OpenStreetMap is a community created map, which doesn't include details about everything (yet). If you see anything missing, or incorrect details, you can go to the map and either edit it yourself or leave a note for an editor to investigate further - remember to include as much detail as possible.
-
-## Manual queries
-
-The current Overpass library doesn't handle relations, so some manual queries are needed currently:
-
-  * [Admin boundaries](https://overpass-turbo.eu/s/1R0R) -> export GeoJSON -> `sources/manual/admin_boundaries.geojson`
 
 ## Other resources
 

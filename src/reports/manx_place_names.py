@@ -29,7 +29,7 @@ TITLE = "Manx place names"
 SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
-boundaries_file = "data/openstreetmap/sources/manual/admin_boundaries.geojson"
+boundaries_file = "data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson"
 # Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
 wikidata_cache_file = "data/wikidata/manx-place-names.json"
 
