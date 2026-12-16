@@ -27,9 +27,13 @@ function updateLabelZoom() {
 map.on("zoomend", updateLabelZoom);
 updateLabelZoom();
 
-// What is shown: a group of places (all, settlements or other) and the statuses ticked in the legend
+// What is shown: a group of places (all, settlements or other), the statuses ticked in the legend and the
+// places matching the search box
 const state = {group: "all", statuses: new Set(Object.keys(DATA.statuses)), filter: ""};
-const shown = (p) => (state.group === "all" || p.group === state.group) && state.statuses.has(p.status);
+const search = (p) => [p.name_gv, p.name, p.name_en, p.place].join(" ").toLowerCase();
+const matches = (p) => (state.group === "all" || p.group === state.group) &&
+  (!state.filter || search(p).includes(state.filter));
+const shown = (p) => matches(p) && state.statuses.has(p.status);
 
 function popup(p) {
   let out = `<strong>${esc(p.label)}</strong>`;
@@ -72,12 +76,12 @@ DATA.places.forEach((p) => {
   markerFor[p.id] = m;
 });
 
-// Legend: a toggle per status, with counts for the group of places shown
+// Legend: a toggle per status, with counts for the group of places and search shown
 const legend = document.getElementById("legend");
 
 function renderLegend() {
   legend.innerHTML = Object.entries(DATA.statuses).map(([s, label]) => {
-    const count = DATA.places.filter((p) => p.status === s && (state.group === "all" || p.group === state.group)).length;
+    const count = DATA.places.filter((p) => p.status === s && matches(p)).length;
     return `<label><input type="checkbox" data-status="${s}"${state.statuses.has(s) ? " checked" : ""}>` +
       `<span class="dot" style="background:${COLOURS[s]}"></span> ${esc(label)}` +
       `<span class="muted">${count}</span></label>`;
@@ -102,8 +106,6 @@ list.innerHTML = DATA.places.map((p) => {
     `</div><span class="muted">${esc(p.place)}</span></li>`;
 }).join("");
 list.querySelectorAll("li").forEach((li) => { items[li.dataset.id] = li; });
-const search = (p) => [p.name_gv, p.name, p.name_en, p.place].join(" ").toLowerCase();
-
 list.addEventListener("click", (e) => {
   const li = e.target.closest("li");
   if (!li) return;
@@ -133,8 +135,10 @@ function update() {
     const visible = shown(p);
     if (visible && !markers.hasLayer(m)) markers.addLayer(m);
     else if (!visible && markers.hasLayer(m)) markers.removeLayer(m);
-    items[p.id].hidden = !visible || (state.filter && !search(p).includes(state.filter));
+    items[p.id].hidden = !visible;
   });
+  // while searching, label the matching smaller places at any zoom
+  map.getContainer().classList.toggle("pn-searching", Boolean(state.filter));
   renderLegend();
 }
 

@@ -153,7 +153,7 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .pn-label.major { font-size: 0.9rem; font-weight: 600; color: #111; }
 .pn-label.missing { color: #8a2a2a; }
 .pn-label.possible { color: #8a5a00; }
-.pn-minor-hidden .pn-label.minor { display: none; }
+.pn-minor-hidden:not(.pn-searching) .pn-label.minor { display: none; }
 .pn-table { font-size: 0.85rem; margin-bottom: 1em; }
 .pn-table .dot, .pn-statuses .dot { display: inline-block; margin-right: 0.4em; }
 .pn-statuses { font-size: 0.9rem; }
