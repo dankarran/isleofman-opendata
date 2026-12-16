@@ -8,6 +8,7 @@ on:
     paths:
       - "reports/**"
       - ".github/workflows/publish-reports.yml"
+      - ".github/scripts/cache_bust.py"
   workflow_dispatch:
 
 permissions:
@@ -91,6 +92,10 @@ jobs:
           with open(path, "w") as fp:
               fp.write(page)
           EOF
+
+      - name: Version asset links
+        # map.js -> map.js?v=<hash>, so browsers fetch changed scripts and styles straight away
+        run: python3 main/.github/scripts/cache_bust.py site
 
       - name: Commit and push
         working-directory: site
