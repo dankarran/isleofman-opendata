@@ -1,7 +1,7 @@
 import os
 import json
 from src.helpers import log, prompt
-from src.reports import manx_street_names, registered_buildings, postcodes, postboxes, tt_course
+from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course
 from src.reports.updated import format_date
 
 """
@@ -32,6 +32,16 @@ REPORTS = [
         "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name "
                    "(<code>name:gv</code>) in OpenStreetMap.",
         "build": manx_street_names.manx_street_names,
+    },
+    {
+        "slug": "manx-place-names",
+        "title": manx_place_names.TITLE,
+        "short_title": manx_place_names.SHORT_TITLE,
+        "sources": ["osm"],
+        "description": "Every place (towns, villages, localities, farms ...) in OpenStreetMap, labelled with its Manx name (name:gv) where it has one.",
+        "summary": "A map of every place in OpenStreetMap, from towns and villages down to localities and farms, "
+                   "labelled with its Manx name and coloured by whether it has one (<code>name:gv</code>).",
+        "build": manx_place_names.manx_place_names,
     },
     {
         "slug": "registered-buildings",
