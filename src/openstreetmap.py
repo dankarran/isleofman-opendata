@@ -6,6 +6,7 @@ from shapely.geometry.polygon import Polygon
 from shapely.geometry.point import Point
 from shapely import get_x, get_y
 import overpass
+import geojson
 import csv
 import json
 from src.helpers import log, prompt
@@ -78,14 +79,67 @@ def update_files(sources):
 
 def get_overpass(query, response_format="geojson", verbosity="geom"):
     log("    ", "Querying Overpass API for", query, "in", response_format, "format with verbosity", verbosity)
-    api = overpass.API(user_agent="Isle of Man Open Data")
+    api = overpass.API(user_agent="Isle of Man Open Data", timeout=180)
+
+    # overpass 0.8+ converts to GeoJSON with osm2geojson, which nests tags and ids inside
+    # properties; fetch raw JSON instead and build GeoJSON in the format used previously
     result = api.get(
         query,
-        responseformat=response_format,
+        responseformat="json" if response_format == "geojson" else response_format,
         verbosity=verbosity
     )
 
+    if response_format == "geojson":
+        result = overpass_json_to_geojson(result["elements"])
+
     return result
+
+
+def overpass_json_to_geojson(elements):
+    """
+    Convert Overpass JSON elements to a GeoJSON FeatureCollection, matching the output of overpass 0.7
+    (feature id is the OSM id, properties are the OSM tags, ways are LineStrings, relations are MultiPolygons,
+    coordinates rounded to 6 decimal places)
+    """
+    ids_already_seen = set()
+    features = []
+
+    for elem in elements:
+        if elem["id"] in ids_already_seen:
+            continue
+        ids_already_seen.add(elem["id"])
+
+        elem_type = elem.get("type")
+        geometry = None
+
+        if elem_type == "node":
+            geometry = geojson.Point((elem.get("lon"), elem.get("lat")))
+
+        elif elem_type == "way":
+            geometry = geojson.LineString([(c["lon"], c["lat"]) for c in elem.get("geometry", [])])
+
+        elif elem_type == "relation":
+            polygons = []
+            for member in elem.get("members", []):
+                if member.get("role") == "outer":
+                    points = [(c["lon"], c["lat"]) for c in member.get("geometry", [])]
+                    if points and points[-1] == points[0]:
+                        polygons.append([points])
+            for member in elem.get("members", []):
+                if member.get("role") == "inner":
+                    points = [(c["lon"], c["lat"]) for c in member.get("geometry", [])]
+                    if points and points[-1] == points[0]:
+                        for poly in polygons:
+                            if Polygon(poly[0]).contains(Point(points[0])):
+                                poly.append(points)
+                                break
+            if polygons:
+                geometry = geojson.MultiPolygon(polygons)
+
+        if geometry:
+            features.append(geojson.Feature(id=elem["id"], geometry=geometry, properties=elem.get("tags", {})))
+
+    return geojson.FeatureCollection(features)
 
 
 def process_data(sources, data):
@@ -99,9 +153,8 @@ def process_data(sources, data):
             features = data["overpass"][source["label"]]["geojson"]["features"]
             for feature in features:
 
-                # TODO: flatten tags if needed
-                row = feature["properties"]["tags"]
-                row["osm_id"] = feature["properties"]["id"]
+                row = feature["properties"]
+                row["osm_id"] = feature["id"]
 
                 if feature["geometry"]["type"] == "Point":
                     row["lon"] = feature["geometry"]["coordinates"][0]
@@ -151,8 +204,6 @@ def write_data(sources, data):
                 df = data["overpass"][source["label"]]["df"]
                 df_out = df
 
-                # TODO: handle tags flattening if needed
-
                 # limit columns in output
                 if "csv_columns" in source:
                     csv_columns = ["osm_id", "osm_type", "osm_url", "lat", "lon"]
@@ -192,7 +243,7 @@ def generate_postcode_boundaries(interactive=True):
     if os.path.isfile(filepath):
         postcodes_gdf = geopandas.read_file(filepath)
 
-        postcodes_gdf["postcode"] = postcodes_gdf["tags"].apply(lambda x: x.get("addr:postcode") if isinstance(x, dict) else None)
+        postcodes_gdf["postcode"] = postcodes_gdf["addr:postcode"]
 
         # find valid postcodes (exclude IM99)
         valid_postcode_rows = postcodes_gdf["postcode"].str.contains(im_postcode_regex)
@@ -210,7 +261,7 @@ def generate_postcode_boundaries(interactive=True):
     if os.path.isfile(filepath):
         postcodes_gdf = geopandas.read_file(filepath)
 
-        postcodes_gdf["postcode"] = postcodes_gdf["tags"].apply(lambda x: x.get("postal_code") if isinstance(x, dict) else None)
+        postcodes_gdf["postcode"] = postcodes_gdf["postal_code"]
 
         # find valid postcodes (exclude IM99)
         valid_postcode_rows = postcodes_gdf["postcode"].str.contains(im_postcode_regex)
