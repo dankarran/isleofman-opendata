@@ -49,14 +49,22 @@ jobs:
         run: |
           python3 - <<'EOF'
           import html, json, re
+          from datetime import date
 
           with open("main/reports/reports.json") as fp:
               reports = json.load(fp)
+
+          def updated(r):
+              if not r.get("updated"):
+                  return ""
+              d = date.fromisoformat(r["updated"])
+              return f'        <p class="updated">Updated {d.day} {d:%B %Y}</p>\n'
 
           cards = "\n".join(
               f'      <li>\n'
               f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r["title"])}</a>\n'
               f'        <p>{r["summary"]}</p>\n'
+              f'{updated(r)}'
               f'      </li>'
               for r in reports
           )

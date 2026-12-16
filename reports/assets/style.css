@@ -95,3 +95,5 @@ tr.osm-only .dot { background: #7b3294; }
 
 /* Last updated line under each report's heading */
 p.updated { margin: 0 0 0.3em; }
+/* Report cards on the site's home page (built by the publish workflow) */
+.cards li p.updated { font-size: 0.8rem; color: #777; }
