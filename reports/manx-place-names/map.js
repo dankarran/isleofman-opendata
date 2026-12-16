@@ -42,6 +42,12 @@ function popup(p) {
     if (v) out += `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`;
   });
   if (p.wikidata) out += `<tr><th>Wikidata</th><td>${ext(`https://www.wikidata.org/wiki/${p.wikidata}`, p.wikidata)}</td></tr>`;
+  [["enwiki", "en", "Wikipedia"], ["gvwiki", "gv", "Wikipedia (Gaelg)"]].forEach(([site, lang, label]) => {
+    if (p[site]) {
+      const url = `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(p[site].replace(/ /g, "_"))}`;
+      out += `<tr><th>${label}</th><td>${ext(url, p[site])}</td></tr>`;
+    }
+  });
   out += "</table>";
   if (p.streets) {
     out += `<p class="links"><a href="../manx-street-names/${esc(p.streets)}.html">Manx street names in ${esc(p.streets_name)}</a></p>`;
