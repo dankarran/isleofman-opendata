@@ -102,25 +102,56 @@ def manx_street_names(output_dir):
 
     # the streets and places are OpenStreetMap data; the boundaries only limit each place's area
     updated = osm_updated()
-    summaries = []
+    # work out every place's area first, so each page can show markers for the others
+    areas = []
     for place in sorted(PLACES, key=lambda p: p["name"]):
         area = place_area(place, boundaries, osm_places)
         if area is None:
             log(f"No area found for {place['name']}, skipping")
             continue
-        geometry, name_gv, area_note = area
+        areas.append((place, *area))
+
+    markers = [place_marker(place, geometry, name_gv, osm_places) for place, geometry, name_gv, _ in areas]
+
+    summaries = []
+    for place, geometry, name_gv, area_note in areas:
+        others = [m for m in markers if m["slug"] != place["slug"]]
 
         # spatial index lookup; much faster than testing every way against the area
         idx = highways.sindex.query(geometry, predicate="intersects")
         roads = highways.iloc[sorted(idx)].copy()
         roads = clip_to_boundary(roads, geometry)
-        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated)
+        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
         summaries.append(summary)
         log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
             f"{summary['manx_pct']}% of road length has name:gv")
 
     write_place_index(output_dir, summaries, updated)
     return updated
+
+
+def place_marker(place, geometry, name_gv, osm_places):
+    """Where to put a marker for a place on the other places' maps: its OSM
+    place point if it has one, otherwise a point inside its area."""
+    feature = osm_places.get(place.get("node", "")) or place_point(place["name"], osm_places)
+    point = shape(feature["geometry"]) if feature else geometry.representative_point()
+    return {
+        "slug": place["slug"],
+        "name": place["name"],
+        "name_gv": name_gv,
+        "lat": round(point.y, 6),
+        "lon": round(point.x, 6),
+    }
+
+
+def place_point(name, osm_places):
+    """The OSM place=city/town/village point with this name, if there is one."""
+    for feature in osm_places.values():
+        props = feature["properties"]
+        if (props.get("osm_type") == "node" and props.get("name") == name
+                and props.get("place") in ("city", "town", "village")):
+            return feature
+    return None
 
 
 def place_area(place, boundaries, osm_places):
@@ -180,7 +211,7 @@ def linemerge_parts(geometry):
     return unary_union(lines)
 
 
-def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated):
+def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others):
     features = []
     for _, row in roads.iterrows():
         props = {tag: row[tag] for tag in TAGS if tag in row and isinstance(row[tag], str) and row[tag]}
@@ -213,6 +244,7 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated)
     data = {
         "place": summary,
         "boundary": round_geometry(geometry.__geo_interface__),
+        "others": others,
         "roads": {"type": "FeatureCollection", "features": features},
     }
 
@@ -306,7 +338,7 @@ def write_place_index(output_dir, summaries, updated):
     <table>
       <thead>
         <tr><th>Place</th><th>Manx</th><th class="num">Street names</th>
-        <th class="num">With name:gv</th><th class="num">Road km</th><th class="num">Length with name:gv</th></tr>
+        <th class="num">With Manx name</th><th class="num">Road km</th><th class="num">Length with Manx name</th></tr>
       </thead>
       <tbody>
 {rows}

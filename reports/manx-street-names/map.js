@@ -1,10 +1,10 @@
 // Map and street list for one place in the Manx street names report.
-// Expects a global DATA = {place, boundary, roads} written by src/reports/manx_street_names.py
+// Expects a global DATA = {place, boundary, others, roads} written by src/reports/manx_street_names.py
 
 const STATUS = {
-  "manx": {label: "Has name:gv", colour: "#1a9641"},
-  "signed-missing": {label: "Manx name signed, not yet recorded", colour: "#fdae61"},
-  "missing": {label: "No name:gv", colour: "#d7191c"},
+  "manx": {label: "Manx name in OSM", colour: "#1a9641"},
+  "signed-missing": {label: "Manx name signed, not yet in OSM", colour: "#fdae61"},
+  "missing": {label: "No Manx name in OSM", colour: "#d7191c"},
   "unsigned": {label: "No Manx name signed", colour: "#8c8c8c"},
 };
 
@@ -12,7 +12,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&l
 
 const place = DATA.place;
 document.getElementById("stats").textContent =
-  `${place.manx_names} of ${place.names} street names have name:gv somewhere ` +
+  `${place.manx_names} of ${place.names} streets have a Manx name in OSM ` +
   `(${place.manx_pct}% of ${place.length_km} km of road).`;
 
 const map = L.map("map");
@@ -26,6 +26,19 @@ const boundary = L.geoJSON(DATA.boundary, {
   interactive: false,
 }).addTo(map);
 map.fitBounds(boundary.getBounds());
+
+// Markers for the other places in the report, each linking to its page
+map.createPane("places");
+map.getPane("places").style.zIndex = 650;  // above the roads, below popups
+(DATA.others || []).forEach((p) => {
+  const label = p.name_gv && p.name_gv !== p.name ? `${p.name} / ${p.name_gv}` : p.name;
+  L.circleMarker([p.lat, p.lon], {
+    pane: "places", radius: 7, color: "#fff", weight: 2, fillColor: "#0b5cad", fillOpacity: 1,
+  })
+    .bindTooltip(esc(label), {direction: "right", offset: [8, 0], className: "place-label", pane: "places"})
+    .on("click", () => { window.location.href = `${p.slug}.html`; })
+    .addTo(map);
+});
 
 function popup(p) {
   const rows = ["name", "name:en", "name:gv", "name:gv:signed", "alt_name", "ref", "highway"]
