@@ -14,6 +14,7 @@ import time
 from html import unescape
 import requests
 from src.helpers import log, prompt
+from src import osm_pbf
 
 """
 OpenStreetMap data processing
@@ -24,6 +25,10 @@ data_dir = "data/openstreetmap/"
 github_url = "https://github.com/dankarran/isleofman-opendata"
 github_project = "dankarran/isleofman-opendata"
 im_postcode_regex = '^IM[0-9] [0-9][A-Z]{2}$'
+
+# where to download OpenStreetMap data from: "geofabrik" (daily .osm.pbf extract, queries run locally) or "overpass"
+default_download_source = "geofabrik"
+pbf_filepath = data_dir + "sources/geofabrik/isle-of-man-latest.osm.pbf"
 
 # Overpass retry settings for transient server errors (e.g. 502 Bad Gateway)
 overpass_retry_statuses = [429, 502, 503, 504]
@@ -76,18 +81,18 @@ def overpass_error_message(response_text, max_length=300):
     return message or None
 
 
-def openstreetmap(interactive=True):
+def openstreetmap(interactive=True, download_source=default_download_source):
     log("# OpenStreetMap")
 
     with open(data_dir + "sources/sources.json") as fp:
         sources = json.load(fp)
 
-    data = load_data(sources, interactive)
+    data = load_data(sources, interactive, download_source)
     data = process_data(sources, data)
     write_data(sources, data)
 
 
-def load_data(sources, interactive=True):
+def load_data(sources, interactive=True, download_source=default_download_source):
     log(" - Loading data")
 
     data = {
@@ -97,9 +102,9 @@ def load_data(sources, interactive=True):
     if interactive:
         update_text = prompt("Download updated OpenStreetMap data? (y/N) ")
         if update_text == "y":
-            update_files(sources)
+            update_files(sources, download_source)
     else:
-        update_files(sources)
+        update_files(sources, download_source)
 
     for source in sources["overpass"]:
         filepath = data_dir + "sources/overpass/" + source["label"] + ".geojson"
@@ -115,7 +120,36 @@ def load_data(sources, interactive=True):
     return data
 
 
-def update_files(sources):
+def update_files(sources, download_source=default_download_source):
+    if download_source == "geofabrik":
+        update_files_geofabrik(sources)
+    elif download_source == "overpass":
+        update_files_overpass(sources)
+    else:
+        raise ValueError("Unknown OpenStreetMap download source: " + str(download_source))
+
+
+def update_files_geofabrik(sources):
+    """Download the Geofabrik extract and run each source's Overpass query against it locally"""
+    try:
+        osm_pbf.download_pbf(pbf_filepath)
+    except Exception as error:
+        log("    ", "ERROR: downloading Geofabrik extract:", error)
+        if not os.path.isfile(pbf_filepath):
+            return
+        log("    ", "Using previously downloaded extract", pbf_filepath)
+
+    log("    ", "Extracting", len(sources["overpass"]), "datasets from", pbf_filepath)
+    results = osm_pbf.extract(pbf_filepath, sources["overpass"])
+
+    for source in sources["overpass"]:
+        geojson_data = overpass_json_to_geojson(results[source["label"]])
+        log("    ", "Extracted", source["label"], "-", len(geojson_data["features"]), "features")
+        filepath = data_dir + "sources/overpass/" + source["label"] + ".geojson"
+        open(filepath, "w").write(json.dumps(geojson_data, indent=2))
+
+
+def update_files_overpass(sources):
     for source in sources["overpass"]:
 
         try:

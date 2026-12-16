@@ -50,6 +50,8 @@ if __name__ == '__main__':
                         help='Run only the annual planning application files update')
 
     parser.add_argument('--openstreetmap', action='store_true', help='Run the OpenStreetMap update')
+    parser.add_argument('--openstreetmap-overpass', action='store_true',
+                        help='Download OpenStreetMap data by querying the Overpass API instead of the Geofabrik extract')
     parser.add_argument('--generate-postcode-boundaries', action='store_true',
                         help='Run only the postcode boundaries generation from OpenStreetMap data')
     parser.add_argument('--openstreetmap-markdown', action='store_true',
@@ -123,9 +125,10 @@ if __name__ == '__main__':
         planning_applications(interactive=interactive, update_annual=True)
 
     # OpenStreetMap
-    if args.openstreetmap or run_all:
+    if args.openstreetmap or args.openstreetmap_overpass or run_all:
         log('Updating OpenStreetMap data...')
-        openstreetmap(interactive=interactive)
+        openstreetmap(interactive=interactive,
+                      download_source="overpass" if args.openstreetmap_overpass else "geofabrik")
 
     if args.generate_postcode_boundaries or run_all:
         log('Generating postcode boundaries...')

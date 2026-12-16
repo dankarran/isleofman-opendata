@@ -72,7 +72,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 
 *   `--land-transactions`: Run the Land Transactions update.
 *   `--planning-applications`: Run the full Planning Applications update.
-*   `--openstreetmap`: Run the full OpenStreetMap update.
+*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
 *   `--reports`: Regenerate the HTML reports in `reports/`.
 
@@ -89,6 +89,7 @@ To run specific updates without interactive prompts, you can use command-line ar
   * `--update-weekly-planning`: Run only the weekly planning application list update.
   * `--update-annual-planning`: Run only the annual planning application list update.
 * OpenStreetMap
+  * `--openstreetmap-overpass`: Run the OpenStreetMap update by querying the Overpass API instead of using the Geofabrik extract (slower, but up to the minute rather than daily).
   * `--generate-postcode-boundaries`: Run only the postcode boundary generation from OpenStreetMap data.
   * `--openstreetmap-markdown`: Run only the OpenStreetMap markdown generation.
 
