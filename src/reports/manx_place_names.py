@@ -1,10 +1,13 @@
 import os
 import json
 import html
+import requests
 from collections import defaultdict
+from urllib.parse import quote
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
 from src.reports import manx_street_names
+from src.reports.registered_buildings import get_entities
 
 """
 Manx place names report
@@ -25,6 +28,8 @@ TITLE = "Manx place names"
 SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
+# Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
+wikidata_cache_file = "data/wikidata/manx-place-names.json"
 
 PRECISION = 6
 
@@ -108,7 +113,42 @@ def read_places():
         })
 
     link_street_pages(places)
+    add_wikipedia(places)
     return sorted(places, key=place_sort_key)
+
+
+def add_wikipedia(places):
+    """Add the English and Manx Wikipedia page titles ("enwiki", "gvwiki") from each place's Wikidata item."""
+    qids = sorted({p["wikidata"] for p in places if p["wikidata"]})
+    pages = load_wikipedia(qids)
+    for p in places:
+        for site, title in pages.get(p["wikidata"], {}).items():
+            p[site] = title
+
+
+def load_wikipedia(qids):
+    """Wikipedia page titles for each Wikidata item, fetched from the API, or from the cache if that fails."""
+    try:
+        log(f"Fetching {len(qids)} items from Wikidata")
+        entities = get_entities(qids, props="sitelinks")
+    except requests.RequestException as e:
+        log(f"Could not fetch Wikidata ({e}), using cached copy")
+        if os.path.exists(wikidata_cache_file):
+            with open(wikidata_cache_file) as fp:
+                return json.load(fp)
+        return {}
+
+    pages = {}
+    for qid, entity in entities.items():
+        sitelinks = {site: link["title"] for site, link in entity.get("sitelinks", {}).items()
+                     if site in ("enwiki", "gvwiki")}
+        if sitelinks:
+            pages[qid] = sitelinks
+    os.makedirs(os.path.dirname(wikidata_cache_file), exist_ok=True)
+    with open(wikidata_cache_file, "w") as fp:
+        json.dump(pages, fp, ensure_ascii=False, indent=1, sort_keys=True)
+        fp.write("\n")
+    return pages
 
 
 def same_name(a, b):
@@ -185,7 +225,9 @@ SOURCES = ("""<p class="muted">Source: the OpenStreetMap
       (<code>name:gv</code>) where there is one, otherwise the default name (<code>name</code>).
       A possible Manx name is a place without <code>name:gv</code> whose name contains one of """
            + ", ".join(f"<code>{m}</code>" for m in MANX_ELEMENTS) + """. Some will be English names that
-      happen to contain one, so check before copying a name to <code>name:gv</code>.</p>""")
+      happen to contain one, so check before copying a name to <code>name:gv</code>. Wikipedia links (English
+      and Manx) come from the <a href="https://www.wikidata.org/">Wikidata</a> item in the place's
+      <code>wikidata</code> tag.</p>""")
 
 
 def stats_text(s):
@@ -230,6 +272,10 @@ def map_html(summary, data, updated):
 """
 
 
+def wikipedia_url(lang, title):
+    return f"https://{lang}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}"
+
+
 def osm_link(p, text):
     return f'<a href="https://www.openstreetmap.org/{p["type"]}/{p["id"]}">{html.escape(text)}</a>'
 
@@ -252,9 +298,12 @@ def list_html(summary, places, updated):
             wikidata = (f'<a href="https://www.wikidata.org/wiki/{e(p["wikidata"])}">{e(p["wikidata"])}</a>'
                         if p["wikidata"] else "")
             streets = f'<a href="../manx-street-names/{p["streets"]}.html">streets</a>' if p.get("streets") else ""
+            wikipedia = " · ".join(
+                f'<a href="{wikipedia_url(lang, p[site])}">{e(p[site])}</a> <span class="muted">{lang}</span>'
+                for site, lang in (("enwiki", "en"), ("gvwiki", "gv")) if p.get(site))
             rows.append(f"""      <tr class="{p['status']}">
         <td><span class="dot"></span>{osm_link(p, p['name_gv'] or '–')}</td><td>{e(p['name'])}</td>
-        <td>{e(p['name_en'])}</td><td>{e(p['place'])}</td><td>{wikidata}</td><td>{streets}</td>
+        <td>{e(p['name_en'])}</td><td>{e(p['place'])}</td><td>{wikidata}</td><td>{wikipedia}</td><td>{streets}</td>
       </tr>""")
         return "\n".join(rows)
 
@@ -268,7 +317,7 @@ def list_html(summary, places, updated):
         return f"""<h2>{e(GROUPS[group])}</h2>
     <p>{g['total']} places, {g['manx']} with a Manx name, {g['possible']} with a possible Manx name and {g['missing']} without.</p>
     <table class="pn-table">
-      <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th><th>Street names</th></tr></thead>
+      <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th><th>Wikipedia</th><th>Street names</th></tr></thead>
       <tbody>
 {place_rows(group)}
       </tbody>
