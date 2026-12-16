@@ -4,6 +4,7 @@ import html
 import requests
 from collections import defaultdict
 from urllib.parse import quote
+from shapely.geometry import shape, Point
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
 from src.reports import manx_street_names
@@ -28,6 +29,7 @@ TITLE = "Manx place names"
 SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
+boundaries_file = "data/openstreetmap/sources/manual/admin_boundaries.geojson"
 # Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
 wikidata_cache_file = "data/wikidata/manx-place-names.json"
 
@@ -47,6 +49,24 @@ STATUSES = {
     "missing": "No Manx name",
 }
 
+# Places are grouped by local authority area: the admin_level=8 boundaries, which are the parishes, with the
+# towns and the villages that have their own commissioners as separate areas cut out of them. Places just
+# offshore (rocks, gullets ...) go to the nearest area within this distance.
+NEAREST_AREA_M = 1000
+# Areas that aren't parishes, by the OSM boundary name
+AREA_KINDS = {
+    "Douglas": "city",
+    "Castletown": "town",
+    "Peel": "town",
+    "Ramsey": "town",
+    "Laxey": "village",
+    "Port Erin": "village",
+    "Port Saint Mary": "village",
+}
+# Places for the whole island rather than somewhere on it
+WHOLE_ISLAND = "Whole island"
+WHOLE_ISLAND_PLACES = {"country", "archipelago"}
+
 # Parts of Manx place names: a place without name:gv whose name contains one of these (ignoring case) may
 # already be a Manx name, which could be copied to name:gv
 MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "ard", "bal", "-e-", "-y-", "ker", "knock", "dhoo", "gob", "cronk"]
@@ -61,8 +81,8 @@ def manx_elements(name):
 def manx_place_names(output_dir):
     os.makedirs(output_dir, exist_ok=True)
 
-    places = read_places()
-    summary = summarise(places)
+    places, areas = read_places()
+    summary = summarise(places, areas)
     log(f"Manx place names: {summary['total']} places, {summary['manx']} with name:gv "
         f"({summary['manx_pct']}%), {summary['by_group']['settlement']['total']} cities, towns and villages")
 
@@ -114,7 +134,39 @@ def read_places():
 
     link_street_pages(places)
     add_wikipedia(places)
-    return sorted(places, key=place_sort_key)
+    areas = add_areas(places)
+    return sorted(places, key=place_sort_key), areas
+
+
+def read_areas():
+    """Local authority areas: [(name, Manx name, kind, geometry in metres)]."""
+    with open(boundaries_file) as fp:
+        features = json.load(fp)["features"]
+    return [(f["properties"]["name"], f["properties"].get("name:gv", ""),
+             AREA_KINDS.get(f["properties"]["name"], "parish"), manx_street_names.to_utm(shape(f["geometry"])))
+            for f in features
+            if f["properties"].get("admin_level") == "8" and f["geometry"]["type"] in ("Polygon", "MultiPolygon")]
+
+
+def add_areas(places):
+    """Add the local authority area each place is in ("area"), or the nearest one for places just offshore."""
+    areas = read_areas()
+    for p in places:
+        if p["place"] in WHOLE_ISLAND_PLACES:
+            p["area"] = WHOLE_ISLAND
+            continue
+        point = manx_street_names.to_utm(Point(p["lon"], p["lat"]))
+        inside = next((name for name, _, _, geometry in areas if geometry.contains(point)), None)
+        if inside:
+            p["area"] = inside
+            continue
+        metres, nearest = min((geometry.distance(point), name) for name, _, _, geometry in areas)
+        if metres <= NEAREST_AREA_M:
+            p["area"] = nearest
+        else:
+            p["area"] = WHOLE_ISLAND
+            log(f"Manx place names: {p['name']} is {round(metres)} m from the nearest area")
+    return {name: {"name_gv": name_gv, "kind": kind} for name, name_gv, kind, _ in areas}
 
 
 def add_wikipedia(places):
@@ -181,7 +233,12 @@ def pct(part, whole):
     return round(100 * part / whole) if whole else 0
 
 
-def summarise(places):
+def area_slug(name):
+    return "area-" + "-".join(name.lower().split())
+
+
+def summarise(places, areas):
+    by_area = defaultdict(lambda: {"total": 0, **{s: 0 for s in STATUSES}})
     by_group = {g: {"total": 0, **{s: 0 for s in STATUSES}} for g in GROUPS}
     by_place = defaultdict(lambda: {"total": 0, **{s: 0 for s in STATUSES}})
     by_status = defaultdict(int)
@@ -191,6 +248,8 @@ def summarise(places):
         by_place[p["place"]]["total"] += 1
         by_place[p["place"]][p["status"]] += 1
         by_status[p["status"]] += 1
+        by_area[p["area"]]["total"] += 1
+        by_area[p["area"]][p["status"]] += 1
 
     return {
         "total": len(places),
@@ -198,6 +257,11 @@ def summarise(places):
         "manx_pct": pct(by_status["manx"], len(places)),
         "by_status": {s: by_status[s] for s in STATUSES},
         "by_group": by_group,
+        # parishes, towns and villages in alphabetical order, then places for the whole island
+        "by_area": sorted(
+            ({"area": k, "slug": area_slug(k), **areas.get(k, {"name_gv": "", "kind": ""}), **v}
+             for k, v in by_area.items()),
+            key=lambda r: (r["area"] == WHOLE_ISLAND, r["area"])),
         # biggest types of place first, settlements in their usual order at the top
         "by_place": sorted(
             ({"place": k, **v} for k, v in by_place.items()),
@@ -290,10 +354,20 @@ def list_html(summary, places, updated):
         for r in summary["by_place"]
     )
 
-    def place_rows(group):
+    def area_title(r):
+        return r["area"] + (f" / {r['name_gv']}" if r["name_gv"] else "")
+
+    area_rows = "\n".join(
+        f"""      <tr><td><a href="#{r['slug']}">{e(area_title(r))}</a></td><td>{e(r['kind'])}</td>
+        <td class="num">{r['total']}</td><td class="num">{r['manx']}</td><td class="num">{r['possible']}</td>
+        <td class="num">{r['missing']}</td><td class="num">{pct(r['manx'], r['total'])}%</td></tr>"""
+        for r in summary["by_area"]
+    )
+
+    def place_rows(area):
         rows = []
         for p in places:
-            if p["group"] != group:
+            if p["area"] != area:
                 continue
             wikidata = (f'<a href="https://www.wikidata.org/wiki/{e(p["wikidata"])}">{e(p["wikidata"])}</a>'
                         if p["wikidata"] else "")
@@ -312,14 +386,14 @@ def list_html(summary, places, updated):
         for s, label in STATUSES.items()
     )
 
-    def place_table(group):
-        g = summary["by_group"][group]
-        return f"""<h2>{e(GROUPS[group])}</h2>
-    <p>{g['total']} places, {g['manx']} with a Manx name, {g['possible']} with a possible Manx name and {g['missing']} without.</p>
+    def place_table(r):
+        kind = f' <span class="muted">{e(r["kind"])}</span>' if r["kind"] else ""
+        return f"""<h2 id="{r['slug']}">{e(area_title(r))}{kind}</h2>
+    <p>{r['total']} places, {r['manx']} with a Manx name, {r['possible']} with a possible Manx name and {r['missing']} without.</p>
     <table class="pn-table">
       <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th><th>Wikipedia</th><th>Street names</th></tr></thead>
       <tbody>
-{place_rows(group)}
+{place_rows(r['area'])}
       </tbody>
     </table>"""
 
@@ -342,9 +416,18 @@ def list_html(summary, places, updated):
       </tbody>
     </table>
 
-    {place_table('settlement')}
+    <h2>By parish, town and village</h2>
+    <p>Places are grouped by local authority area: the parishes, with the towns and the villages that have their
+      own commissioners as separate areas. Places just offshore are counted in the nearest area.</p>
+    <table class="pn-table">
+      <thead><tr><th>Area</th><th>Kind</th><th class="num">Places</th><th class="num">Manx name</th>
+        <th class="num">Possible Manx name</th><th class="num">No Manx name</th><th class="num">With Manx name</th></tr></thead>
+      <tbody>
+{area_rows}
+      </tbody>
+    </table>
 
-    {place_table('other')}
+    {"".join(place_table(r) for r in summary["by_area"])}
   </main>
 </body>
 </html>
