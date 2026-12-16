@@ -134,7 +134,8 @@
       "title": "Postboxes",
       "query": "node['amenity'='post_box'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
-      "csv_columns": ["name", "name:en", "name:gv", "ref"],
+      "csv_columns": ["name", "name:en", "name:gv", "ref", "ref_name", "ref:signed", "royal_cypher",
+        "collection_times", "post_box:type", "post_box:mounting", "operator", "mapillary", "check_date"],
       "sort_columns": ["ref", "osm_id"]
     },
     {

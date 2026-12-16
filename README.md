@@ -18,6 +18,7 @@ See individual README files in relevant part of `data` directory for further det
 Static HTML pages built from the datasets, in the `reports` directory (open `reports/index.html`, or serve the repository with `python3 -m http.server`).
 
   * Manx street names: for each town and village, a map of named streets (footways, cycleways and paths only if they already have a Manx name), coloured by whether they have a Manx name (`name:gv`) in OpenStreetMap. Places are listed in `src/reports/manx_street_names.py`.
+  * Postboxes: a map and tables of postboxes in OpenStreetMap, flagging numbers missing from the `ref` sequence (with nearby unnumbered postboxes that might fill them), postboxes without a `ref` (separating `ref:signed=no`), duplicate refs and refs that aren't numbers.
   * Registered buildings: a map and table of the gov.im Protected Buildings Register, showing which buildings are mapped in OpenStreetMap (`ref:registered_building`) and adding details from Wikidata (picture, inception, architect, Wikipedia links) through the OSM `wikidata` tag. Wikidata answers are cached in `data/wikidata/registered-buildings.json` so the report can be rebuilt offline.
 
 ## Open data providers

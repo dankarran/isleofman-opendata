@@ -4,6 +4,7 @@ from src.helpers import log, prompt
 from src.reports.manx_street_names import manx_street_names
 from src.reports.registered_buildings import registered_buildings
 from src.reports.postcodes import postcodes
+from src.reports.postboxes import postboxes
 from src.reports.updated import format_date
 
 """
@@ -38,6 +39,14 @@ REPORTS = [
         "summary": "A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, "
                    "with a summary of each district.",
         "build": postcodes,
+    },
+    {
+        "slug": "postboxes",
+        "title": "Postboxes",
+        "description": "Postboxes in OpenStreetMap, with gaps in the numbering and boxes missing a ref.",
+        "summary": "A map and table of postboxes in OpenStreetMap, flagging numbers missing from the sequence "
+                   "(possibly unmapped boxes) and postboxes without a <code>ref</code>.",
+        "build": postboxes,
     },
 ]
 

@@ -97,3 +97,21 @@ tr.osm-only .dot { background: #7b3294; }
 p.updated { margin: 0 0 0.3em; }
 /* Report cards on the site's home page (built by the publish workflow) */
 .cards li p.updated { font-size: 0.8rem; color: #777; }
+
+/* Postboxes */
+.tabs { display: flex; border-bottom: 1px solid #eee; }
+.tabs button { flex: 1; font: inherit; font-size: 0.85rem; padding: 0.45em; border: 0; border-bottom: 2px solid transparent;
+  background: none; cursor: pointer; color: #555; }
+.tabs button.active { border-bottom-color: #0b5cad; color: #222; font-weight: 600; }
+#legend label { display: flex; align-items: center; gap: 0.4em; padding: 0.1em 0; cursor: pointer; }
+#gaps li > div { flex: 1; min-width: 0; }
+#gaps .stats { font-size: 0.8rem; color: #555; margin-top: 0.15em; }
+.pb-table { font-size: 0.85rem; margin-bottom: 1em; }
+.pb-table td { vertical-align: top; }
+.pb-table .dot, .pb-statuses .dot { display: inline-block; margin-right: 0.4em; }
+.pb-statuses { font-size: 0.9rem; }
+tr.ok .dot, .pb-statuses .ok .dot { background: #1a9641; }
+tr.duplicate .dot, .pb-statuses .duplicate .dot { background: #7b3294; }
+tr.nonstandard .dot, .pb-statuses .nonstandard .dot { background: #fdae61; }
+tr.unsigned .dot, .pb-statuses .unsigned .dot { background: #8c8c8c; }
+tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
