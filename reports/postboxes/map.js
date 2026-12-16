@@ -66,7 +66,8 @@ legend.addEventListener("change", (e) => {
   if (e.target.checked) layer.addTo(map); else map.removeLayer(layer);
 });
 
-// Highlight for the boxes either side of a gap and its possible matches
+// Highlight for the boxes either side of a gap and its possible matches. The rings are drawn over
+// the markers, so they ignore clicks to let the markers' popups open.
 const highlight = L.layerGroup().addTo(map);
 
 function showBox(b) {
@@ -79,8 +80,8 @@ function showGap(g) {
   highlight.clearLayers();
   const near = [...g.before, ...g.within, ...g.after].map((id) => byId[id]);
   const candidates = g.candidates.map((c) => byId[c.id]);
-  near.forEach((b) => L.circleMarker([b.lat, b.lon], {radius: 12, color: "#0b5cad", weight: 3, fill: false}).addTo(highlight));
-  candidates.forEach((b) => L.circleMarker([b.lat, b.lon], {radius: 12, color: "#d7191c", weight: 2, dashArray: "4 3", fill: false}).addTo(highlight));
+  near.forEach((b) => L.circleMarker([b.lat, b.lon], {radius: 12, color: "#0b5cad", weight: 3, fill: false, interactive: false}).addTo(highlight));
+  candidates.forEach((b) => L.circleMarker([b.lat, b.lon], {radius: 12, color: "#d7191c", weight: 2, dashArray: "4 3", fill: false, interactive: false}).addTo(highlight));
   const points = [...near, ...candidates].map((b) => [b.lat, b.lon]);
   if (points.length) map.fitBounds(points, {padding: [60, 60], maxZoom: 16});
 }
