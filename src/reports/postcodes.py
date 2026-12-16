@@ -22,6 +22,11 @@ Writes:
   districts.html  table of the districts and their sectors
 """
 
+
+# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+TITLE = "Isle of Man Postcodes"
+SHORT_TITLE = "Postcodes"
+
 postcodes_dir = "data/openstreetmap/outputs/postcodes/"
 features_file = postcodes_dir + "postcodes.geojson"
 non_geographic_file = "data/openstreetmap/sources/corrections/non-geographic-postcodes.csv"
@@ -237,11 +242,11 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title="Postcodes", extra=extra) + f"""
+    return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>Postcodes</h1>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{html.escape(stats_text(summary))} <a href="districts.html">Table of districts and sectors</a></p>
     <p class="muted">Click anywhere on the map to see the nearest postcode, and to add a missing address in
@@ -297,11 +302,11 @@ def districts_html(summary, updated):
       </table>
     </div>""")
 
-    return HEAD.format(title="Postcodes: districts", extra="") + f"""
+    return HEAD.format(title=f"{TITLE}: districts", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Postcodes</a></p>
-    <h1>Postcodes</h1>
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['with_features']:,} postcodes are on at least one address;
       {pct(summary['official'], summary['features'])} of addresses give an Isle of Man Government

@@ -62,7 +62,7 @@ jobs:
 
           cards = "\n".join(
               f'      <li>\n'
-              f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r["title"])}</a>\n'
+              f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>\n'
               f'        <p>{r["summary"]}</p>\n'
               f'{updated(r)}'
               f'      </li>'

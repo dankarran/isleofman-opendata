@@ -24,6 +24,11 @@ Writes:
   list.html   tables of the missing numbers and of every postbox
 """
 
+
+# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+TITLE = "Isle of Man Postboxes"
+SHORT_TITLE = "Postboxes"
+
 postboxes_file = "data/openstreetmap/outputs/postboxes/postboxes.geojson"
 
 # A number with an optional letter suffix: 10, 10A, 58a, 41 S
@@ -233,11 +238,11 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title="Postboxes", extra=extra) + f"""
+    return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>Postboxes</h1>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{html.escape(stats_text(summary))} <a href="list.html">Tables of missing numbers and postboxes</a></p>
   </header>
@@ -309,11 +314,11 @@ def list_html(summary, boxes, gaps, updated):
         for s, label in STATUSES.items()
     )
 
-    return HEAD.format(title="Postboxes: tables", extra="") + f"""
+    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Postboxes</a></p>
-    <h1>Postboxes</h1>
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
     <p class="pb-statuses">{status_counts}</p>

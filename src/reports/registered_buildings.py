@@ -21,6 +21,11 @@ Writes:
   list.html   table of every building, including those not yet mapped
 """
 
+
+# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+TITLE = "Isle of Man Registered Buildings"
+SHORT_TITLE = "Registered buildings"
+
 register_file = "data/gov.im/registered-buildings/outputs/index.csv"
 osm_file = "data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson"
 # Wikidata answers are kept here so the report can be rebuilt offline
@@ -392,11 +397,11 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title="Registered buildings", extra=extra) + f"""
+    return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>Registered buildings</h1>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>
   </header>
@@ -444,11 +449,11 @@ def list_html(summary, buildings, updated):
         <td>{e(built)}</td><td>{e(', '.join(dict.fromkeys(architects)))}</td><td>{osm}</td><td>{wd}</td>
       </tr>""")
 
-    return HEAD.format(title="Registered buildings: table", extra="") + f"""
+    return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Registered buildings</a></p>
-    <h1>Registered buildings</h1>
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['deregistered']} have been de-registered, and
       {summary['osm_only']} RB numbers used in OpenStreetMap are not in the register.</p>

@@ -15,6 +15,10 @@ they have a Manx name (name:gv) in OpenStreetMap.
 
 """
 
+# No separate short title: the same is used on the home page cards, headings and <title>
+TITLE = "Manx street names"
+SHORT_TITLE = TITLE
+
 osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
 boundaries_file = osm_dir + "sources/manual/admin_boundaries.geojson"
@@ -228,10 +232,10 @@ def round_geometry(geometry, places=6):
 
 
 def place_html(summary, data, updated):
-    title = summary["name"]
+    place = summary["name"]
     if summary["name_gv"] and summary["name_gv"] != summary["name"]:
-        title += f" / {summary['name_gv']}"
-    title = html.escape(title)
+        place += f" / {summary['name_gv']}"
+    title = html.escape(f"{TITLE} in {place}")
     # Embed the data inline so the page also works when opened from disk
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
@@ -240,14 +244,14 @@ def place_html(summary, data, updated):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manx street names: {title}</title>
+  <title>{title}</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
   <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Manx street names</a></p>
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
     <h1>{title}</h1>
     {updated_html(updated)}
     <p id="stats"></p>
@@ -287,13 +291,13 @@ def write_place_index(output_dir, summaries, updated):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manx street names</title>
+  <title>{TITLE}</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
   <main class="page">
     <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>Manx street names</h1>
+    <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>Named streets from the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset,
