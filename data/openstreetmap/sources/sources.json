@@ -4,7 +4,7 @@
       "label": "addresses",
       "title": "Addresses",
       "group": "Addressing",
-      "query": "nw['addr:housenumber'](54,-5,54.5,-4);nw['addr:housename'](54,-5,54.5,-4);nw['addr:street'](54,-5,54.5,-4);nw['addr:postcode'](54,-5,54.5,-4);",
+      "query": "(nw['addr:unit'](54,-5,54.5,-4);nw['addr:housename'](54,-5,54.5,-4);nw['addr:housenumber'](54,-5,54.5,-4);nw['addr:substreet'](54,-5,54.5,-4);nw['addr:street'](54,-5,54.5,-4);nw['addr:locality'](54,-5,54.5,-4);nw['addr:place'](54,-5,54.5,-4);nw['addr:city'](54,-5,54.5,-4);nw['addr:postcode'](54,-5,54.5,-4);nw['addr:country'](54,-5,54.5,-4););",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["addr:unit", "addr:housename", "addr:housenumber", "addr:substreet","addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country"],
       "sort_columns": ["addr:street", "addr:substreet", "addr:city", "addr:housenumber", "addr:housename", "addr:unit", "osm_id"]
