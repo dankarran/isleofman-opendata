@@ -4,6 +4,7 @@ import html
 from collections import defaultdict
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
+from src.reports import manx_street_names
 
 """
 Manx place names report
@@ -91,7 +92,29 @@ def read_places():
             "wikidata": p.get("wikidata") or "",
         })
 
+    link_street_pages(places)
     return sorted(places, key=place_sort_key)
+
+
+def same_name(a, b):
+    """Names match ignoring case and Saint/St (OSM has Port Saint Mary, the street names report Port St Mary)."""
+    def norm(n):
+        return " ".join("st" if w in ("saint", "st.") else w for w in n.lower().split())
+    return norm(a) == norm(b)
+
+
+def link_street_pages(places):
+    """Add the slug and name of each place's Manx street names page ("streets", "streets_name"): the place point the street names
+    report names, otherwise the city, town or village point with the same name."""
+    for page in manx_street_names.PLACES:
+        node = page.get("node", "")
+        match = next((p for p in places if f"node/{p['id']}" == node), None) or next(
+            (p for p in places if p["group"] == "settlement" and same_name(p["name"], page["name"])), None)
+        if match:
+            match["streets"] = page["slug"]
+            match["streets_name"] = page["name"]
+        else:
+            log(f"Manx place names: no place point for the street names page {page['slug']}")
 
 
 def place_sort_key(p):
@@ -209,9 +232,10 @@ def list_html(summary, places, updated):
                 continue
             wikidata = (f'<a href="https://www.wikidata.org/wiki/{e(p["wikidata"])}">{e(p["wikidata"])}</a>'
                         if p["wikidata"] else "")
+            streets = f'<a href="../manx-street-names/{p["streets"]}.html">streets</a>' if p.get("streets") else ""
             rows.append(f"""      <tr class="{p['status']}">
         <td><span class="dot"></span>{osm_link(p, p['name_gv'] or '–')}</td><td>{e(p['name'])}</td>
-        <td>{e(p['name_en'])}</td><td>{e(p['place'])}</td><td>{wikidata}</td>
+        <td>{e(p['name_en'])}</td><td>{e(p['place'])}</td><td>{wikidata}</td><td>{streets}</td>
       </tr>""")
         return "\n".join(rows)
 
@@ -225,7 +249,7 @@ def list_html(summary, places, updated):
         return f"""<h2>{e(GROUPS[group])}</h2>
     <p>{g['total']} places, {g['manx']} with a Manx name and {g['missing']} without.</p>
     <table class="pn-table">
-      <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th></tr></thead>
+      <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th><th>Street names</th></tr></thead>
       <tbody>
 {place_rows(group)}
       </tbody>

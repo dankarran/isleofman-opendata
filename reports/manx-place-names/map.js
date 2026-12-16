@@ -40,7 +40,11 @@ function popup(p) {
     if (v) out += `<tr><th>${esc(label)}</th><td>${esc(v)}</td></tr>`;
   });
   if (p.wikidata) out += `<tr><th>Wikidata</th><td>${ext(`https://www.wikidata.org/wiki/${p.wikidata}`, p.wikidata)}</td></tr>`;
-  out += `</table><p class="links">${ext(`${OSM}/${p.type}/${p.id}`, "View in OSM")} · ` +
+  out += "</table>";
+  if (p.streets) {
+    out += `<p class="links"><a href="../manx-street-names/${esc(p.streets)}.html">Manx street names in ${esc(p.streets_name)}</a></p>`;
+  }
+  out += `<p class="links">${ext(`${OSM}/${p.type}/${p.id}`, "View in OSM")} · ` +
     `${ext(`${OSM}/edit?${p.type}=${p.id}`, "Edit in OSM")}</p>`;
   return out;
 }
