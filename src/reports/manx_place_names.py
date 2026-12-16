@@ -11,7 +11,9 @@ Manx place names report
 
 Every named place=* point in OpenStreetMap (towns, villages, hamlets, localities, farms ...), labelled
 with its Manx name (name:gv), or its default name where it has no Manx name, and coloured by whether it
-has a Manx name. Places mapped as areas are left out: the main places also have a point.
+has a Manx name. Places without name:gv whose name contains a common Manx element (bal, cronk, beg ...)
+are flagged as possibly already having a Manx name. Places mapped as areas are left out: the main places
+also have a point.
 
 Writes:
   index.html  map of the places, which can be filtered to cities, towns and villages or to the other places
@@ -36,8 +38,19 @@ GROUPS = {
 
 STATUSES = {
     "manx": "Manx name (name:gv)",
+    "possible": "Possible Manx name",
     "missing": "No Manx name",
 }
+
+# Parts of Manx place names: a place without name:gv whose name contains one of these (ignoring case) may
+# already be a Manx name, which could be copied to name:gv
+MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "ard", "bal", "-e-", "-y-", "ker", "knock", "dhoo", "gob", "cronk"]
+
+
+def manx_elements(name):
+    """The Manx elements found in a name."""
+    lower = name.lower()
+    return [m for m in MANX_ELEMENTS if m in lower]
 
 
 def manx_place_names(output_dir):
@@ -76,6 +89,7 @@ def read_places():
         name_en = (p.get("name:en") or "").strip()
         name_gv = (p.get("name:gv") or "").strip()
         kind = p.get("place") or ""
+        elements = [] if name_gv else manx_elements(name)
         places.append({
             "id": int(p["osm_id"]),
             "type": p.get("osm_type") or "node",
@@ -88,7 +102,8 @@ def read_places():
             "name_gv": name_gv,
             # the map label: the Manx name, falling back to the default or English name
             "label": name_gv or name,
-            "status": "manx" if name_gv else "missing",
+            "status": "manx" if name_gv else ("possible" if elements else "missing"),
+            "elements": elements,
             "wikidata": p.get("wikidata") or "",
         })
 
@@ -164,15 +179,19 @@ HEAD = """<!DOCTYPE html>
   <link rel="stylesheet" href="../assets/style.css">
 </head>"""
 
-SOURCES = """<p class="muted">Source: the OpenStreetMap
+SOURCES = ("""<p class="muted">Source: the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/named-places/">named places dataset</a> (<code>place=*</code>
       with a <code>name</code>), points only: places mapped as areas are left out. Labels show the Manx name
-      (<code>name:gv</code>) where there is one, otherwise the default name (<code>name</code>).</p>"""
+      (<code>name:gv</code>) where there is one, otherwise the default name (<code>name</code>).
+      A possible Manx name is a place without <code>name:gv</code> whose name contains one of """
+           + ", ".join(f"<code>{m}</code>" for m in MANX_ELEMENTS) + """. Some will be English names that
+      happen to contain one, so check before copying a name to <code>name:gv</code>.</p>""")
 
 
 def stats_text(s):
     settlements = s["by_group"]["settlement"]
-    return (f"{s['total']} places in OpenStreetMap, {s['manx']} of them ({s['manx_pct']}%) with a Manx name. "
+    return (f"{s['total']} places in OpenStreetMap, {s['manx']} of them ({s['manx_pct']}%) with a Manx name "
+            f"and {s['by_status']['possible']} more with a possible Manx name. "
             f"Cities, towns and villages: {settlements['manx']} of {settlements['total']}.")
 
 
@@ -220,7 +239,7 @@ def list_html(summary, places, updated):
 
     type_rows = "\n".join(
         f"""      <tr><td><code>{e(r['place'] or '(blank)')}</code></td><td class="num">{r['total']}</td>
-        <td class="num">{r['manx']}</td><td class="num">{r['missing']}</td>
+        <td class="num">{r['manx']}</td><td class="num">{r['possible']}</td><td class="num">{r['missing']}</td>
         <td class="num">{pct(r['manx'], r['total'])}%</td></tr>"""
         for r in summary["by_place"]
     )
@@ -247,7 +266,7 @@ def list_html(summary, places, updated):
     def place_table(group):
         g = summary["by_group"][group]
         return f"""<h2>{e(GROUPS[group])}</h2>
-    <p>{g['total']} places, {g['manx']} with a Manx name and {g['missing']} without.</p>
+    <p>{g['total']} places, {g['manx']} with a Manx name, {g['possible']} with a possible Manx name and {g['missing']} without.</p>
     <table class="pn-table">
       <thead><tr><th>Manx name</th><th>Name</th><th>English name</th><th>Type</th><th>Wikidata</th><th>Street names</th></tr></thead>
       <tbody>
@@ -268,7 +287,7 @@ def list_html(summary, places, updated):
     <h2>By type of place</h2>
     <table class="pn-table">
       <thead><tr><th><code>place</code></th><th class="num">Places</th><th class="num">Manx name</th>
-        <th class="num">No Manx name</th><th class="num">With Manx name</th></tr></thead>
+        <th class="num">Possible Manx name</th><th class="num">No Manx name</th><th class="num">With Manx name</th></tr></thead>
       <tbody>
 {type_rows}
       </tbody>
