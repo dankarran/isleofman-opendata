@@ -27,21 +27,25 @@ const boundary = L.geoJSON(DATA.boundary, {
 }).addTo(map);
 map.fitBounds(boundary.getBounds());
 
-// Markers for the other places in the report, each linking to its page
+// Markers for the other places in the report. Each dot is a plain link to the
+// place's page, so a tap follows it natively on touch screens without relying
+// on Leaflet's click handling.
 map.createPane("places");
 map.getPane("places").style.zIndex = 650;  // above the roads, below popups
 // Names show on hover only where the device can hover: on touch screens a hover
-// label makes iOS treat the first tap as a hover and swallow the click.
+// label can make iOS treat the first tap as a hover.
 const canHover = window.matchMedia("(hover: hover)").matches;
+const dotSize = canHover ? 16 : 22;
 (DATA.others || []).forEach((p) => {
   const label = p.name_gv && p.name_gv !== p.name ? `${p.name} / ${p.name_gv}` : p.name;
-  const marker = L.circleMarker([p.lat, p.lon], {
-    pane: "places", radius: canHover ? 7 : 10, color: "#fff", weight: 2, fillColor: "#0b5cad", fillOpacity: 1,
-  })
-    .on("click", () => { window.location.href = `${p.slug}.html`; })
-    .addTo(map);
+  const icon = L.divIcon({
+    className: "place-dot",
+    html: `<a href="${encodeURIComponent(p.slug)}.html" aria-label="${esc(label)}"></a>`,
+    iconSize: [dotSize, dotSize],
+  });
+  const marker = L.marker([p.lat, p.lon], {icon, pane: "places", keyboard: false}).addTo(map);
   if (canHover) {
-    marker.bindTooltip(esc(label), {direction: "right", offset: [8, 0], className: "place-label", pane: "places"});
+    marker.bindTooltip(esc(label), {direction: "right", offset: [dotSize / 2, 0], className: "place-label", pane: "places"});
   }
 });
 

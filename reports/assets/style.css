@@ -44,7 +44,9 @@ li.none .dot { background: #d7191c; }
 .leaflet-popup-content th { color: #666; font-weight: normal; padding-right: 0.8em; }
 .leaflet-popup-content .status { font-weight: 600; }
 .leaflet-popup-content .links { margin: 0.5em 0 0; }
-.place-label { cursor: pointer; font-weight: 600; color: #0b5cad; }
+.place-label { font-weight: 600; color: #0b5cad; }
+.place-dot a { display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
+  background: #0b5cad; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0, 0, 0, 0.4); }
 
 /* Registered buildings */
 .page.wide { max-width: 80rem; }
