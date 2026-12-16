@@ -35,7 +35,7 @@ function popup(p) {
   let out = `<strong>${esc(p.label)}</strong>`;
   out += `<div class="status" style="color:${COLOURS[p.status]}">${esc(DATA.statuses[p.status])}</div><table>`;
   const rows = [
-    ["Manx name", p.name_gv], ["Name", p.name], ["English name", p.name_en], ["Place", p.place],
+    ["Manx name", p.name_gv], ["Name", p.name], ["English name", p.name_en], ["Place", p.place], ["Area", p.area],
     ["Manx elements", p.elements.join(", ")],
   ];
   rows.forEach(([label, v]) => {
