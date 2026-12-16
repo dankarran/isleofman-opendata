@@ -2,7 +2,8 @@ import os
 import json
 import html
 import geopandas
-from shapely.geometry import shape, Polygon
+import pandas
+from shapely.geometry import shape, Point, Polygon
 from shapely.ops import unary_union
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
@@ -40,6 +41,13 @@ MIN_LENGTH_M = 10
 AREA_BUFFER_M = 25
 # Default radius around a village's centre point when it has no boundary or outline
 DEFAULT_RADIUS_M = 600
+
+# Villages (places without an administrative boundary) also take in residential
+# streets up to this far from the village centre, to catch nearby estates. The
+# extra reach is split halfway between neighbouring places and never goes into a
+# town's boundary, so no street is counted for two places.
+VILLAGE_REACH_M = 1000
+REACH_HIGHWAYS = {"residential", "living_street", "service", "pedestrian"}
 
 # Places to build pages for. The area for each comes from, in order of preference:
 #   boundary: an administrative boundary (town/village commissioners' area)
@@ -113,14 +121,23 @@ def manx_street_names(output_dir):
 
     markers = [place_marker(place, geometry, name_gv, osm_places) for place, geometry, name_gv, _ in areas]
 
+    town_areas = unary_union([geometry for place, geometry, _, _ in areas if "boundary" in place])
+
     summaries = []
-    for place, geometry, name_gv, area_note in areas:
+    for (place, geometry, name_gv, area_note), marker in zip(areas, markers):
         others = [m for m in markers if m["slug"] != place["slug"]]
 
-        # spatial index lookup; much faster than testing every way against the area
-        idx = highways.sindex.query(geometry, predicate="intersects")
-        roads = highways.iloc[sorted(idx)].copy()
-        roads = clip_to_boundary(roads, geometry)
+        roads = roads_in(highways, geometry)
+        if "boundary" not in place:
+            # widen a village to take in nearby residential streets
+            reach = village_reach(geometry, marker, others, town_areas)
+            ring = reach.difference(geometry)
+            if not ring.is_empty:
+                ring_roads = roads_in(highways[highways["highway"].isin(REACH_HIGHWAYS)], ring)
+                roads = pandas.concat([roads, ring_roads])
+            geometry = reach
+            area_note += f", plus residential streets within {VILLAGE_REACH_M / 1000:g} km of the village centre"
+
         summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
         summaries.append(summary)
         log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
@@ -128,6 +145,50 @@ def manx_street_names(output_dir):
 
     write_place_index(output_dir, summaries, updated)
     return updated
+
+
+def roads_in(highways, geometry):
+    """Roads within an area, cut to the area's edge."""
+    # spatial index lookup; much faster than testing every way against the area
+    idx = highways.sindex.query(geometry, predicate="intersects")
+    roads = highways.iloc[sorted(idx)].copy()
+    return clip_to_boundary(roads, geometry)
+
+
+def village_reach(core, marker, others, town_areas):
+    """The core area plus a circle around the village centre, limited to the
+    land nearer this place than any other and kept out of the towns."""
+    centre = to_utm(Point(marker["lon"], marker["lat"]))
+    reach = centre.buffer(VILLAGE_REACH_M)
+    for other in others:
+        other_centre = to_utm(Point(other["lon"], other["lat"]))
+        if centre.distance(other_centre) < 2 * VILLAGE_REACH_M:
+            reach = reach.intersection(nearer_half(centre, other_centre))
+    reach = from_utm(reach).difference(town_areas)
+    return unary_union([core, reach])
+
+
+def nearer_half(a, b, size=10000):
+    """The half-plane of points nearer a than b (as a large polygon), in UTM."""
+    mx, my = (a.x + b.x) / 2, (a.y + b.y) / 2
+    dx, dy = b.x - a.x, b.y - a.y
+    length = (dx ** 2 + dy ** 2) ** 0.5
+    ux, uy = dx / length, dy / length      # towards b
+    px, py = -uy, ux                       # along the dividing line
+    return Polygon([
+        (mx + px * size, my + py * size),
+        (mx + px * size - ux * size, my + py * size - uy * size),
+        (mx - px * size - ux * size, my - py * size - uy * size),
+        (mx - px * size, my - py * size),
+    ])
+
+
+def to_utm(geometry):
+    return geopandas.GeoSeries([geometry], crs=4326).to_crs(32630).iloc[0]
+
+
+def from_utm(geometry):
+    return geopandas.GeoSeries([geometry], crs=32630).to_crs(4326).iloc[0]
 
 
 def place_marker(place, geometry, name_gv, osm_places):
