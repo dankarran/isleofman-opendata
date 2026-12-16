@@ -144,13 +144,15 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 /* Manx place names */
 #groups button { flex: auto; white-space: nowrap; }
 .pn-items li > div { flex: 1; min-width: 0; }
-.pn-items .fallback, .pn-label.missing { font-style: italic; }
+.pn-items .fallback, .pn-label.missing, .pn-label.possible { font-style: italic; }
 .pn-items li.manx .dot, tr.manx .dot, .pn-statuses .manx .dot { background: #1a9641; }
+.pn-items li.possible .dot, tr.possible .dot, .pn-statuses .possible .dot { background: #fdae61; }
 .pn-items li.missing .dot, tr.missing .dot, .pn-statuses .missing .dot { background: #d7191c; }
 .pn-label { background: rgba(255, 255, 255, 0.8); border: 0; box-shadow: none; padding: 0 3px; font-size: 0.75rem; color: #333; }
 .pn-label::before { display: none; }
 .pn-label.major { font-size: 0.9rem; font-weight: 600; color: #111; }
 .pn-label.missing { color: #8a2a2a; }
+.pn-label.possible { color: #8a5a00; }
 .pn-minor-hidden .pn-label.minor { display: none; }
 .pn-table { font-size: 0.85rem; margin-bottom: 1em; }
 .pn-table .dot, .pn-statuses .dot { display: inline-block; margin-right: 0.4em; }
