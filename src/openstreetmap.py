@@ -11,6 +11,7 @@ import csv
 import json
 import re
 import time
+from datetime import datetime, timezone
 from html import unescape
 import requests
 from src.helpers import log, prompt
@@ -29,6 +30,8 @@ im_postcode_regex = '^IM[0-9] [0-9][A-Z]{2}$'
 # where to download OpenStreetMap data from: "geofabrik" (daily .osm.pbf extract, queries run locally) or "overpass"
 default_download_source = "geofabrik"
 pbf_filepath = data_dir + "sources/geofabrik/isle-of-man-latest.osm.pbf"
+# when the source data was taken, for the reports' "last updated" dates
+timestamp_filepath = data_dir + "sources/timestamp.json"
 
 # Overpass retry settings for transient server errors (e.g. 502 Bad Gateway)
 overpass_retry_statuses = [429, 502, 503, 504]
@@ -148,8 +151,23 @@ def update_files_geofabrik(sources):
         filepath = data_dir + "sources/overpass/" + source["label"] + ".geojson"
         open(filepath, "w").write(json.dumps(geojson_data, indent=2))
 
+    write_timestamp("geofabrik", osm_pbf.pbf_timestamp(pbf_filepath))
+
+
+def write_timestamp(source, timestamp):
+    """Record when the OpenStreetMap data was taken (ISO 8601, UTC)."""
+    if not timestamp:
+        log("    ", "WARN: no timestamp for the", source, "data")
+        return
+    with open(timestamp_filepath, "w") as fp:
+        json.dump({"source": source, "timestamp": timestamp}, fp, indent=2)
+        fp.write("\n")
+    log("    ", "Data timestamp", timestamp)
+
 
 def update_files_overpass(sources):
+    # Overpass serves (near) live data, so the time of the queries stands in for its timestamp
+    write_timestamp("overpass", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     for source in sources["overpass"]:
 
         try:

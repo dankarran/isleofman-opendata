@@ -49,6 +49,16 @@ def download_pbf(filepath, url=pbf_url):
     log("    ", "Downloaded", os.path.getsize(filepath), "bytes, last modified", r.headers.get("Last-Modified"))
 
 
+def pbf_timestamp(filepath):
+    """When the extract was taken (ISO 8601, UTC), from its header, or None."""
+    reader = osmium.io.Reader(filepath, osmium.osm.osm_entity_bits.NOTHING)
+    try:
+        header = reader.header()
+        return header.get("osmosis_replication_timestamp") or header.get("timestamp") or None
+    finally:
+        reader.close()
+
+
 def split_statements(query):
     """Split an Overpass query on top-level ';', ignoring any inside quotes or parentheses"""
     statements = []

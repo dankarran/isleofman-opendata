@@ -4,6 +4,7 @@ from src.helpers import log, prompt
 from src.reports.manx_street_names import manx_street_names
 from src.reports.registered_buildings import registered_buildings
 from src.reports.postcodes import postcodes
+from src.reports.updated import format_date
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -51,14 +52,16 @@ def reports(interactive=True):
 
     for report in REPORTS:
         log(f"Building report: {report['title']}")
-        report["build"](os.path.join(reports_dir, report["slug"]))
+        report["updated"] = report["build"](os.path.join(reports_dir, report["slug"]))
 
     write_index()
 
 
 def write_index():
     items = "\n".join(
-        f'      <li><a href="{r["slug"]}/index.html">{r["title"]}</a> - {r["description"]}</li>'
+        f'      <li><a href="{r["slug"]}/index.html">{r["title"]}</a> - {r["description"]}'
+        + (f' <span class="muted">Updated {format_date(r["updated"]["date"])}</span>' if r.get("updated") else "")
+        + '</li>'
         for r in REPORTS
     )
     html = f"""<!DOCTYPE html>
@@ -84,7 +87,8 @@ def write_index():
 
     # The publish workflow builds the report cards on the site's home page from this
     listing = [
-        {"slug": r["slug"], "title": r["title"], "summary": r.get("summary") or r["description"]}
+        {"slug": r["slug"], "title": r["title"], "summary": r.get("summary") or r["description"],
+         **({"updated": r["updated"]["date"]} if r.get("updated") else {})}
         for r in REPORTS
     ]
     with open(os.path.join(reports_dir, "reports.json"), "w") as fp:

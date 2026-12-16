@@ -7,6 +7,7 @@ import requests
 from collections import defaultdict
 from shapely.geometry import shape
 from src.helpers import log
+from src.reports.updated import generated, updated_html
 
 """
 Registered buildings report
@@ -54,11 +55,14 @@ def registered_buildings(output_dir):
     log(f"Registered buildings: {summary['registered']} registered, {summary['mapped']} mapped in OSM, "
         f"{summary['wikidata']} with Wikidata, {summary['osm_only']} in OSM but not the register")
 
+    # register, OpenStreetMap and Wikidata together, so dated when generated
+    updated = generated()
     data = {"summary": summary, "buildings": buildings}
     with open(os.path.join(output_dir, "index.html"), "w") as fp:
-        fp.write(map_html(summary, data))
+        fp.write(map_html(summary, data, updated))
     with open(os.path.join(output_dir, "list.html"), "w") as fp:
-        fp.write(list_html(summary, buildings))
+        fp.write(list_html(summary, buildings, updated))
+    return updated
 
 
 """
@@ -383,7 +387,7 @@ def stats_text(summary):
             f"{summary['wikidata']} linked to Wikidata.")
 
 
-def map_html(summary, data):
+def map_html(summary, data, updated):
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -393,6 +397,7 @@ def map_html(summary, data):
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a></p>
     <h1>Registered buildings</h1>
+    {updated_html(updated)}
     <p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>
   </header>
   <div class="layout">
@@ -413,7 +418,7 @@ def map_html(summary, data):
 """
 
 
-def list_html(summary, buildings):
+def list_html(summary, buildings, updated):
     e = html.escape
     parish_rows = "\n".join(
         f"""      <tr><td>{e(p['parish'])}</td><td class="num">{p['registered']}</td>
@@ -444,6 +449,7 @@ def list_html(summary, buildings):
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Registered buildings</a></p>
     <h1>Registered buildings</h1>
+    {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['deregistered']} have been de-registered, and
       {summary['osm_only']} RB numbers used in OpenStreetMap are not in the register.</p>
     {SOURCES}

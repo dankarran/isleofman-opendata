@@ -5,6 +5,7 @@ import geopandas
 from shapely.geometry import shape, Polygon
 from shapely.ops import unary_union
 from src.helpers import log
+from src.reports.updated import osm_updated, updated_html
 
 """
 Manx street names report
@@ -95,6 +96,8 @@ def manx_street_names(output_dir):
         osm_places = {f"{f['properties']['osm_type']}/{f['properties']['osm_id']}": f
                       for f in json.load(fp)["features"]}
 
+    # the streets and places are OpenStreetMap data; the boundaries only limit each place's area
+    updated = osm_updated()
     summaries = []
     for place in sorted(PLACES, key=lambda p: p["name"]):
         area = place_area(place, boundaries, osm_places)
@@ -107,12 +110,13 @@ def manx_street_names(output_dir):
         idx = highways.sindex.query(geometry, predicate="intersects")
         roads = highways.iloc[sorted(idx)].copy()
         roads = clip_to_boundary(roads, geometry)
-        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads)
+        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated)
         summaries.append(summary)
         log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
             f"{summary['manx_pct']}% of road length has name:gv")
 
-    write_place_index(output_dir, summaries)
+    write_place_index(output_dir, summaries, updated)
+    return updated
 
 
 def place_area(place, boundaries, osm_places):
@@ -172,7 +176,7 @@ def linemerge_parts(geometry):
     return unary_union(lines)
 
 
-def build_place(output_dir, place, geometry, name_gv, area_note, roads):
+def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated):
     features = []
     for _, row in roads.iterrows():
         props = {tag: row[tag] for tag in TAGS if tag in row and isinstance(row[tag], str) and row[tag]}
@@ -209,7 +213,7 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads):
     }
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
-        fp.write(place_html(summary, data))
+        fp.write(place_html(summary, data, updated))
 
     return summary
 
@@ -223,7 +227,7 @@ def round_geometry(geometry, places=6):
     return {"type": geometry["type"], "coordinates": rnd(geometry["coordinates"])}
 
 
-def place_html(summary, data):
+def place_html(summary, data, updated):
     title = summary["name"]
     if summary["name_gv"] and summary["name_gv"] != summary["name"]:
         title += f" / {summary['name_gv']}"
@@ -245,6 +249,7 @@ def place_html(summary, data):
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Manx street names</a></p>
     <h1>{title}</h1>
+    {updated_html(updated)}
     <p id="stats"></p>
     <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>
   </header>
@@ -265,7 +270,7 @@ def place_html(summary, data):
 """
 
 
-def write_place_index(output_dir, summaries):
+def write_place_index(output_dir, summaries, updated):
     rows = "\n".join(
         f"""      <tr>
         <td><a href="{s['slug']}.html">{html.escape(s['name'])}</a></td>
@@ -289,6 +294,7 @@ def write_place_index(output_dir, summaries):
   <main class="page">
     <p class="crumbs"><a href="../index.html">Reports</a></p>
     <h1>Manx street names</h1>
+    {updated_html(updated)}
     <p>Named streets from the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset,
       coloured by whether they have a Manx name (<code>name:gv</code>).

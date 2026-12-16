@@ -7,6 +7,7 @@ from shapely.geometry import shape, mapping
 from shapely.ops import transform
 from pyproj import Transformer
 from src.helpers import log
+from src.reports.updated import osm_updated, updated_html
 
 """
 Postcodes report
@@ -60,15 +61,17 @@ def postcodes(output_dir):
     log(f"Postcodes: {summary['postcodes']} postcodes in {len(summary['districts'])} districts, "
         f"{summary['features']} features with addr:postcode")
 
+    updated = osm_updated()
     data = {
         "levels": [dict(level, features=boundaries[level["key"]]) for level in LEVELS],
         "points": [point_row(f) for f in features],
         "districts": summary["districts"],
     }
     with open(os.path.join(output_dir, "index.html"), "w") as fp:
-        fp.write(map_html(summary, data))
+        fp.write(map_html(summary, data, updated))
     with open(os.path.join(output_dir, "districts.html"), "w") as fp:
-        fp.write(districts_html(summary))
+        fp.write(districts_html(summary, updated))
+    return updated
 
 
 """
@@ -229,7 +232,7 @@ def stats_text(summary):
             f"{summary['sectors']} sectors, from {summary['features']:,} OpenStreetMap features with a postcode.")
 
 
-def map_html(summary, data):
+def map_html(summary, data, updated):
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -239,6 +242,7 @@ def map_html(summary, data):
   <header>
     <p class="crumbs"><a href="../index.html">Reports</a></p>
     <h1>Postcodes</h1>
+    {updated_html(updated)}
     <p>{html.escape(stats_text(summary))} <a href="districts.html">Table of districts and sectors</a></p>
     <p class="muted">Click anywhere on the map to see the nearest postcode, and to add a missing address in
       OpenStreetMap or leave a note for mappers.</p>
@@ -263,7 +267,7 @@ def pct(part, whole):
     return f"{round(100 * part / whole)}%" if whole else ""
 
 
-def districts_html(summary):
+def districts_html(summary, updated):
     e = html.escape
     rows = []
     for d in summary["districts"]:
@@ -298,6 +302,7 @@ def districts_html(summary):
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Postcodes</a></p>
     <h1>Postcodes</h1>
+    {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['with_features']:,} postcodes are on at least one address;
       {pct(summary['official'], summary['features'])} of addresses give an Isle of Man Government
       source for their postcode.</p>
