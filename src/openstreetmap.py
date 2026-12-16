@@ -9,6 +9,10 @@ import overpass
 import geojson
 import csv
 import json
+import re
+import time
+from html import unescape
+import requests
 from src.helpers import log, prompt
 
 """
@@ -20,6 +24,56 @@ data_dir = "data/openstreetmap/"
 github_url = "https://github.com/dankarran/isleofman-opendata"
 github_project = "dankarran/isleofman-opendata"
 im_postcode_regex = '^IM[0-9] [0-9][A-Z]{2}$'
+
+# Overpass retry settings for transient server errors (e.g. 502 Bad Gateway)
+overpass_retry_statuses = [429, 502, 503, 504]
+overpass_retry_delays = [30, 60, 120]  # seconds to pause before each retry
+
+
+class OverpassHTTPError(Exception):
+    """Non-200 response from Overpass, keeping the status code and any message from the server"""
+
+    def __init__(self, status_code, message=None):
+        self.status_code = status_code
+        self.message = message
+        text = "Overpass returned status code " + str(status_code)
+        if message:
+            text += ": " + message
+        super().__init__(text)
+
+
+class OverpassAPI(overpass.API):
+    """overpass.API that keeps the server's error message on non-200 responses (the library discards it)"""
+
+    def _get_from_overpass(self, query):
+        r = requests.post(
+            self.endpoint,
+            data={"data": query},
+            timeout=self.timeout,
+            proxies=self.proxies,
+            headers=self.headers,
+        )
+        self._status = r.status_code
+
+        if r.status_code != 200:
+            raise OverpassHTTPError(r.status_code, overpass_error_message(r.text))
+
+        r.encoding = "utf-8"
+        return r
+
+
+def overpass_error_message(response_text, max_length=300):
+    """Extract a readable error message from an Overpass (or proxy) error response body"""
+    message = overpass.API._extract_html_error_message(response_text or "")
+    if not message:
+        # fall back to the response text with any HTML stripped (e.g. nginx "502 Bad Gateway")
+        message = re.sub(r"<head.*?</head>", " ", response_text or "", flags=re.IGNORECASE | re.DOTALL)
+        message = re.sub(r"<[^>]+>", " ", message)
+        message = re.sub(r"\s+", " ", unescape(message)).strip()
+    message = message.lstrip(": ")
+    if len(message) > max_length:
+        message = message[:max_length] + "..."
+    return message or None
 
 
 def openstreetmap(interactive=True):
@@ -79,15 +133,30 @@ def update_files(sources):
 
 def get_overpass(query, response_format="geojson", verbosity="geom"):
     log("    ", "Querying Overpass API for", query, "in", response_format, "format with verbosity", verbosity)
-    api = overpass.API(user_agent="Isle of Man Open Data", timeout=180)
+    api = OverpassAPI(user_agent="Isle of Man Open Data", timeout=180)
 
-    # overpass 0.8+ converts to GeoJSON with osm2geojson, which nests tags and ids inside
-    # properties; fetch raw JSON instead and build GeoJSON in the format used previously
-    result = api.get(
-        query,
-        responseformat="json" if response_format == "geojson" else response_format,
-        verbosity=verbosity
-    )
+    attempt = 0
+    while True:
+        try:
+            # overpass 0.8+ converts to GeoJSON with osm2geojson, which nests tags and ids inside
+            # properties; fetch raw JSON instead and build GeoJSON in the format used previously
+            result = api.get(
+                query,
+                responseformat="json" if response_format == "geojson" else response_format,
+                verbosity=verbosity
+            )
+            break
+
+        except (OverpassHTTPError, requests.exceptions.Timeout, requests.exceptions.ConnectionError) as error:
+            retryable = not isinstance(error, OverpassHTTPError) or error.status_code in overpass_retry_statuses
+            if not retryable or attempt >= len(overpass_retry_delays):
+                raise
+
+            delay = overpass_retry_delays[attempt]
+            attempt += 1
+            log("    ", "WARN:", error, "- retrying in", delay, "seconds",
+                "(attempt", attempt, "of", str(len(overpass_retry_delays)) + ")")
+            time.sleep(delay)
 
     if response_format == "geojson":
         result = overpass_json_to_geojson(result["elements"])
