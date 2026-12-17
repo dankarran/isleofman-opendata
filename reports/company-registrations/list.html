@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man New Company Registrations: all companies</title>
+  <link rel="stylesheet" href="../assets/style.css?v=bf2156ce2c">
+</head>
+<body>
+  <main class="page wide">
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">New company registrations</a></p>
+    <h1>Isle of Man New Company Registrations</h1>
+    <p class="updated muted">Last updated 17 December 2026 (date the page was generated)</p>
+    <p>6,550 live companies and business names registered since 2024 (2,232 in 2024, 2,172 in 2025 and 2,146 in 2026, to 11 December 2026); 176 in the latest 30 days.</p>
+    <p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All companies</a> ·
+      <a href="summary.html">Summary by year and district</a></p>
+    <p class="muted">Sources: the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/companies/">Companies Registry dataset</a>
+      (live companies, business names, foundations and partnerships, by their incorporation or registration date;
+      those since dissolved or struck off are not included, and the index is built by searching the registry, so
+      a few may be missing), and the OpenStreetMap <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/postcodes/">postcodes</a>
+      and <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Companies are placed
+      at the postcode of their registered address, which is often a corporate service provider's office rather
+      than where the business operates.</p>
+
+    <div class="cr-controls cr-table-controls">
+      <input type="search" id="filter" placeholder="Filter by name, number, postcode or address">
+      <select id="year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select>
+      <select id="type" aria-label="Type of registration"><option value="">All types</option><option>1931 Act company</option><option>2006 Act company</option><option>Business name</option><option>Foreign company</option><option>Foundation</option><option>Limited liability company</option><option>Limited partnership</option></select>
+      <span class="muted" id="count"></span>
+    </div>
+    <p class="muted">Click a column heading to sort by it.</p>
+    <table class="cr-table sortable" id="companies">
+      <thead><tr><th data-key="date" aria-sort="descending">Registered</th><th data-key="name">Name</th>
+        <th data-key="number">Number</th><th data-key="type">Type</th><th data-key="postcode">Postcode</th>
+        <th data-key="district">District</th><th data-key="landuse">Land use at postcode</th>
+        <th data-key="address">Registered address</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script src="data.js?v=feb25b1f84"></script>
+  <script src="list.js?v=55b480a12a"></script>
+</body>
+</html>
