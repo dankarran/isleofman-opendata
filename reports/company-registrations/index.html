@@ -6,7 +6,7 @@
   <title>Isle of Man New Company Registrations</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/style.css?v=bf2156ce2c">
+  <link rel="stylesheet" href="../assets/style.css?v=962861dbb1">
 </head>
 <body class="map-page">
   <header>
@@ -18,13 +18,9 @@
   </header>
   <div class="layout">
     <aside class="cr-aside">
+      <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Registered"></div>
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
-        <select id="period" aria-label="Registered">
-          <option value="all">Since 2024</option>
-          <option value="recent">Latest 30 days</option>
-          <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
-        </select>
         <select id="type" aria-label="Type of registration"><option value="">All types</option></select>
         <select id="sort" aria-label="Sort">
           <option value="newest">Newest first</option>
@@ -41,7 +37,8 @@
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=feb25b1f84"></script>
-  <script src="map.js?v=ef03e10c84"></script>
+  <script src="data.js?v=a9ab4fbaf6"></script>
+  <script src="years.js?v=c95c560de7"></script>
+  <script src="map.js?v=717eaec563"></script>
 </body>
 </html>

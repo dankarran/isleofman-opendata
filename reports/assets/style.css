@@ -196,3 +196,7 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .lu-brownfield { background: #8c6d31; }
 .lu-other { background: #4dac26; }
 .lu-none { background: #7f7f7f; }
+.cr-tabs button { white-space: nowrap; padding: 0.45em 0.25em; font-size: 0.8rem; }
+.cr-tabs button .muted { font-weight: normal; }
+.cr-page-tabs { margin-top: 1rem; }
+.cr-page-tabs button { flex: none; padding: 0.45em 1.2em; }

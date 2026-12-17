@@ -1,7 +1,6 @@
 // Map and list for the new company registrations report.
-// Expects a global DATA from data.js, written by src/reports/company_registrations.py:
-//   locations: [lat, lon, postcode, precision, landuse key, landuse label]
-//   companies: [name, number, ISO date, type index, postcode, location index or -1, registry id, address]
+// Expects DATA from data.js and the period tabs and loader from years.js; the companies of the open
+// period come from loadPeriod().
 
 const LANDUSE_COLOURS = {
   residential: "#e66101",
@@ -18,17 +17,7 @@ const PAGE_SIZE = 200;
 // Companies listed in a map popup before it says how many more there are
 const POPUP_LIMIT = 50;
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-const formatDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
-
-const locations = DATA.locations.map(([lat, lon, postcode, precision, landuse, landuseLabel]) =>
-  ({lat, lon, postcode, precision, landuse, landuseLabel}));
-const companies = DATA.companies.map(([name, number, date, type, postcode, loc, id, address], i) => ({
-  i, name, number, date, type: DATA.types[type], postcode, loc, address,
-  url: id.startsWith("http") ? id : DATA.company_url + id,
-  search: [name, number, postcode, address].join(" ").toLowerCase(),
-}));
 
 const map = L.map("map", {preferCanvas: true});
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -39,7 +28,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 map.setView([54.23, -4.55], 10);
 
 const els = {
-  period: document.getElementById("period"),
+  periods: document.getElementById("periods"),
   type: document.getElementById("type"),
   sort: document.getElementById("sort"),
   filter: document.getElementById("filter"),
@@ -51,14 +40,12 @@ DATA.types.forEach((t) => els.type.insertAdjacentHTML("beforeend", `<option>${es
 
 const hiddenLanduse = new Set();
 const markers = L.layerGroup().addTo(map);
-const markerByLoc = new Map();
+let companies = [];  // the open period's
 let filtered = [];
 let shownCount = PAGE_SIZE;
+let fitted = false;
 
 function matches(c) {
-  const period = els.period.value;
-  if (period === "recent" && c.date < DATA.recent_from) return false;
-  if (/^\d{4}$/.test(period) && !c.date.startsWith(period)) return false;
   if (els.type.value && c.type !== els.type.value) return false;
   const q = els.filter.value.trim().toLowerCase();
   return !q || c.search.includes(q);
@@ -75,9 +62,8 @@ function companyLine(c, highlight) {
   return `<li${highlight ? ' class="current"' : ""}>${ext(c.url, c.name)} <span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)}</span></li>`;
 }
 
-function popup(locIndex, highlight) {
-  const l = locations[locIndex];
-  const here = filtered.filter((c) => c.loc === locIndex).sort(SORTS[els.sort.value]);
+function popup(l, highlight) {
+  const here = filtered.filter((c) => c.location && c.postcode === l.postcode).sort(SORTS[els.sort.value]);
   let out = `<div class="cr-popup"><strong>${esc(l.postcode)}</strong>` +
     `<div class="status" style="color:${LANDUSE_COLOURS[l.landuse]}">${esc(l.landuseLabel)}</div>` +
     `<div class="muted">${esc(DATA.precision[l.precision])}</div>` +
@@ -89,35 +75,36 @@ function popup(locIndex, highlight) {
   return out;
 }
 
-function openLocation(locIndex, highlight) {
-  const l = locations[locIndex];
-  L.popup({maxWidth: 360, maxHeight: 340}).setLatLng([l.lat, l.lon]).setContent(popup(locIndex, highlight)).openOn(map);
+function openLocation(l, highlight) {
+  L.popup({maxWidth: 360, maxHeight: 340}).setLatLng([l.lat, l.lon]).setContent(popup(l, highlight)).openOn(map);
 }
 
 function drawMarkers() {
   markers.clearLayers();
-  markerByLoc.clear();
-  const counts = new Map();
-  filtered.forEach((c) => { if (c.loc >= 0) counts.set(c.loc, (counts.get(c.loc) || 0) + 1); });
+  const byPostcode = new Map();
+  filtered.forEach((c) => {
+    if (!c.location) return;
+    const entry = byPostcode.get(c.postcode) || {location: c.location, n: 0};
+    entry.n += 1;
+    byPostcode.set(c.postcode, entry);
+  });
   // biggest first, so smaller circles sit on top and stay clickable
-  [...counts.entries()].sort((a, b) => b[1] - a[1]).forEach(([loc, n]) => {
-    const l = locations[loc];
+  [...byPostcode.values()].sort((a, b) => b.n - a.n).forEach(({location: l, n}) => {
     if (hiddenLanduse.has(l.landuse)) return;
-    const marker = L.circleMarker([l.lat, l.lon], {
+    L.circleMarker([l.lat, l.lon], {
       radius: Math.min(4 + 2.2 * Math.sqrt(n), 28), color: "#fff", weight: 1.2,
       dashArray: l.precision === "area" ? "3 3" : null,
       fillColor: LANDUSE_COLOURS[l.landuse], fillOpacity: 0.75,
-    }).bindTooltip(`${esc(l.postcode)}: ${n}`, {direction: "top"});
-    marker.on("click", () => openLocation(loc));
-    markers.addLayer(marker);
-    markerByLoc.set(loc, marker);
+    }).bindTooltip(`${esc(l.postcode)}: ${n}`, {direction: "top"})
+      .on("click", () => openLocation(l))
+      .addTo(markers);
   });
 }
 
 function drawLegend() {
   const counts = {};
-  filtered.forEach((c) => { if (c.loc >= 0) { const k = locations[c.loc].landuse; counts[k] = (counts[k] || 0) + 1; } });
-  const unmapped = filtered.filter((c) => c.loc < 0).length;
+  filtered.forEach((c) => { if (c.location) counts[c.location.landuse] = (counts[c.location.landuse] || 0) + 1; });
+  const unmapped = filtered.filter((c) => !c.location).length;
   els.legend.innerHTML = `<div class="muted">Land use at the registered postcode</div>` +
     Object.entries(DATA.landuse).filter(([k]) => counts[k]).map(([k, label]) =>
       `<label><input type="checkbox" data-landuse="${k}"${hiddenLanduse.has(k) ? "" : " checked"}>` +
@@ -133,13 +120,12 @@ els.legend.addEventListener("change", (e) => {
 });
 
 function drawList() {
-  const items = filtered.slice(0, shownCount).map((c) => {
-    const l = c.loc >= 0 ? locations[c.loc] : null;
-    const colour = l ? LANDUSE_COLOURS[l.landuse] : "transparent";
+  const items = filtered.slice(0, shownCount).map((c, i) => {
+    const l = c.location;
     const where = l ? `${esc(c.postcode)} · ${esc(l.landuseLabel)}` :
       c.postcode ? `${esc(c.postcode)} · not on the map` : "no postcode";
-    return `<li data-i="${c.i}"${l ? "" : ' class="no-location"'}>` +
-      `<span class="dot${l ? "" : " cr-unmapped"}" style="background:${colour}"></span>` +
+    return `<li data-i="${i}"${l ? "" : ' class="no-location"'}>` +
+      `<span class="dot${l ? "" : " cr-unmapped"}" style="background:${l ? LANDUSE_COLOURS[l.landuse] : "transparent"}"></span>` +
       `<span><strong>${esc(c.name)}</strong><br><span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)} · ${where}</span></span></li>`;
   });
   if (filtered.length > shownCount) {
@@ -153,17 +139,16 @@ els.list.addEventListener("click", (e) => {
   if (e.target.id === "more") { shownCount += PAGE_SIZE; drawList(); return; }
   const li = e.target.closest("li[data-i]");
   if (!li) return;
-  const c = companies[+li.dataset.i];
-  if (c.loc < 0) {
+  const c = filtered[+li.dataset.i];
+  if (!c.location) {
     L.popup({maxWidth: 320}).setLatLng(map.getCenter()).setContent(
       `<div class="cr-popup"><strong>${ext(c.url, c.name)}</strong><div class="muted">${esc(c.number)} · ${esc(formatDate(c.date))} · ${esc(c.type)}</div>` +
       `<p>${esc(c.address || "No registered address")}</p><p class="muted">Not on the map: ` +
       (c.postcode ? `${esc(c.postcode)} is not in OpenStreetMap or is non-geographic.` : "no postcode in the address.") + `</p></div>`).openOn(map);
     return;
   }
-  const l = locations[c.loc];
-  map.setView([l.lat, l.lon], Math.max(map.getZoom(), 16));
-  openLocation(c.loc, c);
+  map.setView([c.location.lat, c.location.lon], Math.max(map.getZoom(), 16));
+  openLocation(c.location, c);
 });
 
 function update() {
@@ -174,8 +159,23 @@ function update() {
   drawLegend();
   drawList();
 }
-[els.period, els.type, els.sort, els.filter].forEach((el) => el.addEventListener("input", update));
-update();
+[els.type, els.sort, els.filter].forEach((el) => el.addEventListener("input", update));
 
-const all = locations.map((l) => [l.lat, l.lon]);
-if (all.length) map.fitBounds(all, {padding: [20, 20]});
+// Switching period loads its year files; a slower load for an earlier tab is ignored
+let request = 0;
+periodTabs(els.periods, async (key) => {
+  const mine = ++request;
+  els.count.textContent = "Loading…";
+  try {
+    const loaded = await loadPeriod(key);
+    if (mine !== request) return;
+    companies = loaded;
+    update();
+    if (!fitted && markers.getLayers().length) {
+      map.fitBounds(L.featureGroup(markers.getLayers()).getBounds(), {padding: [20, 20]});
+      fitted = true;
+    }
+  } catch (err) {
+    if (mine === request) els.count.textContent = err.message;
+  }
+});

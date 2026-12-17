@@ -1,43 +1,40 @@
-// Sortable, filterable table of every company for the new company registrations report.
-// Expects a global DATA from data.js, written by src/reports/company_registrations.py (see map.js).
+// Sortable, filterable table of the companies registered in the open period, for the new company
+// registrations report. Expects DATA from data.js and the period tabs and loader from years.js.
 
 (() => {
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-  const formatDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   const nonGeographic = new Set(DATA.non_geographic_districts);
 
-  const rows = DATA.companies.map(([name, number, date, type, postcode, loc, id, address]) => {
-    const l = loc >= 0 ? DATA.locations[loc] : null;
-    const district = postcode ? postcode.split(" ")[0] : "";
+  function row(c) {
+    const l = c.location;
+    const district = c.postcode ? c.postcode.split(" ")[0] : "";
     let landuse = "", landuseHtml = "";
     if (l) {
-      landuse = l[5];
-      landuseHtml = `<span class="dot lu-${esc(l[4])}"></span>${esc(l[5])}`;
+      landuse = l.landuseLabel;
+      landuseHtml = `<span class="dot lu-${esc(l.landuse)}"></span>${esc(l.landuseLabel)}`;
     } else if (nonGeographic.has(district)) {
       landuse = "~non-geographic";
       landuseHtml = '<span class="muted">Non-geographic postcode</span>';
-    } else if (postcode) {
+    } else if (c.postcode) {
       landuse = "~not in osm";
       landuseHtml = '<span class="muted">Postcode not in OpenStreetMap</span>';
     }
-    const url = id.startsWith("http") ? id : DATA.company_url + id;
     return {
-      name, number, date, type: DATA.types[type], postcode, address, landuse,
+      name: c.name, number: c.number, date: c.date, type: c.type, postcode: c.postcode, address: c.address, landuse,
       // IM1 ... IM9 before IM99, and no postcode last
       district: district ? district.replace(/^IM(\d)$/, "IM0$1") : "~",
-      year: date.slice(0, 4),
-      search: [name, number, postcode, address].join(" ").toLowerCase(),
-      html: `<tr><td>${esc(formatDate(date))}</td><td><a href="${esc(url)}">${esc(name)}</a></td>` +
-        `<td>${esc(number)}</td><td>${esc(DATA.types[type])}</td><td>${esc(postcode)}</td><td>${esc(district)}</td>` +
-        `<td>${landuseHtml}</td><td>${esc(address)}</td></tr>`,
+      search: c.search,
+      html: `<tr><td>${esc(formatDate(c.date))}</td><td><a href="${esc(c.url)}">${esc(c.name)}</a></td>` +
+        `<td>${esc(c.number)}</td><td>${esc(c.type)}</td><td>${esc(c.postcode)}</td><td>${esc(district)}</td>` +
+        `<td>${landuseHtml}</td><td>${esc(c.address)}</td></tr>`,
     };
-  });
+  }
 
   const table = document.getElementById("companies");
   const tbody = table.tBodies[0];
   const headers = [...table.tHead.rows[0].cells];
-  const els = {filter: document.getElementById("filter"), year: document.getElementById("year"),
-    type: document.getElementById("type"), count: document.getElementById("count")};
+  const els = {filter: document.getElementById("filter"), type: document.getElementById("type"),
+    count: document.getElementById("count")};
+  let rows = [];
   let sortKey = "date", sortDir = -1;
 
   const compare = (a, b) => {
@@ -50,8 +47,8 @@
 
   function render() {
     const q = els.filter.value.trim().toLowerCase();
-    const shown = rows.filter((r) => (!q || r.search.includes(q)) && (!els.year.value || r.year === els.year.value) &&
-      (!els.type.value || r.type === els.type.value)).sort(compare);
+    const shown = rows.filter((r) => (!q || r.search.includes(q)) && (!els.type.value || r.type === els.type.value))
+      .sort(compare);
     tbody.innerHTML = shown.map((r) => r.html).join("");
     els.count.textContent = `${shown.length.toLocaleString()} of ${rows.length.toLocaleString()} shown`;
   }
@@ -70,6 +67,20 @@
     th.addEventListener("click", sort);
     th.addEventListener("keydown", (e) => { if (e.key === "Enter") sort(); });
   });
-  Object.values(els).forEach((el) => el.addEventListener("input", render));
-  render();
+  [els.filter, els.type].forEach((el) => el.addEventListener("input", render));
+
+  // a slower load for an earlier tab is ignored
+  let request = 0;
+  periodTabs(document.getElementById("periods"), async (key) => {
+    const mine = ++request;
+    els.count.textContent = "Loading…";
+    try {
+      const companies = await loadPeriod(key);
+      if (mine !== request) return;
+      rows = companies.map(row);
+      render();
+    } catch (err) {
+      if (mine === request) els.count.textContent = err.message;
+    }
+  });
 })();
