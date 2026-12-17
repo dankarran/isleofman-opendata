@@ -11,6 +11,8 @@ const LANDUSE_COLOURS = {
   brownfield: "#8c6d31",
   other: "#4dac26",
   none: "#7f7f7f",
+  // postcode not in OpenStreetMap, placed in its sector plus alpha or sector
+  approx: "#00a6a6",
 };
 // Companies listed in the sidebar before "Show more"
 const PAGE_SIZE = 200;
@@ -61,15 +63,23 @@ const SORTS = {
 };
 
 function companyLine(c, highlight) {
-  return `<li${highlight ? ' class="current"' : ""}>${ext(c.url, c.name)} <span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)}</span></li>`;
+  const postcode = c.location && c.location.approx ? ` · ${esc(c.postcode)}` : "";
+  return `<li${highlight ? ' class="current"' : ""}>${ext(c.url, c.name)} <span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)}${postcode}</span></li>`;
 }
 
 function popup(l, highlight) {
-  const here = filtered.filter((c) => c.location && c.postcode === l.postcode).sort(SORTS[els.sort.value]);
-  let out = `<div class="cr-popup"><strong>${esc(l.postcode)}</strong>` +
-    `<div class="status" style="color:${LANDUSE_COLOURS[l.landuse]}">${esc(l.landuseLabel)}</div>` +
-    `<div class="muted">${esc(DATA.precision[l.precision])}</div>` +
-    `<p>${here.length.toLocaleString()} ${here.length === 1 ? "company" : "companies"} registered here</p><ul>`;
+  const here = filtered.filter((c) => c.location && c.location.key === l.key).sort(SORTS[els.sort.value]);
+  const n = here.length.toLocaleString() + (here.length === 1 ? " company" : " companies");
+  let out = `<div class="cr-popup"><strong>${esc(l.key)}</strong>` +
+    `<div class="status" style="color:${LANDUSE_COLOURS[l.landuse]}">${esc(l.approx ? DATA.landuse.approx : l.landuseLabel)}</div>` +
+    `<div class="muted">${esc(DATA.precision[l.precision])}</div>`;
+  if (l.approx) {
+    out += `<p>${n} registered at postcodes in ${esc(l.approx)} that aren't in OpenStreetMap yet. ` +
+      `<a href="../postcodes/index.html#${encodeURIComponent(l.approx)}">${esc(l.approx)} in the Postcodes report</a></p><ul>`;
+  } else {
+    out += `<p>${n} registered here</p><ul>`;
+  }
+  // for approximate locations, each company's own postcode too
   out += here.slice(0, POPUP_LIMIT).map((c) => companyLine(c, c === highlight)).join("");
   if (highlight && here.indexOf(highlight) >= POPUP_LIMIT) out += companyLine(highlight, true);
   if (here.length > POPUP_LIMIT) out += `<li class="muted">and ${here.length - POPUP_LIMIT} more: filter the list by postcode</li>`;
@@ -83,20 +93,23 @@ function openLocation(l, highlight) {
 
 function drawMarkers() {
   markers.clearLayers();
-  const byPostcode = new Map();
+  const byKey = new Map();
   filtered.forEach((c) => {
     if (!c.location) return;
-    const entry = byPostcode.get(c.postcode) || {location: c.location, n: 0};
+    const entry = byKey.get(c.location.key) || {location: c.location, n: 0};
     entry.n += 1;
-    byPostcode.set(c.postcode, entry);
+    byKey.set(c.location.key, entry);
   });
   // biggest first, so smaller circles sit on top and stay clickable
-  [...byPostcode.values()].sort((a, b) => b.n - a.n).forEach(({location: l, n}) => {
-    L.circleMarker([l.lat, l.lon], {
-      radius: Math.min(4 + 2.2 * Math.sqrt(n), 28), color: "#fff", weight: 1.2,
-      dashArray: l.precision === "area" ? "3 3" : null,
-      fillColor: LANDUSE_COLOURS[l.landuse], fillOpacity: 0.75,
-    }).bindTooltip(`${esc(l.postcode)}: ${n}`, {direction: "top"})
+  [...byKey.values()].sort((a, b) => b.n - a.n).forEach(({location: l, n}) => {
+    const radius = Math.min(4 + 2.2 * Math.sqrt(n), 28);
+    // approximate locations as dashed rings, so they read as less certain
+    const style = l.approx
+      ? {radius, color: LANDUSE_COLOURS.approx, weight: 2, dashArray: "4 3", fillColor: LANDUSE_COLOURS.approx, fillOpacity: 0.2}
+      : {radius, color: "#fff", weight: 1.2, dashArray: l.precision === "area" ? "3 3" : null,
+        fillColor: LANDUSE_COLOURS[l.landuse], fillOpacity: 0.75};
+    L.circleMarker([l.lat, l.lon], style)
+      .bindTooltip(`${esc(l.approx ? "Around " + l.approx : l.postcode)}: ${n}`, {direction: "top"})
       .on("click", () => openLocation(l))
       .addTo(markers);
   });
@@ -114,7 +127,7 @@ function drawLegend() {
       `<span class="muted">${counts[k].toLocaleString()}</span></label>`).join("") +
     (unmapped ? `<label>${checkbox("unmapped")}<span class="dot cr-unmapped"></span> Not on the map` +
       `<span class="muted">${unmapped.toLocaleString()}</span></label>` : "") +
-    `<div class="muted cr-note">Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address.</div>`;
+    `<div class="muted cr-note">Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</div>`;
 }
 els.legend.addEventListener("change", (e) => {
   const k = e.target.dataset.landuse;

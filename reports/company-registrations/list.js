@@ -8,7 +8,12 @@
     const l = c.location;
     const district = c.postcode ? c.postcode.split(" ")[0] : "";
     let landuse = "", landuseHtml = "";
-    if (l) {
+    if (l && l.approx) {
+      // postcode not in OpenStreetMap: placed in its sector, linked to it in the Postcodes report
+      landuse = "~approximate " + l.approx;
+      landuseHtml = `<span class="dot lu-approx"></span>Postcode not in OpenStreetMap; approximately in ` +
+        `<a href="../postcodes/index.html#${encodeURIComponent(l.approx)}">${esc(l.approx)}</a>`;
+    } else if (l) {
       landuse = l.landuseLabel;
       landuseHtml = `<span class="dot lu-${esc(l.landuse)}"></span>${esc(l.landuseLabel)}`;
     } else if (nonGeographic.has(district)) {
