@@ -18372,25 +18372,6 @@
     },
     {
       "type": "Feature",
-      "id": 12463338372,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.660714,
-          54.23191
-        ]
-      },
-      "properties": {
-        "addr:housename": "Glion Beg",
-        "osm_id": 12463338372,
-        "lon": -4.660714,
-        "lat": 54.23191,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/12463338372"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 12463338373,
       "geometry": {
         "type": "Point",
@@ -170214,36 +170195,39 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.677518,
-            54.227618
+            -4.67752,
+            54.227619
           ],
           [
-            -4.677394,
+            -4.677395,
             54.227662
           ],
           [
             -4.677471,
-            54.227737
+            54.227738
           ],
           [
-            -4.677595,
-            54.227694
+            -4.677596,
+            54.227695
           ],
           [
-            -4.677518,
-            54.227618
+            -4.67752,
+            54.227619
           ]
         ]
       },
       "properties": {
         "addr:city": "Peel",
         "addr:housenumber": "14",
+        "addr:postcode": "IM5 1UL",
         "addr:street": "Ballagyr Park",
         "building": "yes",
+        "fixme": "check numbering",
         "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_id": 151086130,
-        "lon": -4.677494564080806,
-        "lat": 54.227677692061,
+        "lon": -4.677495499999999,
+        "lat": 54.22767849999999,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/151086130"
       }
@@ -170625,9 +170609,11 @@
       "properties": {
         "addr:city": "Peel",
         "addr:housenumber": "19",
+        "addr:postcode": "IM5 1UN",
         "addr:street": "Ballagyr Park",
         "building": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_id": 151086185,
         "lon": -4.677008,
         "lat": 54.2274295,
@@ -210007,8 +209993,10 @@
         "addr:country": "IM",
         "addr:housename": "Ballagawne Cottage",
         "addr:place": "Glen Mooar",
+        "addr:postcode": "IM6 1HL",
         "building": "house",
         "source": "Bing",
+        "source:addr:postcode": "=Isle of Man Government Land Registry Land Transactions",
         "osm_id": 310316800,
         "lon": -4.604639496340722,
         "lat": 54.27205745404857,
@@ -274229,9 +274217,12 @@
         ]
       },
       "properties": {
+        "addr:city": "St John's",
         "addr:housename": "Sandhouse Bungalow",
+        "addr:postcode": "IM4 3NE",
         "addr:street": "Peel Road",
         "building": "yes",
+        "source:addr:postcode": "=Isle of Man Government Land Registry Land Transactions",
         "osm_id": 1057981261,
         "lon": -4.666181646575283,
         "lat": 54.20835906407915,
@@ -491489,6 +491480,61 @@
         "lat": 54.36196589897147,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1594674151"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1594739891,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.660706,
+            54.232002
+          ],
+          [
+            -4.660774,
+            54.231962
+          ],
+          [
+            -4.66075,
+            54.231948
+          ],
+          [
+            -4.660822,
+            54.231905
+          ],
+          [
+            -4.660669,
+            54.231817
+          ],
+          [
+            -4.660569,
+            54.231877
+          ],
+          [
+            -4.660655,
+            54.231926
+          ],
+          [
+            -4.660616,
+            54.23195
+          ],
+          [
+            -4.660706,
+            54.232002
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Glion Beg",
+        "addr:street": "Coast Road",
+        "building": "house",
+        "osm_id": 1594739891,
+        "lon": -4.6606931150938635,
+        "lat": 54.23190948082834,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1594739891"
       }
     }
   ]

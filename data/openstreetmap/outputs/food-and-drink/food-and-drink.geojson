@@ -129,8 +129,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.405227,
-          54.232023
+          -4.405253,
+          54.232084
         ]
       },
       "properties": {
@@ -139,8 +139,8 @@
         "name": "Laxey Station Cafe",
         "outdoor_seating": "yes",
         "osm_id": 453442522,
-        "lon": -4.405227,
-        "lat": 54.232023,
+        "lon": -4.405253,
+        "lat": 54.232084,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/453442522"
       }
@@ -274,48 +274,26 @@
     },
     {
       "type": "Feature",
-      "id": 456430223,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.464157,
-          54.166583
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:housenumber": "1 South View",
-        "addr:street": "Queens Promenade",
-        "amenity": "restaurant",
-        "cuisine": "indian",
-        "name": "Chillies",
-        "osm_id": 456430223,
-        "lon": -4.464157,
-        "lat": 54.166583,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/456430223"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 456430224,
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.463981,
-          54.166641
+          -4.464091,
+          54.166607
         ]
       },
       "properties": {
         "addr:city": "Douglas",
         "addr:country": "IM",
-        "addr:housename": "South View",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM2 4NP",
         "addr:street": "Queens Promenade",
+        "addr:substreet": "South View",
         "amenity": "cafe",
         "name": "Mama's Kitchen",
         "osm_id": 456430224,
-        "lon": -4.463981,
-        "lat": 54.166641,
+        "lon": -4.464091,
+        "lat": 54.166607,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/456430224"
       }
@@ -415,8 +393,11 @@
         "amenity": "fast_food",
         "contact:facebook": "https://www.facebook.com/homerunpizzaiom/",
         "cuisine": "pizza",
+        "indoor_seating": "no",
         "name": "Home Run Pizza",
+        "outdoor_seating": "no",
         "phone": "+44 1624 611621",
+        "takeaway": "only",
         "website": "http://www.homerunpizza.co.uk",
         "osm_id": 478926156,
         "lon": -4.479164,
@@ -436,9 +417,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:street": "West Quay",
         "amenity": "cafe",
+        "contact:facebook": "https://www.facebook.com/peelbreakwaterkiosk/",
+        "cuisine": "coffee_shop;tea;sandwich;cake",
         "name": "Peel Breakwater Kiosk",
+        "opening_hours": "Mo-Su 09:00-15:00",
         "outdoor_seating": "yes",
+        "phone": "+44 7624 215060",
         "toilets:wheelchair": "yes",
         "wheelchair": "yes",
         "osm_id": 497360275,
@@ -468,7 +455,9 @@
         "addr:substreet": "Sherwood Terrace",
         "amenity": "restaurant",
         "cuisine": "indian",
+        "indoor_seating": "yes",
         "name": "Flavours Indian Cuisine",
+        "outdoor_seating": "no",
         "phone": "+44 1624 665599",
         "website": "https://www.facebook.com/flavoursIndiancuisinebroadway/",
         "osm_id": 505512377,
@@ -523,7 +512,7 @@
         "amenity": "restaurant",
         "cuisine": "pizza;italian",
         "name": "Andrea's",
-        "phone": "01624 834040",
+        "phone": "+44 1624 834040",
         "postal_code": "IM9 5AE",
         "source": "Isle of Man Government aerial imagery (2001)",
         "osm_id": 505512407,
@@ -598,16 +587,17 @@
         "addr:housenumber": "26",
         "addr:street": "Shore Road",
         "amenity": "cafe",
-        "check_date": "2025-05-16",
+        "check_date": "2026-08-25",
+        "check_date:opening_hours": "2026-08-25",
         "cuisine": "coffee_shop;sandwich",
         "currency:XBT": "no",
         "name": "Roots by the Sea",
+        "opening_hours": "Fr-Su 10:00-16:00",
         "outdoor_seating": "yes",
         "payment:lightning": "no",
         "payment:lightning_contactless": "no",
         "payment:onchain": "no",
         "phone": "+447624234221",
-        "survey:date": "2022-09-23",
         "website": "https://www.rootsbythesea.co.uk/",
         "osm_id": 549539702,
         "lon": -4.692654,
@@ -736,7 +726,7 @@
         "contact:phone": "+44 1624 610062",
         "cuisine": "indian",
         "indoor_seating": "no",
-        "name": "Masala Zone",
+        "name": "Munnar Hills",
         "opening_hours": "Tu-Sa 17:00-23:00",
         "takeaway": "yes",
         "osm_id": 685338717,
@@ -920,7 +910,7 @@
         "name": "Conservatory Restaurant",
         "phone": "+44 1624 675663",
         "postal_code": "IM2 4LF",
-        "website": "http://www.welbeckhotel.com/restaurant.html",
+        "website": "https://www.welbeckhotel.com/restaurant.html",
         "website:other": "http://www.iknow-northwest.co.uk/eat-and-drink/48814-conservatory_restaurant-off_central_promenade.htm",
         "osm_id": 846243994,
         "lon": -4.475081,
@@ -949,7 +939,7 @@
         "cuisine": "indian",
         "email": "enquiries@manxcurryclub.co.uk",
         "name": "Gandhi Restaurant",
-        "phone": "1624 677774",
+        "phone": "+44 1624 677774",
         "website": "https://gandhiiom.com/",
         "osm_id": 916257505,
         "lon": -4.445902,
@@ -1036,7 +1026,9 @@
         "addr:unit": "1-3",
         "amenity": "restaurant",
         "contact:facebook": "https://www.facebook.com/FrankMatchams",
+        "indoor_seating": "yes",
         "name": "Frank Matcham's",
+        "outdoor_seating": "yes",
         "website": "https://matchams.im/",
         "osm_id": 939413216,
         "lon": -4.478281,
@@ -1137,7 +1129,7 @@
         "amenity": "restaurant",
         "cuisine": "international",
         "name": "Villa Fusion",
-        "phone": "+44 (0)1624 670578",
+        "phone": "+44 1624 670578",
         "website": "https://villafusion.im",
         "wheelchair": "yes",
         "osm_id": 942523832,
@@ -1160,7 +1152,9 @@
       "properties": {
         "amenity": "bar",
         "food": "yes",
+        "indoor_seating": "yes",
         "name": "Sir Norman's",
+        "outdoor_seating": "yes",
         "website": "http://www.sirnormans.com/#eat-together",
         "wheelchair": "yes",
         "osm_id": 943669796,
@@ -1289,11 +1283,7 @@
       },
       "properties": {
         "amenity": "bar",
-        "currency:XBT": "yes",
         "name": "Kiki Lounge",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+447624324774",
         "survey:date": "2022-09-24",
         "website": "https://www.kikis.im/",
@@ -1415,7 +1405,9 @@
         "diet:non-vegetarian": "yes",
         "diet:vegan": "yes",
         "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
         "name": "Bonzai Pan Asian Restaurant",
+        "outdoor_seating": "no",
         "website": "https://bonzai-kitchen.im",
         "osm_id": 1207352796,
         "lon": -4.478748,
@@ -1518,6 +1510,7 @@
       },
       "properties": {
         "amenity": "cafe",
+        "check_date": "2026-09-08",
         "name": "The Whistlestop Coffee Shop",
         "osm_id": 4154384287,
         "lon": -4.757201,
@@ -1564,7 +1557,9 @@
         "brand:wikidata": "Q608845",
         "brand:wikipedia": "en:Costa Coffee",
         "cuisine": "coffee_shop",
+        "indoor_seating": "yes",
         "name": "Costa",
+        "outdoor_seating": "no",
         "source": "survey",
         "takeaway": "yes",
         "osm_id": 4200367949,
@@ -1669,16 +1664,9 @@
         "addr:country": "IM",
         "addr:postcode": "IM8 1JS",
         "addr:street": "Court Row",
-        "alt_name": "Chingans Asian Kitchen",
         "amenity": "restaurant",
-        "contact:facebook": "https://www.facebook.com/p/Chingans-Asian-Kitchen-100072261787732/",
-        "contact:phone": "+44 1624 817412",
-        "cuisine": "indian;middle_eastern",
-        "name": "Chingan",
-        "toilets:wheelchair": "yes",
-        "website": "http://chinganskitchen.com",
-        "wheelchair": "limited",
-        "wheelchair:description": "One deep step in - accessible in manual wheelchair with assistance. However, once inside is level with a ramp up to the toilets",
+        "name": "Taste of Thai",
+        "opening_hours": "Mo-We 17:00-22:00, Th-Sa 11:00-15:00, Th 17:00-22:00, Fr,Sa 17:00-23:00, Su 17:00-22:00",
         "osm_id": 4969122524,
         "lon": -4.381638,
         "lat": 54.32132,
@@ -1717,33 +1705,6 @@
         "lat": 54.083975,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/5159244165"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 5161120724,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.464126,
-          54.166564
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:postcode": "IM2 4NP",
-        "addr:street": "Queens Promenade",
-        "amenity": "restaurant",
-        "cuisine": "indian",
-        "name": "Kurries and Steaks",
-        "phone": "+44 1624 613811",
-        "website": "http://www.kurriesandsteaks.com/",
-        "osm_id": 5161120724,
-        "lon": -4.464126,
-        "lat": 54.166564,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/5161120724"
       }
     },
     {
@@ -1838,36 +1799,6 @@
     },
     {
       "type": "Feature",
-      "id": 5448647413,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.693906,
-          54.222717
-        ]
-      },
-      "properties": {
-        "addr:city": "Peel",
-        "addr:country": "IM",
-        "addr:housenumber": "20/22",
-        "addr:postcode": "IM5 1HB",
-        "addr:street": "Michael Street",
-        "alt_name": "D.D's",
-        "amenity": "cafe",
-        "internet_access": "no",
-        "name": "Duncan's Diner",
-        "opening_hours": "Mo-Sa 09:00-16:00",
-        "outdoor_seating": "no",
-        "smoking": "no",
-        "osm_id": 5448647413,
-        "lon": -4.693906,
-        "lat": 54.222717,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/5448647413"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 5677599322,
       "geometry": {
         "type": "Point",
@@ -1912,8 +1843,8 @@
         "addr:substreet": "Mariners Wharf",
         "amenity": "restaurant",
         "contact:email": "fish@theboatyardpeel.com",
-        "contact:phone": "+44 1624 845470",
-        "contact:website": "https://theboatyardpeel.com/",
+        "contact:facebook": "https://www.facebook.com/theboatyardpeel",
+        "contact:website": "https://www.theboatyardpeel.co.uk",
         "cuisine": "seafood",
         "dog": "yes",
         "indoor_seating": "yes",
@@ -1923,7 +1854,8 @@
         "phone": "+44 1624 845470",
         "reservation": "yes",
         "source:addr": "Isle of Man Government Companies Registry",
-        "website": "https://theboatyardpeel.com/",
+        "website": "https://www.theboatyardpeel.co.uk",
+        "website:menu": "https://www.theboatyardpeel.co.uk/menus/",
         "wheelchair": "yes",
         "osm_id": 6609128010,
         "lon": -4.69747,
@@ -2023,16 +1955,21 @@
         "addr:postcode": "IM2 1AL",
         "addr:unit": "5",
         "amenity": "cafe",
-        "check_date:currency:XBT": "2024-10-08",
-        "contact:facebook": "https://www.facebook.com/foodtotruck/",
+        "check_date": "2026-03-18",
+        "check_date:currency:XBT": "2026-09-23",
+        "contact:facebook": "foodtotruck",
+        "contact:instagram": "green_island_coffee",
         "cuisine": "greek;coffee",
         "currency:XBT": "yes",
+        "email": "4greenisland@gmail.com",
         "name": "Green Island Coffee",
+        "opening_hours": "Mo-Fr 09:30-15:00; Sa 10:00-15:00",
         "outdoor_seating": "yes",
         "payment:lightning": "yes",
         "payment:lightning_contactless": "yes",
         "payment:onchain": "yes",
         "phone": "+44 7624 234223",
+        "street_vendor": "yes",
         "survey:date": "2022-09-24",
         "takeaway": "yes",
         "osm_id": 10017458753,
@@ -2055,11 +1992,7 @@
       "properties": {
         "amenity": "cafe",
         "cuisine": "bubble_tea",
-        "currency:XBT": "yes",
         "name": "Tea Evolution",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+447624225995",
         "survey:date": "2022-09-23",
         "website": "https://teaevolution-im.stackstaging.com/",
@@ -2086,15 +2019,13 @@
         "addr:postcode": "IM8 2EE",
         "addr:street": "Parsonage Road",
         "amenity": "bar",
+        "check_date": "2026-11-05",
+        "check_date:opening_hours": "2026-11-05",
         "craft": "distillery",
-        "currency:XBT": "yes",
         "name": "The Fynoderee Distillery",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
+        "opening_hours": "We,Th 12:00-17:00; Su-Tu off",
         "phone": "+441624812756",
         "shop": "alcohol",
-        "survey:date": "2022-09-23",
         "website": "https://fynoderee.com/",
         "osm_id": 10048314648,
         "lon": -4.38159,
@@ -2114,13 +2045,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Erin",
+        "addr:country": "IM",
+        "addr:housenumber": "7",
+        "addr:postcode": "IM9 6AL",
+        "addr:street": "Bridson Street",
         "amenity": "fast_food",
+        "check_date": "2026-03-13",
         "cuisine": "pizza",
-        "currency:XBT": "yes",
         "name": "Simple Chargrill and Pizza",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+447624330330",
         "survey:date": "2022-09-24",
         "website": "https://simple.touchtakeaway.net/menu",
@@ -2143,11 +2076,7 @@
       },
       "properties": {
         "amenity": "restaurant",
-        "currency:XBT": "yes",
         "name": "The Forge",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+441624610031",
         "survey:date": "2022-09-24",
         "website": "https://www.theforge.im/",
@@ -2169,12 +2098,20 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "8",
+        "addr:postcode": "IM1 2LH",
+        "addr:street": "Victoria Street",
         "amenity": "fast_food",
+        "cuisine": "burger;kebab",
         "currency:XBT": "no",
+        "drive_through": "no",
         "name": "Victoria Grill",
-        "payment:lightning": "no",
-        "payment:lightning_contactless": "no",
-        "payment:onchain": "no",
+        "opening_hours": "Mo-Th 12:00-22:30; Fr,Sa 12:00-23:00; Su 16:00-21:45",
+        "payment:cash": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
         "phone": "+441624629560",
         "survey:date": "2022-09-24",
         "website": "https://victoriagrillperiperichickendouglas.com/",
@@ -2199,11 +2136,7 @@
         "amenity": "restaurant",
         "contact:facebook": "https://www.facebook.com/YankeesIOM/",
         "cuisine": "burger",
-        "currency:XBT": "yes",
         "name": "Yankees",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+441624 674824",
         "survey:date": "2022-09-24",
         "osm_id": 10049617007,
@@ -2225,11 +2158,7 @@
       },
       "properties": {
         "amenity": "cafe",
-        "currency:XBT": "yes",
         "name": "Ocean Cafe",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "survey:date": "2022-10-27",
         "osm_id": 10132078264,
         "lon": -4.451276,
@@ -2265,7 +2194,7 @@
         "payment:lightning": "yes",
         "payment:lightning_contactless": "yes",
         "payment:onchain": "yes",
-        "phone": "07624 292122",
+        "phone": "+44 7624 292122",
         "survey:date": "2022-10-23",
         "theme": "cat",
         "website": "https://www.manxcatcafe.co.uk/",
@@ -2373,6 +2302,8 @@
         "contact:facebook": "https://www.facebook.com/profile.php?id=100045807560539",
         "cuisine": "chinese",
         "name": "Silver Star Chinese Takeaway",
+        "opening_hours": "Tu-Su 17:00-22:30; Fr,Sa 17:00-23:00; Mo off",
+        "phone": "+44 1624 812816",
         "source": "streetside",
         "takeaway": "only",
         "osm_id": 10598643197,
@@ -2424,32 +2355,6 @@
         "lat": 54.150811,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10620013850"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10620013853,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.483908,
-          54.150732
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housename": "Capital House",
-        "addr:postcode": "IM1 1AG",
-        "addr:street": "Circular Road",
-        "amenity": "restaurant",
-        "name": "Thai Thai",
-        "website": "https://www.thai-thai.uk",
-        "osm_id": 10620013853,
-        "lon": -4.483908,
-        "lat": 54.150732,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10620013853"
       }
     },
     {
@@ -2518,39 +2423,12 @@
       },
       "properties": {
         "amenity": "cafe",
+        "name": "Milntown Estate",
         "osm_id": 10769443232,
         "lon": -4.404083,
         "lat": 54.319795,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10769443232"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10829691491,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.379648,
-          54.320868
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "10",
-        "addr:place": "Saint Paul's Square",
-        "addr:postcode": "IM8 1LE",
-        "amenity": "restaurant",
-        "cuisine": "periperi",
-        "name": "Ramsey Peri Peri",
-        "source:addr": "Isle of Man Government Companies Registry",
-        "website": "https://ramseyperiperi.com",
-        "osm_id": 10829691491,
-        "lon": -4.379648,
-        "lat": 54.320868,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10829691491"
       }
     },
     {
@@ -2746,7 +2624,9 @@
         "amenity": "restaurant",
         "contact:facebook": "https://www.facebook.com/titanbroadway/",
         "cuisine": "steak_house",
+        "indoor_seating": "yes",
         "name": "Titan",
+        "outdoor_seating": "no",
         "website": "https://titanbroadway.com",
         "osm_id": 11182101772,
         "lon": -4.479098,
@@ -3154,7 +3034,7 @@
         "contact:phone": "+44 1624 610480",
         "contact:website": "https://www.aquacafe.im/",
         "name": "Aqua Caf\u00e9",
-        "opening_hours": "Mo-Fr 08:00-18:00, Sa-Su 09:00-18:00",
+        "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
         "osm_id": 11964344884,
         "lon": -4.50422,
         "lat": 54.152624,
@@ -3246,6 +3126,7 @@
         "clothes": "children",
         "name": "Spark a Rainbow",
         "note": "Kids clothes and coffee shop",
+        "opening_hours": "Mo-Sa 10:30-16:30",
         "shop": "clothes",
         "osm_id": 12465463037,
         "lon": -4.379464,
@@ -3272,6 +3153,84 @@
         "lat": 54.151191,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/13347838582"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13649580766,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.484146,
+          54.154635
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM1 3JY",
+        "addr:street": "Windsor Road",
+        "amenity": "cafe",
+        "check_date": "2026-03-15",
+        "check_date:currency:XBT": "2026-03-15",
+        "contact:instagram": "gourmetshakesnsnacks",
+        "cuisine": "american",
+        "currency:XBT": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Gourmet Shakes n' Snacks",
+        "opening_hours": "Mo-Th 09:00-18:00; Fr,Sa 10:00-18:00; Su 11:00-16:00",
+        "outdoor_seating": "no",
+        "payment:lightning": "yes",
+        "payment:lightning_contactless": "yes",
+        "payment:onchain": "yes",
+        "phone": "+44 7624 308790",
+        "website": "https://gourmetshakes.bytable.net/menu",
+        "osm_id": 13649580766,
+        "lon": -4.484146,
+        "lat": 54.154635,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/13649580766"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14006814395,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.477567,
+          54.157547
+        ]
+      },
+      "properties": {
+        "amenity": "restaurant",
+        "name": "Liberties",
+        "osm_id": 14006814395,
+        "lon": -4.477567,
+        "lat": 54.157547,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14006814395"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14167376980,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.478758,
+          54.149189
+        ]
+      },
+      "properties": {
+        "amenity": "cafe",
+        "name": "Starbucks",
+        "osm_id": 14167376980,
+        "lon": -4.478758,
+        "lat": 54.149189,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14167376980"
       }
     },
     {
@@ -3366,14 +3325,14 @@
         "alt_name": "Abbey Hotel",
         "amenity": "restaurant",
         "building": "yes",
-        "currency:XBT": "yes",
+        "check_date": "2026-08-17",
+        "contact:facebook": "theabbeyiom",
+        "email": "theabbeyiom@gmail.com",
         "name": "The Abbey",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
-        "phone": "+441624822393",
+        "opening_hours": "We-Fr 10:30-15:30, 18:30-22:00; Sa 10:30-17:00, 18:30-22:00; Su 10:30-17:00",
+        "phone": "+44 1624 822 393",
         "survey:date": "2022-09-24",
-        "website": "https://www.theabbey.im/",
+        "website": "https://www.theabbey.im",
         "osm_id": 38300992,
         "lon": -4.6340085423221185,
         "lat": 54.09922716832077,
@@ -3477,6 +3436,7 @@
         "internet_access": "wlan",
         "internet_access:fee": "no",
         "name": "McDonald's",
+        "nohousenumber": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
         "takeaway": "yes",
         "website": "https://www.mcdonalds.com/gb/en-gb/location/douglas/isle-of-man/peel-road/8260816.html",
@@ -3829,44 +3789,44 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.695597,
-            54.223965
+            -4.69559,
+            54.223984
           ],
           [
-            -4.69564,
-            54.224083
+            -4.695633,
+            54.224102
           ],
           [
-            -4.69549,
-            54.224105
+            -4.695482,
+            54.224123
           ],
           [
-            -4.695329,
-            54.224045
+            -4.695322,
+            54.224064
           ],
           [
-            -4.695366,
+            -4.695359,
+            54.224029
+          ],
+          [
+            -4.695379,
             54.22401
           ],
           [
-            -4.695386,
-            54.223991
+            -4.695431,
+            54.224031
           ],
           [
-            -4.695439,
-            54.224013
+            -4.695419,
+            54.22401
           ],
           [
-            -4.695426,
-            54.223992
+            -4.695489,
+            54.224
           ],
           [
-            -4.695496,
-            54.223982
-          ],
-          [
-            -4.695597,
-            54.223965
+            -4.69559,
+            54.223984
           ]
         ]
       },
@@ -3881,14 +3841,16 @@
         "description": "Primarily a pub",
         "food": "yes",
         "name": "Marine Hotel",
+        "opening_hours": "Mo-Su 12:00-00:30",
         "real_ale": "yes",
+        "smoking": "outside",
         "source": "Isle of Man Government aerial imagery (2001)",
         "toilets:wheelchair": "yes",
-        "website": "https://the-marine-hotel.business.site",
+        "website": "https://manxdining.im/index.php?r=restaurant/view&id=69",
         "wheelchair": "limited",
         "osm_id": 59700887,
-        "lon": -4.695491461088964,
-        "lat": 54.224035910609174,
+        "lon": -4.695484576920311,
+        "lat": 54.22405457084486,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/59700887"
       }
@@ -4175,6 +4137,7 @@
         "building:colour": "white",
         "building:levels": "3",
         "building:material": "plaster",
+        "email": "reservations@thenest.im",
         "name": "The Falcons Nest Hotel",
         "phone": "+44 1624 834077",
         "source": "Isle of Man Government aerial imagery (2001)",
@@ -4662,54 +4625,6 @@
         "lat": 54.32972782536745,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/61649820"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 62091776,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.478034,
-            54.153552
-          ],
-          [
-            -4.478034,
-            54.15356
-          ],
-          [
-            -4.478035,
-            54.153581
-          ],
-          [
-            -4.477927,
-            54.153582
-          ],
-          [
-            -4.477927,
-            54.153561
-          ],
-          [
-            -4.477927,
-            54.153553
-          ],
-          [
-            -4.478034,
-            54.153552
-          ]
-        ]
-      },
-      "properties": {
-        "amenity": "cafe",
-        "building": "yes",
-        "name": "Shake Lounge",
-        "source": "Isle of Man Government aerial imagery (2001) & survey",
-        "osm_id": 62091776,
-        "lon": -4.4779807409499135,
-        "lat": 54.15356705340986,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/62091776"
       }
     },
     {
@@ -5291,7 +5206,7 @@
         "listed_status": "Registered",
         "name": "The Queens",
         "old_name": "Queens Hotel",
-        "phone": "01624 674438",
+        "phone": "+44 1624 674438",
         "ref:registered_building": "201",
         "source": "Isle of Man Government aerial imagery (2001)",
         "url:registered_building": "https://www.gov.im/media/632411/0500201regbldqueenshotel.pdf",
@@ -6587,13 +6502,9 @@
         "check_date:currency:XBT": "2024-10-07",
         "contact:facebook": "https://www.facebook.com/FrothIOM/",
         "cuisine": "coffee_shop;bubble_tea;breakfast;chinese",
-        "currency:XBT": "yes",
         "indoor_seating": "yes",
         "name": "Froth",
         "opening_hours": "Mo-Fr 07:30-18:00, Sa 08:00-18:00",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+44 1624 612883",
         "postal_code": "IM1 3AE",
         "source": "Isle of Man Government aerial imagery (2001)",
@@ -7652,7 +7563,7 @@
         "building": "yes",
         "cuisine": "indian",
         "name": "Breagle Glen",
-        "website": "http://breagleglen.com",
+        "website": "https://breagleglen.com/",
         "osm_id": 101833335,
         "lon": -4.758786374740511,
         "lat": 54.0824547131125,
@@ -7959,8 +7870,12 @@
         "building": "yes",
         "name": "Barbary Coast",
         "old_name": "The Royal George",
+        "opening_hours": "Mo-Tu off; We-Th 17:00-22:00; Fr-Su 12:00-23:00",
+        "outdoor_seating": "yes",
+        "phone": "+441624 826300",
         "source": "survey",
         "website": "https://barbarynorthcoast.im",
+        "website:menu": "https://barbarynorthcoast.im/menus/",
         "osm_id": 102638493,
         "lon": -4.379324450999367,
         "lat": 54.321833740202415,
@@ -7975,12 +7890,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.381066,
-            54.320984
+            -4.381051,
+            54.321
           ],
           [
-            -4.381099,
-            54.320948
+            -4.381098,
+            54.320951
           ],
           [
             -4.381138,
@@ -7995,35 +7910,33 @@
             54.320888
           ],
           [
-            -4.380979,
-            54.320958
+            -4.380961,
+            54.320973
           ],
           [
-            -4.381066,
-            54.320984
+            -4.381051,
+            54.321
           ]
         ]
       },
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:housenumber": "6",
+        "addr:housenumber": "8",
         "addr:postcode": "IM8 1JH",
         "addr:street": "Peel Street",
-        "amenity": "restaurant",
+        "amenity": "fast_food",
+        "brand": "Domino's",
+        "brand:wikidata": "Q839466",
         "building": "yes",
-        "currency:XBT": "yes",
-        "name": "Good Stuff",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
-        "phone": "+441624610225",
-        "source": "survey",
-        "survey:date": "2022-09-23",
-        "website": "http://goodstuffiom.com/",
+        "cuisine": "pizza",
+        "name": "Domino's",
+        "opening_hours": "Sa-Th 11:30-23:00; Fr 11:00-23:00",
+        "takeaway": "yes",
+        "website": "https://www.dominos.co.uk/pizza-near-me/isle-of-man/8-peel-street",
         "osm_id": 102638510,
-        "lon": -4.38107495429478,
-        "lat": 54.320936229045046,
+        "lon": -4.381065728600568,
+        "lat": 54.32094307566409,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/102638510"
       }
@@ -8285,6 +8198,7 @@
         "contact:facebook": "https://www.facebook.com/goldenphoenixiom/",
         "cuisine": "chinese",
         "name": "Golden Phoenix",
+        "opening_hours": "Tu-Th,Su 17:30-22:30; Fr,Sa 17:00-23:00; Mo off",
         "toilets:wheelchair": "no",
         "wheelchair": "yes",
         "osm_id": 102785238,
@@ -8431,13 +8345,9 @@
         "addr:housenumber": "66",
         "addr:postcode": "IM8 1AJ",
         "addr:street": "Parliament Street",
-        "amenity": "restaurant",
+        "amenity": "cafe",
         "building": "yes",
-        "contact:email": "Rumbababookings@gmail.com",
-        "contact:phone": "+44 1624 264917",
-        "contact:website": "https://rumbabas.im/",
-        "name": "Rum Baba's",
-        "shop": "vacant",
+        "name": "The Green Lounge",
         "source:addr:postcode": "Isle of Man Government Companies Registry",
         "osm_id": 102856114,
         "lon": -4.384111816467512,
@@ -9607,12 +9517,21 @@
         "addr:country": "IM",
         "addr:postcode": "IM5 1AH",
         "addr:street": "Shore Road",
-        "amenity": "restaurant",
+        "amenity": "cafe",
+        "brand": "Costa",
+        "brand:wikidata": "Q608845",
         "building": "yes",
-        "contact:facebook": "https://www.facebook.com/harbourlightspeel/",
-        "name": "Harbour Lights",
+        "changing_table": "yes",
+        "cuisine": "coffee_shop",
+        "internet_access": "wlan",
+        "name": "Costa",
+        "opening_hours": "Mo-Su 09:00-17:00",
+        "outdoor_seating": "no",
+        "takeaway": "yes",
+        "toilets": "yes",
         "toilets:wheelchair": "no",
-        "wheelchair": "no",
+        "website": "https://www.costa.co.uk/stores/peel",
+        "wheelchair": "yes",
         "osm_id": 146835165,
         "lon": -4.6950419705914115,
         "lat": 54.22402711615603,
@@ -9658,6 +9577,7 @@
         "contact:facebook": "https://www.facebook.com/thecodandcastle",
         "cuisine": "fish_and_chips",
         "name": "The Cod and Castle",
+        "opening_hours": "Mo-Su 11:30-20:30",
         "osm_id": 146835166,
         "lon": -4.694415607117685,
         "lat": 54.22393028138454,
@@ -9802,9 +9722,12 @@
         "food": "yes",
         "internet_access": "wlan",
         "name": "The Creek Inn",
+        "opening_hours": "Mo-Tu 10:00-23:00; We-Sa 10:00-24:00; Su 10:00-23:00",
+        "phone": "+44 01624 842216",
         "real_ale": "yes",
         "smoking": "outside",
         "source:addr": "Isle of Man Government Companies Registry",
+        "website": "https://www.thecreekinn-peel.foodanddrinksites.co.uk",
         "osm_id": 146910948,
         "lon": -4.697226404915973,
         "lat": 54.22233203192094,
@@ -9861,54 +9784,17 @@
         "building": "yes",
         "cuisine": "indian",
         "diet:vegan": "yes",
-        "name": "Indian Kitchen",
-        "phone": "+44 1624 875726",
+        "name": "Cinnamon",
+        "opening_hours": "Tu-Th 17:00-21:00; Fr-Sa 17:00-22:00; Su 17:00-21:00; Mo off",
+        "outdoor_seating": "no",
+        "phone": "+44 1624 894180",
         "strapline": "By Flavours",
-        "website": "https://www.flavoursiom.com",
+        "website": "https://cinnamon-indian-cuisine.vercel.app",
         "osm_id": 146911007,
         "lon": -4.69742906893,
         "lat": 54.22239218997528,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146911007"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 146972127,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.695022,
-            54.222609
-          ],
-          [
-            -4.694962,
-            54.222564
-          ],
-          [
-            -4.695088,
-            54.222496
-          ],
-          [
-            -4.69515,
-            54.222544
-          ],
-          [
-            -4.695022,
-            54.222609
-          ]
-        ]
-      },
-      "properties": {
-        "amenity": "cafe",
-        "building": "yes",
-        "name": "Tia's Tearooms",
-        "osm_id": 146972127,
-        "lon": -4.695056018186075,
-        "lat": 54.222553012539834,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/146972127"
       }
     },
     {
@@ -9958,8 +9844,11 @@
         "addr:street": "Michael Street",
         "amenity": "cafe",
         "building": "yes",
+        "contact:facebook": "https://www.facebook.com/crankyscoffee/",
         "cuisine": "coffee_shop",
-        "name": "Tyred and Cranky",
+        "name": "Cranky's Coffee",
+        "opening_hours": "We,Th-Sa 10:00-15:00; Mo,Tu,Su off",
+        "outdoor_seating": "no",
         "service:bicycle:repair": "yes",
         "shop": "bicycle",
         "osm_id": 146980706,
@@ -9967,6 +9856,89 @@
         "lat": 54.22284141148044,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/146980706"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 146980719,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.69386,
+            54.222564
+          ],
+          [
+            -4.693997,
+            54.22257
+          ],
+          [
+            -4.693989,
+            54.222637
+          ],
+          [
+            -4.693983,
+            54.222721
+          ],
+          [
+            -4.693831,
+            54.222722
+          ],
+          [
+            -4.693831,
+            54.222701
+          ],
+          [
+            -4.693815,
+            54.222702
+          ],
+          [
+            -4.693801,
+            54.222702
+          ],
+          [
+            -4.693804,
+            54.222654
+          ],
+          [
+            -4.693817,
+            54.222654
+          ],
+          [
+            -4.693835,
+            54.222654
+          ],
+          [
+            -4.693839,
+            54.22261
+          ],
+          [
+            -4.693856,
+            54.222611
+          ],
+          [
+            -4.69386,
+            54.222564
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:housenumber": "20/22",
+        "addr:postcode": "IM5 1HB",
+        "addr:street": "Michael Street",
+        "alt_name": "D.D's/Peel City Diner",
+        "amenity": "cafe",
+        "building": "yes",
+        "name": "Duncan's Diner",
+        "opening_hours": "Mo-Sa 09:00-16:00",
+        "outdoor_seating": "no",
+        "phone": "+44 1624 844405",
+        "osm_id": 146980719,
+        "lon": -4.693902466085373,
+        "lat": 54.2226480725068,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/146980719"
       }
     },
     {
@@ -10015,6 +9987,7 @@
         "amenity": "cafe",
         "building": "yes",
         "name": "Roots by the Sea",
+        "opening_hours": "Fr-Su 10:00-16:00",
         "phone": "+447624234221",
         "website": "https://www.rootsbythesea.co.uk/",
         "osm_id": 147183304,
@@ -10081,58 +10054,6 @@
     },
     {
       "type": "Feature",
-      "id": 147191828,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.692909,
-            54.222843
-          ],
-          [
-            -4.69282,
-            54.222842
-          ],
-          [
-            -4.692818,
-            54.222918
-          ],
-          [
-            -4.692957,
-            54.222919
-          ],
-          [
-            -4.692958,
-            54.222884
-          ],
-          [
-            -4.692908,
-            54.222884
-          ],
-          [
-            -4.692909,
-            54.222843
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Peel",
-        "addr:country": "IM",
-        "addr:housename": "Powell House",
-        "addr:housenumber": "41",
-        "addr:street": "Michael Street",
-        "amenity": "cafe",
-        "building": "yes",
-        "name": "Shamyr Hey",
-        "osm_id": 147191828,
-        "lon": -4.692883622243618,
-        "lat": 54.22288532489198,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/147191828"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 147191830,
       "geometry": {
         "type": "LineString",
@@ -10173,6 +10094,57 @@
         "lat": 54.222885053376345,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/147191830"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 147191845,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.692561,
+            54.222805
+          ],
+          [
+            -4.692477,
+            54.222787
+          ],
+          [
+            -4.692517,
+            54.222734
+          ],
+          [
+            -4.692573,
+            54.222745
+          ],
+          [
+            -4.692561,
+            54.222805
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM5 1HE",
+        "addr:street": "Atholl Place",
+        "amenity": "cafe",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/p/Traa-Dy-Liooar-61577408393283/",
+        "name": "Traa Dy Liooar",
+        "opening_hours": "Mo 09:00-17:00; Tu-Sa 09:30-17:00; Su 10:00-16:00",
+        "outdoor_seating": "no",
+        "phone": "+44 7624 370290",
+        "source:addr": "Isle of Man Government Companies Registry",
+        "takeaway": "yes",
+        "website": "https://traadyliooar.im",
+        "osm_id": 147191845,
+        "lon": -4.692529940238222,
+        "lat": 54.222770621214835,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/147191845"
       }
     },
     {
@@ -10224,6 +10196,8 @@
         "fixme": "restaurant probably only takes up half of this building",
         "name": "Royal India",
         "opening_hours": "Tu-Su 17:00-23:00; PH closed",
+        "outdoor_seating": "no",
+        "phone": "+44 1624 845678",
         "reservation": "recommended",
         "source:addr": "Isle of Man Government Companies Registry",
         "takeaway": "yes",
@@ -10320,12 +10294,19 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:postcode": "IM5 1AH",
+        "addr:street": "Shore Road",
         "amenity": "cafe",
         "building": "kiosk",
         "changing_table": "no",
+        "contact:facebook": "https://www.facebook.com/peelbeachkiosk",
+        "cuisine": "cake;sandwich;tea;coffee_shop",
         "indoor_seating": "no",
         "name": "Peel Kiosk",
+        "opening_hours": "Mo-Su 09:00-16:00",
         "outdoor_seating": "yes",
+        "phone": "+44 7624 337799",
         "takeaway": "yes",
         "toilets": "no",
         "wheelchair": "yes",
@@ -10465,9 +10446,11 @@
         "building": "yes",
         "name": "Barbary West Coast",
         "opening_hours": "Mo-Th 16:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-23:00",
+        "outdoor_seating": "yes",
         "phone": "+44 1624 604833",
         "smoking": "outside",
         "website": "https://barbarywestcoast.im/",
+        "website:menu": "https://barbarywestcoast.im/menus/",
         "osm_id": 149066482,
         "lon": -4.678012574969018,
         "lat": 54.220154224629816,
@@ -10735,32 +10718,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.389426,
-            54.382351
+            -4.389427,
+            54.382335
           ],
           [
-            -4.389126,
-            54.382302
+            -4.389127,
+            54.382286
           ],
           [
-            -4.389159,
-            54.382235
+            -4.38916,
+            54.382219
           ],
           [
-            -4.389275,
-            54.382254
+            -4.389276,
+            54.382238
           ],
           [
-            -4.389309,
-            54.382183
+            -4.38931,
+            54.382168
           ],
           [
-            -4.389492,
-            54.382214
+            -4.389493,
+            54.382198
           ],
           [
-            -4.389426,
-            54.382351
+            -4.389427,
+            54.382335
           ]
         ]
       },
@@ -10769,14 +10752,14 @@
         "addr:country": "IM",
         "addr:postcode": "IM7 4AT",
         "amenity": "cafe",
-        "building": "yes",
+        "building": "residential",
         "contact:facebook": "https://www.facebook.com/Bride.Tea.Rooms",
         "name": "Bride Tea Rooms",
         "source": "Isle of Man Government aerial imagery (2001);http://www.flickr.com/photos/bridetearooms/",
         "website": "https://bridetearooms.weebly.com/",
         "osm_id": 167556267,
-        "lon": -4.389314670079404,
-        "lat": 54.38226851083612,
+        "lon": -4.389315677000779,
+        "lat": 54.3822527172858,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/167556267"
       }
@@ -11266,35 +11249,42 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.677468,
-            54.220442
+            -4.6774,
+            54.220432
           ],
           [
-            -4.677511,
-            54.220387
+            -4.677445,
+            54.220365
           ],
           [
-            -4.677306,
-            54.220336
+            -4.677284,
+            54.220329
           ],
           [
-            -4.677269,
-            54.220392
+            -4.67724,
+            54.220395
           ],
           [
-            -4.677468,
-            54.220442
+            -4.6774,
+            54.220432
           ]
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:housename": "Lotus Chinese Takeaway",
+        "addr:postcode": "IM5 1XF",
+        "addr:street": "Close Beg",
         "amenity": "restaurant",
         "building": "yes",
+        "contact:facebook": "https://www.facebook.com/LotuschineseIOM/",
         "cuisine": "chinese",
         "name": "Lotus",
+        "opening_hours": "Mo,We,Th,Su 17:00-22:30; Fr,Sa 17:00-23:00",
+        "phone": "+44 1624 843700",
         "osm_id": 246386233,
-        "lon": -4.67738921098649,
-        "lat": 54.220389068896516,
+        "lon": -4.677342511813465,
+        "lat": 54.220380250548104,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/246386233"
       }
@@ -11656,6 +11646,53 @@
         "lat": 54.151786693726585,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/280860894"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 280860907,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.483199,
+            54.151867
+          ],
+          [
+            -4.483166,
+            54.151821
+          ],
+          [
+            -4.483017,
+            54.151861
+          ],
+          [
+            -4.48305,
+            54.151905
+          ],
+          [
+            -4.483199,
+            54.151867
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "46",
+        "addr:street": "Bucks Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "disused:amenity": "restaurant",
+        "disused:cuisine": "thai",
+        "disused:name": "Chaba",
+        "name": "The Grand House",
+        "source": "Isle of Man Government aerial imagery (2001);survey",
+        "osm_id": 280860907,
+        "lon": -4.483108266387728,
+        "lat": 54.151863397910944,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/280860907"
       }
     },
     {
@@ -12654,6 +12691,7 @@
         "cuisine": "noodle",
         "name": "Time Out Noodle Bar",
         "opening_hours": "Tu-Fr 12:00-14:00,17:00-21:00; Sa 17:00-22:00",
+        "takeaway": "only",
         "osm_id": 414616168,
         "lon": -4.654261214043488,
         "lat": 54.07370943544522,
@@ -12747,7 +12785,7 @@
       },
       "properties": {
         "amenity": "restaurant",
-        "contact:phone": "+44 1624 327071",
+        "contact:phone": "+44 1624 609465",
         "cuisine": "chinese",
         "name": "The Rush-Inn",
         "opening_hours": "We-Sa 11:00-14:30,17:00-20:00, Fr 20:00-21:00",
@@ -13079,58 +13117,6 @@
     },
     {
       "type": "Feature",
-      "id": 416526311,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.478769,
-            54.152936
-          ],
-          [
-            -4.478775,
-            54.152886
-          ],
-          [
-            -4.47905,
-            54.152892
-          ],
-          [
-            -4.479035,
-            54.152942
-          ],
-          [
-            -4.478769,
-            54.152936
-          ]
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:housenumber": "10",
-        "addr:street": "Castle Street",
-        "amenity": "cafe",
-        "building": "retail",
-        "building:levels": "3",
-        "check_date:currency:XBT": "2023-08-11",
-        "cuisine": "american",
-        "currency:XBT": "yes",
-        "drink:milkshake": "yes",
-        "name": "Gourmet Shakes 'n' Snacks",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
-        "source": "Bing;photograph;survey",
-        "survey:date": "2022-10-23",
-        "osm_id": 416526311,
-        "lon": -4.478907710591501,
-        "lat": 54.152913659129304,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/416526311"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 416526314,
       "geometry": {
         "type": "LineString",
@@ -13338,12 +13324,8 @@
         "building": "yes",
         "check_date:currency:XBT": "2024-10-08",
         "cuisine": "noodle",
-        "currency:XBT": "yes",
         "name": "Time Out",
         "opening_hours": "Tu-Sa 12:00-14:00,15:00-21:30",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
         "phone": "+447624225995",
         "source": "survey",
         "strapline": "Noodle Bar",
@@ -13394,6 +13376,7 @@
         "building": "retail",
         "building:colour": "white",
         "building:levels": "2",
+        "check_date": "2026-09-09",
         "contact:facebook": "https://www.facebook.com/caponesiom",
         "name": "Capone's Diner",
         "source": "Bing;photograph",
@@ -13529,8 +13512,10 @@
         "building:levels": "3",
         "building:material": "brick",
         "dog": "no",
+        "indoor_seating": "yes",
         "name": "The Conister Arms",
         "old_name": "1886 Bar & Grill",
+        "outdoor_seating": "yes",
         "website": "https://www.jdwetherspoon.com/pubs/the-conister-arms-douglas/",
         "website:menu": "https://order.jdwetherspoon.com/venue/jdw/7923/menus",
         "osm_id": 418111629,
@@ -13591,6 +13576,7 @@
         "building:colour": "blue",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "contact:facebook": "https://www.facebook.com/NikosGrill.im/",
         "cuisine": "kebab",
         "name": "Niko's Grill",
@@ -13870,6 +13856,7 @@
         "building:colour": "cream",
         "building:levels": "3",
         "building:material": "plaster",
+        "check_date": "2026-09-09",
         "cuisine": "coffee_shop",
         "name": "The Bohemian Coffee House",
         "opening_hours": "Mo-Fr 08:00-17:00; Sa 09:00-18:00; Su 09:30-17:00",
@@ -13975,19 +13962,21 @@
         "building:colour": "green",
         "building:levels": "4",
         "building:material": "plaster",
-        "contact:facebook": "https://facebook.com/FreshlySqueezedIOM/",
-        "contact:phone": "+441624613585",
-        "contact:website": "https://freshlysqueezed.im/",
+        "check_date": "2026-03-16",
+        "check_date:currency:XBT": "2026-03-16",
+        "contact:facebook": "SqueezedIOM",
         "cuisine": "juice",
         "currency:XBT": "yes",
+        "email": "info@freshlysqueezed.co.im",
         "name": "Freshly Squeezed",
-        "opening_hours": "Mo-Fr 07:15-17:00",
+        "opening_hours": "Mo-Fr 07:15-16:00",
         "payment:lightning": "yes",
         "payment:lightning_contactless": "yes",
         "payment:onchain": "yes",
-        "phone": "+441624613585",
+        "phone": "+44 1624 613 585",
         "source": "survey",
         "survey:date": "2022-09-24",
+        "website": "https://freshlysqueezed.im/",
         "osm_id": 419775938,
         "lon": -4.478037931737295,
         "lat": 54.149407268746074,
@@ -14211,7 +14200,6 @@
         "building:material": "plaster",
         "check_date": "2024-12-17",
         "contact:facebook": "https://www.facebook.com/thethirstypigeon/",
-        "contact:phone": "+44 1624 675584",
         "contact:twitter": "https://twitter.com/Thirsty_pigeon",
         "currency:XBT": "no",
         "name": "The Thirsty Pigeon",
@@ -14286,71 +14274,6 @@
         "lat": 54.14946769245048,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/419950958"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 420023851,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.480841,
-            54.149589
-          ],
-          [
-            -4.480836,
-            54.1496
-          ],
-          [
-            -4.480818,
-            54.149639
-          ],
-          [
-            -4.480953,
-            54.149659
-          ],
-          [
-            -4.481004,
-            54.149638
-          ],
-          [
-            -4.480963,
-            54.14963
-          ],
-          [
-            -4.480974,
-            54.149614
-          ],
-          [
-            -4.480841,
-            54.149589
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housename": "Belfast House",
-        "addr:housenumber": "5",
-        "addr:postcode": "IM1 1ES",
-        "addr:street": "Prospect Hill",
-        "amenity": "restaurant",
-        "building": "yes",
-        "contact:facebook": "https://www.facebook.com/streetkitcheniom",
-        "contact:phone": "+44 7624 304904",
-        "cuisine": "indian",
-        "currency:XBT": "yes",
-        "name": "Street Kitchen",
-        "payment:lightning": "yes",
-        "payment:lightning_contactless": "yes",
-        "payment:onchain": "yes",
-        "survey:date": "2022-09-24",
-        "osm_id": 420023851,
-        "lon": -4.480909714042547,
-        "lat": 54.14962749148619,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/420023851"
       }
     },
     {
@@ -14443,7 +14366,7 @@
         "addr:street": "Market Hill",
         "amenity": "restaurant",
         "building": "yes",
-        "contact:phone": "+44 1624 236697",
+        "contact:phone": "+44 7624 306249",
         "cuisine": "thai",
         "name": "Full Moon Thai",
         "source": "photo",
@@ -15698,23 +15621,29 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:postcode": "IM5 1AR",
+        "addr:street": "East Quay",
         "amenity": "restaurant",
-        "check_date": "2025-05-14",
-        "contact:email": "Blackdogoven@gmail.com",
+        "check_date": "2026-10-22",
+        "contact:email": "blackdogoven@gmail.com",
         "contact:facebook": "https://www.facebook.com/Blackdogoven/",
-        "contact:phone": "+44 7624 230209",
         "cuisine": "pizza",
         "currency:XBT": "no",
         "drive_through": "no",
         "indoor_seating": "yes",
-        "name": "Black Dog Oven (Dogs Nollick)",
+        "name": "Black Dog Oven",
+        "opening_hours": "Th-Fr 16:00-23:00; Sa 12:00-23:00; Su 12:00-22:00",
         "outdoor_seating": "yes",
-        "payment:lightning": "no",
-        "payment:lightning_contactless": "no",
-        "payment:onchain": "no",
-        "phone": "+44 7624 230209",
+        "payment:cash": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+44 7624 459927",
         "survey:date": "2022-09-23",
         "takeaway": "yes",
+        "website": "https://blackdogoven.com",
+        "website:menu": "https://blackdogoven.com/menu/",
         "osm_id": 1091965723,
         "lon": -4.697433617437655,
         "lat": 54.22351157430173,
@@ -16238,6 +16167,7 @@
         "name": "Shore Hotel",
         "postal_code": "IM4 7DA",
         "website": "http://www.shorehotel.im",
+        "wikidata": "Q137127099",
         "osm_id": 1126198608,
         "lon": -4.392279298265445,
         "lat": 54.22634462598361,
@@ -16375,59 +16305,6 @@
     },
     {
       "type": "Feature",
-      "id": 1154135530,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.477841,
-            54.15787
-          ],
-          [
-            -4.4779,
-            54.157817
-          ],
-          [
-            -4.477961,
-            54.157763
-          ],
-          [
-            -4.47802,
-            54.15771
-          ],
-          [
-            -4.477928,
-            54.157676
-          ],
-          [
-            -4.477747,
-            54.157817
-          ],
-          [
-            -4.477841,
-            54.15787
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "18",
-        "addr:postcode": "IM2 4EL",
-        "addr:street": "Broadway",
-        "amenity": "restaurant",
-        "building": "yes",
-        "name": "Cheng Du Impression",
-        "opening_hours": "Mo-Sa 12:00-14:00,18:00-21:00",
-        "osm_id": 1154135530,
-        "lon": -4.477883423278098,
-        "lat": 54.157769687916996,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1154135530"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 1154815809,
       "geometry": {
         "type": "LineString",
@@ -16497,9 +16374,12 @@
         "addr:postcode": "IM2 3QF",
         "addr:street": "Alexander Drive",
         "amenity": "pub",
+        "brewery": "Okell's",
         "building": "yes",
         "contact:facebook": "https://www.facebook.com/TheWoodbourne/",
         "name": "The Woodbourne",
+        "real_ale": "6",
+        "sport": "billiards;darts",
         "website": "https://pubsandbars.im/venue/the-woodbourne/",
         "osm_id": 1154815809,
         "lon": -4.487903842402942,
@@ -16553,61 +16433,6 @@
         "lat": 54.32198525930975,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1157520336"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 1164180985,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.380036,
-            54.321193
-          ],
-          [
-            -4.379928,
-            54.321252
-          ],
-          [
-            -4.379965,
-            54.321286
-          ],
-          [
-            -4.380023,
-            54.32129
-          ],
-          [
-            -4.380125,
-            54.321276
-          ],
-          [
-            -4.38015,
-            54.321263
-          ],
-          [
-            -4.380036,
-            54.321193
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "1",
-        "addr:postcode": "IM8 1JT",
-        "addr:street": "Market Hill",
-        "amenity": "cafe",
-        "building": "yes",
-        "cuisine": "ice_cream;coffee",
-        "name": "Gelatory",
-        "source:addr": "Isle of Man Government Companies Registry",
-        "website": "https://www.gelatory.store",
-        "osm_id": 1164180985,
-        "lon": -4.380037637953032,
-        "lat": 54.321251578773364,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1164180985"
       }
     },
     {
@@ -16699,46 +16524,6 @@
     },
     {
       "type": "Feature",
-      "id": 1185135506,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.760275,
-            54.085176
-          ],
-          [
-            -4.760255,
-            54.085197
-          ],
-          [
-            -4.760293,
-            54.08521
-          ],
-          [
-            -4.760313,
-            54.085188
-          ],
-          [
-            -4.760275,
-            54.085176
-          ]
-        ]
-      },
-      "properties": {
-        "amenity": "cafe",
-        "building": "hut",
-        "cuisine": "ice_cream",
-        "name": "Cosmic Ice Cream",
-        "osm_id": 1185135506,
-        "lon": -4.7602840777408355,
-        "lat": 54.085192807189735,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1185135506"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 1185135507,
       "geometry": {
         "type": "LineString",
@@ -16775,6 +16560,111 @@
         "lat": 54.08517654198935,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1185135507"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1191672040,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.61617,
+            54.225549
+          ],
+          [
+            -4.616213,
+            54.22568
+          ],
+          [
+            -4.616313,
+            54.225669
+          ],
+          [
+            -4.616295,
+            54.225614
+          ],
+          [
+            -4.616367,
+            54.225606
+          ],
+          [
+            -4.616342,
+            54.22553
+          ],
+          [
+            -4.61617,
+            54.225549
+          ]
+        ]
+      },
+      "properties": {
+        "amenity": "cafe",
+        "building": "commercial",
+        "contact:instagram": "the_lodge_glen_helen",
+        "name": "The Lodge",
+        "osm_id": 1191672040,
+        "lon": -4.616268708618669,
+        "lat": 54.22559934181632,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1191672040"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1206737255,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.479261,
+            54.158426
+          ],
+          [
+            -4.479207,
+            54.158448
+          ],
+          [
+            -4.479157,
+            54.158468
+          ],
+          [
+            -4.479114,
+            54.158432
+          ],
+          [
+            -4.479143,
+            54.15842
+          ],
+          [
+            -4.479164,
+            54.158411
+          ],
+          [
+            -4.479219,
+            54.158389
+          ],
+          [
+            -4.479261,
+            54.158426
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "2-4",
+        "addr:street": "Victoria Road",
+        "amenity": "fast_food",
+        "building": "yes",
+        "cuisine": "burger",
+        "indoor_seating": "yes",
+        "name": "Porters",
+        "outdoor_seating": "no",
+        "osm_id": 1206737255,
+        "lon": -4.479187636420422,
+        "lat": 54.158428650488574,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1206737255"
       }
     },
     {
@@ -17082,10 +16972,9 @@
         "addr:postcode": "IM2 3HH",
         "addr:street": "Bathurst Street",
         "amenity": "fast_food",
-        "building": "house",
+        "building": "retail",
         "building:levels": "2",
         "cuisine": "chinese",
-        "house": "terrace",
         "name": "Kirin",
         "osm_id": 1304426289,
         "lon": -4.482339647877478,
@@ -17169,14 +17058,23 @@
         ]
       },
       "properties": {
+        "addr:city": "Peel",
+        "addr:housename": "Manx Fish Pickles & Pates",
+        "addr:postcode": "IM5 1AR",
+        "addr:street": "East Quay",
         "amenity": "fast_food",
         "building": "kiosk",
         "changing_table": "no",
+        "contact:facebook": "https://www.facebook.com/p/Manx-Fish-Pickles-Pate-100078197234985/",
         "cuisine": "seafood",
+        "drive_through": "no",
         "indoor_seating": "no",
         "name": "Fish Bar",
+        "opening_hours": "Mo-Su 11:00-16:00",
+        "phone": "+44 7624 477837",
         "shop": "seafood",
         "toilets": "no",
+        "website": "https://www.manxfish4u.co.uk",
         "wheelchair": "yes",
         "osm_id": 1306229008,
         "lon": -4.697366500000001,
@@ -17240,6 +17138,86 @@
     },
     {
       "type": "Feature",
+      "id": 1431663094,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.697254,
+            54.221931
+          ],
+          [
+            -4.697474,
+            54.222019
+          ],
+          [
+            -4.6975,
+            54.222001
+          ],
+          [
+            -4.697574,
+            54.222032
+          ],
+          [
+            -4.697493,
+            54.222099
+          ],
+          [
+            -4.697526,
+            54.222113
+          ],
+          [
+            -4.69748,
+            54.22215
+          ],
+          [
+            -4.697459,
+            54.222141
+          ],
+          [
+            -4.697455,
+            54.222145
+          ],
+          [
+            -4.69735,
+            54.222103
+          ],
+          [
+            -4.697368,
+            54.222088
+          ],
+          [
+            -4.697165,
+            54.222005
+          ],
+          [
+            -4.697254,
+            54.221931
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:housename": "House of Mannanan",
+        "addr:postcode": "IM51JH",
+        "addr:street": "Station Place",
+        "amenity": "cafe",
+        "contact:facebook": "https://www.facebook.com/thecoffeestationpeel/",
+        "name": "The Coffee Station",
+        "note": "Former railway station",
+        "opening_hours": "Mo-Su 09:30-16:30",
+        "outdoor_seating": "yes",
+        "phone": "+44 7624 339901",
+        "toilets": "yes",
+        "osm_id": 1431663094,
+        "lon": -4.697380127878144,
+        "lat": 54.22203913917526,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1431663094"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1449692934,
       "geometry": {
         "type": "LineString",
@@ -17280,8 +17258,10 @@
         "building": "yes",
         "contact:facebook": "https://www.facebook.com/MagicWok.IOM/",
         "cuisine": "chinese",
+        "indoor_seating": "no",
         "name": "Magic Wok",
         "opening_hours": "Mo-Fr 12:00-14:00, 17:00-23:00; Sa-Su 17:00-23:00",
+        "outdoor_seating": "yes",
         "source:addr": "Isle of Man Government Companies Registry",
         "osm_id": 1449692934,
         "lon": -4.4818560207118985,

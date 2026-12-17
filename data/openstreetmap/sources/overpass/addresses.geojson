@@ -14772,20 +14772,6 @@
     },
     {
       "type": "Feature",
-      "id": 12463338372,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.660714,
-          54.23191
-        ]
-      },
-      "properties": {
-        "addr:housename": "Glion Beg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 12463338373,
       "geometry": {
         "type": "Point",
@@ -151914,33 +151900,36 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.677518,
-            54.227618
+            -4.67752,
+            54.227619
           ],
           [
-            -4.677394,
+            -4.677395,
             54.227662
           ],
           [
             -4.677471,
-            54.227737
+            54.227738
           ],
           [
-            -4.677595,
-            54.227694
+            -4.677596,
+            54.227695
           ],
           [
-            -4.677518,
-            54.227618
+            -4.67752,
+            54.227619
           ]
         ]
       },
       "properties": {
         "addr:city": "Peel",
         "addr:housenumber": "14",
+        "addr:postcode": "IM5 1UL",
         "addr:street": "Ballagyr Park",
         "building": "yes",
-        "source": "Isle of Man Government aerial imagery (2001)"
+        "fixme": "check numbering",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -152280,9 +152269,11 @@
       "properties": {
         "addr:city": "Peel",
         "addr:housenumber": "19",
+        "addr:postcode": "IM5 1UN",
         "addr:street": "Ballagyr Park",
         "building": "yes",
-        "source": "Isle of Man Government aerial imagery (2001)"
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -187707,8 +187698,10 @@
         "addr:country": "IM",
         "addr:housename": "Ballagawne Cottage",
         "addr:place": "Glen Mooar",
+        "addr:postcode": "IM6 1HL",
         "building": "house",
-        "source": "Bing"
+        "source": "Bing",
+        "source:addr:postcode": "=Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -245639,9 +245632,12 @@
         ]
       },
       "properties": {
+        "addr:city": "St John's",
         "addr:housename": "Sandhouse Bungalow",
+        "addr:postcode": "IM4 3NE",
         "addr:street": "Peel Road",
-        "building": "yes"
+        "building": "yes",
+        "source:addr:postcode": "=Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -440569,6 +440565,56 @@
         "addr:street": "Road of the Greenfarm",
         "building": "house",
         "building:levels": "2"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1594739891,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.660706,
+            54.232002
+          ],
+          [
+            -4.660774,
+            54.231962
+          ],
+          [
+            -4.66075,
+            54.231948
+          ],
+          [
+            -4.660822,
+            54.231905
+          ],
+          [
+            -4.660669,
+            54.231817
+          ],
+          [
+            -4.660569,
+            54.231877
+          ],
+          [
+            -4.660655,
+            54.231926
+          ],
+          [
+            -4.660616,
+            54.23195
+          ],
+          [
+            -4.660706,
+            54.232002
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Glion Beg",
+        "addr:street": "Coast Road",
+        "building": "house"
       }
     }
   ]
