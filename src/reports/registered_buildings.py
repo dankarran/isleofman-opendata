@@ -185,24 +185,52 @@ def fetch_wikidata(qids):
     return items
 
 
+# Pause between Wikidata requests, and how often to retry one that is rate limited
+WD_REQUEST_DELAY_S = 2
+WD_RETRIES = 4
+WD_RETRY_DELAY_S = 10
+WD_MAX_RETRY_DELAY_S = 120
+
+
 def get_entities(ids, props):
     entities = {}
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
     # the API takes at most 50 ids a request
     for i in range(0, len(ids), 50):
-        r = session.get(WIKIDATA_API, params={
+        if i:
+            time.sleep(WD_REQUEST_DELAY_S)
+        r = get_with_retry(session, {
             "action": "wbgetentities",
             "ids": "|".join(ids[i:i + 50]),
             "props": props,
             "languages": "en",
             "sitefilter": "enwiki|gvwiki",
             "format": "json",
-        }, timeout=60)
-        r.raise_for_status()
+        })
         entities.update(r.json().get("entities", {}))
-        time.sleep(0.5)
     return entities
+
+
+def get_with_retry(session, params):
+    """GET from the Wikidata API, waiting and retrying when rate limited (429) or the server is busy (5xx)."""
+    for attempt in range(WD_RETRIES + 1):
+        r = session.get(WIKIDATA_API, params=params, timeout=60)
+        if (r.status_code != 429 and r.status_code < 500) or attempt == WD_RETRIES:
+            r.raise_for_status()
+            return r
+        wait = retry_after(r) or WD_RETRY_DELAY_S * 2 ** attempt
+        wait = min(wait, WD_MAX_RETRY_DELAY_S)
+        log(f"Wikidata returned {r.status_code}, retrying in {wait}s")
+        time.sleep(wait)
+
+
+def retry_after(response):
+    """Seconds to wait from a Retry-After header, if it gives a number."""
+    try:
+        return int(response.headers.get("Retry-After", ""))
+    except ValueError:
+        return None
 
 
 def claim_values(entity, prop):
