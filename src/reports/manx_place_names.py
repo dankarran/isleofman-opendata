@@ -72,7 +72,8 @@ WHOLE_ISLAND_PLACES = {"country", "archipelago"}
 # Parts of Manx place names: a place without name:gv whose name contains one of these (ignoring case) may
 # already be a Manx name, which could be copied to name:gv
 MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "voar", "ard", "bal", "-e-", "-y-", "-na-", "-ny-", " ny ", "ker",
-                 "knock", "dhoo", "gob", "cronk", "close", "croit", "poyll", "pooil", "gue"]
+                 "knock", "dhoo", "gob", "cronk", "close", "croit", "poyll", "pooil", "gue", "cooil", "cor", "creg",
+                 "eary", "eairy", "glion", "gren", "lag", "lh", "mull", "mwyl", "ren", "rhe", "slieau"]
 
 
 def manx_elements(name):
