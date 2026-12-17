@@ -78,6 +78,7 @@ function boundaryPopup(level, f) {
 // One layer per boundary level; only one is shown at a time
 const levelLayers = {};
 const boundsByCode = {};
+const boundaryByCode = {};
 DATA.levels.forEach((level) => {
   const group = L.featureGroup();
   level.features.forEach((f) => {
@@ -97,6 +98,7 @@ DATA.levels.forEach((level) => {
     }
     group.addLayer(layer);
     boundsByCode[f.code] = layer.getBounds();
+    boundaryByCode[f.code] = {level, f};
   });
   levelLayers[level.key] = group;
 });
@@ -171,5 +173,20 @@ DATA.districts.forEach((d) => {
   list.appendChild(li);
 });
 
-setLevel("district");
-map.fitBounds(levelLayers.district.getBounds(), {padding: [20, 20]});
+// A link to a district, sector or postcode, e.g. index.html#IM2%204D, opens that boundary
+function showLinked() {
+  const code = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase().replace(/\s+/g, " ");
+  const boundary = boundaryByCode[code];
+  if (!boundary) return false;
+  setLevel(boundary.level.key);
+  const bounds = boundsByCode[code];
+  map.fitBounds(bounds, {padding: [30, 30], maxZoom: 17});
+  openPopup(bounds.getCenter(), boundaryPopup(boundary.level, boundary.f));
+  return true;
+}
+window.addEventListener("hashchange", showLinked);
+
+if (!showLinked()) {
+  setLevel("district");
+  map.fitBounds(levelLayers.district.getBounds(), {padding: [20, 20]});
+}
