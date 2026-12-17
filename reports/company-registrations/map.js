@@ -38,10 +38,12 @@ const els = {
 };
 DATA.types.forEach((t) => els.type.insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
 
+// Land use keys unticked in the key ("unmapped" for the companies not on the map): hidden from map and list
 const hiddenLanduse = new Set();
 const markers = L.layerGroup().addTo(map);
 let companies = [];  // the open period's
-let filtered = [];
+let matching = [];  // those matching the type and text filters, which the key counts
+let filtered = [];  // and also in a land use ticked in the key: on the map and in the list
 let shownCount = PAGE_SIZE;
 let fitted = false;
 
@@ -90,7 +92,6 @@ function drawMarkers() {
   });
   // biggest first, so smaller circles sit on top and stay clickable
   [...byPostcode.values()].sort((a, b) => b.n - a.n).forEach(({location: l, n}) => {
-    if (hiddenLanduse.has(l.landuse)) return;
     L.circleMarker([l.lat, l.lon], {
       radius: Math.min(4 + 2.2 * Math.sqrt(n), 28), color: "#fff", weight: 1.2,
       dashArray: l.precision === "area" ? "3 3" : null,
@@ -103,20 +104,22 @@ function drawMarkers() {
 
 function drawLegend() {
   const counts = {};
-  filtered.forEach((c) => { if (c.location) counts[c.location.landuse] = (counts[c.location.landuse] || 0) + 1; });
-  const unmapped = filtered.filter((c) => !c.location).length;
+  matching.forEach((c) => { if (c.location) counts[c.location.landuse] = (counts[c.location.landuse] || 0) + 1; });
+  const unmapped = matching.filter((c) => !c.location).length;
+  const checkbox = (k) => `<input type="checkbox" data-landuse="${k}"${hiddenLanduse.has(k) ? "" : " checked"}>`;
   els.legend.innerHTML = `<div class="muted">Land use at the registered postcode</div>` +
     Object.entries(DATA.landuse).filter(([k]) => counts[k]).map(([k, label]) =>
-      `<label><input type="checkbox" data-landuse="${k}"${hiddenLanduse.has(k) ? "" : " checked"}>` +
+      `<label>${checkbox(k)}` +
       `<span class="dot" style="background:${LANDUSE_COLOURS[k]}"></span> ${esc(label)}` +
       `<span class="muted">${counts[k].toLocaleString()}</span></label>`).join("") +
-    `<div><span class="dot cr-unmapped"></span> Not on the map<span class="muted">${unmapped.toLocaleString()}</span></div>` +
+    (unmapped ? `<label>${checkbox("unmapped")}<span class="dot cr-unmapped"></span> Not on the map` +
+      `<span class="muted">${unmapped.toLocaleString()}</span></label>` : "") +
     `<div class="muted cr-note">Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address.</div>`;
 }
 els.legend.addEventListener("change", (e) => {
   const k = e.target.dataset.landuse;
   if (e.target.checked) hiddenLanduse.delete(k); else hiddenLanduse.add(k);
-  drawMarkers();
+  applyLanduse();
 });
 
 function drawList() {
@@ -132,7 +135,8 @@ function drawList() {
     items.push(`<li class="more"><button type="button" id="more">Show ${Math.min(PAGE_SIZE, filtered.length - shownCount)} more</button></li>`);
   }
   els.list.innerHTML = items.join("");
-  els.count.textContent = `${filtered.length.toLocaleString()} of ${companies.length.toLocaleString()} companies`;
+  els.count.textContent = `${filtered.length.toLocaleString()} of ${companies.length.toLocaleString()} companies` +
+    (hiddenLanduse.size ? " (filtered by the key)" : "");
 }
 
 els.list.addEventListener("click", (e) => {
@@ -151,13 +155,21 @@ els.list.addEventListener("click", (e) => {
   openLocation(c.location, c);
 });
 
-function update() {
-  filtered = companies.filter(matches).sort(SORTS[els.sort.value]);
+const shownInKey = (c) => !hiddenLanduse.has(c.location ? c.location.landuse : "unmapped");
+
+// after a change to the key: the same companies, less those in land uses now unticked
+function applyLanduse() {
+  filtered = matching.filter(shownInKey);
   shownCount = PAGE_SIZE;
   map.closePopup();
   drawMarkers();
-  drawLegend();
   drawList();
+}
+
+function update() {
+  matching = companies.filter(matches).sort(SORTS[els.sort.value]);
+  drawLegend();
+  applyLanduse();
 }
 [els.type, els.sort, els.filter].forEach((el) => el.addEventListener("input", update));
 
