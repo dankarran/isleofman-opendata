@@ -18,13 +18,9 @@
   </header>
   <div class="layout">
     <aside class="cr-aside">
+      <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Registered"></div>
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
-        <select id="period" aria-label="Registered">
-          <option value="all">Since 2024</option>
-          <option value="recent">Latest 30 days</option>
-          <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
-        </select>
         <select id="type" aria-label="Type of registration"><option value="">All types</option></select>
         <select id="sort" aria-label="Sort">
           <option value="newest">Newest first</option>
@@ -42,6 +38,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
+  <script src="years.js"></script>
   <script src="map.js"></script>
 </body>
 </html>

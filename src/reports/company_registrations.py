@@ -1,8 +1,10 @@
 import os
 import re
 import csv
+import glob
 import json
 import html
+import hashlib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from shapely.geometry import shape, Point
@@ -20,7 +22,11 @@ company is put on the map at that postcode, with the urban land use area (reside
 industrial ...) the point falls in.
 
 Writes:
-  data.js       the companies and postcode locations, for the map and the table (map.js and list.js)
+  data.js       what the map and the table (map.js and list.js) share: years, counts, labels and the names of
+                the yearly data files
+  data-<year>.js
+                the companies registered in that year and the locations of their postcodes, which the pages
+                load when that year is opened (years.js), so each page only loads the years it shows
   index.html    map of registered addresses, with a list of the companies that can be filtered and sorted
   list.html     table of every company, sortable by date, name and the other columns
   summary.html  counts by year, district, type of registration, month and land use, the busiest
@@ -107,9 +113,7 @@ def company_registrations(output_dir):
 
     # companies index and OpenStreetMap together, so dated when generated
     updated = generated()
-    # shared by the map and the table
-    with open(os.path.join(output_dir, "data.js"), "w") as fp:
-        fp.write(f"const DATA = {json_script(page_data(summary, companies, located))};\n")
+    write_data(output_dir, summary, companies, located)
     with open(os.path.join(output_dir, "index.html"), "w") as fp:
         fp.write(map_html(summary, updated))
     with open(os.path.join(output_dir, "list.html"), "w") as fp:
@@ -429,43 +433,63 @@ def json_script(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def page_data(summary, companies, located):
-    codes = sorted(located)
-    index = {code: i for i, code in enumerate(codes)}
+def write_data(output_dir, summary, companies, located):
+    """data.js, and a data-<year>.js for each year with its companies and their postcodes' locations."""
     types = sorted({c["type"] for c in companies})
     type_index = {t: i for i, t in enumerate(types)}
-    url_prefix_len = len(COMPANY_URL)
-    return {
-        "first_year": FIRST_YEAR,
+
+    files = {}
+    for year in summary["years"]:
+        items = [c for c in companies if c["date"].year == year]
+        codes = sorted({c["postcode"] for c in items if c["postcode"] in located})
+        data = {
+            # postcode: [lat, lon, precision, land use key, land use label]
+            "locations": {
+                code: [located[code]["lat"], located[code]["lon"], located[code]["precision"],
+                       located[code]["landuse"], located[code]["landuse_label"]]
+                for code in codes
+            },
+            # [name, number, ISO date, type index, postcode, registry id or URL, address]
+            "companies": [
+                [c["name"], c["number"], c["date"].isoformat(), type_index[c["type"]], c["postcode"],
+                 c["url"][len(COMPANY_URL):] if c["url"].startswith(COMPANY_URL) else c["url"], c["address"]]
+                for c in items
+            ],
+        }
+        content = f"YEAR_DATA[{year}] = {json_script(data)};\n"
+        name = f"data-{year}.js"
+        with open(os.path.join(output_dir, name), "w") as fp:
+            fp.write(content)
+        # these are loaded from script, out of reach of the publish workflow's cache busting, so versioned here
+        files[year] = f"{name}?v={hashlib.sha256(content.encode()).hexdigest()[:10]}"
+
+    # years no longer in the report
+    for path in glob.glob(os.path.join(output_dir, "data-*.js")):
+        if os.path.basename(path) not in {f.split("?")[0] for f in files.values()}:
+            os.remove(path)
+
+    meta = {
         "years": summary["years"],
+        "year_totals": summary["year_totals"],
         "latest": summary["latest"],
         "recent_from": summary["recent_from"],
+        "recent": summary["recent"],
         "recent_days": RECENT_DAYS,
         "landuse": LANDUSE,
         "precision": PRECISION,
         "types": types,
-        "locations": [
-            [located[c]["lat"], located[c]["lon"], c, located[c]["precision"], located[c]["landuse"],
-             located[c]["landuse_label"]]
-            for c in codes
-        ],
-        # compact rows: [name, number, ISO date, type index, postcode, location index or -1, registry id, address]
-        "companies": [
-            [c["name"], c["number"], c["date"].isoformat(), type_index[c["type"]], c["postcode"],
-             index.get(c["postcode"], -1),
-             c["url"][url_prefix_len:] if c["url"].startswith(COMPANY_URL) else c["url"], c["address"]]
-            for c in companies
-        ],
         "company_url": COMPANY_URL,
         "non_geographic_districts": sorted(NON_GEOGRAPHIC_DISTRICTS),
+        "files": files,
     }
+    with open(os.path.join(output_dir, "data.js"), "w") as fp:
+        fp.write(f"const DATA = {json_script(meta)};\nconst YEAR_DATA = {{}};\n")
 
 
 def map_html(summary, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    year_options = "".join(f'<option value="{y}">{y}</option>' for y in reversed(summary["years"]))
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
   <header>
@@ -477,13 +501,9 @@ def map_html(summary, updated):
   </header>
   <div class="layout">
     <aside class="cr-aside">
+      <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Registered"></div>
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
-        <select id="period" aria-label="Registered">
-          <option value="all">Since {FIRST_YEAR}</option>
-          <option value="recent">Latest {RECENT_DAYS} days</option>
-          {year_options}
-        </select>
         <select id="type" aria-label="Type of registration"><option value="">All types</option></select>
         <select id="sort" aria-label="Sort">
           <option value="newest">Newest first</option>
@@ -501,6 +521,7 @@ def map_html(summary, updated):
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
+  <script src="years.js"></script>
   <script src="map.js"></script>
 </body>
 </html>
@@ -509,7 +530,6 @@ def map_html(summary, updated):
 
 def list_html(summary, updated):
     e = html.escape
-    year_options = "".join(f'<option value="{y}">{y}</option>' for y in reversed(summary["years"]))
     type_options = "".join(f'<option>{e(t["type"])}</option>' for t in sorted(summary["types"], key=lambda t: t["type"]))
     return HEAD.format(title=f"{TITLE}: all companies", extra="") + f"""
 <body>
@@ -521,9 +541,9 @@ def list_html(summary, updated):
     {NAV}
     {SOURCES}
 
+    <div class="tabs cr-tabs cr-page-tabs" id="periods" role="tablist" aria-label="Registered"></div>
     <div class="cr-controls cr-table-controls">
       <input type="search" id="filter" placeholder="Filter by name, number, postcode or address">
-      <select id="year" aria-label="Year"><option value="">All years</option>{year_options}</select>
       <select id="type" aria-label="Type of registration"><option value="">All types</option>{type_options}</select>
       <span class="muted" id="count"></span>
     </div>
@@ -537,6 +557,7 @@ def list_html(summary, updated):
     </table>
   </main>
   <script src="data.js"></script>
+  <script src="years.js"></script>
   <script src="list.js"></script>
 </body>
 </html>

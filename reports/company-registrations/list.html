@@ -22,9 +22,9 @@
       at the postcode of their registered address, which is often a corporate service provider's office rather
       than where the business operates.</p>
 
+    <div class="tabs cr-tabs cr-page-tabs" id="periods" role="tablist" aria-label="Registered"></div>
     <div class="cr-controls cr-table-controls">
       <input type="search" id="filter" placeholder="Filter by name, number, postcode or address">
-      <select id="year" aria-label="Year"><option value="">All years</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option></select>
       <select id="type" aria-label="Type of registration"><option value="">All types</option><option>1931 Act company</option><option>2006 Act company</option><option>Business name</option><option>Foreign company</option><option>Foundation</option><option>Limited liability company</option><option>Limited partnership</option></select>
       <span class="muted" id="count"></span>
     </div>
@@ -38,6 +38,7 @@
     </table>
   </main>
   <script src="data.js"></script>
+  <script src="years.js"></script>
   <script src="list.js"></script>
 </body>
 </html>
