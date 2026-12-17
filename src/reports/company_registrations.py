@@ -103,9 +103,10 @@ def company_registrations(output_dir):
     locations = read_postcode_locations()
     landuse = LanduseLookup(landuse_file)
     places = district_places()
+    boundaries = read_postcode_boundaries()
 
     located = locate(companies, locations, landuse)
-    summary = summarise(companies, located, places)
+    summary = summarise(companies, located, places, boundaries)
     log(f"New company registrations: {summary['total']} since {FIRST_YEAR}, "
         f"{summary['mapped']} on the map ({summary['mapped_point']} at an address, "
         f"{summary['mapped_area']} at a postcode area), {summary['non_geographic']} non-geographic postcodes, "
@@ -207,6 +208,30 @@ def read_postcode_locations():
     return locations
 
 
+# Postcode boundary levels in the Postcodes report, finest first: (property and file name, label)
+BOUNDARY_LEVELS = [("sector_alpha", "sector plus alpha"), ("sector", "sector"), ("district", "district")]
+
+
+def read_postcode_boundaries():
+    """The codes with a boundary at each level of the Postcodes report, by level."""
+    boundaries = {}
+    for key, _ in BOUNDARY_LEVELS:
+        with open(f"{postcodes_dir}postcode_{key}s.geojson") as fp:
+            boundaries[key] = {f["properties"][key] for f in json.load(fp)["features"]}
+    return boundaries
+
+
+def closest_boundary(postcode, boundaries):
+    """The finest boundary in the Postcodes report that a postcode falls in, e.g. IM2 4D for IM2 4DF,
+    as (code, level label), or None."""
+    district, inward = postcode.split(" ")
+    candidates = {"sector_alpha": f"{district} {inward[:2]}", "sector": f"{district} {inward[:1]}", "district": district}
+    for key, label in BOUNDARY_LEVELS:
+        if candidates[key] in boundaries[key]:
+            return candidates[key], label
+    return None
+
+
 class LanduseLookup:
     """The urban land use area a point falls in (the smallest, where they overlap)."""
 
@@ -304,7 +329,7 @@ def district_sort_key(district):
     return (1 if district in NON_GEOGRAPHIC_DISTRICTS else 0, number)
 
 
-def summarise(companies, located, places):
+def summarise(companies, located, places, boundaries):
     years = sorted({c["date"].year for c in companies})
     latest = max(c["date"] for c in companies)
     recent_from = latest - timedelta(days=RECENT_DAYS - 1)
@@ -356,7 +381,8 @@ def summarise(companies, located, places):
                         "landuse": located[code]["landuse"], "landuse_label": located[code]["landuse_label"]})
 
     missing = [
-        {"postcode": code, "count": len(items), "address": Counter(c["address"] for c in items).most_common(1)[0][0]}
+        {"postcode": code, "count": len(items), "address": Counter(c["address"] for c in items).most_common(1)[0][0],
+         "closest": closest_boundary(code, boundaries)}
         for code, items in sorted(unmatched.items(), key=lambda i: (-len(i[1]), i[0]))
     ]
 
@@ -576,6 +602,14 @@ def year_headers(summary, latest):
     return "".join(cells) + '<th class="num">Total</th>'
 
 
+def closest_link(closest):
+    if not closest:
+        return ""
+    code, label = closest
+    return (f'<a href="../postcodes/index.html#{code.replace(" ", "%20")}">{html.escape(code)}</a> '
+            f'<span class="muted">{html.escape(label)}</span>')
+
+
 def summary_html(summary, updated):
     e = html.escape
     latest = datetime.fromisoformat(summary["latest"])
@@ -606,7 +640,8 @@ def summary_html(summary, updated):
         for p in summary["busiest"]
     )
     missing_rows = "\n".join(
-        f'      <tr><td>{e(p["postcode"])}</td><td class="num">{p["count"]:,}</td><td>{e(p["address"])}</td></tr>'
+        f'      <tr><td>{e(p["postcode"])}</td><td class="num">{p["count"]:,}</td><td>{closest_link(p["closest"])}</td>'
+        f'<td>{e(p["address"])}</td></tr>'
         for p in summary["missing"]
     )
     mapped_landuse = sum(l["total"] for l in summary["landuses"])
@@ -674,9 +709,12 @@ def summary_html(summary, updated):
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>{plural(summary['unmatched_postcodes'], 'postcode')} used by {plural(summary['unmatched'], 'company')}
       registered since {FIRST_YEAR} have no address or area in OpenStreetMap, so those companies are not on the map.
-      Some are typing mistakes in the registered address; others are addresses still to be mapped.</p>
+      Some are typing mistakes in the registered address; others are addresses still to be mapped. Nearest mapped
+      links to the smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a>
+      has a boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>
     <table class="cr-summary">
-      <thead><tr><th>Postcode</th><th class="num">Companies</th><th>Most common registered address</th></tr></thead>
+      <thead><tr><th>Postcode</th><th class="num">Companies</th><th>Nearest mapped</th>
+        <th>Most common registered address</th></tr></thead>
       <tbody>
 {missing_rows}
       </tbody>
