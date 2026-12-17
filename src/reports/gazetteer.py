@@ -45,8 +45,11 @@ NOT_STREETS = {"corridor", "bus_stop", "platform", "raceway", "elevator", "propo
 # Paths are included, as some streets are mapped as footways (such as First Avenue in Onchan),
 # but drawn thinner and marked as paths in the list where a street is only paths
 PATHS = {"footway", "cycleway", "path", "steps", "bridleway"}
-# Paths this close to a road with the same name are its pavements or join it, and are left out
+# Paths that come within this distance of a road with the same name are its pavements, or join it, and
+# are left out, unless they run beside a road with another name (see without_pavements)
 PAVEMENT_DISTANCE_M = 25
+# Spacing of the points along a path used to find the road it runs beside
+PAVEMENT_SAMPLE_M = 5
 # A street's ways closer than this are counted as joined up (more than the shortest piece of road kept)
 JOIN_GAP_M = 2 * manx_street_names.MIN_LENGTH_M
 
@@ -76,6 +79,9 @@ def gazetteer(output_dir):
     highways = geopandas.GeoDataFrame.from_features(features, crs=4326)
     # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
     way_geometries = dict(zip(highways["osm_id"], highways.geometry))
+    # every road that isn't a path, for finding which road a pavement runs beside
+    road_lines = highways.loc[~highways["highway"].isin(PATHS), ["name", "geometry"]].to_crs(32630) \
+        .reset_index(drop=True)
 
     with open(boundaries_file) as fp:
         boundary_features = json.load(fp)["features"]
@@ -96,7 +102,7 @@ def gazetteer(output_dir):
                                                                                  osm_places):
         name_gv = place["name_gv"] or name_gv
         summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways,
-                              way_geometries, land, updated)
+                              way_geometries, road_lines, land, updated)
         summaries.append(summary)
         log(f"{place['name']}: {summary['streets']} streets from {summary['ways']} ways")
 
@@ -137,9 +143,9 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways, way_geometries, land,
-                updated):
-    roads = without_pavements(roads)
+def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways, way_geometries,
+                road_lines, land, updated):
+    roads = without_pavements(roads, road_lines)
     streets = group_streets(roads, way_geometries)
 
     features = []
@@ -182,22 +188,51 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, 
     return summary
 
 
-def without_pavements(roads):
-    """Leave out pavements and footpaths named after the road they run beside or join (such as the
-    pavements either side of Hawarden Avenue), as they are part of that street. Paths with a name
-    of their own, such as a terrace along a street, are kept as streets in their own right, as are
-    streets that are only paths."""
+def without_pavements(roads, road_lines):
+    """Leave out pavements and footpaths that run beside or join a road with the same name (such as
+    the pavements either side of Hawarden Avenue), as they are part of that street.
+
+    A path named after a road is kept as a street in its own right where it runs beside a road with a
+    different name and mostly away from its namesake: a terrace along another road, even where a side
+    street with the same name ends near it (as at Drury Terrace on Ballaquayle Road). Streets that
+    are only paths are always kept.
+    road_lines: every named road that isn't a path, in UTM."""
     roads = roads.reset_index(drop=True)
     is_path = roads["highway"].isin(PATHS)
-    utm = roads.to_crs(32630).geometry
+    # only paths that share their name with a road in the place can be its pavements
+    road_names = set(roads.loc[~is_path, "name"])
+    candidates = roads[is_path & roads["name"].isin(road_names)].to_crs(32630)
     drop = []
-    for name, rows in roads.groupby("name"):
-        paths, streets = rows[is_path.loc[rows.index]], rows[~is_path.loc[rows.index]]
-        if paths.empty or streets.empty:
+    for i, row in candidates.iterrows():
+        namesake = unary_union(road_lines.geometry[road_lines["name"] == row["name"]].tolist())
+        points = sample_points(row.geometry)
+        near = sum(namesake.distance(p) <= PAVEMENT_DISTANCE_M for p in points) / len(points)
+        beside = beside_road(points, road_lines)
+        if beside and beside != row["name"] and near < 0.5:
             continue
-        near_road = unary_union(utm.loc[streets.index].tolist()).buffer(PAVEMENT_DISTANCE_M)
-        drop += [i for i in paths.index if utm.loc[i].intersects(near_road)]
+        if near > 0:
+            drop.append(i)
     return roads.drop(index=drop)
+
+
+def sample_points(line):
+    """Points every PAVEMENT_SAMPLE_M or so along a line, including its ends."""
+    count = max(2, int(line.length // PAVEMENT_SAMPLE_M) + 1)
+    return [line.interpolate(i / (count - 1), normalized=True) for i in range(count)]
+
+
+def beside_road(points, road_lines):
+    """The name of the road nearest to most of the points along a path, or None if no road is
+    (or the path is mostly further than PAVEMENT_DISTANCE_M from any road)."""
+    points_idx, roads_idx = road_lines.sindex.nearest(points, max_distance=PAVEMENT_DISTANCE_M)
+    # one nearest road for each point (the first, where several are as near)
+    nearest = {}
+    for p, r in zip(points_idx, roads_idx):
+        nearest.setdefault(p, road_lines["name"].iloc[r])
+    if not nearest:
+        return None
+    name, n = Counter(nearest.values()).most_common(1)[0]
+    return name if n > len(points) / 2 else None
 
 
 def group_streets(roads, way_geometries):
