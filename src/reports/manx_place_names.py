@@ -13,11 +13,12 @@ from src.reports.registered_buildings import get_entities
 """
 Manx place names report
 
-Every named place=* point in OpenStreetMap (towns, villages, hamlets, localities, farms ...), labelled
+Every named place=* and natural=* point in OpenStreetMap (towns, villages, hamlets, localities, farms, peaks,
+bays, headlands ...), labelled
 with its Manx name (name:gv), or its default name where it has no Manx name, and coloured by whether it
 has a Manx name. Places without name:gv whose name contains a common Manx element (bal, cronk, beg ...)
-are flagged as possibly already having a Manx name. Places mapped as areas are left out: the main places
-also have a point.
+are flagged as possibly already having a Manx name. Places and features mapped as areas or lines are left
+out: the main places also have a point. Natural features count with the other places, not the settlements.
 
 Writes:
   index.html  map of the places, which can be filtered to cities, towns and villages or to the other places
@@ -29,6 +30,7 @@ TITLE = "Manx place names"
 SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
+natural_file = "data/openstreetmap/outputs/named-natural/named-natural.geojson"
 boundaries_file = "data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson"
 # Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
 wikidata_cache_file = "data/wikidata/manx-place-names.json"
@@ -40,7 +42,7 @@ SETTLEMENTS = ["city", "town", "village"]
 
 GROUPS = {
     "settlement": "Cities, towns and villages",
-    "other": "Other places (hamlets, localities, farms ...)",
+    "other": "Other places (hamlets, localities, farms, natural features ...)",
 }
 
 STATUSES = {
@@ -51,8 +53,8 @@ STATUSES = {
 
 # Places are grouped by local authority area: the admin_level=8 boundaries, which are the parishes, with the
 # towns and the villages that have their own commissioners as separate areas cut out of them. Places just
-# offshore (rocks, gullets ...) go to the nearest area within this distance.
-NEAREST_AREA_M = 1000
+# offshore (rocks, gullets, bays ...) go to the nearest area within this distance.
+NEAREST_AREA_M = 3000
 # Areas that aren't parishes, by the OSM boundary name
 AREA_KINDS = {
     "Douglas": "city",
@@ -102,41 +104,51 @@ Source
 
 
 def read_places():
-    with open(places_file) as fp:
-        features = json.load(fp)["features"]
-
     places = []
-    for f in features:
-        p = f["properties"]
-        # points only: places mapped as areas (ways) are left out
-        if p.get("osm_type") != "node":
-            continue
-        name = (p.get("name") or "").strip()
-        name_en = (p.get("name:en") or "").strip()
-        name_gv = (p.get("name:gv") or "").strip()
-        kind = p.get("place") or ""
-        elements = [] if name_gv else manx_elements(name)
-        places.append({
-            "id": int(p["osm_id"]),
-            "type": p.get("osm_type") or "node",
-            "lat": round(float(p["lat"]), PRECISION),
-            "lon": round(float(p["lon"]), PRECISION),
-            "place": kind,
-            "group": "settlement" if kind in SETTLEMENTS else "other",
-            "name": name,
-            "name_en": name_en if name_en != name else "",
-            "name_gv": name_gv,
-            # the map label: the Manx name, falling back to the default or English name
-            "label": name_gv or name,
-            "status": "manx" if name_gv else ("possible" if elements else "missing"),
-            "elements": elements,
-            "wikidata": p.get("wikidata") or "",
-        })
+    seen = set()
+    # a node tagged both place=* and natural=* (such as Douglas Head) is listed once, as a place
+    for filepath, key in ((places_file, "place"), (natural_file, "natural")):
+        with open(filepath) as fp:
+            features = json.load(fp)["features"]
+        for f in features:
+            p = f["properties"]
+            # points only: places and natural features mapped as areas or lines (ways) are left out
+            if p.get("osm_type") != "node" or int(p["osm_id"]) in seen:
+                continue
+            seen.add(int(p["osm_id"]))
+            places.append(read_place(p, key))
 
     link_street_pages(places)
     add_wikipedia(places)
     areas = add_areas(places)
     return sorted(places, key=place_sort_key), areas
+
+
+def read_place(p, key):
+    """One place from a named-places (key "place") or named-natural (key "natural") feature's properties."""
+    name = (p.get("name") or "").strip()
+    name_en = (p.get("name:en") or "").strip()
+    name_gv = (p.get("name:gv") or "").strip()
+    kind = p.get(key) or ""
+    elements = [] if name_gv else manx_elements(name)
+    return {
+        "id": int(p["osm_id"]),
+        "type": p.get("osm_type") or "node",
+        "lat": round(float(p["lat"]), PRECISION),
+        "lon": round(float(p["lon"]), PRECISION),
+        # the tag that makes it a place: place=farm, natural=peak ...
+        "key": key,
+        "place": kind,
+        "group": "settlement" if key == "place" and kind in SETTLEMENTS else "other",
+        "name": name,
+        "name_en": name_en if name_en != name else "",
+        "name_gv": name_gv,
+        # the map label: the Manx name, falling back to the default name
+        "label": name_gv or name,
+        "status": "manx" if name_gv else ("possible" if elements else "missing"),
+        "elements": elements,
+        "wikidata": p.get("wikidata") or "",
+    }
 
 
 def read_areas():
@@ -153,7 +165,7 @@ def add_areas(places):
     """Add the local authority area each place is in ("area"), or the nearest one for places just offshore."""
     areas = read_areas()
     for p in places:
-        if p["place"] in WHOLE_ISLAND_PLACES:
+        if p["key"] == "place" and p["place"] in WHOLE_ISLAND_PLACES:
             p["area"] = WHOLE_ISLAND
             continue
         point = manx_street_names.to_utm(Point(p["lon"], p["lat"]))
@@ -246,8 +258,8 @@ def summarise(places, areas):
     for p in places:
         by_group[p["group"]]["total"] += 1
         by_group[p["group"]][p["status"]] += 1
-        by_place[p["place"]]["total"] += 1
-        by_place[p["place"]][p["status"]] += 1
+        by_place[(p["key"], p["place"])]["total"] += 1
+        by_place[(p["key"], p["place"])][p["status"]] += 1
         by_status[p["status"]] += 1
         by_area[p["area"]]["total"] += 1
         by_area[p["area"]][p["status"]] += 1
@@ -264,10 +276,11 @@ def summarise(places, areas):
              for k, v in by_area.items()),
             key=lambda r: (r["area"] == WHOLE_ISLAND, r["area"])),
         # biggest types of place first, settlements in their usual order at the top
+        # biggest types first, places before natural features
         "by_place": sorted(
-            ({"place": k, **v} for k, v in by_place.items()),
-            key=lambda r: (SETTLEMENTS.index(r["place"]) if r["place"] in SETTLEMENTS else len(SETTLEMENTS),
-                           -r["total"], r["place"])),
+            ({"key": k, "place": v, **counts} for (k, v), counts in by_place.items()),
+            key=lambda r: (SETTLEMENTS.index(r["place"]) if r["key"] == "place" and r["place"] in SETTLEMENTS
+                           else len(SETTLEMENTS), r["key"] == "natural", -r["total"], r["place"])),
     }
 
 
@@ -285,8 +298,10 @@ HEAD = """<!DOCTYPE html>
 </head>"""
 
 SOURCES = ("""<p class="muted">Source: the OpenStreetMap
-      <a href="../../data/openstreetmap/outputs/named-places/">named places dataset</a> (<code>place=*</code>
-      with a <code>name</code>), points only: places mapped as areas are left out. Labels show the Manx name
+      <a href="../../data/openstreetmap/outputs/named-places/">named places</a> (<code>place=*</code>
+      with a <code>name</code>) and <a href="../../data/openstreetmap/outputs/named-natural/">named natural
+      features</a> (<code>natural=*</code> with a <code>name</code>) datasets, points only: places and features
+      mapped as areas or lines are left out. Labels show the Manx name
       (<code>name:gv</code>) where there is one, otherwise the default name (<code>name</code>).
       A possible Manx name is a place without <code>name:gv</code> whose name contains one of """
            + ", ".join(f"<code>{m}</code>" if m.strip() == m else f"<code>&quot;{m}&quot;</code>"
@@ -298,7 +313,8 @@ SOURCES = ("""<p class="muted">Source: the OpenStreetMap
 
 def stats_text(s):
     settlements = s["by_group"]["settlement"]
-    return (f"{s['total']} places in OpenStreetMap, {s['manx']} of them ({s['manx_pct']}%) with a Manx name "
+    natural = sum(r["total"] for r in s["by_place"] if r["key"] == "natural")
+    return (f"{s['total']} places in OpenStreetMap ({natural} of them natural features), {s['manx']} of them ({s['manx_pct']}%) with a Manx name "
             f"and {s['by_status']['possible']} more with a possible Manx name. "
             f"Cities, towns and villages: {settlements['manx']} of {settlements['total']}.")
 
@@ -350,7 +366,7 @@ def list_html(summary, places, updated):
     e = html.escape
 
     type_rows = "\n".join(
-        f"""      <tr><td><code>{e(r['place'] or '(blank)')}</code></td><td class="num">{r['total']}</td>
+        f"""      <tr><td><code>{e(r['key'])}={e(r['place'] or '(blank)')}</code></td><td class="num">{r['total']}</td>
         <td class="num">{r['manx']}</td><td class="num">{r['possible']}</td><td class="num">{r['missing']}</td>
         <td class="num">{pct(r['manx'], r['total'])}%</td></tr>"""
         for r in summary["by_place"]
@@ -379,7 +395,7 @@ def list_html(summary, places, updated):
                 for site, lang in (("enwiki", "en"), ("gvwiki", "gv")) if p.get(site))
             rows.append(f"""      <tr class="{p['status']}">
         <td><span class="dot"></span>{osm_link(p, p['name_gv'] or '–')}</td><td>{e(p['name'])}</td>
-        <td>{e(p['name_en'])}</td><td>{e(p['place'])}</td><td>{wikidata}</td><td>{wikipedia}</td><td>{streets}</td>
+        <td>{e(p['name_en'])}</td><td>{e(p['key'])}={e(p['place'])}</td><td>{wikidata}</td><td>{wikipedia}</td><td>{streets}</td>
       </tr>""")
         return "\n".join(rows)
 
@@ -411,7 +427,7 @@ def list_html(summary, places, updated):
 
     <h2>By type of place</h2>
     <table class="pn-table">
-      <thead><tr><th><code>place</code></th><th class="num">Places</th><th class="num">Manx name</th>
+      <thead><tr><th>Tag</th><th class="num">Places</th><th class="num">Manx name</th>
         <th class="num">Possible Manx name</th><th class="num">No Manx name</th><th class="num">With Manx name</th></tr></thead>
       <tbody>
 {type_rows}

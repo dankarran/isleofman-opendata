@@ -30,7 +30,7 @@ updateLabelZoom();
 // What is shown: a group of places (all, settlements or other), the statuses ticked in the legend and the
 // places matching the search box
 const state = {group: "all", statuses: new Set(Object.keys(DATA.statuses)), filter: ""};
-const search = (p) => [p.name_gv, p.name, p.name_en, p.place].join(" ").toLowerCase();
+const search = (p) => [p.name_gv, p.name, p.name_en, `${p.key}=${p.place}`].join(" ").toLowerCase();
 const matches = (p) => (state.group === "all" || p.group === state.group) &&
   (!state.filter || search(p).includes(state.filter));
 const shown = (p) => matches(p) && state.statuses.has(p.status);
@@ -39,7 +39,7 @@ function popup(p) {
   let out = `<strong>${esc(p.label)}</strong>`;
   out += `<div class="status" style="color:${COLOURS[p.status]}">${esc(DATA.statuses[p.status])}</div><table>`;
   const rows = [
-    ["Manx name", p.name_gv], ["Name", p.name], ["English name", p.name_en], ["Place", p.place], ["Area", p.area],
+    ["Manx name", p.name_gv], ["Name", p.name], ["English name", p.name_en], ["Type", `${p.key}=${p.place}`], ["Area", p.area],
     ["Manx elements", p.elements.join(", ")],
   ];
   rows.forEach(([label, v]) => {
