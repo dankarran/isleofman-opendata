@@ -75,7 +75,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 
 *   `--land-transactions`: Run the Land Transactions update.
 *   `--planning-applications`: Run the full Planning Applications update.
-*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons.
+*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use).
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
 *   `--reports`: Regenerate the HTML reports in `reports/`.
 

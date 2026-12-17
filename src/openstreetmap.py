@@ -96,7 +96,12 @@ def openstreetmap(interactive=True, download_source=default_download_source):
     data = process_data(sources, data)
     write_data(sources, data)
     osm_relations.write_outputs(sources.get("relations", []))
-    osm_boundaries.write_outputs(sources.get("boundaries", []))
+    osm_boundaries.write_outputs(area_sources(sources))
+
+
+def area_sources(sources):
+    """Datasets built as polygons by osm_boundaries: boundary relations, and other areas"""
+    return sources.get("boundaries", []) + sources.get("areas", [])
 
 
 def load_data(sources, interactive=True, download_source=default_download_source):
@@ -166,15 +171,15 @@ def update_files_geofabrik(sources):
                 except Exception as error:
                     log("    ", "ERROR:", source["label"], "-", error)
 
-    boundary_sources = sources.get("boundaries", [])
+    boundary_sources = area_sources(sources)
     if boundary_sources:
-        log("    ", "Extracting", len(boundary_sources), "boundary datasets from", pbf_filepath)
+        log("    ", "Extracting", len(boundary_sources), "area datasets from", pbf_filepath)
         try:
             results = osm_boundaries.extract_pbf(pbf_filepath, boundary_sources)
             for source in boundary_sources:
                 osm_boundaries.save_source(source, results[source["label"]])
         except Exception as error:
-            log("    ", "ERROR: boundaries -", error)
+            log("    ", "ERROR: areas -", error)
 
     write_timestamp("geofabrik", osm_pbf.pbf_timestamp(pbf_filepath))
 
@@ -216,7 +221,7 @@ def update_files_overpass(sources):
         except Exception as error:
             log("    ", "ERROR:", error)
 
-    for source in sources.get("boundaries", []):
+    for source in area_sources(sources):
         try:
             log("    ", "Downloading", source["label"])
             elements = get_overpass_raw(osm_boundaries.overpass_query(source))
@@ -529,7 +534,7 @@ def print_datasets_markdown(interactive=True):
     ]
 
     combined_sources = (sources["overpass"] + additional_sources + sources.get("relations", [])
-                        + sources.get("boundaries", []))
+                        + area_sources(sources))
 
     groups = {}
 

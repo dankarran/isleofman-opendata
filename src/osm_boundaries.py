@@ -7,21 +7,25 @@ from shapely.ops import linemerge, polygonize, unary_union
 from src.helpers import log
 
 """
-OpenStreetMap boundary datasets: boundary relations as polygons
+OpenStreetMap area datasets: boundary relations and other areas as polygons
 
-The tag queries (see "overpass" in sources.json) only output nodes and ways, and an administrative boundary is a
-relation whose outer and inner rings are made up of many ways. A boundary dataset instead takes every relation with
-the given tags and joins its ways into polygons. Sources are listed under "boundaries" in sources.json:
+The tag queries (see "overpass" in sources.json) only output nodes and ways, with a closed way as a line, and an
+administrative boundary is a relation whose outer and inner rings are made up of many ways. An area dataset instead
+takes every relation (and, optionally, every closed way) with the given tags as polygons. Sources are listed under
+"boundaries" and "areas" in sources.json:
 
     label           output file name and directory
     title, group    as for the other datasets (for the README list)
-    tags            tags the relations must have, e.g. {"boundary": "administrative"} (a value of null: any value)
-    bbox            [south, west, north, east]: relations with a point of their polygon outside this are left out
+    tags            tags the areas must have, e.g. {"boundary": "administrative"} (a value of null: any value; a list:
+                    any of those values)
+    ways            true to include closed ways as well as multipolygon relations (default: relations only)
+    bbox            [south, west, north, east]: areas with a point of their polygon outside this are left out
     output_formats  "geojson" and/or "csv"
     csv_columns     tags to include in the CSV
+    sort_columns    tags to sort by, then the id (default: admin_level, then name)
 
-Each feature's properties are the relation's tags plus "@id" ("relation/123"), which is also the feature id.
-Geometries are MultiPolygons, sorted by admin_level then name.
+Each feature's properties are the area's tags plus "@id" ("relation/123" or "way/123"), which is also the feature id.
+Geometries are MultiPolygons.
 """
 
 data_dir = "data/openstreetmap/"
@@ -32,7 +36,8 @@ PRECISION = 7
 
 
 def tags_match(tags, wanted):
-    return all(tags.get(k) is not None and (v is None or tags.get(k) == v) for k, v in wanted.items())
+    return all(tags.get(k) is not None and (v is None or tags.get(k) in (v if isinstance(v, list) else [v]))
+               for k, v in wanted.items())
 
 
 def in_bbox(geometry, bbox):
@@ -42,7 +47,7 @@ def in_bbox(geometry, bbox):
 
 
 def extract_pbf(pbf_filepath, sources):
-    """Boundary relations from the .osm.pbf extract, assembled into polygons by osmium: label -> GeoJSON"""
+    """Areas from the .osm.pbf extract, assembled into polygons by osmium: label -> GeoJSON"""
     # only assemble areas for relations with one of the tags asked for (each is checked in full below)
     keys = sorted({k for source in sources for k in source["tags"]})
     processor = osmium.FileProcessor(pbf_filepath).with_areas(osmium.filter.KeyFilter(*keys))
@@ -50,43 +55,67 @@ def extract_pbf(pbf_filepath, sources):
 
     found = {source["label"]: [] for source in sources}
     for obj in processor:
-        if not obj.is_area() or obj.from_way():
+        if not obj.is_area():
             continue
+        element_type = "way" if obj.from_way() else "relation"
         tags = {tag.k: tag.v for tag in obj.tags}
-        matching = [s for s in sources if tags_match(tags, s["tags"])]
+        matching = [s for s in sources if tags_match(tags, s["tags"]) and (element_type == "relation" or s.get("ways"))]
         if not matching:
             continue
         try:
             geometry = shape(json.loads(factory.create_multipolygon(obj)))
         except RuntimeError as error:
-            log("    ", "WARN: skipping relation", obj.orig_id(), "-", error)
+            log("    ", "WARN: skipping", element_type, obj.orig_id(), "-", error)
             continue
         for source in matching:
             if in_bbox(geometry, source["bbox"]):
-                found[source["label"]].append(feature(obj.orig_id(), tags, geometry))
+                found[source["label"]].append(feature(element_type, obj.orig_id(), tags, geometry))
 
-    return {label: feature_collection(features) for label, features in found.items()}
+    return {s["label"]: feature_collection(found[s["label"]], s) for s in sources}
 
 
 def overpass_query(source):
     south, west, north, east = source["bbox"]
-    filters = "".join(f'["{k}"]' if v is None else f'["{k}"="{v}"]' for k, v in source["tags"].items())
-    return f"[out:json][timeout:120];relation{filters}({south},{west},{north},{east});out geom;"
+    def tag_filter(k, v):
+        if v is None:
+            return f'["{k}"]'
+        if isinstance(v, list):
+            return f'["{k}"~"^({"|".join(v)})$"]'
+        return f'["{k}"="{v}"]'
+    filters = "".join(tag_filter(k, v) for k, v in source["tags"].items())
+    bbox = f"({south},{west},{north},{east})"
+    statements = f"relation{filters}{bbox};"
+    if source.get("ways"):
+        statements = f"(way{filters}{bbox};{statements});"
+    return f"[out:json][timeout:180];{statements}out geom;"
 
 
 def from_overpass(source, elements):
-    """Boundary relations from Overpass JSON ("out geom"), with their member ways joined into polygons"""
+    """Areas from Overpass JSON ("out geom"): closed ways, and relations with their member ways joined into polygons"""
     features = []
     for element in elements:
-        if element.get("type") != "relation":
+        element_type = element.get("type")
+        if element_type == "relation":
+            geometry = relation_polygons(element)
+        elif element_type == "way" and source.get("ways"):
+            geometry = way_polygon(element)
+        else:
             continue
-        geometry = relation_polygons(element)
         if geometry is None:
-            log("    ", "WARN: no polygon for relation", element["id"])
+            log("    ", "WARN: no polygon for", element_type, element["id"])
             continue
         if in_bbox(geometry, source["bbox"]):
-            features.append(feature(element["id"], element.get("tags", {}), geometry))
-    return feature_collection(features)
+            features.append(feature(element_type, element["id"], element.get("tags", {}), geometry))
+    return feature_collection(features, source)
+
+
+def way_polygon(element):
+    """A closed way as a polygon, or None if it isn't closed"""
+    coords = [(c["lon"], c["lat"]) for c in element.get("geometry", [])]
+    if len(coords) < 4 or coords[0] != coords[-1]:
+        return None
+    polygon = Polygon(coords)
+    return polygon if polygon.is_valid else polygon.buffer(0)
 
 
 def relation_polygons(element):
@@ -106,10 +135,10 @@ def relation_polygons(element):
     return outer
 
 
-def feature(relation_id, tags, geometry):
+def feature(element_type, osm_id, tags, geometry):
     if isinstance(geometry, Polygon):
         geometry = MultiPolygon([geometry])
-    element_id = f"relation/{relation_id}"
+    element_id = f"{element_type}/{osm_id}"
     return {"type": "Feature", "id": element_id, "properties": {**tags, "@id": element_id},
             "geometry": rounded(mapping(geometry))}
 
@@ -122,14 +151,17 @@ def rounded(geometry):
     return {"type": geometry["type"], "coordinates": rnd(geometry["coordinates"])}
 
 
-def sort_key(f):
+def sort_key(f, source):
     p = f["properties"]
+    osm_type, osm_id = f["id"].split("/")
+    if "sort_columns" in source:
+        return tuple(p.get(c, "") for c in source["sort_columns"]) + (osm_type, int(osm_id))
     level = p.get("admin_level", "")
     return (int(level) if level.isdigit() else 99, p.get("name", ""), f["id"])
 
 
-def feature_collection(features):
-    return {"type": "FeatureCollection", "features": sorted(features, key=sort_key)}
+def feature_collection(features, source):
+    return {"type": "FeatureCollection", "features": sorted(features, key=lambda f: sort_key(f, source))}
 
 
 def source_filepath(source):
@@ -137,7 +169,7 @@ def source_filepath(source):
 
 
 def save_source(source, data):
-    log("    ", "Extracted", source["label"], "-", len(data["features"]), "boundaries")
+    log("    ", "Extracted", source["label"], "-", len(data["features"]), "areas")
     with open(source_filepath(source), "w") as fp:
         fp.write(json.dumps(data, indent=2, ensure_ascii=False))
 
