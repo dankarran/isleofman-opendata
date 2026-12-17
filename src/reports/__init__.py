@@ -2,7 +2,7 @@ import os
 import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
-    company_registrations
+    company_registrations, gazetteer
 from src.reports.updated import format_date
 
 """
@@ -93,6 +93,15 @@ REPORTS = [
         "summary": "A map and sortable list of companies and business names registered since 2024, by year and "
                    "postcode district, placed at the postcode of their registered address with the land use there.",
         "build": company_registrations.company_registrations,
+    },
+    {
+        "slug": "gazetteer",
+        "title": gazetteer.TITLE,
+        "short_title": gazetteer.SHORT_TITLE,
+        "sources": ["osm"],
+        "description": "A page for each city, town and village in OpenStreetMap, with a map and list of its streets.",
+        "summary": "A page for each city, town and village with a map and list of its streets from OpenStreetMap.",
+        "build": gazetteer.gazetteer,
     },
 ]
 

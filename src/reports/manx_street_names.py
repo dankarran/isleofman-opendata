@@ -111,9 +111,26 @@ def manx_street_names(output_dir):
 
     # the streets and places are OpenStreetMap data; the boundaries only limit each place's area
     updated = osm_updated()
+
+    summaries = []
+    for place, geometry, name_gv, area_note, roads, others in places_with_roads(PLACES, highways, boundaries,
+                                                                                 osm_places):
+        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
+        summaries.append(summary)
+        log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
+            f"{summary['manx_pct']}% of road length has name:gv")
+
+    write_place_index(output_dir, summaries, updated)
+    return updated
+
+
+def places_with_roads(places, highways, boundaries, osm_places):
+    """Each place's area and the roads in it, sorted by name: a list of
+    (place, area geometry, Manx name, description of the area, roads, markers for the other places).
+    Also used by the gazetteer report."""
     # work out every place's area first, so each page can show markers for the others
     areas = []
-    for place in sorted(PLACES, key=lambda p: p["name"]):
+    for place in sorted(places, key=lambda p: p["name"]):
         area = place_area(place, boundaries, osm_places)
         if area is None:
             log(f"No area found for {place['name']}, skipping")
@@ -124,7 +141,7 @@ def manx_street_names(output_dir):
 
     town_areas = unary_union([geometry for place, geometry, _, _ in areas if "boundary" in place])
 
-    summaries = []
+    results = []
     for (place, geometry, name_gv, area_note), marker in zip(areas, markers):
         others = [m for m in markers if m["slug"] != place["slug"]]
 
@@ -142,13 +159,8 @@ def manx_street_names(output_dir):
             area_note += (f", plus residential streets and streets running on from it, "
                           f"within {VILLAGE_REACH_M / 1000:g} km of the village centre")
 
-        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
-        summaries.append(summary)
-        log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
-            f"{summary['manx_pct']}% of road length has name:gv")
-
-    write_place_index(output_dir, summaries, updated)
-    return updated
+        results.append((place, geometry, name_gv, area_note, roads, others))
+    return results
 
 
 def roads_in(highways, geometry):

@@ -201,3 +201,16 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .cr-page-tabs { margin-top: 1rem; }
 .cr-page-tabs button { flex: none; padding: 0.45em 1.2em; }
 .lu-approx { background: #00a6a6; }
+
+/* Gazetteer */
+#streets.gz-streets li > span:first-child { flex: 1; min-width: 0; }
+#streets.gz-streets li .muted { white-space: nowrap; }
+#streets.gz-streets li.selected { background: #fdecea; }
+.gz-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.gz-cards li { display: flex; flex-direction: column; gap: 0.1em; font-size: 0.9rem; }
+.gz-cards a { display: flex; flex-direction: column; gap: 0.3em; text-decoration: none; }
+.gz-cards a:hover strong { text-decoration: underline; }
+/* the map part of the preview image, without its label panel */
+.gz-cards img { width: 100%; height: auto; aspect-ratio: 1200 / 480; object-fit: cover; object-position: top; border: 1px solid #ddd; border-radius: 4px; }
+.gz-cards strong { font-size: 1rem; }
+.gz-cards .gv { color: #555; font-style: italic; }
