@@ -45,6 +45,10 @@ NOT_STREETS = {"corridor", "bus_stop", "platform", "raceway", "elevator", "propo
 # Paths are included, as some streets are mapped as footways (such as First Avenue in Onchan),
 # but drawn thinner and marked as paths in the list where a street is only paths
 PATHS = {"footway", "cycleway", "path", "steps", "bridleway"}
+# Paths this close to a road with the same name are its pavements or join it, and are left out
+PAVEMENT_DISTANCE_M = 25
+# A street's ways closer than this are counted as joined up (more than the shortest piece of road kept)
+JOIN_GAP_M = 2 * manx_street_names.MIN_LENGTH_M
 
 # Tags copied onto each way for the map popups
 TAGS = ["name", "name:gv", "alt_name", "ref", "highway"]
@@ -135,6 +139,7 @@ def slugify(text):
 
 def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways, way_geometries, land,
                 updated):
+    roads = without_pavements(roads)
     streets = group_streets(roads, way_geometries)
 
     features = []
@@ -177,6 +182,24 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, 
     return summary
 
 
+def without_pavements(roads):
+    """Leave out pavements and footpaths named after the road they run beside or join (such as the
+    pavements either side of Hawarden Avenue), as they are part of that street. Paths with a name
+    of their own, such as a terrace along a street, are kept as streets in their own right, as are
+    streets that are only paths."""
+    roads = roads.reset_index(drop=True)
+    is_path = roads["highway"].isin(PATHS)
+    utm = roads.to_crs(32630).geometry
+    drop = []
+    for name, rows in roads.groupby("name"):
+        paths, streets = rows[is_path.loc[rows.index]], rows[~is_path.loc[rows.index]]
+        if paths.empty or streets.empty:
+            continue
+        near_road = unary_union(utm.loc[streets.index].tolist()).buffer(PAVEMENT_DISTANCE_M)
+        drop += [i for i in paths.index if utm.loc[i].intersects(near_road)]
+    return roads.drop(index=drop)
+
+
 def group_streets(roads, way_geometries):
     """One entry per street name, sorted by name. Every way with the same name in a place is
     taken to be the same street, even where the ways don't join up."""
@@ -200,10 +223,10 @@ def group_streets(roads, way_geometries):
                         totals[part.strip()] += length
             return [value for value, _ in totals.most_common()]
 
-        # pieces that don't touch each other (within a couple of metres), using the whole ways so a
-        # street that only leaves the area for a stretch isn't counted as separate parts
+        # pieces more than JOIN_GAP_M apart, using the whole ways so a street that only leaves the area
+        # for a stretch isn't counted as separate parts, and bridging the short ways left out as slivers
         whole = geopandas.GeoSeries([way_geometries[i] for i in main["osm_id"].unique()], crs=4326)
-        joined = unary_union(whole.to_crs(32630).buffer(2).tolist())
+        joined = unary_union(whole.to_crs(32630).buffer(JOIN_GAP_M / 2).tolist())
         parts = len(getattr(joined, "geoms", [joined]))
 
         # a unique id for the street, used in links to it (page.html#id)
@@ -453,8 +476,9 @@ def write_index(output_dir, summaries, updated):
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset.
       A place's area is its town or village boundary where it has one, otherwise its mapped outline or the
       area around its centre, taking in nearby residential streets. Every way with the same name in a place
-      is treated as one street. Named footways, cycleways and other paths are included, marked as paths
-      where a street is only paths, as some streets are mapped as footways.</p>
+      is treated as one street. Pavements and footpaths named after the road they run beside or join are
+      left out as part of that street; other named paths, such as terraces along a street, are listed as
+      streets of their own and marked as paths.</p>
 {sections}
   </main>
 </body>
