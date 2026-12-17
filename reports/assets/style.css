@@ -157,3 +157,42 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .pn-table { font-size: 0.85rem; margin-bottom: 1em; }
 .pn-table .dot, .pn-statuses .dot { display: inline-block; margin-right: 0.4em; }
 .pn-statuses { font-size: 0.9rem; }
+
+/* New company registrations */
+.cr-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem 0; }
+.cr-controls select, .cr-table-controls input { font: inherit; font-size: 0.85rem; padding: 0.25em; }
+.cr-aside #filter { margin-bottom: 0.2rem; }
+.cr-count { margin: 0 1rem 0.3rem; }
+.cr-items li > span:last-child { flex: 1; min-width: 0; }
+.cr-items li.more { cursor: default; justify-content: center; }
+.cr-items li.more button { font: inherit; font-size: 0.85rem; cursor: pointer; }
+.dot.cr-unmapped { display: inline-block; background: transparent; border: 1px solid #999; box-sizing: border-box; }
+#legend .cr-note { margin-top: 0.3em; font-size: 0.75rem; }
+#legend > div { display: flex; align-items: center; gap: 0.4em; }
+.cr-popup ul { list-style: none; margin: 0.3em 0 0; padding: 0; font-size: 0.85rem; }
+.cr-popup li { padding: 0.15em 0; }
+.cr-popup li.current { background: #fff4c2; }
+.cr-popup p { margin: 0.4em 0 0; }
+.cr-table-controls { padding: 0; margin: 1rem 0 0.3rem; align-items: center; }
+.cr-table-controls input { flex: 1; max-width: 24rem; }
+.cr-table { font-size: 0.85rem; }
+.cr-table td { vertical-align: top; }
+.cr-table tr[hidden] { display: none; }
+.sortable th { cursor: pointer; white-space: nowrap; user-select: none; }
+.sortable th::after { content: " ↕"; color: #bbb; }
+.sortable th[aria-sort="ascending"]::after { content: " ↑"; color: #222; }
+.sortable th[aria-sort="descending"]::after { content: " ↓"; color: #222; }
+.cr-table .dot, .cr-summary .dot { display: inline-block; margin-right: 0.4em; }
+.cr-summary { font-size: 0.9rem; }
+.cr-summary tfoot th, .cr-summary tfoot td { border-top: 2px solid #ccc; }
+.cr-months .cr-bar-cell { width: 20rem; }
+.cr-bar { display: block; height: 0.8em; background: #0b5cad; border-radius: 2px; }
+.tabs-links { margin: 0.5em 0; }
+.lu-residential { background: #e66101; }
+.lu-commercial { background: #5e3c99; }
+.lu-retail { background: #d01c8b; }
+.lu-industrial { background: #0571b0; }
+.lu-construction { background: #a6611a; }
+.lu-brownfield { background: #8c6d31; }
+.lu-other { background: #4dac26; }
+.lu-none { background: #7f7f7f; }

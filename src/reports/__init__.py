@@ -1,7 +1,8 @@
 import os
 import json
 from src.helpers import log, prompt
-from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course
+from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
+    company_registrations
 from src.reports.updated import format_date
 
 """
@@ -82,6 +83,16 @@ REPORTS = [
         "summary": "A map of the Snaefell Mountain Course with mile markers and the named corners, milestones and "
                    "other features along it, flagging gaps in the course and milestones missing from it.",
         "build": tt_course.tt_course,
+    },
+    {
+        "slug": "company-registrations",
+        "title": company_registrations.TITLE,
+        "short_title": company_registrations.SHORT_TITLE,
+        "sources": ["govim", "osm"],
+        "description": "Companies and business names registered since 2024, by year and postcode district, mapped at their registered postcode with its land use.",
+        "summary": "A map and sortable list of companies and business names registered since 2024, by year and "
+                   "postcode district, placed at the postcode of their registered address with the land use there.",
+        "build": company_registrations.company_registrations,
     },
 ]
 
