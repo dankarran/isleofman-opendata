@@ -11,7 +11,7 @@
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
     <p class="updated muted">Last updated 18 December 2026 (date the page was generated)</p>
-    <p>5,546 suggestions for improving OpenStreetMap from 6 tasks: 2,189 can be done from home (armchair mapping) and 3,357 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
+    <p>5,613 suggestions for improving OpenStreetMap from 8 tasks: 2,257 can be done from home (armchair mapping) and 3,356 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -26,6 +26,12 @@
       <tr><td><a href="#address-postcode">Add the postcode to an address</a></td><td>Remote</td>
         <td class="num">2,189</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
         <td><a href="index.html#address-postcode">Map</a> · <a href="tasks/address-postcode.geojson">GeoJSON</a></td></tr>
+      <tr><td><a href="#address-street">Fix the street name of an address</a></td><td>Remote</td>
+        <td class="num">63</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 300 m (nor another name of one, such as its <code>alt_name</code>), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
+        <td><a href="index.html#address-street">Map</a> · <a href="tasks/address-street.geojson">GeoJSON</a></td></tr>
+      <tr><td><a href="#street-name-variant">Check a street name spelt two ways</a></td><td>Remote</td>
+        <td class="num">5</td><td>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</td>
+        <td><a href="index.html#street-name-variant">Map</a> · <a href="tasks/street-name-variant.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-signed">Read the Manx name on the street sign</a></td><td>In person</td>
         <td class="num">18</td><td>Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx name, but with no <code>name:gv</code> yet.</td>
         <td><a href="index.html#manx-name-signed">Map</a> · <a href="tasks/manx-name-signed.geojson">GeoJSON</a></td></tr>
@@ -36,7 +42,7 @@
         <td class="num">1,072</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out.</td>
         <td><a href="index.html#rural-building">Map</a> · <a href="tasks/rural-building.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#urban-house-numbers">Add house numbers along a street</a></td><td>In person</td>
-        <td class="num">907</td><td>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> and that <code>addr:street</code>), those with the most buildings first.</td>
+        <td class="num">906</td><td>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first.</td>
         <td><a href="index.html#urban-house-numbers">Map</a> · <a href="tasks/urban-house-numbers.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#construction-site">Check how a construction site is getting on</a></td><td>In person</td>
         <td class="num">50</td><td>Areas mapped as <code>landuse=construction</code>, which need updating once the work is finished: any whose <code>opening_date</code> has passed first, then those that haven't been edited or checked (<code>check_date</code>) for longest.</td>
@@ -10998,6 +11004,370 @@
         <td>Unit 7-12, Westmoreland Court, Westmoreland Road, Douglas</td><td>Conflicting postcodes</td><td></td>
         <td>Datasets give different postcodes: IM1 4AL (15), IM1 4AF (9), IM1 4AW (4), IM1 4DL (1), IM1 4AG (1), IM1 4AE (1)</td>
         <td>Land transaction: Completed 03 Sep 2019 <span class="muted">Apartment 4, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 08 Apr 2025 <span class="muted">Apartment 11, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 09 Apr 2019 <span class="muted">Apartment 12, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 12 Dec 2025 <span class="muted">Apartment 9, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 12 Jul 2024 <span class="muted">Apartment 5, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 14 May 2009 <span class="muted">Apartment 16, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br><span class="muted">and 25 more</span></td><td><a href="https://www.openstreetmap.org/node/10727439959">node 10727439959</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <h2 id="address-street">Fix the street name of an address <span class="badge ms-mode-remote">Remote</span></h2>
+    <p>Addresses whose <code>addr:street</code> isn't the name of any street within 300 m (nor another name of one, such as its <code>alt_name</code>), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</p>
+    <p class="muted">Near-misses: the street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, once you're sure it's the same street. No street nearby: the street may be unmapped, unnamed or named differently, or the address may be wrong; check imagery or other sources. No street: add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.</p>
+    <p>63 suggestions · <a href="index.html#address-street">Map</a> ·
+      <a href="tasks/address-street.geojson">GeoJSON</a></p>
+    <p>Nearly matches a street nearby: 3 · No street of that name nearby: 45 · No street given: 15</p>
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>12 addresses on Woodbourn Road</td><td>Nearly matches a street nearby</td><td><code>addr:street=Woodbourne Road</code></td>
+        <td>No street called Woodbourn Road within 300 m, but there is a Woodbourne Road.<br><code>addr:street=Woodbourn Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1288120289">way 1288120289</a>, <a href="https://www.openstreetmap.org/way/1465372886">way 1465372886</a>, <a href="https://www.openstreetmap.org/way/1465372887">way 1465372887</a>, <a href="https://www.openstreetmap.org/way/1465372888">way 1465372888</a>, <a href="https://www.openstreetmap.org/way/1465372889">way 1465372889</a>, <a href="https://www.openstreetmap.org/way/1465372890">way 1465372890</a>, <a href="https://www.openstreetmap.org/way/1465372891">way 1465372891</a>, <a href="https://www.openstreetmap.org/way/1465372892">way 1465372892</a>, <a href="https://www.openstreetmap.org/way/1465372893">way 1465372893</a>, <a href="https://www.openstreetmap.org/way/1465372894">way 1465372894</a>, <a href="https://www.openstreetmap.org/way/1465372895">way 1465372895</a>, <a href="https://www.openstreetmap.org/way/1465372896">way 1465372896</a></td>
+      </tr>
+      <tr>
+        <td>5 addresses on Traie Twoiae</td><td>Nearly matches a street nearby</td><td><code>addr:street=Traie Twoaie</code></td>
+        <td>No street called Traie Twoiae within 300 m, but there is a Traie Twoaie.<br><code>addr:street=Traie Twoiae</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963223749">way 963223749</a>, <a href="https://www.openstreetmap.org/way/963223750">way 963223750</a>, <a href="https://www.openstreetmap.org/way/963223751">way 963223751</a>, <a href="https://www.openstreetmap.org/way/1127913113">way 1127913113</a>, <a href="https://www.openstreetmap.org/way/1127913115">way 1127913115</a></td>
+      </tr>
+      <tr>
+        <td>Address on Parliament Stree</td><td>Nearly matches a street nearby</td><td><code>addr:street=Parliament Street</code></td>
+        <td>No street called Parliament Stree within 300 m, but there is a Parliament Street.<br><code>addr:street=Parliament Stree</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12862660528">node 12862660528</a></td>
+      </tr>
+      <tr>
+        <td>2 addresses on Langness</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Langness within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Langness</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11807118421">node 11807118421</a>, <a href="https://www.openstreetmap.org/node/11807118422">node 11807118422</a></td>
+      </tr>
+      <tr>
+        <td>2 addresses on Ramsey Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Ramsey Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Ramsey Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/147204844">way 147204844</a>, <a href="https://www.openstreetmap.org/way/147204861">way 147204861</a></td>
+      </tr>
+      <tr>
+        <td>5 addresses on Truggan Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Truggan Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Truggan Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/103786559">way 103786559</a>, <a href="https://www.openstreetmap.org/way/103786575">way 103786575</a>, <a href="https://www.openstreetmap.org/way/103786657">way 103786657</a>, <a href="https://www.openstreetmap.org/way/103786664">way 103786664</a>, <a href="https://www.openstreetmap.org/way/829392799">way 829392799</a></td>
+      </tr>
+      <tr>
+        <td>Address on Ballacollister Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Ballacollister Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Ballacollister Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1199594828">way 1199594828</a></td>
+      </tr>
+      <tr>
+        <td>Address on Ballakillowey Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Ballakillowey Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Ballakillowey Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/166047471">way 166047471</a></td>
+      </tr>
+      <tr>
+        <td>Address on Barregarrow Crossroads</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Barregarrow Crossroads within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Barregarrow Crossroads</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/991780874">way 991780874</a></td>
+      </tr>
+      <tr>
+        <td>Address on Bernahara Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Bernahara Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Bernahara Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/889619378">way 889619378</a></td>
+      </tr>
+      <tr>
+        <td>Address on Blue Point</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Blue Point within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Blue Point</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9270605569">node 9270605569</a></td>
+      </tr>
+      <tr>
+        <td>Address on Braddan School Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Braddan School Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Braddan School Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/61597696">way 61597696</a></td>
+      </tr>
+      <tr>
+        <td>Address on Corlea Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Corlea Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Corlea Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10816303526">node 10816303526</a></td>
+      </tr>
+      <tr>
+        <td>Address on Creg Willeys Hill</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Creg Willeys Hill within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Creg Willeys Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10740266980">node 10740266980</a></td>
+      </tr>
+      <tr>
+        <td>Address on Creg Willeys Hill</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Creg Willeys Hill within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Creg Willeys Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/901966252">way 901966252</a></td>
+      </tr>
+      <tr>
+        <td>Address on Douglas Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Douglas Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Douglas Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393099">node 475393099</a></td>
+      </tr>
+      <tr>
+        <td>Address on Glen Maye Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Glen Maye Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Glen Maye Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1313772859">way 1313772859</a></td>
+      </tr>
+      <tr>
+        <td>Address on Glen Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Glen Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Glen Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/995420268">way 995420268</a></td>
+      </tr>
+      <tr>
+        <td>Address on Grenaby Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Grenaby Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Grenaby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394744">node 475394744</a></td>
+      </tr>
+      <tr>
+        <td>Address on Jurby Airfield</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Jurby Airfield within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Jurby Airfield</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/457936383">way 457936383</a></td>
+      </tr>
+      <tr>
+        <td>Address on Kelly&#x27;s Court</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Kelly&#x27;s Court within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Kelly&#x27;s Court</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/146907359">way 146907359</a></td>
+      </tr>
+      <tr>
+        <td>Address on Kerrowkeil Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Kerrowkeil Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Kerrowkeil Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393868">node 475393868</a></td>
+      </tr>
+      <tr>
+        <td>Address on Kiondroghad Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Kiondroghad Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Kiondroghad Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393980">node 475393980</a></td>
+      </tr>
+      <tr>
+        <td>Address on Kirk Michael Main Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Kirk Michael Main Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Kirk Michael Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1153600863">way 1153600863</a></td>
+      </tr>
+      <tr>
+        <td>Address on Lezayre Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Lezayre Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Lezayre Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/604743423">way 604743423</a></td>
+      </tr>
+      <tr>
+        <td>Address on Lhen Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Lhen Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Lhen Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475395203">node 475395203</a></td>
+      </tr>
+      <tr>
+        <td>Address on Lhen Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Lhen Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Lhen Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/39658909">way 39658909</a></td>
+      </tr>
+      <tr>
+        <td>Address on Main Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Main Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/99620577">way 99620577</a></td>
+      </tr>
+      <tr>
+        <td>Address on Main Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Main Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1146766091">way 1146766091</a></td>
+      </tr>
+      <tr>
+        <td>Address on Milnes Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Milnes Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Milnes Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/82628751">way 82628751</a></td>
+      </tr>
+      <tr>
+        <td>Address on Mooragh Park</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Mooragh Park within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Mooragh Park</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1307974706">way 1307974706</a></td>
+      </tr>
+      <tr>
+        <td>Address on Old Castletown Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Old Castletown Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Old Castletown Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393519">node 475393519</a></td>
+      </tr>
+      <tr>
+        <td>Address on Old Castletown Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Old Castletown Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Old Castletown Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475395163">node 475395163</a></td>
+      </tr>
+      <tr>
+        <td>Address on Old Castletown Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Old Castletown Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Old Castletown Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/894372683">way 894372683</a></td>
+      </tr>
+      <tr>
+        <td>Address on Ramsey Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Ramsey Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Ramsey Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393580">node 475393580</a></td>
+      </tr>
+      <tr>
+        <td>Address on Road of the Scarffe&#x27;s Ridge</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Road of the Scarffe&#x27;s Ridge within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Road of the Scarffe&#x27;s Ridge</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10679439851">node 10679439851</a></td>
+      </tr>
+      <tr>
+        <td>Address on Road of the Scarffe&#x27;s Ridge</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Road of the Scarffe&#x27;s Ridge within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Road of the Scarffe&#x27;s Ridge</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10679439874">node 10679439874</a></td>
+      </tr>
+      <tr>
+        <td>Address on Shore Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Shore Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Shore Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/101790078">way 101790078</a></td>
+      </tr>
+      <tr>
+        <td>Address on Stockfield Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Stockfield Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Stockfield Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475392866">node 475392866</a></td>
+      </tr>
+      <tr>
+        <td>Address on Stockfield Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Stockfield Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Stockfield Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393653">node 475393653</a></td>
+      </tr>
+      <tr>
+        <td>Address on Stockfield Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Stockfield Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Stockfield Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394232">node 475394232</a></td>
+      </tr>
+      <tr>
+        <td>Address on Stockfield Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Stockfield Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Stockfield Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394275">node 475394275</a></td>
+      </tr>
+      <tr>
+        <td>Address on Telephone Exchange Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Telephone Exchange Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Telephone Exchange Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1134660496">way 1134660496</a></td>
+      </tr>
+      <tr>
+        <td>Address on Telephone Exchange Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Telephone Exchange Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Telephone Exchange Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1239932699">way 1239932699</a></td>
+      </tr>
+      <tr>
+        <td>Address on Top Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Top Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Top Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393675">node 475393675</a></td>
+      </tr>
+      <tr>
+        <td>Address on Tosaby Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Tosaby Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Tosaby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394970">node 475394970</a></td>
+      </tr>
+      <tr>
+        <td>Address on Union Mills Main Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Union Mills Main Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Union Mills Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9332491586">node 9332491586</a></td>
+      </tr>
+      <tr>
+        <td>Address on Whitebridge Road</td><td>No street of that name nearby</td><td></td>
+        <td>No street called Whitebridge Road within 300 m. The street may be missing or named differently in OpenStreetMap, or the address may be wrong.<br><code>addr:street=Whitebridge Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13464949046">node 13464949046</a></td>
+      </tr>
+      <tr>
+        <td>10 addresses near Greyfriars Close with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Greyfriars Close.<br><code>addr:housenumber=1, 10, 2, 3, 4, 5, 6, 7, 8, 9</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/263394842">way 263394842</a>, <a href="https://www.openstreetmap.org/way/263394843">way 263394843</a>, <a href="https://www.openstreetmap.org/way/263394848">way 263394848</a>, <a href="https://www.openstreetmap.org/way/263394849">way 263394849</a>, <a href="https://www.openstreetmap.org/way/263394856">way 263394856</a>, <a href="https://www.openstreetmap.org/way/263394857">way 263394857</a>, <a href="https://www.openstreetmap.org/way/263394860">way 263394860</a>, <a href="https://www.openstreetmap.org/way/263394868">way 263394868</a>, <a href="https://www.openstreetmap.org/way/263394879">way 263394879</a>, <a href="https://www.openstreetmap.org/way/263394892">way 263394892</a></td>
+      </tr>
+      <tr>
+        <td>15 addresses near Ballakermeen Road with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Ballakermeen Road.<br><code>addr:housenumber=1, 15, 17, 19, 23, 25, 27, 29, 31, 33, 35, 37, 5, 7, 9</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1177577005">way 1177577005</a>, <a href="https://www.openstreetmap.org/way/1177577006">way 1177577006</a>, <a href="https://www.openstreetmap.org/way/1177577007">way 1177577007</a>, <a href="https://www.openstreetmap.org/way/1177577008">way 1177577008</a>, <a href="https://www.openstreetmap.org/way/1177577009">way 1177577009</a>, <a href="https://www.openstreetmap.org/way/1177577010">way 1177577010</a>, <a href="https://www.openstreetmap.org/way/1177577011">way 1177577011</a>, <a href="https://www.openstreetmap.org/way/1177577012">way 1177577012</a>, <a href="https://www.openstreetmap.org/way/1177577014">way 1177577014</a>, <a href="https://www.openstreetmap.org/way/1177577015">way 1177577015</a>, <a href="https://www.openstreetmap.org/way/1177577016">way 1177577016</a>, <a href="https://www.openstreetmap.org/way/1177577019">way 1177577019</a>, <a href="https://www.openstreetmap.org/way/1177577020">way 1177577020</a>, <a href="https://www.openstreetmap.org/way/1177577021">way 1177577021</a>, <a href="https://www.openstreetmap.org/way/1177577023">way 1177577023</a></td>
+      </tr>
+      <tr>
+        <td>2 addresses near Farmhill Drive with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Farmhill Drive.<br><code>addr:housenumber=1-16, 17-32</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154832796">way 1154832796</a>, <a href="https://www.openstreetmap.org/way/1154832797">way 1154832797</a></td>
+      </tr>
+      <tr>
+        <td>2 addresses near Slieau Dhoo with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Slieau Dhoo.<br><code>addr:housenumber=125, 43</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1083153320">way 1083153320</a>, <a href="https://www.openstreetmap.org/way/1083153323">way 1083153323</a></td>
+      </tr>
+      <tr>
+        <td>3 addresses near Berry Woods Avenue with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Berry Woods Avenue.<br><code>addr:housenumber=11, 15, 9</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13324409361">node 13324409361</a>, <a href="https://www.openstreetmap.org/node/13324409362">node 13324409362</a>, <a href="https://www.openstreetmap.org/node/13324409363">node 13324409363</a></td>
+      </tr>
+      <tr>
+        <td>5 addresses near Perwick Bay with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Perwick Bay.<br><code>addr:housenumber=10, 5, 6, 7, 8</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/102283084">way 102283084</a>, <a href="https://www.openstreetmap.org/way/102283086">way 102283086</a>, <a href="https://www.openstreetmap.org/way/102283096">way 102283096</a>, <a href="https://www.openstreetmap.org/way/102283097">way 102283097</a>, <a href="https://www.openstreetmap.org/way/102283188">way 102283188</a></td>
+      </tr>
+      <tr>
+        <td>6 addresses near Vollan Crescent with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Vollan Crescent.<br><code>addr:housenumber=1, 2, 3, 4, 5, 6</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1137001452">way 1137001452</a>, <a href="https://www.openstreetmap.org/way/1137001453">way 1137001453</a>, <a href="https://www.openstreetmap.org/way/1137001454">way 1137001454</a>, <a href="https://www.openstreetmap.org/way/1137001455">way 1137001455</a>, <a href="https://www.openstreetmap.org/way/1137001456">way 1137001456</a>, <a href="https://www.openstreetmap.org/way/1137001457">way 1137001457</a></td>
+      </tr>
+      <tr>
+        <td>Address near Brisbane Street with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Brisbane Street.<br><code>addr:housenumber=28</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154142834">way 1154142834</a></td>
+      </tr>
+      <tr>
+        <td>Address near Hawarden Avenue with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Hawarden Avenue.<br><code>addr:housenumber=19</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1451464086">way 1451464086</a></td>
+      </tr>
+      <tr>
+        <td>Address near Keown&#x27;s Lane with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Keown&#x27;s Lane.<br><code>addr:housenumber=27</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12108672613">node 12108672613</a></td>
+      </tr>
+      <tr>
+        <td>Address near Little Meddow with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Little Meddow.<br><code>addr:housenumber=35</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/901151005">way 901151005</a></td>
+      </tr>
+      <tr>
+        <td>Address near Minorca Hill with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Minorca Hill.<br><code>addr:housenumber=1</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1323269855">way 1323269855</a></td>
+      </tr>
+      <tr>
+        <td>Address near Somerset Road with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Somerset Road.<br><code>addr:housenumber=2</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13451377844">node 13451377844</a></td>
+      </tr>
+      <tr>
+        <td>Address near South Barrule Avenue with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: South Barrule Avenue.<br><code>addr:housenumber=14</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1489462354">way 1489462354</a></td>
+      </tr>
+      <tr>
+        <td>Address near Sulby Road with no street</td><td>No street given</td><td></td>
+        <td>House number but no addr:street or addr:place. Nearest street: Sulby Road.<br><code>addr:housenumber=34</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1339114412">way 1339114412</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <h2 id="street-name-variant">Check a street name spelt two ways <span class="badge ms-mode-remote">Remote</span></h2>
+    <p>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</p>
+    <p class="muted">Check which spelling is right (from street signs, imagery or official sources), then rename the other ways, and change <code>addr:street</code> on any addresses that use the wrong spelling. The name used on more of the street is suggested, but that isn't always the right one.</p>
+    <p>5 suggestions · <a href="index.html#street-name-variant">Map</a> ·
+      <a href="tasks/street-name-variant.geojson">GeoJSON</a></p>
+    
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th><th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>Ballachurry Road / Ballacurry Road</td><td><code>name=Ballacurry Road</code></td>
+        <td>Ways named Ballachurry Road (1, 726 m) and Ballacurry Road (2, 1,904 m) meet; addresses within 500 m use Ballachurry Road 0 times and Ballacurry Road 0 times. Ballacurry Road is used on more of the street, so Ballachurry Road may be misspelt: check before renaming.<br><code>name=Ballachurry Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/40583420">way 40583420</a></td>
+      </tr>
+      <tr>
+        <td>Balllaquark / Ballaquark</td><td><code>name=Ballaquark</code></td>
+        <td>Ways named Ballaquark (10, 765 m) and Balllaquark (3, 29 m) meet; addresses within 500 m use Ballaquark 0 times and Balllaquark 14 times. Ballaquark is used on more of the street, so Balllaquark may be misspelt: check before renaming. Change addr:street on the 14 addresses using Balllaquark too.<br><code>name=Balllaquark</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986686">way 25986686</a>, <a href="https://www.openstreetmap.org/way/165560610">way 165560610</a>, <a href="https://www.openstreetmap.org/way/1495050492">way 1495050492</a></td>
+      </tr>
+      <tr>
+        <td>Pooil Vaaish Road / Pooyl Vaaish Road</td><td><code>name=Pooyl Vaaish Road</code></td>
+        <td>Ways named Pooil Vaaish Road (3, 1,110 m) and Pooyl Vaaish Road (3, 1,255 m) meet; addresses within 500 m use Pooil Vaaish Road once and Pooyl Vaaish Road 0 times. Pooyl Vaaish Road is used on more of the street, so Pooil Vaaish Road may be misspelt: check before renaming. Change addr:street on the address using Pooil Vaaish Road too.<br><code>name=Pooil Vaaish Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/38773780">way 38773780</a>, <a href="https://www.openstreetmap.org/way/66593912">way 66593912</a>, <a href="https://www.openstreetmap.org/way/160100042">way 160100042</a></td>
+      </tr>
+      <tr>
+        <td>Port Way / Portway</td><td><code>name=Portway</code></td>
+        <td>Ways named Port Way (2, 60 m) and Portway (1, 400 m) meet; addresses within 500 m use Port Way once and Portway 0 times. Portway is used on more of the street, so Port Way may be misspelt: check before renaming. Change addr:street on the address using Port Way too.<br><code>name=Port Way</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988817">way 25988817</a>, <a href="https://www.openstreetmap.org/way/457693021">way 457693021</a></td>
+      </tr>
+      <tr>
+        <td>Rearyt Carnane / Reayrt Carnane</td><td><code>name=Reayrt Carnane</code></td>
+        <td>Ways named Rearyt Carnane (1, 11 m) and Reayrt Carnane (1, 200 m) meet; addresses within 500 m use Rearyt Carnane 0 times and Reayrt Carnane 7 times. Reayrt Carnane is used on more of the street, so Rearyt Carnane may be misspelt: check before renaming.<br><code>name=Rearyt Carnane</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986511">way 25986511</a></td>
       </tr>
       </tbody>
     </table>
@@ -23038,20 +23408,15 @@
       </tbody>
     </table>
     <h2 id="urban-house-numbers">Add house numbers along a street <span class="badge ms-mode-survey">In person</span></h2>
-    <p>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> and that <code>addr:street</code>), those with the most buildings first.</p>
+    <p>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first.</p>
     <p class="muted">Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and <code>addr:street</code> to each building (or an address point for each flat or unit). Numbers usually run odd on one side and even on the other, so a few readings can fill in the rest.</p>
-    <p>907 suggestions · <a href="index.html#urban-house-numbers">Map</a> ·
+    <p>906 suggestions · <a href="index.html#urban-house-numbers">Map</a> ·
       <a href="tasks/urban-house-numbers.geojson">GeoJSON</a></p>
-    <p>No house numbers: 805 · 1 or 2 house numbers: 102</p>
+    <p>No house numbers: 803 · 1 or 2 house numbers: 103</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
       <tbody>
-      <tr>
-        <td>Duke&#x27;s Road</td><td>No house numbers</td><td></td>
-        <td>200 buildings within 50 m; no house numbers mapped.<br><code>highway=unclassified</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/25986974">way 25986974</a>, <a href="https://www.openstreetmap.org/way/39187488">way 39187488</a>, <a href="https://www.openstreetmap.org/way/1288090915">way 1288090915</a>, <a href="https://www.openstreetmap.org/way/1288090916">way 1288090916</a></td>
-      </tr>
       <tr>
         <td>Hillberry Road</td><td>No house numbers</td><td></td>
         <td>173 buildings within 50 m; no house numbers mapped.<br><code>highway=trunk</code></td>
@@ -25166,11 +25531,6 @@
         <td>Olaf&#x27;s Close</td><td>No house numbers</td><td></td>
         <td>29 buildings within 50 m; no house numbers mapped.<br><code>highway=living_street</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986822">way 25986822</a>, <a href="https://www.openstreetmap.org/way/25988907">way 25988907</a>, <a href="https://www.openstreetmap.org/way/157344968">way 157344968</a>, <a href="https://www.openstreetmap.org/way/267426975">way 267426975</a>, <a href="https://www.openstreetmap.org/way/267426976">way 267426976</a>, <a href="https://www.openstreetmap.org/way/1294863455">way 1294863455</a></td>
-      </tr>
-      <tr>
-        <td>Portway</td><td>No house numbers</td><td></td>
-        <td>29 buildings within 50 m; no house numbers mapped.<br><code>highway=unclassified</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/159406925">way 159406925</a></td>
       </tr>
       <tr>
         <td>Queen&#x27;s Drive East</td><td>No house numbers</td><td></td>
@@ -27456,6 +27816,11 @@
         <td>Cushag Road</td><td>1 or 2 house numbers</td><td></td>
         <td>30 buildings within 50 m; house numbers mapped: 19.<br><code>highway=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25989275">way 25989275</a></td>
+      </tr>
+      <tr>
+        <td>Portway</td><td>1 or 2 house numbers</td><td></td>
+        <td>29 buildings within 50 m; house numbers mapped: 495.<br><code>highway=unclassified</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/159406925">way 159406925</a></td>
       </tr>
       <tr>
         <td>Cronk-Y-Berry View</td><td>1 or 2 house numbers</td><td></td>

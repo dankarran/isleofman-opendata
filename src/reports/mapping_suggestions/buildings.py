@@ -14,7 +14,8 @@ datasets
                   outbuildings) are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet
                   or a row of houses with no land use mapped around it, so has a status of its own.
   urban_numbers   streets mostly in urban land use areas with buildings along them, but fewer than a few
-                  house numbers mapped: walking the street gives the numbers.
+                  house numbers mapped (on addresses with addr:street set to the street's name, or another
+                  name of it such as its alt_name): walking the street gives the numbers.
 
 Small buildings and those that don't usually have an address of their own (garages, sheds, barns ...) are
 left out. Distances are in metres, from the buildings' and streets' outlines and lines.
@@ -33,6 +34,9 @@ HOME_BUILDINGS = {"house", "detached", "semidetached_house", "bungalow", "reside
                   "terrace", "farmhouse"}
 # Smallest building counted (square metres), to leave out sheds tagged building=yes
 MIN_AREA = 30
+# Other names of a street that its addresses may use in addr:street, as well as its name (several can be given,
+# separated by ";"): Duke's Road has alt_name=Upper Duke's Road on some of its ways, which its addresses use
+OTHER_NAME_TAGS = ["alt_name", "official_name", "loc_name", "short_name"]
 # Rural buildings close together in groups this big or bigger are listed as a group of buildings
 GROUP_BUILDINGS = 5
 
@@ -71,6 +75,15 @@ def load():
                  for p in (f[0] for f in tag_checks.read("addresses"))]
     urban = Urban([g if g.is_valid else g.buffer(0) for _, g in tag_checks.read("urban-landuse")])
     return buildings, streets, addresses, urban
+
+
+def street_names(props):
+    """Every name of a street, from all of its ways, as words to match addresses against."""
+    names = set()
+    for p in props:
+        for key in ["name"] + OTHER_NAME_TAGS:
+            names.update(tuple(tokens(v)) for v in (p.get(key) or "").split(";") if v.strip())
+    return names
 
 
 def has_name_or_address(p):
@@ -167,7 +180,8 @@ def urban_numbers(task):
         if len(near) < min_buildings:
             continue
         name = group[0][0]["name"]
-        numbers = {n for n, point in by_street.get(tuple(tokens(name)), []) if line.distance(point) <= 150}
+        numbers = {n for words in street_names(p for p, _ in group) for n, point in by_street.get(words, [])
+                   if line.distance(point) <= 150}
         if len(numbers) > max_addresses:
             continue
         props = [p for p, _ in group]

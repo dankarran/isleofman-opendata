@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -79,6 +79,39 @@ TASKS = [
         # datasets with addresses, in order of preference for source:addr:postcode where more than one agrees
         "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
     },
+    {
+        "id": "address-street",
+        "title": "Fix the street name of an address",
+        "mode": "remote",
+        "colour": "#e6ab02",
+        "sources": ["osm"],
+        "summary": "Addresses whose <code>addr:street</code> isn't the name of any street within 300 m (nor "
+                   "another name of one, such as its <code>alt_name</code>), and addresses with a house number "
+                   "but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street "
+                   "close together are one suggestion.",
+        "how": "Near-misses: the street nearby is spelt nearly the same, so correct <code>addr:street</code> to "
+               "match it, once you're sure it's the same street. No street nearby: the street may be unmapped, "
+               "unnamed or named differently, or the address may be wrong; check imagery or other sources. No "
+               "street: add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.",
+        "statuses": {"typo": "Nearly matches a street nearby", "unknown": "No street of that name nearby",
+                     "missing": "No street given"},
+        "find": street_names.address_streets,
+        "options": {},
+    },
+    {
+        "id": "street-name-variant",
+        "title": "Check a street name spelt two ways",
+        "mode": "remote",
+        "colour": "#666666",
+        "sources": ["osm"],
+        "summary": "Streets whose ways are named in two nearly identical ways where they meet, such as a "
+                   "letter missing or doubled, or a space in one but not the other.",
+        "how": "Check which spelling is right (from street signs, imagery or official sources), then rename the "
+               "other ways, and change <code>addr:street</code> on any addresses that use the wrong spelling. "
+               "The name used on more of the street is suggested, but that isn't always the right one.",
+        "find": street_names.name_variants,
+        "options": {},
+    },
     tag_check(
         id="manx-name-signed",
         title="Read the Manx name on the street sign",
@@ -144,7 +177,8 @@ TASKS = [
         "sources": ["osm"],
         "summary": "Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, "
                    "but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> "
-                   "and that <code>addr:street</code>), those with the most buildings first.",
+                   "and that <code>addr:street</code>, or another name of the street such as its "
+                   "<code>alt_name</code>), those with the most buildings first.",
         "how": "Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and "
                "<code>addr:street</code> to each building (or an address point for each flat or unit). Numbers "
                "usually run odd on one side and even on the other, so a few readings can fill in the rest.",
