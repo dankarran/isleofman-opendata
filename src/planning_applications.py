@@ -1,10 +1,9 @@
 import os
-import io
-import time
 import pandas as pd
 import csv
 import json
 from src.helpers import get_url, log, prompt
+from src.planning_applications_idox import update_idox_weekly_files, read_idox_weekly_files
 
 """
 Planning Applications data processing
@@ -25,13 +24,11 @@ def planning_applications(interactive=True, update_weekly=False, update_annual=F
     if update_weekly:
         log('Updating weekly planning application files...')
         for record_type in record_types:
-            if "weekly" in sources[record_type]:
-                if interactive:
-                    update_text = prompt("Download updated weekly " + record_type + " files? (y/N) ")
-                    if update_text == "y":
-                        update_weekly_files(sources[record_type]["weekly"], record_type, interactive)
-                else:
-                    update_weekly_files(sources[record_type]["weekly"], record_type, interactive)
+            # NOTE: the services.gov.im weekly lists ended in Nov 2024 (the old site now returns
+            #       empty lists), so the saved files in sources/weekly are only read, never downloaded
+            if "weekly-idox" in sources[record_type]:
+                if not interactive or prompt("Download updated Idox weekly " + record_type + " lists? (y/N) ") == "y":
+                    update_idox_weekly_files(sources[record_type]["weekly-idox"])
 
     if update_annual:
         log('Updating annual planning application files...')
@@ -60,12 +57,18 @@ def load_data(sources, default_options, interactive=True):
 
         data[record_type] = {}
 
-        # load weekly data into dataframes
+        # load weekly data (saved services.gov.im lists, to Nov 2024) into dataframes
         if "weekly" in sources[record_type]:
             data[record_type]["weekly"] = pd.DataFrame()
             data[record_type]["weekly"] = read_weekly_files(sources[record_type]["weekly"],
                                                             record_type,
                                                             data[record_type]["weekly"])
+
+        # extend the weekly data with lists from the Idox system (Nov 2024 onwards)
+        if "weekly-idox" in sources[record_type]:
+            idox_data = read_idox_weekly_files(sources[record_type]["weekly-idox"],
+                                               data[record_type]["weekly"]["PA Ref"])
+            data[record_type]["weekly"] = pd.concat([data[record_type]["weekly"], idox_data], ignore_index=True)
 
         # load annual data into dataframes
         data[record_type]["annual"] = pd.DataFrame()
@@ -75,66 +78,6 @@ def load_data(sources, default_options, interactive=True):
                                                         data[record_type]["annual"])
 
     return data
-
-
-def update_weekly_files(sources, record_type, interactive=True):
-    pub_count = 0
-    for pub_date in sources:
-        year = pub_date[0:4]
-
-        year_dir = data_dir + "sources/weekly/" + year
-        filename = pub_date + "-" + record_type + ".csv"
-        filepath = year_dir + "/" + filename
-
-        # only update if we don't already have the file, but always update the latest
-        # few publications to check for changes
-        # NOTE: future publications are subject to change until publication date
-        #       and recent ones may have been checked mid-week, so need to re-check those
-        pub_count = pub_count + 1
-        if pub_count > 3 and os.path.isfile(filepath):
-            log("    ", "Skipping", record_type, "for", pub_date)
-            continue
-
-        base_url = "https://services.gov.im/planningapplication/services/planning/applicationsearchresults.iom"
-        base_url = base_url + "?PressListDate=" + pub_date + "T00%3a00%3a00.000&SearchField=PressListDate"
-
-        pub_rows_df = pd.DataFrame(columns=["Application Number", "Details", "Local Authority", "Date"])
-        page = 1
-        while True:
-            page_url = base_url + "&page=" + str(page)
-
-            log("    ", "Downloading", record_type, "for", pub_date, "from", page_url, "page", page)
-
-            r = get_url(page_url)
-
-            html = str(r.content)
-
-            # strip empty rows
-            html = html.replace("<tr></tr>", "")
-
-            # grab data from table
-            try:
-                table_df = pd.read_html(io.StringIO(html))
-                if len(table_df):
-                    pub_rows_df = pd.concat([pub_rows_df, table_df[0]], ignore_index=True)
-
-                    # final page if fewer than 10 records, otherwise try and see
-                    if len(table_df[0]) < 10:
-                        break
-
-            except ValueError:
-                log("    ", "No more records (ValueError)")
-                break
-
-            page = page + 1
-            time.sleep(1)
-
-        # write to CSV file
-        if not os.path.isdir(year_dir):
-            log("    ", "Creating directory for", year)
-            os.mkdir(year_dir)
-
-        pub_rows_df.to_csv(filepath, index=False, quoting=csv.QUOTE_ALL)
 
 
 def update_annual_files(sources, record_type, interactive=True):
