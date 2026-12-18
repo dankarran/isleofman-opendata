@@ -61,9 +61,11 @@ TASKS = [
                    "that already have that postcode (or, for a postcode not yet mapped, others in its sector).",
         "how": "Check the address matches, then add <code>addr:postcode</code>, with "
                "<code>source:addr:postcode</code> naming the dataset. Higher confidence: features with the "
-               "same postcode are close by. Conflicts: the datasets disagree, so check another source before "
+               "same postcode are close by. New postcode: the postcode isn't in OpenStreetMap yet, but others "
+               "in its sector plus alpha are close by, so adding it puts it on the map. Conflicts: the datasets disagree, so check another source before "
                "adding one.",
-        "statuses": {"high": "High confidence", "medium": "Medium confidence", "low": "Low confidence",
+        "statuses": {"high-new": "High confidence, new postcode", "high": "High confidence",
+                     "medium": "Medium confidence", "low": "Low confidence",
                      "conflict": "Conflicting postcodes"},
         "find": address_postcodes.find,
         # datasets with addresses, in order of preference for source:addr:postcode where more than one agrees
