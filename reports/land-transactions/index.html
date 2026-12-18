@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man New Land Transactions</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../assets/style.css?v=4403b9e700">
+</head>
+<body class="map-page">
+  <header>
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a></p>
+        <h1>Isle of Man New Land Transactions</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 18 December 2026 (date the page was generated)</p>
+      <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 3,243 are on the map at their postcode; 2,582 have a postcode not yet in OpenStreetMap, 2,580 of them shown at an approximate location in the postcode&#x27;s sector, and 353 have no postcode.</p>
+      <p class="narrow-only muted">Circle size: transactions at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</p>
+      <p><a href="list.html">Table of all transactions</a> · <a href="summary.html">Summary by year and district</a></p>
+    </div>
+  </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
+  <div class="layout">
+    <aside class="cr-aside">
+      <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Completed"></div>
+      <div class="legend" id="legend"></div>
+      <div class="cr-controls">
+        <select id="band" aria-label="Price"><option value="">All prices</option><option>No consideration</option><option>Under £100,000</option><option>£100,000 to £250,000</option><option>£250,000 to £500,000</option><option>£500,000 to £1 million</option><option>£1 million and over</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="highest">Highest price first</option>
+          <option value="lowest">Lowest price first</option>
+        </select>
+      </div>
+      <input type="search" id="filter" placeholder="Filter by address, postcode or parish">
+      <p class="muted cr-count" id="count"></p>
+      <ul id="transactions" class="items cr-items"></ul>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=97402a49de"></script>
+  <script src="years.js?v=0685faaed4"></script>
+  <script src="map.js?v=123f424499"></script>
+</body>
+</html>

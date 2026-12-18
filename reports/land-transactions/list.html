@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man New Land Transactions: all transactions</title>
+  <link rel="stylesheet" href="../assets/style.css?v=4403b9e700">
+</head>
+<body>
+  <main class="page wide">
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">New land transactions</a></p>
+    <h1>Isle of Man New Land Transactions</h1>
+    <p class="updated muted">Last updated 18 December 2026 (date the page was generated)</p>
+    <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days.</p>
+    <p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All transactions</a> ·
+      <a href="summary.html">Summary by year and district</a></p>
+    <p class="muted">Sources: the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">land transactions
+      dataset</a> (the <a href="https://www.gov.im/about-the-government/government/open-data/economy/land-transactions/">Land
+      Registry transaction report</a>, published monthly, by the date each transaction was completed at the Land
+      Registry), and the OpenStreetMap <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/postcodes/">postcodes</a> and
+      <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Transactions are
+      placed at their postcode. Contains public sector information licensed under the Isle of Man Open Government
+      Licence.</p>
+
+    <div class="tabs cr-tabs cr-page-tabs" id="periods" role="tablist" aria-label="Completed"></div>
+    <div class="cr-controls cr-table-controls">
+      <input type="search" id="filter" placeholder="Filter by address, postcode or parish">
+      <select id="band" aria-label="Price"><option value="">All prices</option><option>No consideration</option><option>Under £100,000</option><option>£100,000 to £250,000</option><option>£250,000 to £500,000</option><option>£500,000 to £1 million</option><option>£1 million and over</option></select>
+      <span class="muted" id="count"></span>
+    </div>
+    <p class="muted">Click a column heading to sort by it. Price: the consideration paid; market value where the
+      Land Registry recorded one.</p>
+    <table class="cr-table sortable" id="transactions">
+      <thead><tr><th data-key="date" aria-sort="descending">Completed</th><th data-key="acquired">Acquired</th>
+        <th data-key="price" class="num">Price</th><th data-key="value" class="num">Market value</th>
+        <th data-key="address">Address</th><th data-key="postcode">Postcode</th>
+        <th data-key="district">District</th><th data-key="parish">Parish</th>
+        <th data-key="landuse">Land use at postcode</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script src="data.js?v=97402a49de"></script>
+  <script src="years.js?v=0685faaed4"></script>
+  <script src="list.js?v=8fb4923251"></script>
+</body>
+</html>
