@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man New Planning Applications</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../assets/style.css?v=6501cc64a7">
+</head>
+<body class="map-page">
+  <header>
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a></p>
+        <h1>Isle of Man New Planning Applications</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 18 December 2026 (date the page was generated)</p>
+      <p>2,287 planning applications received since 2025 (1,202 in 2025 and 1,085 in 2026, to 18 December 2026); 85 in the latest 30 days. 1,307 are on the map at the postcode of their address; 809 have a postcode not yet in OpenStreetMap, 801 of them shown at an approximate location in the postcode&#x27;s sector, and 169 have no postcode in their address.</p>
+      <p class="narrow-only muted">Circle size: applications at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</p>
+      <p><a href="list.html">Table of all applications</a> · <a href="summary.html">Summary by year and district</a></p>
+    </div>
+  </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
+  <div class="layout">
+    <aside class="cr-aside">
+      <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Received"></div>
+      <div class="legend" id="legend"></div>
+      <div class="cr-controls">
+        <select id="type" aria-label="Type of application"><option value="">All types</option></select>
+        <select id="sort" aria-label="Sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+      </div>
+      <input type="search" id="filter" placeholder="Filter by reference, proposal, postcode or address">
+      <p class="muted cr-count" id="count"></p>
+      <ul id="applications" class="items cr-items"></ul>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js?v=475af26bf6"></script>
+  <script src="years.js?v=37c5baed11"></script>
+  <script src="map.js?v=d4ba6bd2bc"></script>
+</body>
+</html>
