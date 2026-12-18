@@ -6,16 +6,29 @@
   <title>Manx street names in Ramsey / Rhumsaa</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/style.css?v=c363486392">
+  <link rel="stylesheet" href="../assets/style.css?v=6501cc64a7">
 </head>
 <body class="map-page">
   <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Manx street names</a></p>
-    <h1>Manx street names in Ramsey / Rhumsaa</h1>
-    <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
-    <p id="stats"></p>
-    <p class="muted">Area: Administrative boundary (dashed line)</p>
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Manx street names</a></p>
+        <h1>Manx street names in Ramsey / Rhumsaa</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
+      <p id="stats"></p>
+      <p class="muted">Area: Administrative boundary (dashed line)</p>
+    </div>
   </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>

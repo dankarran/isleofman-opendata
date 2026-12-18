@@ -16,17 +16,30 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/style.css?v=c363486392">
+  <link rel="stylesheet" href="../assets/style.css?v=6501cc64a7">
 </head>
 <body class="map-page">
   <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Gazetteer</a></p>
-    <h1>Baldrine / Balley Drine</h1>
-    <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
-    <p>Village · 14 streets · 7.9 km of road ·
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Gazetteer</a></p>
+        <h1>Baldrine / Balley Drine</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
+      <p>Village · 14 streets · 7.9 km of road ·
       <a href="images/baldrine.png">Map image</a></p>
-    <p class="muted">Area: Within 600 m of the village centre (no boundary mapped), plus residential streets and streets running on from it, within 1 km of the village centre (dashed line)</p>
+      <p class="muted">Area: Within 600 m of the village centre (no boundary mapped), plus residential streets and streets running on from it, within 1 km of the village centre (dashed line)</p>
+    </div>
   </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
   <div class="layout">
     <aside>
       <input type="search" id="filter" placeholder="Filter streets">
