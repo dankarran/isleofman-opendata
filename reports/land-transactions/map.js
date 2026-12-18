@@ -63,7 +63,8 @@ const SORTS = {
 };
 
 function transactionLine(a, highlight) {
-  return `<li${highlight ? ' class="current"' : ""}><strong>${esc(priceText(a))}</strong> ${esc(a.address)} ` +
+  const address = [a.address, a.postcode].filter(Boolean).join(", ");
+  return `<li${highlight ? ' class="current"' : ""}><strong>${esc(priceText(a))}</strong> ${esc(address)} ` +
     `<span class="muted">${esc(formatDate(a.date))}</span></li>`;
 }
 
@@ -160,7 +161,7 @@ els.list.addEventListener("click", (e) => {
   if (!a.location) {
     L.popup({maxWidth: 340}).setLatLng(map.getCenter()).setContent(
       `<div class="cr-popup"><strong>${esc(priceText(a))}</strong><div class="muted">Completed ${esc(formatDate(a.date))}</div>` +
-      `<p>${esc(a.address)}</p><p class="muted">Not on the map: ` +
+      `<p>${esc([a.address, a.postcode].filter(Boolean).join(", "))}</p><p class="muted">Not on the map: ` +
       (a.postcode ? `${esc(a.postcode)} is not in OpenStreetMap and has no mapped sector.` : "no postcode.") +
       `</p></div>`).openOn(map);
     return;
