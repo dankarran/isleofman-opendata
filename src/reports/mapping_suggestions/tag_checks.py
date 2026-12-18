@@ -1,5 +1,7 @@
 import json
 import math
+from shapely.geometry import shape
+from shapely.ops import transform, unary_union
 
 """
 Tag checks: a simple kind of task set up entirely in tasks.py
@@ -7,13 +9,21 @@ Tag checks: a simple kind of task set up entirely in tasks.py
 A tag check looks through one of the OpenStreetMap datasets (data/openstreetmap/outputs/<dataset>/) for
 features that have some tags but not others, such as name:gv:signed=yes without name:gv. Ways of the same
 street are often split up, so features with the same value of a tag (such as name) close to each other can
-be grouped into one suggestion.
+be grouped into one suggestion. A group counts as having a tag if any of its features has it, so a street
+with the tag on some of its ways is left out.
+
+Optionally, suggestions can be split by whether they are near other features in the dataset (such as streets
+that already have a Manx name), with those near them listed first.
 """
 
 outputs_dir = "data/openstreetmap/outputs/"
 
-# Features grouped by group_by are joined when they are this close (metres between their centres)
-GROUP_METRES = 400
+# Features grouped by group_by are joined when their lines or points are this close (metres)
+GROUP_METRES = 100
+
+# Degrees to metres, near enough on the Isle of Man
+LAT_METRES = 111320
+LON_METRES = LAT_METRES * math.cos(math.radians(54.25))
 
 
 def matches(props, where):
@@ -34,49 +44,70 @@ def matches(props, where):
     return True
 
 
-def distance(a, b):
-    kx = math.cos(math.radians((a["lat"] + b["lat"]) / 2))
-    return math.hypot(a["lat"] - b["lat"], (a["lon"] - b["lon"]) * kx) * 111320
+def read(dataset):
+    """The dataset's features as (properties, geometry in metres)."""
+    with open(f"{outputs_dir}{dataset}/{dataset}.geojson") as fp:
+        features = json.load(fp)["features"]
+    return [(f["properties"], transform(lambda x, y: (x * LON_METRES, y * LAT_METRES), shape(f["geometry"])))
+            for f in features]
 
 
 def group(features, key):
-    """Lists of features with the same value of key that are near one another (chained)."""
-    groups = []
+    """Lists of features with the same value of key whose geometries are within GROUP_METRES of one another
+    (chained, so the ways of a long street join up)."""
+    by_value = {}
     for f in features:
-        joined = [g for g in groups
-                  if g[0].get(key) == f.get(key) and f.get(key) and any(distance(f, h) <= GROUP_METRES for h in g)]
-        if not joined:
-            groups.append([f])
-            continue
-        first = joined[0]
-        first.append(f)
-        for other in joined[1:]:
-            first.extend(other)
-            groups.remove(other)
+        by_value.setdefault(f[0].get(key) or id(f), []).append(f)
+
+    groups = []
+    for same in by_value.values():
+        parts = []
+        for f in same:
+            joined = [g for g in parts if any(f[1].distance(h[1]) <= GROUP_METRES for h in g)]
+            for g in joined:
+                parts.remove(g)
+            parts.append([f] + [h for g in joined for h in g])
+        groups += parts
     return groups
 
 
 def find(task):
     options = task["options"]
-    with open(f"{outputs_dir}{options['dataset']}/{options['dataset']}.geojson") as fp:
-        features = [f["properties"] for f in json.load(fp)["features"]]
-    where = dict(options.get("where", {}))
-    where.update({key: False for key in options.get("missing", [])})
-    found = [p for p in features if matches(p, where)]
-    groups = group(found, options["group_by"]) if options.get("group_by") else [[p] for p in found]
+    features = read(options["dataset"])
+    missing = options.get("missing", [])
+    if options.get("group_by"):
+        found = [f for f in features if matches(f[0], options.get("where", {}))]
+        groups = [g for g in group(found, options["group_by"])
+                  if not any(p.get(key) for p, _ in g for key in missing)]
+    else:
+        where = {**options.get("where", {}), **{key: False for key in missing}}
+        groups = [[f] for f in features if matches(f[0], where)]
+
+    near = options.get("near")
+    if near:
+        others = unary_union([g for p, g in features if matches(p, near["where"])])
 
     suggestions = []
     for g in groups:
-        first = g[0]
-        title_key = options.get("title_tag", "name")
-        suggestions.append({
-            "elements": [{"type": p["osm_type"], "id": p["osm_id"]} for p in g],
-            "lat": sum(float(p["lat"]) for p in g) / len(g),
-            "lon": sum(float(p["lon"]) for p in g) / len(g),
-            "title": first.get(title_key) or f"{first['osm_type']} {first['osm_id']}",
+        g.sort(key=lambda f: (f[0]["osm_type"], int(f[0]["osm_id"])))
+        first = g[0][0]
+        props = [p for p, _ in g]
+        suggestion = {
+            "elements": [{"type": p["osm_type"], "id": p["osm_id"]} for p in props],
+            "lat": sum(float(p["lat"]) for p in props) / len(props),
+            "lon": sum(float(p["lon"]) for p in props) / len(props),
+            "title": first.get(options.get("title_tag", "name")) or f"{first['osm_type']} {first['osm_id']}",
             "note": options.get("note", ""),
             "current": {k: first[k] for k in options.get("show_tags", []) if first.get(k)},
             "tags": {},
-        })
-    suggestions.sort(key=lambda s: s["title"].lower())
+        }
+        if near:
+            metres = unary_union([geometry for _, geometry in g]).distance(others)
+            suggestion["status"] = "near" if metres <= near["metres"] else "other"
+            if suggestion["status"] == "near":
+                suggestion["note"] = (suggestion["note"] + " " + near["note"].format(metres=round(metres))).strip()
+        suggestions.append(suggestion)
+
+    order = ["near", "other"]
+    suggestions.sort(key=lambda s: (order.index(s["status"]) if "status" in s else 0, s["title"].lower()))
     return suggestions

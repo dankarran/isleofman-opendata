@@ -34,19 +34,27 @@ data/openstreetmap/sources/sources.json).
 """
 
 
-def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", **task):
+def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", near=None, **task):
     """A task finding features in an OpenStreetMap dataset that match `where` but lack the `missing` tags.
 
     where: {key: value}, value a string, a list of strings, True (any value) or False (absent)
     group_by: a tag (such as name) whose features near each other are one suggestion, for streets split
               into several ways
+    near: optional, to list first the suggestions near other features of the dataset, with statuses "near"
+          and "other" (give their labels in statuses): {"where": <as above, for the other features>,
+          "metres": <how near>, "note": <added to the note of those near, with {metres}>}
     """
     return {
         **task,
         "find": tag_checks.find,
         "options": {"dataset": dataset, "where": where, "missing": list(missing), "group_by": group_by,
-                    "show_tags": list(show_tags), "note": note},
+                    "show_tags": list(show_tags), "note": note, "near": near},
     }
+
+
+# Highway types that are streets, for tasks about street names and signs (not paths, tracks or service roads)
+STREET_HIGHWAYS = ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
+                   "pedestrian", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
 
 
 TASKS = [
@@ -87,6 +95,27 @@ TASKS = [
         group_by="name",
         show_tags=["highway"],
         note="Signed with a Manx name, which isn't mapped yet.",
+    ),
+    tag_check(
+        id="manx-name-unknown",
+        title="Check a street sign for a Manx name",
+        mode="survey",
+        colour="#7570b3",
+        sources=["osm"],
+        summary="Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether "
+                "their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx "
+                "name first, as signs are often put up across an area at once.",
+        how="Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt "
+            "as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, "
+            "so the street isn't checked again. A photo helps others check it.",
+        statuses={"near": "Near streets with a Manx name", "other": "Other streets"},
+        dataset="named-highways",
+        where={"highway": STREET_HIGHWAYS},
+        missing=["name:gv", "name:gv:signed"],
+        group_by="name",
+        show_tags=["highway"],
+        near={"where": {"name:gv": True}, "metres": 100,
+              "note": "{metres} m from a street that has a Manx name."},
     ),
     {
         "id": "construction-site",
