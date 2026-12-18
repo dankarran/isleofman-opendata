@@ -112,7 +112,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 You can combine multiple arguments. For example, to run a weekly/monthly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --generate-postcode-boundaries
+python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --generate-postcode-boundaries --reports
 ```
 
 ## Other resources
