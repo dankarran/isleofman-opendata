@@ -2,7 +2,7 @@ import os
 import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
-    company_registrations, planning_applications, gazetteer, mapping_suggestions
+    company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions
 from src.reports.updated import format_date
 
 """
@@ -104,6 +104,17 @@ REPORTS = [
                    "each year, by postcode district and type of application, placed at their postcode with the land "
                    "use there.",
         "build": planning_applications.planning_applications,
+    },
+    {
+        "slug": "land-transactions",
+        "title": land_transactions.TITLE,
+        "short_title": land_transactions.SHORT_TITLE,
+        "sources": ["govim", "osm"],
+        "description": "Land transactions completed since 2024, by year, postcode district, parish and price, mapped at their postcode with its land use.",
+        "summary": "A map and sortable list of land transactions completed since 2024, for the latest 60 days and "
+                   "each year, by postcode district, parish and price, placed at their postcode with the land use "
+                   "there.",
+        "build": land_transactions.land_transactions,
     },
     {
         "slug": "gazetteer",
