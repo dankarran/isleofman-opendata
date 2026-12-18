@@ -2046,6 +2046,7 @@
       },
       "properties": {
         "name": "Kerrow Glass",
+        "name:gv": "Kerrow Glass",
         "note:postal_code": "other addresses on Mill Road use IM4 3LB, so one is likely a typo",
         "place": "farm",
         "postal_code": "IM4 2LB",
@@ -6453,6 +6454,7 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Inner Circle",
+        "name:gv:signed": "yes",
         "oneway": "yes",
         "postal_code": "IM2 5BE",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
@@ -12647,6 +12649,7 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Linden Gardens",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AD",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt"
@@ -13791,6 +13794,7 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Laureston Grove",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 4BG",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions"
@@ -24244,6 +24248,59 @@
     },
     {
       "type": "Feature",
+      "id": 25988540,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.480661,
+            54.159442
+          ],
+          [
+            -4.480704,
+            54.159422
+          ],
+          [
+            -4.480725,
+            54.159412
+          ],
+          [
+            -4.481026,
+            54.159267
+          ],
+          [
+            -4.481054,
+            54.159239
+          ],
+          [
+            -4.481206,
+            54.159072
+          ],
+          [
+            -4.481407,
+            54.158858
+          ],
+          [
+            -4.48143,
+            54.158834
+          ],
+          [
+            -4.481454,
+            54.158807
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "unclassified",
+        "maxspeed": "30 mph",
+        "name": "Princes Avenue",
+        "postal_code": "IM2 3JB",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:postal_code": "Isle of Man Government Companies Registry"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25988554,
       "geometry": {
         "type": "LineString",
@@ -25896,6 +25953,7 @@
         "lanes": "1",
         "maxspeed": "20 mph",
         "name": "Quarry Road",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 7DU",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
@@ -26273,6 +26331,7 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Spinney Close",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 1NF",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
@@ -26611,6 +26670,7 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Second Avenue",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
@@ -29368,6 +29428,40 @@
     },
     {
       "type": "Feature",
+      "id": 25989265,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.568793,
+            54.131792
+          ],
+          [
+            -4.568505,
+            54.131716
+          ],
+          [
+            -4.567973,
+            54.131617
+          ],
+          [
+            -4.567845,
+            54.13158
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "living_street",
+        "maxspeed": "30 mph",
+        "name": "Ballanoa Meadow",
+        "postal_code": "IM4 1HQ",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25989276,
       "geometry": {
         "type": "LineString",
@@ -30314,6 +30408,76 @@
         "postal_code": "IM2 1NB",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25989399,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.474609,
+            54.161487
+          ],
+          [
+            -4.474445,
+            54.1616
+          ],
+          [
+            -4.474398,
+            54.161629
+          ],
+          [
+            -4.474338,
+            54.16165
+          ],
+          [
+            -4.474285,
+            54.161662
+          ],
+          [
+            -4.474222,
+            54.161665
+          ],
+          [
+            -4.474166,
+            54.161657
+          ],
+          [
+            -4.473953,
+            54.161597
+          ],
+          [
+            -4.473787,
+            54.161534
+          ],
+          [
+            -4.473595,
+            54.161452
+          ],
+          [
+            -4.473456,
+            54.161376
+          ],
+          [
+            -4.473284,
+            54.161287
+          ],
+          [
+            -4.473256,
+            54.161274
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "residential",
+        "maxspeed": "30 mph",
+        "name": "Castle Drive",
+        "oneway": "yes",
+        "postal_code": "IM2 4LX",
+        "sidewalk:both": "yes",
+        "source:postal_code": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -31904,6 +32068,8 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Mona Street",
+        "name:gv:signed": "yes",
+        "note": "Maybe name:gv = 'Straaid ny Feeney'?",
         "oneway": "yes",
         "postal_code": "IM8 1BD",
         "source:oneway": "mapillary",
@@ -34789,6 +34955,7 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Linden Grove",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AD",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions"
       }
@@ -43201,6 +43368,7 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "First Avenue",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AZ;IM2 6BA",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
@@ -49623,6 +49791,7 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Inner Circle",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 5BE",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved"
@@ -50148,6 +50317,66 @@
         "name": "Ballacraine",
         "postal_code": "IM4 3LJ",
         "source:postal_code": "Isle of Man Government Companies Registry"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 891700123,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.569305,
+            54.131304
+          ],
+          [
+            -4.569194,
+            54.131278
+          ],
+          [
+            -4.568998,
+            54.131245
+          ],
+          [
+            -4.568864,
+            54.131204
+          ],
+          [
+            -4.56871,
+            54.131142
+          ],
+          [
+            -4.568617,
+            54.131115
+          ],
+          [
+            -4.568499,
+            54.131098
+          ],
+          [
+            -4.568364,
+            54.13109
+          ],
+          [
+            -4.568207,
+            54.131092
+          ],
+          [
+            -4.568123,
+            54.131089
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "living_street",
+        "lanes": "2",
+        "maxspeed": "30 mph",
+        "name": "Ballanoa Meadow",
+        "note": "numbers 22-43",
+        "postal_code": "IM4 1HQ",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "paving_stones"
       }
     },
     {
@@ -56586,6 +56815,7 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Linden Grove",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AD",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt"

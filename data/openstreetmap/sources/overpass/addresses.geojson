@@ -819,6 +819,7 @@
         "addr:postcode": "IM9 3BA",
         "addr:street": "Corlea Road",
         "name": "Glen Cam",
+        "name:gv": "Glion Cam",
         "place": "farm",
         "source": "Isle of Man Government 1:25000 map (2007)"
       }
@@ -1432,6 +1433,7 @@
         "addr:postcode": "IM9 3BA",
         "addr:street": "Corlea Road",
         "name": "Yn Rheash",
+        "name:gv": "Yn Rheash",
         "place": "farm",
         "source": "Isle of Man Government 1:25000 map (2007)"
       }
@@ -17078,6 +17080,26 @@
     },
     {
       "type": "Feature",
+      "id": 13347838582,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.478315,
+          54.151191
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "1A",
+        "addr:postcode": "IMI 2EQ",
+        "addr:street": "Howard Street",
+        "amenity": "cafe",
+        "name": "Caf\u00e9 Royale",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 13383904083,
       "geometry": {
         "type": "Point",
@@ -19113,9 +19135,12 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "5",
+        "addr:postcode": "IM2 2LF",
         "addr:street": "Hill Top Rise",
-        "source:addr:housenumber": "mapillary"
+        "source:addr:housenumber": "mapillary",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -22460,6 +22485,24 @@
         "addr:street": "Cedar Walk",
         "source:addr:housenumber": "mapillary",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14499239444,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.487265,
+          54.15148
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "72",
+        "addr:postcode": "IM2 3DR",
+        "addr:street": "Allan Street",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -26031,6 +26074,68 @@
         "wheelchair": "limited",
         "wheelchair:description": "Wheelchairs currently unable to access the basement display area",
         "wikidata": "Q11988082"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 59284182,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.470287,
+            54.166546
+          ],
+          [
+            -4.470458,
+            54.166649
+          ],
+          [
+            -4.470051,
+            54.166897
+          ],
+          [
+            -4.469707,
+            54.166894
+          ],
+          [
+            -4.469359,
+            54.16669
+          ],
+          [
+            -4.469514,
+            54.16659
+          ],
+          [
+            -4.46982,
+            54.166759
+          ],
+          [
+            -4.469876,
+            54.166761
+          ],
+          [
+            -4.469932,
+            54.166762
+          ],
+          [
+            -4.470287,
+            54.166546
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "First Names House",
+        "addr:postcode": "IM2 4DF",
+        "addr:street": "Victoria Road",
+        "building": "commercial",
+        "name": "IQ-EQ",
+        "office": "yes",
+        "source": "mapillary",
+        "source:addr:housename": "Isle of Man Government Companies Registry",
+        "website": "https://iqeq.com/im/locations/isle-of-man/"
       }
     },
     {
@@ -36939,10 +37044,12 @@
         "addr:country": "IM",
         "addr:flats": "1-12",
         "addr:housename": "Brewery Wharf Apartments",
+        "addr:postcode": "IM9 1EU",
         "addr:street": "Victoria Road",
         "addr:substreet": "Brewery Wharf",
         "building": "apartments",
-        "source": "Isle of Man Government aerial imagery (2001)"
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -50987,6 +51094,82 @@
     },
     {
       "type": "Feature",
+      "id": 77834932,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.458681,
+            54.172956
+          ],
+          [
+            -4.458185,
+            54.173047
+          ],
+          [
+            -4.458133,
+            54.17295
+          ],
+          [
+            -4.458024,
+            54.17297
+          ],
+          [
+            -4.458069,
+            54.173054
+          ],
+          [
+            -4.457939,
+            54.173078
+          ],
+          [
+            -4.45786,
+            54.172932
+          ],
+          [
+            -4.457991,
+            54.172908
+          ],
+          [
+            -4.458,
+            54.172925
+          ],
+          [
+            -4.458117,
+            54.172904
+          ],
+          [
+            -4.458032,
+            54.172745
+          ],
+          [
+            -4.458251,
+            54.172705
+          ],
+          [
+            -4.45852,
+            54.172655
+          ],
+          [
+            -4.458681,
+            54.172956
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housename": "Coutts House",
+        "addr:postcode": "IM3 1NW",
+        "addr:street": "Summer Hill",
+        "building": "residential",
+        "name": "Coutts House",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "website": "http://www.couttshouse.com"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 77834933,
       "geometry": {
         "type": "LineString",
@@ -55315,9 +55498,11 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "51-59",
+        "addr:postcode": "IM1 1LA",
         "addr:street": "Athol Street",
         "building": "yes",
-        "source": "Isle of Man Government aerial imagery (2001)"
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -90358,6 +90543,132 @@
         "building": "yes",
         "name": "Memory Lane Sweet Shop",
         "shop": "confectionery"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 100802722,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.662058,
+            54.092781
+          ],
+          [
+            -4.662043,
+            54.092787
+          ],
+          [
+            -4.661916,
+            54.09269
+          ],
+          [
+            -4.661891,
+            54.092701
+          ],
+          [
+            -4.661799,
+            54.09263
+          ],
+          [
+            -4.661703,
+            54.092673
+          ],
+          [
+            -4.661652,
+            54.092635
+          ],
+          [
+            -4.661557,
+            54.092678
+          ],
+          [
+            -4.661607,
+            54.092716
+          ],
+          [
+            -4.661431,
+            54.092796
+          ],
+          [
+            -4.661274,
+            54.092675
+          ],
+          [
+            -4.661479,
+            54.092583
+          ],
+          [
+            -4.661499,
+            54.092598
+          ],
+          [
+            -4.661692,
+            54.092511
+          ],
+          [
+            -4.661733,
+            54.092542
+          ],
+          [
+            -4.661849,
+            54.09249
+          ],
+          [
+            -4.662086,
+            54.092671
+          ],
+          [
+            -4.66214,
+            54.09266
+          ],
+          [
+            -4.662198,
+            54.092663
+          ],
+          [
+            -4.662247,
+            54.092681
+          ],
+          [
+            -4.662278,
+            54.092711
+          ],
+          [
+            -4.662282,
+            54.092745
+          ],
+          [
+            -4.662261,
+            54.092776
+          ],
+          [
+            -4.662217,
+            54.092799
+          ],
+          [
+            -4.662161,
+            54.092808
+          ],
+          [
+            -4.662104,
+            54.092801
+          ],
+          [
+            -4.662058,
+            54.092781
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballasalla",
+        "addr:housename": "Bilown Mansion",
+        "addr:postcode": "IM9 3DL",
+        "building": "house",
+        "house": "detached",
+        "name": "Billown Mansion",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -132035,6 +132346,7 @@
         "addr:street": "Balleira Road",
         "leisure": "sports_centre",
         "name": "Lough Ny Magher",
+        "name:gv": "Lough Ny Magher",
         "sport": "soccer"
       }
     },
@@ -188642,8 +188954,9 @@
       "properties": {
         "addr:street": "Ballaquayle Road",
         "addr:substreet": "Clifton Terrace",
-        "building": "terrace",
+        "building": "house",
         "fixme": "housenumber 13 (interpolation) or 14 (land registry)?",
+        "house": "terraced",
         "source": "bing"
       }
     },
@@ -217295,6 +217608,68 @@
     },
     {
       "type": "Feature",
+      "id": 891558733,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.535587,
+            54.154987
+          ],
+          [
+            -4.535546,
+            54.155061
+          ],
+          [
+            -4.535338,
+            54.155116
+          ],
+          [
+            -4.535199,
+            54.15509
+          ],
+          [
+            -4.53512,
+            54.155015
+          ],
+          [
+            -4.534974,
+            54.154991
+          ],
+          [
+            -4.535049,
+            54.154876
+          ],
+          [
+            -4.535167,
+            54.154881
+          ],
+          [
+            -4.535373,
+            54.154822
+          ],
+          [
+            -4.535477,
+            54.154833
+          ],
+          [
+            -4.535587,
+            54.154987
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Braddan",
+        "addr:place": "Isle of Man Business Park",
+        "addr:postcode": "IM2 2SA",
+        "building": "commercial",
+        "name": "Dandara",
+        "office": "company",
+        "website": "https://www.dandara.com"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 892002122,
       "geometry": {
         "type": "LineString",
@@ -232368,8 +232743,10 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housename": "Elm Tree House",
+        "addr:postcode": "IM3 1AH",
         "addr:street": "Onchan Main Road",
-        "building": "commercial"
+        "building": "commercial",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -272404,8 +272781,10 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM9 1DY",
         "addr:street": "Poulsom Avenue",
-        "building": "semidetached_house"
+        "building": "semidetached_house",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -272728,8 +273107,10 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "18",
+        "addr:postcode": "IM9 1DZ",
         "addr:street": "Station Court",
-        "building": "house"
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -280136,10 +280517,12 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "22",
+        "addr:postcode": "IM1 2PS",
         "addr:street": "Finch Road",
         "building": "office",
         "listed_status": "Registered",
         "ref:registered_building": "101",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
         "url:registered_building": "https://www.gov.im/media/632135/0500101regbld-offices-22-finch-road.pdf",
         "wikidata": "Q118188646"
       }
@@ -285042,9 +285425,11 @@
         "addr:city": "Douglas",
         "addr:housename": "St Mary's Court",
         "addr:housenumber": "20",
+        "addr:postcode": "IM1 1EU",
         "addr:street": "Hill Street",
         "building": "yes",
-        "source:addr": "streetside"
+        "source:addr": "streetside",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -286793,8 +287178,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "1",
-        "addr:postcode": "IM2 3LH",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -305783,6 +306169,43 @@
     },
     {
       "type": "Feature",
+      "id": 1175187151,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.568498,
+            54.131815
+          ],
+          [
+            -4.56845,
+            54.131896
+          ],
+          [
+            -4.568375,
+            54.131881
+          ],
+          [
+            -4.568424,
+            54.1318
+          ],
+          [
+            -4.568498,
+            54.131815
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Santon",
+        "addr:housenumber": "3",
+        "addr:postcode": "IM4 1HQ",
+        "addr:street": "Ballanoa Meadow",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1175187153,
       "geometry": {
         "type": "LineString",
@@ -305861,6 +306284,51 @@
     },
     {
       "type": "Feature",
+      "id": 1175187156,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.568448,
+            54.131534
+          ],
+          [
+            -4.568568,
+            54.131557
+          ],
+          [
+            -4.568533,
+            54.13162
+          ],
+          [
+            -4.568495,
+            54.131613
+          ],
+          [
+            -4.568489,
+            54.131623
+          ],
+          [
+            -4.568406,
+            54.131607
+          ],
+          [
+            -4.568448,
+            54.131534
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Santon",
+        "addr:housenumber": "18",
+        "addr:postcode": "IM4 1HQ",
+        "addr:street": "Ballanoa Meadow",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1175187157,
       "geometry": {
         "type": "LineString",
@@ -305897,9 +306365,11 @@
       },
       "properties": {
         "addr:housenumber": "10",
+        "addr:postcode": "IM4 1HQ",
         "addr:street": "Ballanoa Meadow",
         "building": "house",
-        "source:addr:housenumber": "interpolation"
+        "source:addr:housenumber": "interpolation",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -306219,6 +306689,75 @@
         "addr:street": "Ballanoa Meadow",
         "building": "house",
         "source:addr:housenumber": "interpolation"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1175187191,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.568601,
+            54.131932
+          ],
+          [
+            -4.568575,
+            54.131927
+          ],
+          [
+            -4.568565,
+            54.131942
+          ],
+          [
+            -4.568545,
+            54.13195
+          ],
+          [
+            -4.568511,
+            54.131945
+          ],
+          [
+            -4.568501,
+            54.131931
+          ],
+          [
+            -4.568511,
+            54.131914
+          ],
+          [
+            -4.568485,
+            54.131908
+          ],
+          [
+            -4.568534,
+            54.131832
+          ],
+          [
+            -4.56861,
+            54.131848
+          ],
+          [
+            -4.56862,
+            54.131832
+          ],
+          [
+            -4.568659,
+            54.131841
+          ],
+          [
+            -4.568601,
+            54.131932
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Santon",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM4 1HQ",
+        "addr:street": "Ballanoa Meadow",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
       }
     },
     {
@@ -374414,10 +374953,12 @@
       },
       "properties": {
         "addr:housenumber": "22",
+        "addr:postcode": "IM2 3HP",
         "addr:street": "Murrays Road",
         "building": "house",
         "house": "terraced",
-        "source:addr:housenumber": "interpolation"
+        "source:addr:housenumber": "interpolation",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -417395,11 +417936,13 @@
       },
       "properties": {
         "addr:housenumber": "12",
+        "addr:postcode": "IM2 3HX",
         "addr:street": "Ballaquayle Road",
         "addr:substreet": "Clifton Terrace",
         "building": "house",
         "house": "terraced",
-        "source:addr:housenumber": "interpolation"
+        "source:addr:housenumber": "interpolation",
+        "source:addr:postcode": "Isle of Man Government Companies Registry"
       }
     },
     {
@@ -419143,8 +419686,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "2",
-        "addr:postcode": "IM2 3LH",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -419184,6 +419728,7 @@
         "addr:city": "Douglas",
         "addr:housename": "Moreno House",
         "addr:housenumber": "6",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -419221,7 +419766,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "7",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -419257,7 +419804,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "3",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -419293,8 +419842,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "4",
-        "addr:postcode": "IM2 3LH",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
@@ -419331,7 +419881,9 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:housenumber": "5",
+        "addr:postcode": "IM1 3LH",
         "addr:street": "Osborne Terrace",
         "building": "house",
         "house": "terraced",
