@@ -1,0 +1,102 @@
+from src.reports.mapping_suggestions import address_postcodes, construction, tag_checks
+
+"""
+The tasks in the Mapping suggestions report
+
+Each task finds OpenStreetMap features that could be improved, and is either done remotely ("remote", armchair
+mapping from other data or imagery) or needs a visit ("survey", checking something on the ground).
+
+To add a task, add an entry to TASKS:
+
+  id          short name, used in the page address (index.html#<id>) and the task's GeoJSON file
+  title       what to do, as an instruction: "Add the postcode to an address"
+  mode        "remote" or "survey"
+  colour      marker colour on the map
+  summary     a sentence on what the task finds and why it helps (HTML)
+  how         how to do it, shown with each suggestion (HTML)
+  sources     keys of SOURCES in src/reports/__init__.py, for the badges
+  statuses    optional: labels for the suggestions' status values, in order (such as confidence)
+  find        function(task) returning the suggestions, each a dict of:
+                elements   [{"type": "node" | "way", "id": 123}], the OpenStreetMap features to edit
+                lat, lon   where to show it on the map
+                title      what it is: an address, a street name
+                note       why it is suggested (text)
+                tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit)
+                current    optional: relevant tags it has now, {key: value}
+                evidence   optional: [{source, text, url, address, value}], the records behind it
+                status     optional: one of the task's statuses
+              in the order they should be listed
+  options     anything find needs
+
+A task that only looks for features with some tags but not others can use tag_check, with no code of its own:
+it reads one of the datasets in data/openstreetmap/outputs/ (add a query for a new one to
+data/openstreetmap/sources/sources.json).
+"""
+
+
+def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", **task):
+    """A task finding features in an OpenStreetMap dataset that match `where` but lack the `missing` tags.
+
+    where: {key: value}, value a string, a list of strings, True (any value) or False (absent)
+    group_by: a tag (such as name) whose features near each other are one suggestion, for streets split
+              into several ways
+    """
+    return {
+        **task,
+        "find": tag_checks.find,
+        "options": {"dataset": dataset, "where": where, "missing": list(missing), "group_by": group_by,
+                    "show_tags": list(show_tags), "note": note},
+    }
+
+
+TASKS = [
+    {
+        "id": "address-postcode",
+        "title": "Add the postcode to an address",
+        "mode": "remote",
+        "colour": "#0b5cad",
+        "sources": ["govim", "osm"],
+        "summary": "OpenStreetMap addresses with no <code>addr:postcode</code> that match a registered address "
+                   "in the Companies Registry or the address of a planning application, near features that "
+                   "already have that postcode (or, for a postcode not yet mapped, others in its sector).",
+        "how": "Check the address matches, then add <code>addr:postcode</code>. Higher confidence: features "
+               "with the same postcode are close by. Conflicts: the datasets disagree, so check another "
+               "source before adding one.",
+        "statuses": {"high": "High confidence", "medium": "Medium confidence", "low": "Low confidence",
+                     "conflict": "Conflicting postcodes"},
+        "find": address_postcodes.find,
+        "options": {"sources": ["planning-idox", "companies-live", "companies-non-live"]},
+    },
+    tag_check(
+        id="manx-name-signed",
+        title="Read the Manx name on the street sign",
+        mode="survey",
+        colour="#1a9641",
+        sources=["osm"],
+        summary="Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx "
+                "name, but with no <code>name:gv</code> yet.",
+        how="Read the Manx name on the sign and add it as <code>name:gv</code>, spelt as signed. A photo "
+            "helps others check it. If the sign has no Manx name, set <code>name:gv:signed=no</code>.",
+        dataset="manx-names-signed",
+        where={"name:gv:signed": "yes"},
+        missing=["name:gv"],
+        group_by="name",
+        show_tags=["highway"],
+        note="Signed with a Manx name, which isn't mapped yet.",
+    ),
+    {
+        "id": "construction-site",
+        "title": "Check how a construction site is getting on",
+        "mode": "survey",
+        "colour": "#d95f02",
+        "sources": ["osm"],
+        "summary": "Areas mapped as <code>landuse=construction</code>, which need updating once the work is "
+                   "finished, those most likely to be out of date first.",
+        "how": "If it's finished, change the land use to what was built (such as <code>landuse=residential"
+               "</code>) and map the new buildings, roads and addresses. If work is still going on, add "
+               "<code>check_date</code> with the date of the visit, and anything learnt such as "
+               "<code>opening_date</code>.",
+        "find": construction.find,
+        "options": {},
+    },
+]

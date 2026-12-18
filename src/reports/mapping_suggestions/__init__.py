@@ -1,0 +1,234 @@
+import os
+import json
+import html
+from src.helpers import log
+from src.reports.updated import generated, updated_html
+from src.reports.page import map_header
+from src.reports.mapping_suggestions.tasks import TASKS
+
+"""
+Mapping suggestions report
+
+Tasks that would improve OpenStreetMap on the Isle of Man, found by comparing it with other datasets or by
+looking for features that are likely out of date. Each task is either remote (armchair mapping, from other
+data or imagery) or a survey (a visit to check something on the ground). The tasks are set up in tasks.py,
+where new ones can be added.
+
+Writes:
+  data.js         the tasks and their suggestions, for the map
+  index.html      map of the suggestions, which can be filtered by remote or survey, task and status, with a
+                  list alongside and links to edit each one in iD or JOSM
+  list.html       tables of each task's suggestions
+  tasks/<id>.geojson
+                  each task's suggestions as GeoJSON points, for other tools (such as MapRoulette)
+"""
+
+# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+TITLE = "Isle of Man OpenStreetMap Mapping Suggestions"
+SHORT_TITLE = "Mapping suggestions"
+
+MODES = {"remote": "Remote", "survey": "In person"}
+MODE_TEXT = {"remote": "can be done from home (armchair mapping)",
+             "survey": "need a visit, to check something on the ground"}
+
+COORD_PRECISION = 6
+
+
+def mapping_suggestions(output_dir):
+    os.makedirs(os.path.join(output_dir, "tasks"), exist_ok=True)
+
+    tasks = []
+    for task in TASKS:
+        suggestions = task["find"](task)
+        for s in suggestions:
+            s["lat"], s["lon"] = round(s["lat"], COORD_PRECISION), round(s["lon"], COORD_PRECISION)
+        log(f"Mapping suggestions: {task['id']}: {len(suggestions)} suggestions")
+        tasks.append({**{k: v for k, v in task.items() if k not in ("find", "options")}, "suggestions": suggestions})
+
+    for task in tasks:
+        with open(os.path.join(output_dir, "tasks", f"{task['id']}.geojson"), "w") as fp:
+            json.dump(task_geojson(task), fp, ensure_ascii=False, indent=1)
+            fp.write("\n")
+
+    updated = generated()
+    with open(os.path.join(output_dir, "data.js"), "w") as fp:
+        fp.write("// Written by src/reports/mapping_suggestions; read by map.js\n")
+        fp.write(f"const DATA = {json_script({'modes': MODES, 'tasks': tasks})};\n")
+    with open(os.path.join(output_dir, "index.html"), "w") as fp:
+        fp.write(map_html(tasks, updated))
+    with open(os.path.join(output_dir, "list.html"), "w") as fp:
+        fp.write(list_html(tasks, updated))
+    return updated
+
+
+def json_script(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def element_ref(e):
+    return f"{e['type']}/{e['id']}"
+
+
+def task_geojson(task):
+    """One point per suggestion, with the OpenStreetMap features to edit and the tags to add."""
+    features = []
+    for s in task["suggestions"]:
+        props = {
+            "task": task["id"],
+            "title": s["title"],
+            "note": s.get("note", ""),
+            "osm": ";".join(element_ref(e) for e in s["elements"]),
+        }
+        if s.get("status"):
+            props["status"] = s["status"]
+        props.update({f"tag:{k}": v for k, v in s.get("tags", {}).items()})
+        props.update({f"current:{k}": v for k, v in s.get("current", {}).items()})
+        features.append({"type": "Feature", "properties": props,
+                         "geometry": {"type": "Point", "coordinates": [s["lon"], s["lat"]]}})
+    return {"type": "FeatureCollection", "features": features}
+
+
+"""
+Pages
+"""
+
+HEAD = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>{extra}
+  <link rel="stylesheet" href="../assets/style.css">
+</head>"""
+
+SOURCES = """<p class="muted">Sources: OpenStreetMap (the datasets in
+      <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), the
+      <a href="../../data/gov.im/companies/">Companies Registry</a> registered addresses and the
+      <a href="../../data/gov.im/planning-applications/">planning application</a> addresses. Suggestions are
+      worked out automatically, so check each one before editing: other datasets can be wrong or out of date,
+      and OpenStreetMap may have been updated since. Tasks are set up in
+      <code>src/reports/mapping_suggestions/tasks.py</code>.</p>"""
+
+
+def counts_text(tasks):
+    by_mode = {m: sum(len(t["suggestions"]) for t in tasks if t["mode"] == m) for m in MODES}
+    return " and ".join(f"{by_mode[m]:,} {MODE_TEXT[m]}" for m in MODES) + "."
+
+
+def intro_text(tasks):
+    total = sum(len(t["suggestions"]) for t in tasks)
+    return (f"{total:,} suggestions for improving OpenStreetMap from {len(tasks)} tasks: {counts_text(tasks)} "
+            f"Pick one to see where it is, what to change and why, with links to edit it.")
+
+
+def map_html(tasks, updated):
+    extra = """
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
+    tabs = '<button data-mode="" class="active">All</button>' + "".join(
+        f'<button data-mode="{m}">{html.escape(label)}</button>' for m, label in MODES.items())
+    return HEAD.format(title=TITLE, extra=extra) + f"""
+<body class="map-page">
+  {map_header('<a href="../index.html">Reports</a>', TITLE, updated,
+               f'<p>{html.escape(intro_text(tasks))} <a href="list.html">Tables of every task</a></p>')}
+  <div class="layout">
+    <aside class="ms-aside">
+      <div class="tabs" id="modes" role="tablist" aria-label="Where the task is done">{tabs}</div>
+      <div class="legend" id="legend"></div>
+      <div class="cr-controls">
+        <select id="status" aria-label="Status" hidden><option value="">Any status</option></select>
+      </div>
+      <input type="search" id="filter" placeholder="Filter by name, address or postcode">
+      <p class="muted cr-count" id="count"></p>
+      <ul id="suggestions" class="items ms-items"></ul>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
+"""
+
+
+def osm_links(elements):
+    return ", ".join(
+        f'<a href="https://www.openstreetmap.org/{element_ref(e)}">{e["type"]} {e["id"]}</a>' for e in elements)
+
+
+def tags_html(tags):
+    return "<br>".join(f"<code>{html.escape(k)}={html.escape(v)}</code>" for k, v in tags.items())
+
+
+def evidence_html(s):
+    e = html.escape
+    items = []
+    for ev in s.get("evidence", []):
+        text = f'<a href="{e(ev["url"])}">{e(ev["text"])}</a>' if ev.get("url") else e(ev["text"])
+        extra = f' <span class="muted">{e(ev["address"])}</span>' if ev.get("address") else ""
+        items.append(f'{e(ev["source"])}: {text}{extra}')
+    more = s.get("evidence_count", len(items)) - len(items)
+    if more > 0:
+        items.append(f'<span class="muted">and {more:,} more</span>')
+    return "<br>".join(items)
+
+
+def task_section(task):
+    e = html.escape
+    statuses = task.get("statuses", {})
+    rows = []
+    for s in task["suggestions"]:
+        status = f'<td>{e(statuses.get(s.get("status"), s.get("status") or ""))}</td>' if statuses else ""
+        rows.append(f"""      <tr>
+        <td>{e(s['title'])}</td>{status}<td>{tags_html(s.get('tags', {}))}</td>
+        <td>{e(s.get('note', ''))}{('<br>' + tags_html(s['current'])) if s.get('current') else ''}</td>
+        <td>{evidence_html(s)}</td><td>{osm_links(s['elements'])}</td>
+      </tr>""")
+    counts = ""
+    if statuses:
+        n = {k: sum(1 for s in task["suggestions"] if s.get("status") == k) for k in statuses}
+        counts = "<p>" + " · ".join(f"{e(label)}: {n[k]:,}" for k, label in statuses.items()) + "</p>"
+    return f"""
+    <h2 id="{task['id']}">{e(task['title'])} <span class="badge ms-mode-{task['mode']}">{MODES[task['mode']]}</span></h2>
+    <p>{task['summary']}</p>
+    <p class="muted">{task['how']}</p>
+    <p>{len(task['suggestions']):,} suggestions · <a href="index.html#{task['id']}">Map</a> ·
+      <a href="tasks/{task['id']}.geojson">GeoJSON</a></p>
+    {counts}
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th>{'<th>Status</th>' if statuses else ''}<th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+{chr(10).join(rows)}
+      </tbody>
+    </table>"""
+
+
+def list_html(tasks, updated):
+    e = html.escape
+    summary_rows = "\n".join(
+        f"""      <tr><td><a href="#{t['id']}">{e(t['title'])}</a></td><td>{MODES[t['mode']]}</td>
+        <td class="num">{len(t['suggestions']):,}</td><td>{t['summary']}</td>
+        <td><a href="index.html#{t['id']}">Map</a> · <a href="tasks/{t['id']}.geojson">GeoJSON</a></td></tr>"""
+        for t in tasks)
+    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
+<body>
+  <main class="page wide">
+    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <h1>{TITLE}</h1>
+    {updated_html(updated)}
+    <p>{e(intro_text(tasks))}</p>
+    {SOURCES}
+    <table class="pb-table">
+      <thead><tr><th>Task</th><th>Where</th><th class="num">Suggestions</th><th>What it finds</th><th></th></tr></thead>
+      <tbody>
+{summary_rows}
+      </tbody>
+    </table>
+{''.join(task_section(t) for t in tasks)}
+  </main>
+</body>
+</html>
+"""

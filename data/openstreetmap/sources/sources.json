@@ -90,6 +90,14 @@
       "sort_columns": ["name:gv", "osm_id"]
     },
     {
+      "label": "manx-names-signed",
+      "title": "Manx names signed (name:gv:signed)",
+      "query": "nw['name:gv:signed'](54,-5,54.5,-4);",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:en", "name:gv", "name:gv:signed", "highway", "railway", "place", "natural", "amenity"],
+      "sort_columns": ["name", "osm_id"]
+    },
+    {
       "label": "named-highways",
       "title": "Named highways",
       "query": "way['highway']['name'](54,-5,54.5,-4);",

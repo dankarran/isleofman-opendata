@@ -2,7 +2,7 @@ import os
 import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
-    company_registrations, planning_applications, gazetteer
+    company_registrations, planning_applications, gazetteer, mapping_suggestions
 from src.reports.updated import format_date
 
 """
@@ -113,6 +113,17 @@ REPORTS = [
         "description": "A page for each city, town and village in OpenStreetMap, with a map and list of its streets.",
         "summary": "A page for each city, town and village with a map and list of its streets from OpenStreetMap.",
         "build": gazetteer.gazetteer,
+    },
+    {
+        "slug": "mapping-suggestions",
+        "title": mapping_suggestions.TITLE,
+        "short_title": mapping_suggestions.SHORT_TITLE,
+        "sources": ["govim", "osm"],
+        "description": "Tasks to improve OpenStreetMap, done remotely or by visiting, such as adding postcodes seen in company and planning addresses.",
+        "summary": "A map of tasks that would improve OpenStreetMap, from home (such as adding postcodes seen in "
+                   "company and planning application addresses) or in person (such as reading Manx names off "
+                   "street signs and checking construction sites).",
+        "build": mapping_suggestions.mapping_suggestions,
     },
 ]
 

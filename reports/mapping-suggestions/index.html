@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isle of Man OpenStreetMap Mapping Suggestions</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="map-page">
+  <header>
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a></p>
+        <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 18 December 2026 (date the page was generated)</p>
+      <p>1,074 suggestions for improving OpenStreetMap from 3 tasks: 1,006 can be done from home (armchair mapping) and 68 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. <a href="list.html">Tables of every task</a></p>
+    </div>
+  </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
+  <div class="layout">
+    <aside class="ms-aside">
+      <div class="tabs" id="modes" role="tablist" aria-label="Where the task is done"><button data-mode="" class="active">All</button><button data-mode="remote">Remote</button><button data-mode="survey">In person</button></div>
+      <div class="legend" id="legend"></div>
+      <div class="cr-controls">
+        <select id="status" aria-label="Status" hidden><option value="">Any status</option></select>
+      </div>
+      <input type="search" id="filter" placeholder="Filter by name, address or postcode">
+      <p class="muted cr-count" id="count"></p>
+      <ul id="suggestions" class="items ms-items"></ul>
+    </aside>
+    <div id="map"></div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

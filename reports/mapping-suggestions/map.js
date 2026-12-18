@@ -1,0 +1,187 @@
+// Map and list for the mapping suggestions report.
+// Expects a global DATA = {modes, tasks} (data.js), written by src/reports/mapping_suggestions
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const OSM = "https://www.openstreetmap.org";
+const JOSM = "http://127.0.0.1:8111";
+const MAX_LISTED = 300;
+
+const map = L.map("map", {preferCanvas: true});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+}).addTo(map);
+map.setView([54.23, -4.55], 10);
+
+// Every suggestion, with its task
+const items = [];
+const tasks = {};
+DATA.tasks.forEach((t) => {
+  tasks[t.id] = t;
+  t.suggestions.forEach((s, i) => {
+    s.task = t;
+    s.key = `${t.id}-${i}`;
+    s.search = [s.title, s.note, ...Object.values(s.tags || {}),
+      ...(s.evidence || []).flatMap((e) => [e.text, e.address || ""])].join(" ").toLowerCase();
+    items.push(s);
+  });
+});
+
+const tagText = (tags) => Object.entries(tags).map(([k, v]) => `${k}=${v}`);
+const statusLabel = (s) => (s.task.statuses || {})[s.status] || "";
+
+// Links to edit: iD for the first feature, JOSM (with its remote control) for all of them, adding the tags
+function josmUrl(s) {
+  const objects = s.elements.map((e) => e.type[0] + e.id).join(",");
+  let url = `${JOSM}/load_object?new_layer=false&relation_members=false&objects=${objects}`;
+  const tags = tagText(s.tags || {});
+  if (tags.length) url += `&addtags=${encodeURIComponent(tags.join("|"))}`;
+  return url;
+}
+
+function popup(s) {
+  const t = s.task;
+  const first = s.elements[0];
+  let out = `<div class="ms-popup"><div class="task" style="color:${t.colour}">${esc(t.title)}` +
+    ` <span class="badge ms-mode-${t.mode}">${esc(DATA.modes[t.mode])}</span></div>` +
+    `<strong>${esc(s.title)}</strong>`;
+  if (s.status) out += `<div class="status">${esc(statusLabel(s))}</div>`;
+  if (s.note) out += `<p>${esc(s.note)}</p>`;
+  const tags = tagText(s.tags || {});
+  if (tags.length) {
+    out += `<h4>Add</h4>` + tags.map((tag) =>
+      `<div class="ms-tag"><code>${esc(tag)}</code> <button type="button" data-copy="${esc(tag)}">Copy</button></div>`).join("");
+  }
+  const current = Object.entries(s.current || {});
+  if (current.length) {
+    out += `<table>` + current.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("") + `</table>`;
+  }
+  if ((s.evidence || []).length) {
+    out += `<h4>Seen in</h4><ul>` + s.evidence.map((e) =>
+      `<li>${esc(e.source)}: ${e.url ? ext(e.url, e.text) : esc(e.text)}` +
+      (e.value && tags.length && !tags.some((tag) => tag.endsWith(`=${e.value}`)) ? ` <span class="ms-other">${esc(e.value)}</span>` : "") +
+      (e.address ? `<div class="muted">${esc(e.address)}</div>` : "") + `</li>`).join("") + `</ul>`;
+    const more = (s.evidence_count || s.evidence.length) - s.evidence.length;
+    if (more > 0) out += `<div class="muted">and ${more.toLocaleString()} more</div>`;
+  }
+  out += `<p class="how">${t.how}</p>`;
+  const features = s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
+  out += `<p class="links">View: ${features}<br>` +
+    `${ext(`${OSM}/edit?editor=id&${first.type}=${first.id}`, "Edit in iD")} · ` +
+    `<a href="${esc(josmUrl(s))}" class="josm">${tags.length ? "Add in JOSM" : "Open in JOSM"}</a></p></div>`;
+  return out;
+}
+
+// Copy buttons and JOSM links in popups. JOSM's remote control is called in the background, so the page stays open.
+map.on("popupopen", (e) => {
+  const el = e.popup.getElement();
+  el.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; });
+  }));
+  el.querySelectorAll("a.josm").forEach((a) => a.addEventListener("click", (ev) => {
+    ev.preventDefault();
+    fetch(a.href, {mode: "no-cors"})
+      .then(() => { a.textContent = "Sent to JOSM"; })
+      .catch(() => { a.textContent = "JOSM not found (is remote control on?)"; });
+  }));
+});
+
+// One marker per suggestion, coloured by task. Lower confidence and conflicts are paler and dashed.
+const markers = {};
+const PALE = new Set(["low", "conflict"]);
+items.forEach((s) => {
+  markers[s.key] = L.circleMarker([s.lat, s.lon], {
+    radius: 6, color: PALE.has(s.status) ? s.task.colour : "#fff", weight: 1.5,
+    dashArray: s.status === "conflict" ? "2 2" : null,
+    fillColor: s.task.colour, fillOpacity: PALE.has(s.status) ? 0.35 : 0.9,
+  }).bindPopup(() => popup(s), {maxWidth: 340})
+    .bindTooltip(esc(s.title), {direction: "top", offset: [0, -4]});
+});
+const shown = L.layerGroup().addTo(map);
+
+// State: mode tab, tasks ticked in the legend, status and text filters
+const state = {mode: "", tasks: new Set(DATA.tasks.map((t) => t.id)), status: "", q: ""};
+
+const legend = document.getElementById("legend");
+function drawLegend() {
+  legend.innerHTML = DATA.tasks.filter((t) => !state.mode || t.mode === state.mode).map((t) =>
+    `<label title="${esc(t.summary.replace(/<[^>]+>/g, ""))}"><input type="checkbox" data-task="${t.id}"${state.tasks.has(t.id) ? " checked" : ""}>` +
+    `<span class="dot" style="background:${t.colour}"></span> ${esc(t.title)}` +
+    `<span class="muted">${t.suggestions.length.toLocaleString()}</span></label>`).join("");
+}
+legend.addEventListener("change", (e) => {
+  const id = e.target.dataset.task;
+  if (e.target.checked) state.tasks.add(id); else state.tasks.delete(id);
+  drawStatuses();
+  update();
+});
+
+const statusSelect = document.getElementById("status");
+function drawStatuses() {
+  const statuses = {};
+  visibleTasks().forEach((t) => Object.assign(statuses, t.statuses || {}));
+  if (!(state.status in statuses)) state.status = "";
+  statusSelect.hidden = !Object.keys(statuses).length;
+  statusSelect.innerHTML = `<option value="">Any status</option>` + Object.entries(statuses).map(([k, label]) =>
+    `<option value="${k}"${k === state.status ? " selected" : ""}>${esc(label)}</option>`).join("");
+}
+statusSelect.addEventListener("change", () => { state.status = statusSelect.value; update(); });
+
+const filter = document.getElementById("filter");
+filter.addEventListener("input", () => { state.q = filter.value.trim().toLowerCase(); update(); });
+
+const visibleTasks = () => DATA.tasks.filter((t) => (!state.mode || t.mode === state.mode) && state.tasks.has(t.id));
+
+// The list, in each task's own order, and the markers for everything that passes the filters
+const list = document.getElementById("suggestions");
+const count = document.getElementById("count");
+let current = [];
+let limit = MAX_LISTED;
+
+function update() {
+  const visible = new Set(visibleTasks().map((t) => t.id));
+  current = items.filter((s) => visible.has(s.task.id) && (!state.status || s.status === state.status) &&
+    (!state.q || s.search.includes(state.q)));
+  shown.clearLayers();
+  current.forEach((s) => markers[s.key].addTo(shown));
+  count.textContent = `${current.length.toLocaleString()} suggestion${current.length === 1 ? "" : "s"}`;
+  limit = MAX_LISTED;
+  drawList();
+}
+
+function drawList() {
+  list.innerHTML = current.slice(0, limit).map((s) =>
+    `<li data-key="${s.key}"><span class="dot" style="background:${s.task.colour}"></span>` +
+    `<div><span>${esc(s.title)}</span>` +
+    `<div class="stats">${esc([tagText(s.tags || {}).join(", ") || s.note || s.task.title, statusLabel(s)].filter(Boolean).join(" · "))}</div>` +
+    `</div></li>`).join("") +
+    (current.length > limit ? `<li class="more"><button type="button">Show ${Math.min(MAX_LISTED, current.length - limit)} more</button></li>` : "");
+}
+list.addEventListener("click", (e) => {
+  if (e.target.closest("li.more")) { limit += MAX_LISTED; drawList(); return; }
+  const li = e.target.closest("li[data-key]");
+  if (!li) return;
+  const s = items.find((x) => x.key === li.dataset.key);
+  map.setView([s.lat, s.lon], Math.max(map.getZoom(), 17));
+  markers[s.key].openPopup();
+});
+
+// Mode tabs
+document.getElementById("modes").addEventListener("click", (e) => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  setMode(button.dataset.mode);
+});
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+  drawLegend();
+  drawStatuses();
+  update();
+}
+
+// index.html#<task id> opens on just that task
+const fromHash = tasks[decodeURIComponent(location.hash.slice(1))];
+if (fromHash) state.tasks = new Set([fromHash.id]);
+setMode("");

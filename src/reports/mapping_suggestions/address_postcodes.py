@@ -1,0 +1,359 @@
+import re
+import csv
+import glob
+import json
+import math
+from collections import defaultdict
+from src.helpers import log
+
+"""
+Postcodes for OpenStreetMap addresses, from addresses seen in other datasets
+
+Companies Registry registered addresses and planning application addresses usually end with a postcode.
+Where the rest of such an address can be tied to an address in OpenStreetMap that has no addr:postcode yet,
+the postcode can be added to it.
+
+Matching an address:
+
+  1. The address text is split into words, with common abbreviations spelled out (Rd -> road) and street,
+     saint and St treated as the same word, so 'ST GEORGES ST' matches 'St George's Street'.
+  2. Every addr:street, addr:substreet and addr:place in OpenStreetMap that appears in the text is a
+     possible street. A number just before it is the house number (unless it follows Flat, Unit and the
+     like); otherwise the words before it may hold a house name.
+  3. OpenStreetMap addresses without a postcode on that street with the same house number, or with a house
+     name found in those words, are candidates.
+  4. A candidate is only kept near where the postcode is: near OpenStreetMap features that already have
+     that postcode, or failing that near ones in the same sector plus alpha (IM2 4D for IM2 4DF) or sector
+     (IM2 4). This rules out a street of the same name in another town. How near sets the confidence.
+
+Where datasets suggest different postcodes for one OpenStreetMap address, it is listed as a conflict, with
+no postcode suggested.
+"""
+
+addresses_file = "data/openstreetmap/outputs/addresses/addresses.geojson"
+postcode_files = [
+    "data/openstreetmap/outputs/postcodes/postcodes.geojson",        # addr:postcode
+    "data/openstreetmap/outputs/postal_codes/postal_codes.geojson",  # postal_code (on streets and places)
+]
+non_geographic_file = "data/openstreetmap/sources/corrections/non-geographic-postcodes.csv"
+
+# A postcode in an address. The sector digit is sometimes typed as I or O.
+POSTCODE_RE = re.compile(r"\bIM\s*([0-9]{1,2})\s*([0-9IO])\s*([A-Z]{2})\b", re.I)
+# Districts used for PO boxes and large users, which have no location
+NON_GEOGRAPHIC_DISTRICTS = {"IM86", "IM87", "IM99"}
+
+# Datasets with addresses: key -> (label, reader). A task picks which to use in its options.
+COMPANIES_DIR = "data/gov.im/companies/outputs/"
+IDOX_DIR = "data/gov.im/planning-applications/sources/weekly-idox/"
+IDOX_URL = "https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&keyVal="
+
+# Confidence from how far the candidate is from features with the postcode, or failing that with the
+# same sector plus alpha or sector (metres). Further away than all of these, the match is dropped.
+CONFIDENCE = [
+    ("high", "postcode", 250),
+    ("medium", "postcode", 600),
+    ("medium", "sector_alpha", 300),
+    ("low", "sector_alpha", 800),
+    ("low", "sector", 800),
+]
+
+# Words spelled out before matching. Street, saint and st all become "st".
+ABBREVIATIONS = {
+    "street": "st", "saint": "st", "str": "st",
+    "rd": "road", "ave": "avenue", "av": "avenue", "tce": "terrace", "terr": "terrace",
+    "cres": "crescent", "cresc": "crescent", "sq": "square", "prom": "promenade", "dr": "drive",
+    "ln": "lane", "cl": "close", "ct": "court", "gdns": "gardens", "gdn": "garden", "pk": "park",
+    "pl": "place", "mt": "mount", "est": "estate", "hts": "heights", "bldgs": "buildings",
+    "upr": "upper", "lwr": "lower", "nth": "north", "sth": "south", "mkt": "market", "qy": "quay",
+}
+# A number after one of these is a flat or unit, not the house number
+UNIT_WORDS = {"flat", "flats", "unit", "units", "apartment", "apartments", "apt", "suite", "room", "floor",
+              "office", "offices", "box", "po", "plot", "plots", "field", "fields", "no"}
+# A street match followed by one of these is part of a longer street (2 Berkeley Street Lane)
+# (not "st", which is as often the start of the next word: Douglas Road, St Johns)
+STREET_TYPES = {"road", "lane", "avenue", "terrace", "crescent", "square", "promenade", "drive", "close",
+                "court", "gardens", "place", "way", "walk", "row", "grove", "mews", "quay", "parade", "rise",
+                "brow", "meadows", "heights"}
+# Shortest house name (in characters) looked for in an address, so short words don't match by chance
+HOUSENAME_MIN_CHARS = 4
+# Records listed as evidence for each suggestion (planning applications first, then companies)
+MAX_EVIDENCE = 6
+# Where datasets give different postcodes for an address, the most common one is suggested if it was seen
+# at least this many times as often as all the others together; otherwise the address is a conflict
+MAJORITY = 2
+
+TOKEN_RE = re.compile(r"\d+[a-z]?(?:-\d+[a-z]?)?|[a-z0-9]+")
+NUMBER_RE = re.compile(r"^\d+[a-z]?(?:-\d+[a-z]?)?$")
+MAX_STREET_WORDS = 8
+
+
+def tokens(text):
+    text = (text or "").lower().replace("&", " and ").replace("'", "").replace("\u2019", "")
+    text = re.sub(r"(\d)\s*[\u2013/]\s*(\d)", r"\1-\2", text)  # 5–7, 5/7 -> 5-7
+    return [ABBREVIATIONS.get(t, t) for t in TOKEN_RE.findall(text)]
+
+
+def norm_number(value):
+    return "".join(tokens(value))
+
+
+def parse_postcode(text):
+    matches = POSTCODE_RE.findall(text or "")
+    if not matches:
+        return ""
+    district, sector, unit = matches[-1]
+    sector = sector.upper().replace("I", "1").replace("O", "0")
+    return f"IM{district} {sector}{unit.upper()}"
+
+
+def postcode_parts(postcode):
+    """IM2 4DF -> {postcode: IM2 4DF, sector_alpha: IM2 4D, sector: IM2 4}"""
+    return {"postcode": postcode, "sector_alpha": postcode[:-1], "sector": postcode[:-2]}
+
+
+def distance(a, b):
+    """Approximate distance in metres between two (lat, lon) points (fine at this scale)."""
+    kx = math.cos(math.radians((a[0] + b[0]) / 2))
+    return math.hypot(a[0] - b[0], (a[1] - b[1]) * kx) * 111320
+
+
+"""
+Datasets with addresses
+"""
+
+
+def read_companies(filename, label):
+    records = []
+    with open(COMPANIES_DIR + filename, newline="") as fp:
+        for row in csv.DictReader(fp):
+            address = (row["Registered Address"] or "").strip()
+            if not address:
+                continue
+            records.append({
+                "source": label,
+                "text": row["Name"].strip(),
+                "date": row["Inc/Reg Date"],
+                "url": row["URL"],
+                "address": re.sub(r",?\s*Isle of Man\s*$", "", address, flags=re.I),
+            })
+    return records
+
+
+def read_planning_idox():
+    """Planning applications in the saved Idox weekly lists, which keep the address apart from the proposal."""
+    records = {}
+    for path in sorted(glob.glob(IDOX_DIR + "*/*.csv")):
+        with open(path, newline="") as fp:
+            for row in csv.DictReader(fp):
+                address = " ".join((row["Address"] or "").split())
+                if not address:
+                    continue
+                records[row["PA Ref"]] = {
+                    "source": "Planning application",
+                    "text": row["PA Ref"],
+                    "date": row["Received"],
+                    "url": IDOX_URL + row["Key Val"] if row.get("Key Val") else "",
+                    "address": address.replace(" Isle Of Man", "").replace(" Isle of Man", ""),
+                }
+    return list(records.values())
+
+
+SOURCES = {
+    "companies-live": lambda: read_companies("companies-live.csv", "Company"),
+    "companies-non-live": lambda: read_companies("companies-non-live.csv", "Company (no longer live)"),
+    "planning-idox": read_planning_idox,
+}
+
+
+"""
+OpenStreetMap
+"""
+
+
+def read_non_geographic():
+    with open(non_geographic_file, newline="") as fp:
+        return {row["postcode"] for row in csv.DictReader(fp)}
+
+
+def read_osm_addresses():
+    with open(addresses_file) as fp:
+        return [f["properties"] for f in json.load(fp)["features"]]
+
+
+def postcode_locations(addresses):
+    """Points of OpenStreetMap features with each postcode, sector plus alpha and sector."""
+    points = {"postcode": defaultdict(list), "sector_alpha": defaultdict(list), "sector": defaultdict(list)}
+    seen = set()
+    features = list(addresses)
+    for path in postcode_files:
+        with open(path) as fp:
+            features += [f["properties"] for f in json.load(fp)["features"]]
+    for p in features:
+        key = (p["osm_type"], p["osm_id"])
+        code = (p.get("addr:postcode") or p.get("postal_code") or "").strip().upper()
+        if key in seen or not re.match(r"^IM\d{1,2} \d[A-Z]{2}$", code):
+            continue
+        seen.add(key)
+        for level, value in postcode_parts(code).items():
+            points[level][value].append((float(p["lat"]), float(p["lon"])))
+    return points
+
+
+def street_index(addresses):
+    """OpenStreetMap addresses without a postcode, by the words of their street, substreet or place, as
+    (address, whether its house number goes with that street). Where there is a substreet (a terrace on
+    a road), the house number is the one on the terrace."""
+    index = defaultdict(list)
+    for p in addresses:
+        if p.get("addr:postcode"):
+            continue
+        for key in ("addr:street", "addr:substreet", "addr:place"):
+            words = tuple(tokens(p.get(key)))
+            if words and len(words) <= MAX_STREET_WORDS:
+                numbered = key == "addr:substreet" or not p.get("addr:substreet")
+                index[words].append((p, numbered))
+    return index
+
+
+"""
+Matching
+"""
+
+
+def find_candidates(address, index):
+    """OpenStreetMap addresses (without a postcode) that the address text could be."""
+    words = tokens(POSTCODE_RE.sub(" ", address))
+    found = {}
+    for start in range(len(words)):
+        for length in range(1, MAX_STREET_WORDS + 1):
+            street = tuple(words[start:start + length])
+            if len(street) < length or street not in index:
+                continue
+            if start + length < len(words) and words[start + length] in STREET_TYPES:
+                continue
+            before = words[:start]
+            number = before[-1] if before and NUMBER_RE.match(before[-1]) else ""
+            if number and len(before) > 1 and before[-2] in UNIT_WORDS:
+                number = ""
+            prefix = " " + " ".join(before[:-1] if number else before) + " "
+            for p, numbered in index[street]:
+                osm_number = norm_number(p.get("addr:housenumber"))
+                name = " ".join(tokens(p.get("addr:housename")))
+                if number and osm_number:
+                    if number != osm_number or not numbered:
+                        continue
+                    how = "house number"
+                elif not osm_number and len(name) >= HOUSENAME_MIN_CHARS and f" {name} " in prefix:
+                    how = "house name"
+                else:
+                    continue
+                found[(p["osm_type"], p["osm_id"])] = (p, how)
+    return list(found.values())
+
+
+def confidence(point, postcode, locations):
+    """(confidence, level, metres) from the nearest feature with the postcode, or None if too far."""
+    parts = postcode_parts(postcode)
+    nearest = {}
+    for level, value in parts.items():
+        pts = locations[level].get(value)
+        nearest[level] = min(distance(point, q) for q in pts) if pts else None
+    for label, level, metres in CONFIDENCE:
+        if nearest[level] is not None and nearest[level] <= metres:
+            return label, level, round(nearest[level])
+    return None
+
+
+def osm_label(p):
+    number = p.get("addr:housenumber") or ""
+    street = p.get("addr:street") or p.get("addr:place") or ""
+    parts = [p.get("addr:unit") and f"Unit {p['addr:unit']}", p.get("addr:housename"),
+             " ".join(v for v in (number, p.get("addr:substreet") or "") if v),
+             street, p.get("addr:place") if p.get("addr:street") else "", p.get("addr:city") or ""]
+    return ", ".join(v for v in parts if v)
+
+
+def find(task):
+    """Suggestions to add addr:postcode to OpenStreetMap addresses, from the task's address datasets."""
+    options = task.get("options", {})
+    addresses = read_osm_addresses()
+    index = street_index(addresses)
+    locations = postcode_locations(addresses)
+    non_geographic = read_non_geographic()
+
+    records = []
+    for key in options.get("sources", SOURCES):
+        records += SOURCES[key]()
+
+    matches = defaultdict(list)  # (osm_type, osm_id) -> [(postcode, record, how, confidence...)]
+    osm = {}
+    checked = 0
+    for record in records:
+        postcode = parse_postcode(record["address"])
+        if not postcode or postcode.split(" ")[0] in NON_GEOGRAPHIC_DISTRICTS or postcode in non_geographic:
+            continue
+        checked += 1
+        for p, how in find_candidates(record["address"], index):
+            conf = confidence((float(p["lat"]), float(p["lon"])), postcode, locations)
+            if not conf:
+                continue
+            key = (p["osm_type"], p["osm_id"])
+            osm[key] = p
+            matches[key].append({"postcode": postcode, "record": record, "how": how, "confidence": conf})
+
+    suggestions = []
+    ranks = {"high": 0, "medium": 1, "low": 2}
+    for key, found in matches.items():
+        p = osm[key]
+        # how many different records give each postcode (the same company is often listed more than once)
+        seen = defaultdict(set)
+        for m in found:
+            seen[m["postcode"]].add((m["record"]["text"], m["record"]["address"].lower()))
+        counts = sorted(((len(v), code) for code, v in seen.items()), reverse=True)
+        top_count, top = counts[0]
+        others = sum(n for n, _ in counts[1:])
+        if others and top_count < MAJORITY * others:
+            status, tags = "conflict", {}
+            note = "Datasets give different postcodes: " + ", ".join(f"{code} ({n})" for n, code in counts)
+        else:
+            best = min((m for m in found if m["postcode"] == top), key=lambda m: ranks[m["confidence"][0]])
+            label, level, metres = best["confidence"]
+            parts = postcode_parts(top)
+            where = {"postcode": f"{metres} m from a feature with {top}",
+                     "sector_alpha": f"{top} isn't in OpenStreetMap yet; {metres} m from one in {parts['sector_alpha']}",
+                     "sector": f"{top} isn't in OpenStreetMap yet; {metres} m from one in sector {parts['sector']}",
+                     }[level]
+            status, tags = label, {"addr:postcode": top}
+            note = f"Matched on {best['how']}. {where}."
+            if others:
+                note += " Also given: " + ", ".join(f"{code} ({n})" for n, code in counts[1:]) + \
+                        f", against {top_count} for {top}."
+        # one line per record, planning applications first, with the most recent first
+        records = {}
+        for m in found:
+            records.setdefault((m["record"]["source"], m["record"]["text"], m["record"]["address"].lower()), m)
+        found = sorted(records.values(), key=lambda m: (m["record"]["source"] != "Planning application",
+                                                        m["postcode"] != top, m["record"]["text"]))
+        suggestions.append({
+            "elements": [{"type": p["osm_type"], "id": p["osm_id"]}],
+            "lat": float(p["lat"]),
+            "lon": float(p["lon"]),
+            "title": osm_label(p) or f"{p['osm_type']} {p['osm_id']}",
+            "status": status,
+            "note": note,
+            "tags": tags,
+            "evidence_count": len(found),
+            "evidence": [{
+                "source": m["record"]["source"],
+                "text": m["record"]["text"],
+                "address": m["record"]["address"],
+                "url": m["record"]["url"],
+                "value": m["postcode"],
+            } for m in found[:MAX_EVIDENCE]],
+        })
+
+    order = {"high": 0, "medium": 1, "low": 2, "conflict": 3}
+    suggestions.sort(key=lambda s: (order[s["status"]], s["title"].lower()))
+    log(f"  Address postcodes: {checked} addresses with a postcode checked, {len(suggestions)} OpenStreetMap "
+        f"addresses matched ({sum(1 for s in suggestions if s['status'] == 'conflict')} with conflicting postcodes)")
+    return suggestions
