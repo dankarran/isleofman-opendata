@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, construction, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -117,6 +117,41 @@ TASKS = [
         near={"where": {"name:gv": True}, "metres": 100,
               "note": "{metres} m from a street that has a Manx name."},
     ),
+    {
+        "id": "rural-building",
+        "title": "Find the name of a rural building",
+        "mode": "survey",
+        "colour": "#e7298a",
+        "sources": ["osm"],
+        "summary": "Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name "
+                   "or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m "
+                   "of each other are one suggestion. Garages, sheds, barns and other buildings that don't "
+                   "usually have an address are left out.",
+        "how": "Look for a name or number on the gate, door or post box, or ask. Add it as "
+               "<code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> "
+               "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of "
+               "houses may also need <code>landuse=residential</code> drawn around it.",
+        "statuses": {"home": "Tagged as a house", "other": "Other buildings",
+                     "group": "Group of 5 or more buildings"},
+        "find": buildings.rural_unnamed,
+        "options": {"road_metres": 200, "cluster_metres": 50},
+    },
+    {
+        "id": "urban-house-numbers",
+        "title": "Add house numbers along a street",
+        "mode": "survey",
+        "colour": "#a6761d",
+        "sources": ["osm"],
+        "summary": "Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, "
+                   "but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> "
+                   "and that <code>addr:street</code>), those with the most buildings first.",
+        "how": "Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and "
+               "<code>addr:street</code> to each building (or an address point for each flat or unit). Numbers "
+               "usually run odd on one side and even on the other, so a few readings can fill in the rest.",
+        "statuses": {"none": "No house numbers", "few": "1 or 2 house numbers"},
+        "find": buildings.urban_numbers,
+        "options": {"building_metres": 50, "min_buildings": 3, "max_addresses": 2, "urban_share": 0.5},
+    },
     {
         "id": "construction-site",
         "title": "Check how a construction site is getting on",

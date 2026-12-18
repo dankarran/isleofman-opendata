@@ -18,6 +18,14 @@
       "sort_columns": ["name", "osm_id"]
     },
     {
+      "label": "buildings",
+      "title": "Buildings",
+      "query": "nw['building'](54,-5,54.5,-4);",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["building", "name", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:place", "addr:city", "addr:postcode"],
+      "sort_columns": ["osm_id"]
+    },
+    {
       "label": "bus-stops",
       "title": "Bus stops",
       "query": "node['highway'='bus_stop'](54,-5,54.5,-4);",

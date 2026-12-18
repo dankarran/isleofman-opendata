@@ -1,0 +1,190 @@
+from collections import defaultdict
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+from src.reports.mapping_suggestions import tag_checks
+from src.reports.mapping_suggestions.address_postcodes import tokens
+
+"""
+Survey tasks about buildings, from the OpenStreetMap buildings, named highways, addresses and urban land use
+datasets
+
+  rural_unnamed   buildings outside the urban land use areas, near a road, with no name or address: a visit
+                  can find a house name on the gate or door. Buildings close together (a farm and its
+                  outbuildings) are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet
+                  or a row of houses with no land use mapped around it, so has a status of its own.
+  urban_numbers   streets mostly in urban land use areas with buildings along them, but fewer than a few
+                  house numbers mapped: walking the street gives the numbers.
+
+Small buildings and those that don't usually have an address of their own (garages, sheds, barns ...) are
+left out. Distances are in metres, from the buildings' and streets' outlines and lines.
+"""
+
+STREET_HIGHWAYS = ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
+                   "pedestrian", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
+
+# Buildings that don't usually have a name or address of their own
+MINOR_BUILDINGS = {"garage", "garages", "shed", "greenhouse", "roof", "hut", "ruins", "bunker", "carport",
+                   "construction", "service", "kiosk", "toilets", "transformer_tower", "container", "barn",
+                   "farm_auxiliary", "stable", "cowshed", "sty", "silo", "storage_tank", "water_tower", "boathouse",
+                   "bridge", "tent", "static_caravan", "outbuilding", "allotment_house", "shelter"}
+# Buildings tagged as homes, which are listed first among rural buildings
+HOME_BUILDINGS = {"house", "detached", "semidetached_house", "bungalow", "residential", "farm", "cottage",
+                  "terrace", "farmhouse"}
+# Smallest building counted (square metres), to leave out sheds tagged building=yes
+MIN_AREA = 30
+# Rural buildings close together in groups this big or bigger are listed as a group of buildings
+GROUP_BUILDINGS = 5
+
+
+class Urban:
+    """The urban land use areas, indexed so points and lines can be checked against them quickly."""
+
+    def __init__(self, areas):
+        self.areas = areas
+        self.tree = STRtree(areas)
+
+    def contains(self, point):
+        return len(self.tree.query(point, predicate="within")) > 0
+
+    def share(self, line):
+        """How much of a line (0 to 1) is in urban areas"""
+        nearby = [self.areas[i] for i in self.tree.query(line)]
+        if not nearby or not line.length:
+            return 0
+        return line.intersection(unary_union(nearby)).length / line.length
+
+
+def load():
+    """Buildings (with their outline as a polygon), streets, address points and the urban land use area."""
+    buildings = []
+    for p, geometry in tag_checks.read("buildings"):
+        if geometry.geom_type == "LineString" and geometry.is_closed and len(geometry.coords) >= 4:
+            geometry = Polygon(geometry.coords)
+            if not geometry.is_valid:
+                geometry = geometry.buffer(0)
+        if p.get("building") in MINOR_BUILDINGS or (geometry.area and geometry.area < MIN_AREA):
+            continue
+        buildings.append((p, geometry))
+    streets = [f for f in tag_checks.read("named-highways") if f[0].get("highway") in STREET_HIGHWAYS]
+    addresses = [(p, tag_checks.to_metres(float(p["lon"]), float(p["lat"])))
+                 for p in (f[0] for f in tag_checks.read("addresses"))]
+    urban = Urban([g if g.is_valid else g.buffer(0) for _, g in tag_checks.read("urban-landuse")])
+    return buildings, streets, addresses, urban
+
+
+def has_name_or_address(p):
+    return bool(p.get("name") or any(k.startswith("addr:") for k in p))
+
+
+def rural_unnamed(task):
+    options = task.get("options", {})
+    road_metres = options.get("road_metres", 200)
+    cluster_metres = options.get("cluster_metres", 50)
+    buildings, streets, addresses, urban = load()
+
+    address_points = STRtree([point for _, point in addresses])
+    street_tree = STRtree([g for _, g in streets])
+
+    found = []
+    for p, g in buildings:
+        if has_name_or_address(p) or urban.contains(g.centroid):
+            continue
+        # an address on a node inside the building, or on an area around it
+        if any(g.contains(address_points.geometries[i]) for i in address_points.query(g)):
+            continue
+        nearest = street_tree.nearest(g)
+        metres = g.distance(streets[nearest][1])
+        if metres <= road_metres:
+            found.append((p, g, streets[nearest][0].get("name"), metres))
+
+    # buildings close together (a farm and its outbuildings) are one suggestion
+    tree = STRtree([g for _, g, _, _ in found])
+    parent = list(range(len(found)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, (_, g, _, _) in enumerate(found):
+        for j in tree.query(g, predicate="dwithin", distance=cluster_metres):
+            parent[root(i)] = root(int(j))
+    clusters = defaultdict(list)
+    for i in range(len(found)):
+        clusters[root(i)].append(found[i])
+
+    suggestions = []
+    for members in clusters.values():
+        members.sort(key=lambda m: m[3])
+        p, _, road, metres = members[0]
+        homes = [m for m in members if m[0].get("building") in HOME_BUILDINGS]
+        status = "group" if len(members) >= GROUP_BUILDINGS else "home" if homes else "other"
+        props = [m[0] for m in members]
+        count = f"{len(members)} buildings" if len(members) > 1 else "Building"
+        suggestions.append({
+            "elements": [{"type": q["osm_type"], "id": q["osm_id"]} for q in props],
+            "lat": sum(float(q["lat"]) for q in props) / len(props),
+            "lon": sum(float(q["lon"]) for q in props) / len(props),
+            "title": f"{count} near {road}",
+            "status": status,
+            "note": f"No name or address. {round(metres)} m from {road}.",
+            "current": {"building": ", ".join(sorted({q.get("building", "yes") for q in props}))},
+            "tags": {},
+            "sort": ((road or "").lower(), metres),
+        })
+    order = ["home", "other", "group"]
+    suggestions.sort(key=lambda s: (order.index(s["status"]), s["sort"]))
+    for s in suggestions:
+        del s["sort"]
+    return suggestions
+
+
+def urban_numbers(task):
+    options = task.get("options", {})
+    building_metres = options.get("building_metres", 50)
+    min_buildings = options.get("min_buildings", 3)
+    max_addresses = options.get("max_addresses", 2)
+    urban_share = options.get("urban_share", 0.5)
+    buildings, streets, addresses, urban = load()
+
+    building_tree = STRtree([g for _, g in buildings])
+    by_street = defaultdict(list)  # street name words -> address points with a house number
+    for p, point in addresses:
+        if p.get("addr:housenumber"):
+            for key in ("addr:street", "addr:substreet"):
+                if p.get(key):
+                    by_street[tuple(tokens(p[key]))].append((p["addr:housenumber"], point))
+
+    suggestions = []
+    for group in tag_checks.group(streets, "name"):
+        group.sort(key=lambda f: int(f[0]["osm_id"]))
+        line = unary_union([g for _, g in group])
+        if urban.share(line) < urban_share:
+            continue
+        near = set(int(i) for i in building_tree.query(line, predicate="dwithin", distance=building_metres))
+        if len(near) < min_buildings:
+            continue
+        name = group[0][0]["name"]
+        numbers = {n for n, point in by_street.get(tuple(tokens(name)), []) if line.distance(point) <= 150}
+        if len(numbers) > max_addresses:
+            continue
+        props = [p for p, _ in group]
+        suggestions.append({
+            "elements": [{"type": p["osm_type"], "id": p["osm_id"]} for p in props],
+            "lat": sum(float(p["lat"]) for p in props) / len(props),
+            "lon": sum(float(p["lon"]) for p in props) / len(props),
+            "title": name,
+            "status": "none" if not numbers else "few",
+            "note": f"{len(near)} buildings within {building_metres} m; "
+                    + (f"house numbers mapped: {', '.join(sorted(numbers))}." if numbers
+                       else "no house numbers mapped."),
+            "current": {"highway": props[0].get("highway", "")},
+            "tags": {},
+            "buildings": len(near),
+        })
+    suggestions.sort(key=lambda s: (s["status"] != "none", -s["buildings"], s["title"].lower()))
+    for s in suggestions:
+        del s["buildings"]
+    return suggestions

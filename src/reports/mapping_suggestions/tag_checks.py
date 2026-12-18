@@ -1,6 +1,6 @@
 import json
 import math
-from shapely.geometry import shape
+from shapely.geometry import Point, shape
 from shapely.ops import transform, unary_union
 
 """
@@ -44,12 +44,20 @@ def matches(props, where):
     return True
 
 
+def metres(x, y):
+    """Longitude and latitude to metres (for distances only)"""
+    return x * LON_METRES, y * LAT_METRES
+
+
+def to_metres(lon, lat):
+    return Point(metres(lon, lat))
+
+
 def read(dataset):
     """The dataset's features as (properties, geometry in metres)."""
     with open(f"{outputs_dir}{dataset}/{dataset}.geojson") as fp:
         features = json.load(fp)["features"]
-    return [(f["properties"], transform(lambda x, y: (x * LON_METRES, y * LAT_METRES), shape(f["geometry"])))
-            for f in features]
+    return [(f["properties"], transform(metres, shape(f["geometry"]))) for f in features]
 
 
 def group(features, key):
