@@ -28,6 +28,8 @@ data_dir = "data/openstreetmap/"
 github_url = "https://github.com/dankarran/isleofman-opendata"
 github_project = "dankarran/isleofman-opendata"
 im_postcode_regex = '^IM[0-9] [0-9][A-Z]{2}$'
+# Properties added to each feature of the tag query datasets, after its tags: when it was last edited and its version
+meta_properties = {"timestamp": "osm_timestamp", "version": "osm_version"}
 
 # where to download OpenStreetMap data from: "geofabrik" (daily .osm.pbf extract, queries run locally) or "overpass"
 default_download_source = "geofabrik"
@@ -253,7 +255,7 @@ def get_overpass_raw(query):
             time.sleep(delay)
 
 
-def get_overpass(query, response_format="geojson", verbosity="geom"):
+def get_overpass(query, response_format="geojson", verbosity="meta geom"):
     log("    ", "Querying Overpass API for", query, "in", response_format, "format with verbosity", verbosity)
     api = OverpassAPI(user_agent="Isle of Man Open Data", timeout=180)
 
@@ -290,7 +292,8 @@ def overpass_json_to_geojson(elements):
     """
     Convert Overpass JSON elements to a GeoJSON FeatureCollection, matching the output of overpass 0.7
     (feature id is the OSM id, properties are the OSM tags, ways are LineStrings, relations are MultiPolygons,
-    coordinates rounded to 6 decimal places)
+    coordinates rounded to 6 decimal places), plus osm_timestamp and osm_version where the elements have them
+    ("out meta", or the Geofabrik extract)
     """
     ids_already_seen = set()
     features = []
@@ -328,7 +331,9 @@ def overpass_json_to_geojson(elements):
                 geometry = geojson.MultiPolygon(polygons)
 
         if geometry:
-            features.append(geojson.Feature(id=elem["id"], geometry=geometry, properties=elem.get("tags", {})))
+            properties = dict(elem.get("tags", {}))
+            properties.update({name: elem[key] for key, name in meta_properties.items() if key in elem})
+            features.append(geojson.Feature(id=elem["id"], geometry=geometry, properties=properties))
 
     return geojson.FeatureCollection(features)
 
@@ -398,6 +403,7 @@ def write_data(sources, data):
                 # limit columns in output
                 if "csv_columns" in source:
                     csv_columns = ["osm_id", "osm_type", "osm_url", "lat", "lon"]
+                    csv_columns.extend(name for name in meta_properties.values() if name in df.columns)
                     csv_columns.extend(source["csv_columns"].copy())
 
                     for csv_column in source["csv_columns"]:

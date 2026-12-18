@@ -5,6 +5,7 @@ import osmium
 from shapely.geometry import LineString, MultiPolygon, Polygon, mapping, shape
 from shapely.ops import linemerge, polygonize, unary_union
 from src.helpers import log
+from src import osm_pbf
 
 """
 OpenStreetMap area datasets: boundary relations and other areas as polygons
@@ -24,7 +25,8 @@ takes every relation (and, optionally, every closed way) with the given tags as 
     csv_columns     tags to include in the CSV
     sort_columns    tags to sort by, then the id (default: admin_level, then name)
 
-Each feature's properties are the area's tags plus "@id" ("relation/123" or "way/123"), which is also the feature id.
+Each feature's properties are the area's tags plus "@id" ("relation/123" or "way/123"), which is also the feature id,
+and "@timestamp" (when the relation or way was last edited) and "@version".
 Geometries are MultiPolygons.
 """
 
@@ -69,7 +71,8 @@ def extract_pbf(pbf_filepath, sources):
             continue
         for source in matching:
             if in_bbox(geometry, source["bbox"]):
-                found[source["label"]].append(feature(element_type, obj.orig_id(), tags, geometry))
+                found[source["label"]].append(feature(element_type, obj.orig_id(), tags, geometry,
+                                                      osm_pbf.element_meta(obj)))
 
     return {s["label"]: feature_collection(found[s["label"]], s) for s in sources}
 
@@ -87,7 +90,7 @@ def overpass_query(source):
     statements = f"relation{filters}{bbox};"
     if source.get("ways"):
         statements = f"(way{filters}{bbox};{statements});"
-    return f"[out:json][timeout:180];{statements}out geom;"
+    return f"[out:json][timeout:180];{statements}out meta geom;"
 
 
 def from_overpass(source, elements):
@@ -105,7 +108,7 @@ def from_overpass(source, elements):
             log("    ", "WARN: no polygon for", element_type, element["id"])
             continue
         if in_bbox(geometry, source["bbox"]):
-            features.append(feature(element_type, element["id"], element.get("tags", {}), geometry))
+            features.append(feature(element_type, element["id"], element.get("tags", {}), geometry, element))
     return feature_collection(features, source)
 
 
@@ -135,11 +138,13 @@ def relation_polygons(element):
     return outer
 
 
-def feature(element_type, osm_id, tags, geometry):
+def feature(element_type, osm_id, tags, geometry, meta=None):
+    """meta: anything with the element's "timestamp" and "version" (an Overpass element, or element_meta)"""
     if isinstance(geometry, Polygon):
         geometry = MultiPolygon([geometry])
     element_id = f"{element_type}/{osm_id}"
-    return {"type": "Feature", "id": element_id, "properties": {**tags, "@id": element_id},
+    meta = {f"@{key}": meta[key] for key in ("timestamp", "version") if meta and key in meta}
+    return {"type": "Feature", "id": element_id, "properties": {**tags, "@id": element_id, **meta},
             "geometry": rounded(mapping(geometry))}
 
 
@@ -195,10 +200,11 @@ def write_outputs(sources):
             columns = source.get("csv_columns", [])
             with open(output_dir + source["label"] + ".csv", "w", newline="") as fp:
                 writer = csv.writer(fp, quoting=csv.QUOTE_ALL, lineterminator="\n")
-                writer.writerow(["osm_id", "osm_type", "osm_url", "lat", "lon"] + columns)
+                writer.writerow(["osm_id", "osm_type", "osm_url", "lat", "lon", "osm_timestamp", "osm_version"] + columns)
                 for f in data["features"]:
                     p = f["properties"]
                     point = shape(f["geometry"]).representative_point()
                     osm_type, osm_id = f["id"].split("/")
                     writer.writerow([osm_id, osm_type, "https://osm.org/" + f["id"],
-                                     round(point.y, 6), round(point.x, 6)] + [p.get(c, "") for c in columns])
+                                     round(point.y, 6), round(point.x, 6), p.get("@timestamp", ""),
+                                     p.get("@version", "")] + [p.get(c, "") for c in columns])

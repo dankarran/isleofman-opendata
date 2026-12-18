@@ -7,11 +7,10 @@ Construction sites to check on the ground
 
 Every landuse=construction area in OpenStreetMap is a site that will need updating once the work is done:
 the land use and buildings changed to what was built, or the area removed if work never started. Sites are
-listed with what is known about them, those most likely to be out of date first:
-
-  - an opening_date that has passed
-  - never checked (no check_date or survey:date), or last checked more than STALE_YEARS ago
-  - mapped from old aerial imagery (a year in source before STALE_YEARS ago)
+listed with what is known about them, those most likely to be out of date first: any whose opening_date has
+passed, then by when they were last looked at, the oldest first. That is the later of when the area was last
+edited in OpenStreetMap (osm_timestamp) and any check_date or survey:date. Editing the nodes of the area
+doesn't change its own timestamp, so moving its outline alone doesn't count as an update.
 
 After a visit, update the site and set check_date to the day of the visit, so it drops down the list.
 """
@@ -20,7 +19,13 @@ construction_file = "data/openstreetmap/outputs/construction/construction.geojso
 PLANNING_URL = "https://services.gov.im/planningapplication/services/planning/planningapplicationdetails.iom" \
                "?ApplicationReferenceNumber="
 
-STALE_YEARS = 1
+# Statuses, most in need of a visit first: an opening date that has passed, then by years since last updated
+STATUSES = {
+    "opening-passed": "Opening date passed",
+    "over-2-years": "Not updated for over 2 years",
+    "1-2-years": "Not updated for 1 to 2 years",
+    "recent": "Updated in the last year",
+}
 
 SHOW_TAGS = ["construction", "operator", "start_date", "opening_date", "check_date", "survey:date", "source",
              "note", "website", "ref:planning"]
@@ -31,6 +36,24 @@ def year_of(value):
     return int(match.group(0)) if match else None
 
 
+def as_date(value):
+    """A date from YYYY, YYYY-MM or YYYY-MM-DD (and timestamps), taking the start of a year or month."""
+    match = re.match(r"^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", value or "")
+    if not match:
+        return None
+    try:
+        return date(int(match.group(1)), int(match.group(2) or 1), int(match.group(3) or 1))
+    except ValueError:
+        return None
+
+
+def age_text(days):
+    years, months = days // 365, (days % 365) // 30
+    if years:
+        return f"{years} year{'s' if years > 1 else ''}" + (f" {months} month{'s' if months > 1 else ''}" if months else "")
+    return f"{months} month{'s' if months > 1 else ''}" if months else "under a month"
+
+
 def find(task, today=None):
     today = today or date.today()
     with open(construction_file) as fp:
@@ -39,22 +62,31 @@ def find(task, today=None):
     suggestions = []
     for p in sites:
         reasons = []
-        priority = 0
-        opening = p.get("opening_date") or ""
-        if opening and opening[:10] < today.isoformat():
-            reasons.append(f"Opening date {opening} has passed")
-            priority += 3
-        checked = p.get("check_date") or p.get("survey:date")
-        if not checked:
-            reasons.append("Never checked")
-            priority += 2
-        elif (year_of(checked) or 0) < today.year - STALE_YEARS:
-            reasons.append(f"Last checked {checked}")
-            priority += 2
+        edited = as_date(p.get("osm_timestamp"))
+        checked_text = p.get("check_date") or p.get("survey:date")
+        checked = as_date(checked_text)
+        updated = max(d for d in (edited, checked, date(1970, 1, 1)) if d)
+        days = (today - updated).days
+
+        opening = as_date(p.get("opening_date"))
+        if opening and opening < today:
+            status = "opening-passed"
+            reasons.append(f"Opening date {p['opening_date']} has passed")
+        elif days > 730:
+            status = "over-2-years"
+        elif days > 365:
+            status = "1-2-years"
+        else:
+            status = "recent"
+
+        if edited:
+            reasons.append(f"Last edited {edited.isoformat()}, {age_text((today - edited).days)} ago"
+                           + (f" (version {p['osm_version']})" if p.get("osm_version") else ""))
+        if checked_text:
+            reasons.append(f"Last checked {checked_text}")
         imagery_year = year_of(p.get("source")) if "imagery" in (p.get("source") or "").lower() else None
-        if imagery_year and imagery_year < today.year - STALE_YEARS:
+        if imagery_year:
             reasons.append(f"Mapped from {imagery_year} imagery")
-            priority += 1
 
         evidence = []
         for ref in re.findall(r"\b\d\d/\d{5}/[A-Z]+\b", " ".join(p.get(k) or "" for k in ("ref:planning", "note"))):
@@ -67,12 +99,14 @@ def find(task, today=None):
             "lat": float(p["lat"]),
             "lon": float(p["lon"]),
             "title": name,
-            "note": ". ".join(reasons) + ("." if reasons else ""),
+            "status": status,
+            "note": ". ".join(reasons) + ".",
             "current": {k: p[k] for k in SHOW_TAGS if p.get(k)},
             "tags": {},
             "evidence": evidence,
-            "priority": priority,
+            "updated": updated.isoformat(),
         })
 
-    suggestions.sort(key=lambda s: (-s["priority"], s["title"].lower()))
+    order = list(STATUSES)
+    suggestions.sort(key=lambda s: (order.index(s["status"]), s["updated"], s["title"].lower()))
     return suggestions

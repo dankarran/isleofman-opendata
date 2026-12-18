@@ -87,9 +87,10 @@ map.on("popupopen", (e) => {
   }));
 });
 
-// One marker per suggestion, coloured by task. Lower confidence and conflicts are paler and dashed.
+// One marker per suggestion, coloured by task. Lower confidence, conflicts (dashed) and recently updated
+// construction sites are paler.
 const markers = {};
-const PALE = new Set(["low", "conflict"]);
+const PALE = new Set(["low", "conflict", "recent"]);
 items.forEach((s) => {
   markers[s.key] = L.circleMarker([s.lat, s.lon], {
     radius: 6, color: PALE.has(s.status) ? s.task.colour : "#fff", weight: 1.5,

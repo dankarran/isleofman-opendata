@@ -17,6 +17,8 @@ where <type> is node, way or nw, and each filter is one of
     ['key']  ['key'='value']  ['key'!='value']  ['key'~'regex']  ['key'!~'regex']  [!'key']
 Statements can be combined with a union: (statement;statement;);
 As in Overpass, only the last top-level statement's results are output.
+
+Elements carry their "timestamp" (when last edited, ISO 8601 UTC) and "version", as with Overpass "out meta".
 """
 
 pbf_url = "https://download.geofabrik.de/europe/isle-of-man/isle-of-man-latest.osm.pbf"
@@ -169,6 +171,17 @@ def tags_match(tags, filters):
     return True
 
 
+def element_meta(obj):
+    """When an element was last edited and its version, as in Overpass JSON with "out meta" (empty if the extract
+    leaves them out)"""
+    meta = {}
+    if obj.timestamp and obj.timestamp.year > 1970:
+        meta["timestamp"] = obj.timestamp.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if obj.version:
+        meta["version"] = obj.version
+    return meta
+
+
 def in_bbox(lat, lon, bbox):
     south, west, north, east = bbox
     return south <= lat <= north and west <= lon <= east
@@ -214,9 +227,9 @@ def extract(pbf_filepath, sources):
 
                 if element_type == "node":
                     element = {"type": "node", "id": obj.id, "lat": geometry[0]["lat"], "lon": geometry[0]["lon"],
-                               "tags": tags}
+                               "tags": tags, **element_meta(obj)}
                 else:
-                    element = {"type": "way", "id": obj.id, "geometry": geometry, "tags": tags}
+                    element = {"type": "way", "id": obj.id, "geometry": geometry, "tags": tags, **element_meta(obj)}
 
                 results[label][element_type][obj.id] = element
                 break

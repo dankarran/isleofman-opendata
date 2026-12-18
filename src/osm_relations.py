@@ -42,6 +42,8 @@ Feature properties are the OpenStreetMap tags plus these, prefixed with "@" so t
     @distance_km, @distance_miles
                         distance along the route (for a road, to its midpoint); for the route, its length
     @offset_m           distance from the route line, for features
+    @timestamp, @version
+                        when the element was last edited, and its version
 """
 
 data_dir = "data/openstreetmap/"
@@ -64,7 +66,7 @@ def extract_pbf(pbf_filepath, sources):
     """
     Pull each source's relation, its members and any "nearby" candidates out of the .osm.pbf extract
 
-    Returns a dict of label -> list of Overpass-style JSON elements ("out body geom": ways have nodes and geometry)
+    Returns a dict of label -> list of Overpass-style JSON elements ("out meta geom": ways have nodes and geometry)
     """
     wanted = {source["relation_id"]: source["label"] for source in sources}
     relations = {}
@@ -74,6 +76,7 @@ def extract_pbf(pbf_filepath, sources):
                 "type": "relation",
                 "id": obj.id,
                 "tags": {tag.k: tag.v for tag in obj.tags},
+                **osm_pbf.element_meta(obj),
                 "members": [{"type": {"n": "node", "w": "way", "r": "relation"}[m.type], "ref": m.ref, "role": m.role}
                             for m in obj.members],
             }
@@ -120,13 +123,14 @@ def pbf_element(obj, element_type):
     if element_type == "node":
         if not obj.location.valid():
             return None
-        return {"type": "node", "id": obj.id, "lat": obj.location.lat, "lon": obj.location.lon, "tags": tags}
+        return {"type": "node", "id": obj.id, "lat": obj.location.lat, "lon": obj.location.lon, "tags": tags,
+                **osm_pbf.element_meta(obj)}
 
     if not all(n.location.valid() for n in obj.nodes):
         log("    ", "WARN: skipping way", obj.id, "with missing node locations")
         return None
     return {"type": "way", "id": obj.id, "tags": tags, "nodes": [n.ref for n in obj.nodes],
-            "geometry": [{"lat": n.location.lat, "lon": n.location.lon} for n in obj.nodes]}
+            "geometry": [{"lat": n.location.lat, "lon": n.location.lon} for n in obj.nodes], **osm_pbf.element_meta(obj)}
 
 
 def overpass_query(source):
@@ -134,16 +138,16 @@ def overpass_query(source):
     lines = [
         "[out:json][timeout:180];",
         f"rel({source['relation_id']})->.relation;",
-        ".relation out body;",
+        ".relation out meta;",
         "(node(r.relation);way(r.relation);)->.members;",
-        ".members out body geom;",
+        ".members out meta geom;",
     ]
     nearby = []
     for n in source.get("nearby", []):
         for statement in nearby_statements(n["query"]):
             nearby.append(re.sub(r"^(node|way|nw)", r"\1(around.route:" + str(n["metres"]) + ")", statement))
     if nearby:
-        lines += ["way(r.relation)->.route;", "(" + "".join(s + ";" for s in nearby) + ");", "out body geom;"]
+        lines += ["way(r.relation)->.route;", "(" + "".join(s + ";" for s in nearby) + ");", "out meta geom;"]
     return "\n".join(lines)
 
 
@@ -214,12 +218,13 @@ def relation_geojson(source, elements):
         geometry=(geojson.LineString(route_geometry[0]) if len(route_geometry) == 1
                   else geojson.MultiLineString(route_geometry)),
         properties={**relation["tags"], "@type": "relation", "@id": relation["id"], "@part": "route",
-                    **distances(length), "@gaps": gaps},
+                    **distances(length), "@gaps": gaps, **meta(relation)},
     )]
 
     def feature(element, part, extra):
         geometry = element_geometry(element)
-        props = {**element["tags"], "@type": element["type"], "@id": element["id"], "@part": part, **extra}
+        props = {**element["tags"], "@type": element["type"], "@id": element["id"], "@part": part, **extra,
+                 **meta(element)}
         if route:
             shape = transform(to_metres, geometry_shape(element))
             point = shape.interpolate(0.5, normalized=True) if part == "road" else shape.representative_point()
@@ -373,6 +378,11 @@ Writing
 """
 
 
+def meta(element):
+    """@timestamp and @version properties, where the element has them"""
+    return {f"@{key}": element[key] for key in ("timestamp", "version") if key in element}
+
+
 def source_filepath(source):
     return sources_dir + source["label"] + ".geojson"
 
@@ -410,7 +420,7 @@ def write_outputs(sources):
 def write_csv(source, data, filepath):
     """One row per member and nearby feature (not the route itself), in order along the route"""
     columns = ["part", "member", "sequence", "role", "distance_miles", "distance_km", "offset_m",
-               "osm_type", "osm_id", "osm_url", "lat", "lon"] + source.get("csv_columns", [])
+               "osm_type", "osm_id", "osm_url", "lat", "lon", "osm_timestamp", "osm_version"] + source.get("csv_columns", [])
     rows = []
     for f in data["features"][1:]:
         p = f["properties"]
@@ -421,7 +431,7 @@ def write_csv(source, data, filepath):
             "distance_miles": p.get("@distance_miles", ""), "distance_km": p.get("@distance_km", ""),
             "offset_m": p.get("@offset_m", ""),
             "osm_type": p["@type"], "osm_id": p["@id"], "osm_url": f"https://osm.org/{p['@type']}/{p['@id']}",
-            "lat": lat, "lon": lon,
+            "lat": lat, "lon": lon, "osm_timestamp": p.get("@timestamp", ""), "osm_version": p.get("@version", ""),
         }
         row.update({c: p.get(c, "") for c in source.get("csv_columns", [])})
         rows.append(row)

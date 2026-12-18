@@ -91,11 +91,13 @@ TASKS = [
         "colour": "#d95f02",
         "sources": ["osm"],
         "summary": "Areas mapped as <code>landuse=construction</code>, which need updating once the work is "
-                   "finished, those most likely to be out of date first.",
+                   "finished: any whose <code>opening_date</code> has passed first, then those that haven't been "
+                   "edited or checked (<code>check_date</code>) for longest.",
         "how": "If it's finished, change the land use to what was built (such as <code>landuse=residential"
                "</code>) and map the new buildings, roads and addresses. If work is still going on, add "
                "<code>check_date</code> with the date of the visit, and anything learnt such as "
                "<code>opening_date</code>.",
+        "statuses": construction.STATUSES,
         "find": construction.find,
         "options": {},
     },
