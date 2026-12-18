@@ -119,10 +119,10 @@ REPORTS = [
         "title": mapping_suggestions.TITLE,
         "short_title": mapping_suggestions.SHORT_TITLE,
         "sources": ["govim", "osm"],
-        "description": "Tasks to improve OpenStreetMap, done remotely or by visiting, such as adding postcodes seen in company and planning addresses.",
+        "description": "Tasks to improve OpenStreetMap, done remotely or by visiting, such as adding postcodes seen in land transaction, planning and company addresses.",
         "summary": "A map of tasks that would improve OpenStreetMap, from home (such as adding postcodes seen in "
-                   "company and planning application addresses) or in person (such as reading Manx names off "
-                   "street signs and checking construction sites).",
+                   "land transaction, planning application and company addresses) or in person (such as reading "
+                   "Manx names off street signs and checking construction sites).",
         "build": mapping_suggestions.mapping_suggestions,
     },
 ]

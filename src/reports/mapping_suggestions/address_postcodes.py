@@ -3,15 +3,16 @@ import csv
 import glob
 import json
 import math
+from datetime import datetime
 from collections import defaultdict
 from src.helpers import log
 
 """
 Postcodes for OpenStreetMap addresses, from addresses seen in other datasets
 
-Companies Registry registered addresses and planning application addresses usually end with a postcode.
-Where the rest of such an address can be tied to an address in OpenStreetMap that has no addr:postcode yet,
-the postcode can be added to it.
+Land transaction addresses, Companies Registry registered addresses and planning application addresses
+usually have a postcode. Where the rest of such an address can be tied to an address in OpenStreetMap that has
+no addr:postcode yet, the postcode can be added to it, with a source:addr:postcode naming the dataset.
 
 Matching an address:
 
@@ -27,7 +28,8 @@ Matching an address:
      (IM2 4). This rules out a street of the same name in another town. How near sets the confidence.
 
 Where datasets suggest different postcodes for one OpenStreetMap address, it is listed as a conflict, with
-no postcode suggested.
+no postcode suggested. Where more than one dataset gives the postcode suggested, source:addr:postcode names the
+one listed first in the task's sources.
 """
 
 addresses_file = "data/openstreetmap/outputs/addresses/addresses.geojson"
@@ -42,10 +44,10 @@ POSTCODE_RE = re.compile(r"\bIM\s*([0-9]{1,2})\s*([0-9IO])\s*([A-Z]{2})\b", re.I
 # Districts used for PO boxes and large users, which have no location
 NON_GEOGRAPHIC_DISTRICTS = {"IM86", "IM87", "IM99"}
 
-# Datasets with addresses: key -> (label, reader). A task picks which to use in its options.
 COMPANIES_DIR = "data/gov.im/companies/outputs/"
 IDOX_DIR = "data/gov.im/planning-applications/sources/weekly-idox/"
 IDOX_URL = "https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&keyVal="
+LAND_TRANSACTIONS_FILE = "data/gov.im/land-transactions/outputs/land-transactions.csv"
 
 # Confidence from how far the candidate is from features with the postcode, or failing that with the
 # same sector plus alpha or sector (metres). Further away than all of these, the match is dropped.
@@ -122,7 +124,32 @@ Datasets with addresses
 """
 
 
-def read_companies(filename, label):
+def read_land_transactions():
+    """One record per address in the land transactions, with the date of its latest transaction. The address
+    is put together from its parts in the usual order, so it can be matched like the others."""
+    records = {}
+    with open(LAND_TRANSACTIONS_FILE, newline="") as fp:
+        for row in csv.DictReader(fp):
+            row = {k: " ".join((v or "").split()) for k, v in row.items()}
+            if not row["Postcode"]:
+                continue
+            parts = [row["SubUnit_Name"], row["House_Name"],
+                     " ".join(v for v in (row["House_Number"], row["Street_Name"]) if v),
+                     row["Locality"], row["Town"], row["Postcode"]]
+            address = ", ".join(v for v in parts if v)
+            when = row["CompletionDate"] or row["MinCompletionDate"] or row["Acquisition_Date"]
+            try:
+                when = datetime.strptime(when, "%d/%m/%Y").date()
+            except ValueError:
+                when = None
+            key = address.lower()
+            if key not in records or (when and (not records[key]["date"] or when > records[key]["date"])):
+                records[key] = {"text": f"Completed {when:%d %b %Y}" if when else "Land transaction",
+                                "date": when, "url": "", "address": address}
+    return list(records.values())
+
+
+def read_companies(filename):
     records = []
     with open(COMPANIES_DIR + filename, newline="") as fp:
         for row in csv.DictReader(fp):
@@ -130,7 +157,6 @@ def read_companies(filename, label):
             if not address:
                 continue
             records.append({
-                "source": label,
                 "text": row["Name"].strip(),
                 "date": row["Inc/Reg Date"],
                 "url": row["URL"],
@@ -149,7 +175,6 @@ def read_planning_idox():
                 if not address:
                     continue
                 records[row["PA Ref"]] = {
-                    "source": "Planning application",
                     "text": row["PA Ref"],
                     "date": row["Received"],
                     "url": IDOX_URL + row["Key Val"] if row.get("Key Val") else "",
@@ -158,10 +183,31 @@ def read_planning_idox():
     return list(records.values())
 
 
+# Datasets with addresses, which a task picks from in its options:
+#   label   what each record is, in the list of evidence
+#   tag     source:addr:postcode for a postcode from this dataset
+#   read    function returning its records, each {text, url, address, date}: text and url say what the record is
 SOURCES = {
-    "companies-live": lambda: read_companies("companies-live.csv", "Company"),
-    "companies-non-live": lambda: read_companies("companies-non-live.csv", "Company (no longer live)"),
-    "planning-idox": read_planning_idox,
+    "land-transactions": {
+        "label": "Land transaction",
+        "tag": "Isle of Man Government Land Registry Land Transactions",
+        "read": read_land_transactions,
+    },
+    "planning-idox": {
+        "label": "Planning application",
+        "tag": "Isle of Man Government Planning Applications",
+        "read": read_planning_idox,
+    },
+    "companies-live": {
+        "label": "Company",
+        "tag": "Isle of Man Government Companies Registry",
+        "read": lambda: read_companies("companies-live.csv"),
+    },
+    "companies-non-live": {
+        "label": "Company (no longer live)",
+        "tag": "Isle of Man Government Companies Registry",
+        "read": lambda: read_companies("companies-non-live.csv"),
+    },
 }
 
 
@@ -281,9 +327,11 @@ def find(task):
     locations = postcode_locations(addresses)
     non_geographic = read_non_geographic()
 
+    # the datasets in order of preference, for source:addr:postcode and the evidence
+    datasets = list(options.get("sources", SOURCES))
     records = []
-    for key in options.get("sources", SOURCES):
-        records += SOURCES[key]()
+    for key in datasets:
+        records += [{**r, "dataset": key, "source": SOURCES[key]["label"]} for r in SOURCES[key]["read"]()]
 
     matches = defaultdict(list)  # (osm_type, osm_id) -> [(postcode, record, how, confidence...)]
     osm = {}
@@ -323,16 +371,17 @@ def find(task):
                      "sector_alpha": f"{top} isn't in OpenStreetMap yet; {metres} m from one in {parts['sector_alpha']}",
                      "sector": f"{top} isn't in OpenStreetMap yet; {metres} m from one in sector {parts['sector']}",
                      }[level]
-            status, tags = label, {"addr:postcode": top}
+            dataset = min((m["record"]["dataset"] for m in found if m["postcode"] == top), key=datasets.index)
+            status, tags = label, {"addr:postcode": top, "source:addr:postcode": SOURCES[dataset]["tag"]}
             note = f"Matched on {best['how']}. {where}."
             if others:
                 note += " Also given: " + ", ".join(f"{code} ({n})" for n, code in counts[1:]) + \
                         f", against {top_count} for {top}."
-        # one line per record, planning applications first, with the most recent first
+        # one line per record, in the order of the datasets, those giving the suggested postcode first
         records = {}
         for m in found:
             records.setdefault((m["record"]["source"], m["record"]["text"], m["record"]["address"].lower()), m)
-        found = sorted(records.values(), key=lambda m: (m["record"]["source"] != "Planning application",
+        found = sorted(records.values(), key=lambda m: (datasets.index(m["record"]["dataset"]),
                                                         m["postcode"] != top, m["record"]["text"]))
         suggestions.append({
             "elements": [{"type": p["osm_type"], "id": p["osm_id"]}],

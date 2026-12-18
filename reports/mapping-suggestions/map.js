@@ -52,6 +52,10 @@ function popup(s) {
   if (tags.length) {
     out += `<h4>Add</h4>` + tags.map((tag) =>
       `<div class="ms-tag"><code>${esc(tag)}</code> <button type="button" data-copy="${esc(tag)}">Copy</button></div>`).join("");
+    // all of them, one per line, as iD's text view of the tags takes them
+    if (tags.length > 1) {
+      out += `<div class="ms-tag"><button type="button" data-copy="${esc(tags.join("\n"))}">Copy ${tags.length === 2 ? "both" : "all"}</button></div>`;
+    }
   }
   const current = Object.entries(s.current || {});
   if (current.length) {
@@ -155,7 +159,7 @@ function drawList() {
   list.innerHTML = current.slice(0, limit).map((s) =>
     `<li data-key="${s.key}"><span class="dot" style="background:${s.task.colour}"></span>` +
     `<div><span>${esc(s.title)}</span>` +
-    `<div class="stats">${esc([tagText(s.tags || {}).join(", ") || s.note || s.task.title, statusLabel(s)].filter(Boolean).join(" · "))}</div>` +
+    `<div class="stats">${esc([tagText(s.tags || {})[0] || s.note || s.task.title, statusLabel(s)].filter(Boolean).join(" · "))}</div>` +
     `</div></li>`).join("") +
     (current.length > limit ? `<li class="more"><button type="button">Show ${Math.min(MAX_LISTED, current.length - limit)} more</button></li>` : "");
 }

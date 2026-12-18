@@ -56,16 +56,18 @@ TASKS = [
         "mode": "remote",
         "colour": "#0b5cad",
         "sources": ["govim", "osm"],
-        "summary": "OpenStreetMap addresses with no <code>addr:postcode</code> that match a registered address "
-                   "in the Companies Registry or the address of a planning application, near features that "
-                   "already have that postcode (or, for a postcode not yet mapped, others in its sector).",
-        "how": "Check the address matches, then add <code>addr:postcode</code>. Higher confidence: features "
-               "with the same postcode are close by. Conflicts: the datasets disagree, so check another "
-               "source before adding one.",
+        "summary": "OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a "
+                   "land transaction, a planning application or a company's registered address, near features "
+                   "that already have that postcode (or, for a postcode not yet mapped, others in its sector).",
+        "how": "Check the address matches, then add <code>addr:postcode</code>, with "
+               "<code>source:addr:postcode</code> naming the dataset. Higher confidence: features with the "
+               "same postcode are close by. Conflicts: the datasets disagree, so check another source before "
+               "adding one.",
         "statuses": {"high": "High confidence", "medium": "Medium confidence", "low": "Low confidence",
                      "conflict": "Conflicting postcodes"},
         "find": address_postcodes.find,
-        "options": {"sources": ["planning-idox", "companies-live", "companies-non-live"]},
+        # datasets with addresses, in order of preference for source:addr:postcode where more than one agrees
+        "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
     },
     tag_check(
         id="manx-name-signed",

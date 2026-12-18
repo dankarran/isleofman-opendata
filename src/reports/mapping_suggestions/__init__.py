@@ -102,9 +102,10 @@ HEAD = """<!DOCTYPE html>
 </head>"""
 
 SOURCES = """<p class="muted">Sources: OpenStreetMap (the datasets in
-      <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), the
-      <a href="../../data/gov.im/companies/">Companies Registry</a> registered addresses and the
-      <a href="../../data/gov.im/planning-applications/">planning application</a> addresses. Suggestions are
+      <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
+      <a href="../../data/gov.im/land-transactions/">land transactions</a>,
+      <a href="../../data/gov.im/planning-applications/">planning applications</a> and
+      <a href="../../data/gov.im/companies/">Companies Registry</a> registered offices. Suggestions are
       worked out automatically, so check each one before editing: other datasets can be wrong or out of date,
       and OpenStreetMap may have been updated since. Tasks are set up in
       <code>src/reports/mapping_suggestions/tasks.py</code>.</p>"""
