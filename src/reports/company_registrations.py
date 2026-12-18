@@ -11,6 +11,7 @@ from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 from src.helpers import log
 from src.reports.updated import generated, updated_html, format_date
+from src.reports.page import map_header
 
 """
 New company registrations report
@@ -39,6 +40,10 @@ Writes:
 # TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man New Company Registrations"
 SHORT_TITLE = "New company registrations"
+# How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
+# where the legend leaves it out to save room.
+MAP_NOTE = "Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address. " \
+           "Rings: postcode not in OpenStreetMap, placed in its sector."
 
 # Registrations from the start of this year onwards
 FIRST_YEAR = 2024
@@ -563,13 +568,10 @@ def map_html(summary, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  <header>
-    <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>{TITLE}</h1>
-    {updated_html(updated)}
-    <p>{html.escape(stats_text(summary))} {html.escape(map_stats_text(summary))}
-      <a href="list.html">Table of all companies</a> · <a href="summary.html">Summary by year and district</a></p>
-  </header>
+  {map_header('<a href="../index.html">Reports</a>', TITLE, updated,
+               f'''<p>{html.escape(stats_text(summary))} {html.escape(map_stats_text(summary))}</p>
+      <p class="narrow-only muted">{html.escape(MAP_NOTE)}</p>
+      <p><a href="list.html">Table of all companies</a> · <a href="summary.html">Summary by year and district</a></p>''')}
   <div class="layout">
     <aside class="cr-aside">
       <div class="tabs cr-tabs" id="periods" role="tablist" aria-label="Registered"></div>

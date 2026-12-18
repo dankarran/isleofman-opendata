@@ -8,6 +8,7 @@ from collections import defaultdict
 from shapely.geometry import shape
 from src.helpers import log
 from src.reports.updated import generated, updated_html
+from src.reports.page import map_header
 
 """
 Registered buildings report
@@ -427,12 +428,8 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  <header>
-    <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>{TITLE}</h1>
-    {updated_html(updated)}
-    <p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>
-  </header>
+  {map_header('<a href="../index.html">Reports</a>', TITLE, updated,
+               f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>')}
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>

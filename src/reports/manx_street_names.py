@@ -7,6 +7,7 @@ from shapely.geometry import shape, Point, Polygon
 from shapely.ops import unary_union
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
+from src.reports.page import map_header
 
 """
 Manx street names report
@@ -359,13 +360,9 @@ def place_html(summary, data, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
-    <h1>{title}</h1>
-    {updated_html(updated)}
-    <p id="stats"></p>
-    <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>
-  </header>
+  {map_header(f'<a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a>', title, updated,
+               f'''<p id="stats"></p>
+      <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>

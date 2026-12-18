@@ -10,11 +10,24 @@
 </head>
 <body class="map-page">
   <header>
-    <p class="crumbs"><a href="../index.html">Reports</a></p>
-    <h1>Isle of Man TT Mountain Course</h1>
-    <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
-    <p>37.77 miles (60.79 km) over 157 roads in OpenStreetMap, with 56 named features along the course and 10 milestones (7 not in the relation). The course has 1 gap where its roads don&#x27;t join. <a href="list.html">Tables of roads, features and issues</a></p>
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a></p>
+        <h1>Isle of Man TT Mountain Course</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
+      <p>37.77 miles (60.79 km) over 157 roads in OpenStreetMap, with 56 named features along the course and 10 milestones (7 not in the relation). The course has 1 gap where its roads don&#x27;t join. <a href="list.html">Tables of roads, features and issues</a></p>
+    </div>
   </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>

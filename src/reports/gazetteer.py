@@ -13,6 +13,7 @@ from src.helpers import log
 from src.reports import manx_street_names
 from src.reports.manx_street_names import places_with_roads, round_geometry
 from src.reports.updated import osm_updated, updated_html
+from src.reports.page import map_header
 
 """
 Gazetteer report
@@ -444,14 +445,11 @@ def place_html(summary, data, image, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
-    <h1>{html.escape(name)}</h1>
-    {updated_html(updated)}
-    <p>{summary["type"].capitalize()} · {count} · {summary["length_km"]} km of road ·
+  {map_header(f'<a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a>',
+               html.escape(name), updated,
+               f'''<p>{summary["type"].capitalize()} · {count} · {summary["length_km"]} km of road ·
       <a href="{image}">Map image</a></p>
-    <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>
-  </header>
+      <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
   <div class="layout">
     <aside>
       <input type="search" id="filter" placeholder="Filter streets">

@@ -20,13 +20,26 @@
 </head>
 <body class="map-page">
   <header>
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Gazetteer</a></p>
-    <h1>Ballaugh / Balley ny Loughey</h1>
-    <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
-    <p>Village · 18 streets · 8.3 km of road ·
+    <div class="head">
+      <div>
+        <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Gazetteer</a></p>
+        <h1>Ballaugh / Balley ny Loughey</h1>
+      </div>
+      <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+              title="About this report" aria-label="About this report">i</button>
+    </div>
+    <div class="intro" id="intro">
+      <p class="updated muted">Last updated 16 December 2026 (date of the OpenStreetMap data)</p>
+      <p>Village · 18 streets · 8.3 km of road ·
       <a href="images/ballaugh.png">Map image</a></p>
-    <p class="muted">Area: Village outline mapped in OpenStreetMap, plus 25 m, plus residential streets and streets running on from it, within 1 km of the village centre (dashed line)</p>
+      <p class="muted">Area: Village outline mapped in OpenStreetMap, plus 25 m, plus residential streets and streets running on from it, within 1 km of the village centre (dashed line)</p>
+    </div>
   </header>
+  <script>
+    document.querySelector(".info-toggle").addEventListener("click", function () {
+      this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
+    });
+  </script>
   <div class="layout">
     <aside>
       <input type="search" id="filter" placeholder="Filter streets">

@@ -70,9 +70,41 @@ tr.unmapped .dot { background: #d7191c; }
 tr.deregistered .dot { background: #8c8c8c; }
 tr.osm-only .dot { background: #7b3294; }
 
+/* Map page header: heading with an 'i' button that shows the intro on narrow screens */
+.map-page header { position: relative; z-index: 1001; background: #fff; }
+.map-page header .head { display: flex; align-items: flex-start; gap: 0.6rem; }
+.info-toggle { display: none; }
+.narrow-only { display: none; }
+
 @media (max-width: 700px) {
   .layout { flex-direction: column-reverse; }
-  aside { width: auto; height: 40%; border-right: 0; border-top: 1px solid #ddd; }
+  aside { width: auto; height: 55%; border-right: 0; border-top: 1px solid #ddd; }
+
+  .map-page header { padding: 0.4rem 0.75rem; }
+  .map-page h1 { font-size: 1.05rem; margin: 0; }
+  .map-page .crumbs { font-size: 0.75rem; }
+  .info-toggle { display: block; flex: none; margin-left: auto; width: 1.9rem; height: 1.9rem; padding: 0;
+    border: 1.5px solid #0b5cad; border-radius: 50%; background: #fff; color: #0b5cad; cursor: pointer;
+    font: italic 700 1.05rem/1 Georgia, serif; }
+  .show-intro .info-toggle { background: #0b5cad; color: #fff; }
+  /* the intro opens over the top of the map */
+  .map-page .intro { display: none; position: absolute; left: 0; right: 0; top: 100%; max-height: 65vh; overflow-y: auto;
+    padding: 0.5rem 0.75rem 0.7rem; background: #fff; border-bottom: 1px solid #ddd;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); font-size: 0.9rem; }
+  .map-page.show-intro .intro { display: block; }
+  .map-page .intro p + p { margin-top: 0.4em; }
+  .narrow-only { display: block; }
+
+  /* legends flow along a line or two instead of a row each */
+  .legend { display: flex; flex-wrap: wrap; gap: 0.1em 0.9em; padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+  .legend > div:not(.cr-note), .legend label, #legend label, #levels label { gap: 0.3em; padding: 0; }
+  .legend .muted, #levels .count { margin-left: 0.15em; }
+  .legend > .muted:first-child { flex-basis: 100%; }
+  #legend .cr-note { display: none; }
+  #filter { margin: 0.4rem 0.75rem; }
+  .items li, #streets li { padding: 0.35em 0.75rem; }
+  .cr-controls { padding: 0.4rem 0.75rem 0; }
+  .cr-count { margin: 0 0.75rem 0.2rem; }
 }
 
 /* Postcodes */
