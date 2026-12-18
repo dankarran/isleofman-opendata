@@ -176,13 +176,13 @@ TASKS = [
         "colour": "#a6761d",
         "sources": ["osm"],
         "summary": "Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, "
-                   "but fewer than 3 house numbers mapped on them (addresses with <code>addr:housenumber</code> "
-                   "and that <code>addr:street</code>, or another name of the street such as its "
+                   "but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> "
+                   "or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its "
                    "<code>alt_name</code>), those with the most buildings first.",
         "how": "Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and "
                "<code>addr:street</code> to each building (or an address point for each flat or unit). Numbers "
                "usually run odd on one side and even on the other, so a few readings can fill in the rest.",
-        "statuses": {"none": "No house numbers", "few": "1 or 2 house numbers"},
+        "statuses": {"none": "No addresses", "few": "1 or 2 addresses"},
         "find": buildings.urban_numbers,
         "options": {"building_metres": 50, "min_buildings": 3, "max_addresses": 2, "urban_share": 0.5},
     },
