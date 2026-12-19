@@ -63,8 +63,10 @@ const SORTS = {
 };
 
 function companyLine(c, highlight) {
-  const postcode = c.location && c.location.approx ? ` · ${esc(c.postcode)}` : "";
-  return `<li${highlight ? ' class="current"' : ""}>${ext(c.url, c.name)} <span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)}${postcode}</span></li>`;
+  // the registered address, which ends with the postcode
+  const address = c.address || c.postcode;
+  return `<li${highlight ? ' class="current"' : ""}>${ext(c.url, c.name)} <span class="muted">${esc(formatDate(c.date))} · ${esc(c.type)}</span>` +
+    (address ? `<div class="cr-address">${esc(address)}</div>` : "") + `</li>`;
 }
 
 function popup(l, highlight) {
@@ -79,7 +81,7 @@ function popup(l, highlight) {
   } else {
     out += `<p>${n} registered here</p><ul>`;
   }
-  // for approximate locations, each company's own postcode too
+  // with each company's address, which for approximate locations gives its own postcode
   out += here.slice(0, POPUP_LIMIT).map((c) => companyLine(c, c === highlight)).join("");
   if (highlight && here.indexOf(highlight) >= POPUP_LIMIT) out += companyLine(highlight, true);
   if (here.length > POPUP_LIMIT) out += `<li class="muted">and ${here.length - POPUP_LIMIT} more: filter the list by postcode</li>`;
