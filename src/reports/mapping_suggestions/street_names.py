@@ -25,7 +25,7 @@ Road and Seamount Road are taken to be different streets.
 """
 
 # How far from an address its street can be (metres)
-STREET_METRES = 300
+STREET_METRES = 500
 # Addresses with the same street this close together are one suggestion (metres)
 GROUP_METRES = 150
 # How close ways with nearly identical names must be to be compared (metres)
