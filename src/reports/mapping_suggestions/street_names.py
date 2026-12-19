@@ -4,12 +4,12 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.reports.mapping_suggestions import tag_checks
 from src.reports.mapping_suggestions.address_postcodes import tokens
-from src.reports.mapping_suggestions.buildings import street_names
+from src.reports.mapping_suggestions.buildings import OTHER_NAME_TAGS, street_names
 
 """
 Remote tasks about street names, from the OpenStreetMap named highways and addresses datasets
 
-  address_streets   addresses whose addr:street isn't the name (or another name, such as alt_name) of any
+  address_streets   addresses whose addr:street isn't the name (or another name: alt_name, name:en, name:gv ...) of any
                     street within STREET_METRES: one spelt nearly the same as a street nearby (Woodbourn Road,
                     by Woodbourne Road), with that street's name suggested; or no street of that name nearby.
                     Also addresses with a house number but no addr:street or addr:place. Addresses with the
@@ -75,7 +75,7 @@ def nearly_same(a, b):
 def all_names(props):
     """Every name of a street way, as written"""
     names = []
-    for key in ["name", "alt_name", "official_name", "loc_name", "short_name"]:
+    for key in ["name"] + OTHER_NAME_TAGS:
         names += [v.strip() for v in (props.get(key) or "").split(";") if v.strip()]
     return names
 

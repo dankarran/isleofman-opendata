@@ -85,8 +85,9 @@ TASKS = [
         "mode": "remote",
         "colour": "#e6ab02",
         "sources": ["osm"],
-        "summary": "Addresses whose <code>addr:street</code> isn't the name of any street within 300 m (nor "
-                   "another name of one, such as its <code>alt_name</code>), and addresses with a house number "
+        "summary": "Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor "
+                   "another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, "
+                   "as addresses often use the English name of a street signed in Manx), and addresses with a house number "
                    "but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street "
                    "close together are one suggestion.",
         "how": "Near-misses: the street nearby is spelt nearly the same, so correct <code>addr:street</code> to "

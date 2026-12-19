@@ -35,8 +35,10 @@ HOME_BUILDINGS = {"house", "detached", "semidetached_house", "bungalow", "reside
 # Smallest building counted (square metres), to leave out sheds tagged building=yes
 MIN_AREA = 30
 # Other names of a street that its addresses may use in addr:street, as well as its name (several can be given,
-# separated by ";"): Duke's Road has alt_name=Upper Duke's Road on some of its ways, which its addresses use
-OTHER_NAME_TAGS = ["alt_name", "official_name", "loc_name", "short_name"]
+# separated by ";"): Duke's Road has alt_name=Upper Duke's Road on some of its ways, which its addresses use, and
+# Bayr y Trooan has name:en=Truggan Road, the name its addresses use
+OTHER_NAME_TAGS = ["alt_name", "name:en", "name:gv", "alt_name:en", "alt_name:gv", "official_name", "loc_name",
+                   "loc_name:en", "short_name"]
 # Rural buildings close together in groups this big or bigger are listed as a group of buildings
 GROUP_BUILDINGS = 5
 
