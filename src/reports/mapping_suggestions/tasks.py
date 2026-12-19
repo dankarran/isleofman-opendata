@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, fixme, street_names, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, fixme, residential, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -111,6 +111,22 @@ TASKS = [
                "other ways, and change <code>addr:street</code> on any addresses that use the wrong spelling. "
                "The name used on more of the street is suggested, but that isn't always the right one.",
         "find": street_names.name_variants,
+        "options": {},
+    },
+    {
+        "id": "residential-buildings",
+        "title": "Draw the buildings in a residential area",
+        "mode": "remote",
+        "colour": "#17becf",
+        "sources": ["osm"],
+        "summary": "Residential land use areas (<code>landuse=residential</code>) with no buildings mapped inside "
+                   "them, largest first.",
+        "how": "Trace the buildings from aerial imagery, tagging houses <code>building=house</code> (or "
+               "<code>building=detached</code>, <code>semidetached_house</code>, <code>terrace</code> ...) and "
+               "garages and sheds as such. If no houses have been built yet, change the area to "
+               "<code>landuse=construction</code> or <code>landuse=greenfield</code> instead.",
+        "statuses": residential.STATUSES,
+        "find": residential.find,
         "options": {},
     },
     {

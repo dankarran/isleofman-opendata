@@ -11,7 +11,7 @@
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
     <p class="updated muted">Last updated 19 December 2026 (date the page was generated)</p>
-    <p>5,872 suggestions for improving OpenStreetMap from 9 tasks: 2,565 can be done from home (armchair mapping) and 3,307 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
+    <p>5,900 suggestions for improving OpenStreetMap from 10 tasks: 2,593 can be done from home (armchair mapping) and 3,307 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -32,6 +32,9 @@
       <tr><td><a href="#street-name-variant">Check a street name spelt two ways</a></td><td>Remote</td>
         <td class="num">3</td><td>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</td>
         <td><a href="index.html#street-name-variant">Map</a> · <a href="tasks/street-name-variant.geojson">GeoJSON</a></td></tr>
+      <tr><td><a href="#residential-buildings">Draw the buildings in a residential area</a></td><td>Remote</td>
+        <td class="num">28</td><td>Residential land use areas (<code>landuse=residential</code>) with no buildings mapped inside them, largest first.</td>
+        <td><a href="index.html#residential-buildings">Map</a> · <a href="tasks/residential-buildings.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#fixme">Resolve a fixme note</a></td><td>Remote</td>
         <td class="num">369</td><td>Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper about something they weren't sure of or couldn't finish. The same note on features close together is one suggestion. The oldest are listed first, as the most likely to have been dealt with but not removed.</td>
         <td><a href="index.html#fixme">Map</a> · <a href="tasks/fixme.geojson">GeoJSON</a></td></tr>
@@ -11066,6 +11069,158 @@
         <td>Port Way / Portway</td><td><code>name=Portway</code></td>
         <td>Ways named Port Way (2, 60 m) and Portway (1, 400 m) meet; addresses within 500 m use Port Way once and Portway 0 times. Portway is used on more of the street, so Port Way may be misspelt: check before renaming. Change addr:street on the address using Port Way too.<br><code>name=Port Way</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25988817">way 25988817</a>, <a href="https://www.openstreetmap.org/way/457693021">way 457693021</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <h2 id="residential-buildings">Draw the buildings in a residential area <span class="badge ms-mode-remote">Remote</span></h2>
+    <p>Residential land use areas (<code>landuse=residential</code>) with no buildings mapped inside them, largest first.</p>
+    <p class="muted">Trace the buildings from aerial imagery, tagging houses <code>building=house</code> (or <code>building=detached</code>, <code>semidetached_house</code>, <code>terrace</code> ...) and garages and sheds as such. If no houses have been built yet, change the area to <code>landuse=construction</code> or <code>landuse=greenfield</code> instead.</p>
+    <p>28 suggestions · <a href="index.html#residential-buildings">Map</a> ·
+      <a href="tasks/residential-buildings.geojson">GeoJSON</a></p>
+    <p>Over 1 hectare: 5 · A quarter to 1 hectare: 11 · Under a quarter of a hectare: 12</p>
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>Residential area by Dreemskerry Road</td><td>Over 1 hectare</td><td></td>
+        <td>2.93 hectares, with no buildings mapped. Nearest street: Dreemskerry Road. Last edited 2021-07-10, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896671">way 765896671</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballafayle Road</td><td>Over 1 hectare</td><td></td>
+        <td>2.27 hectares, with no buildings mapped. Nearest street: Ballafayle Road, 3 m away. Last edited 2021-07-17, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896667">way 765896667</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Jurby Road</td><td>Over 1 hectare</td><td></td>
+        <td>1.81 hectares, with no buildings mapped. Nearest street: Jurby Road, 4 m away. Last edited 2024-09-27, 2 years 2 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1318890765">way 1318890765</a></td>
+      </tr>
+      <tr>
+        <td>Ballingan Farm</td><td>Over 1 hectare</td><td></td>
+        <td>1.16 hectares, with no buildings mapped. Nearest street: Ballacotch Lane, 397 m away. Last edited 2026-01-27, 10 months ago.<br><code>landuse=residential</code><br><code>name=Ballingan Farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/902489571">way 902489571</a></td>
+      </tr>
+      <tr>
+        <td>Oak Park</td><td>Over 1 hectare</td><td></td>
+        <td>1.12 hectares, with no buildings mapped. Nearest street: Oak Road. Last edited 2026-12-18, under a month ago.<br><code>landuse=residential</code><br><code>name=Oak Park</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1092711201">way 1092711201</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Glen Mona Loop Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.97 hectares, with no buildings mapped. Nearest street: Glen Mona Loop Road, 3 m away. Last edited 2020-05-23, 6 years 7 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/807562752">way 807562752</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballajora Hill</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.87 hectares, with no buildings mapped. Nearest street: Ballajora Hill. Last edited 2021-07-13, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896660">way 765896660</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Laxey road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.74 hectares, with no buildings mapped. Nearest street: Laxey road, 8 m away. Last edited 2023-08-25, 3 years 3 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1201886732">way 1201886732</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballaoates Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.56 hectares, with no buildings mapped. Nearest street: Ballaoates Road. Last edited 2021-01-19, 5 years 11 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/897297158">way 897297158</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballafayle Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.54 hectares, with no buildings mapped. Nearest street: Ballafayle Road, 75 m away. Last edited 2021-07-17, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896670">way 765896670</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Yn Aittin Vooar</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.54 hectares, with no buildings mapped. Nearest street: Yn Aittin Vooar. Last edited 2020-08-03, 6 years 4 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/833611719">way 833611719</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Glen Mona Loop Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.42 hectares, with no buildings mapped. Nearest street: Glen Mona Loop Road, 36 m away. Last edited 2020-05-23, 6 years 7 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/807562747">way 807562747</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Glen Mona Loop Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.34 hectares, with no buildings mapped. Nearest street: Glen Mona Loop Road, 12 m away. Last edited 2020-05-23, 6 years 7 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/807562750">way 807562750</a></td>
+      </tr>
+      <tr>
+        <td>Gordon</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.32 hectares, with no buildings mapped. Nearest street: Glen Maye Park, 423 m away. Last edited 2023-08-16, 3 years 4 months ago.<br><code>landuse=residential</code><br><code>name=Gordon</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832386636">way 832386636</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballajora Hill</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.32 hectares, with no buildings mapped. Nearest street: Ballajora Hill. Last edited 2021-07-13, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896665">way 765896665</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballasalla Road</td><td>A quarter to 1 hectare</td><td></td>
+        <td>0.26 hectares, with no buildings mapped. Nearest street: Ballasalla Road, 3 m away. Last edited 2020-12-22, 5 years 12 months ago.<br><code>landuse=residential</code><br><code>source=Bing (2019-02-27)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/673359238">way 673359238</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Baldromma Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.25 hectares, with no buildings mapped. Nearest street: Baldromma Road, 2 m away. Last edited 2013-06-24, 13 years 6 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/227140555">way 227140555</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Laxey road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.23 hectares, with no buildings mapped. Nearest street: Laxey road, 4 m away. Last edited 2023-08-25, 3 years 3 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1201886734">way 1201886734</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Laxey road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.21 hectares, with no buildings mapped. Nearest street: Laxey road, 3 m away. Last edited 2023-08-25, 3 years 3 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1201886731">way 1201886731</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Laxey road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.19 hectares, with no buildings mapped. Nearest street: Laxey road, 1 m away. Last edited 2023-08-25, 3 years 3 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1201886735">way 1201886735</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballajora Hill</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.19 hectares, with no buildings mapped. Nearest street: Ballajora Hill, 4 m away. Last edited 2021-07-13, 5 years 5 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765896666">way 765896666</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Laxey road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.17 hectares, with no buildings mapped. Nearest street: Laxey road, 5 m away. Last edited 2023-08-25, 3 years 3 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1201886723">way 1201886723</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Maughold Church Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.13 hectares, with no buildings mapped. Nearest street: Maughold Church Road, 7 m away. Last edited 2023-02-19, 3 years 10 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1003178581">way 1003178581</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Maine Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.12 hectares, with no buildings mapped. Nearest street: Maine Road, 6 m away. Last edited 2022-01-03, 4 years 11 months ago.<br><code>landuse=residential</code><br><code>note=5x Dandara terrace</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1017868207">way 1017868207</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Glen Mona Loop Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.11 hectares, with no buildings mapped. Nearest street: Glen Mona Loop Road, 3 m away. Last edited 2021-08-15, 5 years 4 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/807562751">way 807562751</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballachurry Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.10 hectares, with no buildings mapped. Nearest street: Ballachurry Road, 1 m away. Last edited 2025-03-13, 1 year 9 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1367075376">way 1367075376</a></td>
+      </tr>
+      <tr>
+        <td>Residential area</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.09 hectares, with no buildings mapped. Nearest street: Corlea Road, 417 m away. Last edited 2023-04-16, 3 years 8 months ago.<br><code>landuse=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1163028392">way 1163028392</a></td>
+      </tr>
+      <tr>
+        <td>Residential area by Ballasalla Road</td><td>Under a quarter of a hectare</td><td></td>
+        <td>0.08 hectares, with no buildings mapped. Nearest street: Ballasalla Road, 2 m away. Last edited 2019-02-27, 7 years 9 months ago.<br><code>landuse=residential</code><br><code>source=Bing (2019-02-27)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/673359239">way 673359239</a></td>
       </tr>
       </tbody>
     </table>
