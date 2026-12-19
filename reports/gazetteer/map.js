@@ -11,6 +11,7 @@ const weight = (p) => (MAJOR.includes(p.highway) ? 6 : PATHS.includes(p.highway)
 const dash = (p) => (PATHS.includes(p.highway) ? "4 4" : null);
 
 const map = L.map("map");
+L.control.scale({metric: true, imperial: true}).addTo(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
