@@ -617,8 +617,8 @@ def map_html(summary, updated):
           <option value="az">A to Z</option>
           <option value="za">Z to A</option>
         </select>
+        <input type="search" id="filter" placeholder="Filter by name, number, postcode or address">
       </div>
-      <input type="search" id="filter" placeholder="Filter by name, number, postcode or address">
       <p class="muted cr-count" id="count"></p>
       <ul id="companies" class="items cr-items"></ul>
     </aside>

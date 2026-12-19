@@ -75,6 +75,7 @@ tr.osm-only .dot { background: #7b3294; }
 .map-page header .head { display: flex; align-items: flex-start; gap: 0.6rem; }
 .info-toggle { display: none; }
 .narrow-only { display: none; }
+.legend-toggle { display: none; }
 
 @media (max-width: 700px) {
   .layout { flex-direction: column-reverse; }
@@ -103,7 +104,13 @@ tr.osm-only .dot { background: #7b3294; }
   #legend .cr-note { display: none; }
   #filter { margin: 0.4rem 0.75rem; }
   .items li, #streets li { padding: 0.35em 0.75rem; }
-  .cr-controls { padding: 0.4rem 0.75rem 0; }
+
+  /* a long legend shows its first three lines until opened (the header's script folds it) */
+  .legend.folded { max-height: 4.6em; overflow: hidden; }
+  .legend.open { max-height: 40vh; overflow-y: auto; }
+  .legend-toggle { display: block; flex: none; width: 100%; padding: 0.15rem 0.75rem; border: 0; border-bottom: 1px solid #eee;
+    background: #f6f8fb; color: #0b5cad; font: inherit; font-size: 0.75rem; text-align: right; cursor: pointer; }
+  .legend-toggle[hidden] { display: none; }
   .cr-count { margin: 0 0.75rem 0.2rem; }
 }
 
@@ -194,6 +201,13 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .cr-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem 0; }
 .cr-controls select, .cr-table-controls input { font: inherit; font-size: 0.85rem; padding: 0.25em; }
 .cr-aside #filter { margin-bottom: 0.2rem; }
+/* the search box shares the row of selects: on a line of its own on wide screens, beside them on narrow ones */
+aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; padding: 0.3em 0.4em; font-size: 0.85rem; }
+@media (max-width: 700px) {
+  aside .cr-controls { flex-wrap: nowrap; padding: 0.4rem 0.75rem 0; }
+  aside .cr-controls select { flex: 0 1 auto; min-width: 0; max-width: 30%; }
+  aside .cr-controls #filter { flex: 1 1 6em; margin: 0; }
+}
 .cr-count { margin: 0 1rem 0.3rem; }
 .cr-items li > span:last-child { flex: 1; min-width: 0; }
 .cr-items li.more { cursor: default; justify-content: center; }

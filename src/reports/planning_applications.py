@@ -386,8 +386,8 @@ def map_html(summary, updated):
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
         </select>
+        <input type="search" id="filter" placeholder="Filter by reference, proposal, postcode or address">
       </div>
-      <input type="search" id="filter" placeholder="Filter by reference, proposal, postcode or address">
       <p class="muted cr-count" id="count"></p>
       <ul id="applications" class="items cr-items"></ul>
     </aside>

@@ -138,8 +138,8 @@ def map_html(tasks, updated):
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
         <select id="status" aria-label="Status" hidden><option value="">Any status</option></select>
+        <input type="search" id="filter" placeholder="Filter by name, address or postcode">
       </div>
-      <input type="search" id="filter" placeholder="Filter by name, address or postcode">
       <p class="muted cr-count" id="count"></p>
       <ul id="suggestions" class="items ms-items"></ul>
     </aside>

@@ -402,8 +402,8 @@ def map_html(summary, updated):
           <option value="highest">Highest price first</option>
           <option value="lowest">Lowest price first</option>
         </select>
+        <input type="search" id="filter" placeholder="Filter by address, postcode or parish">
       </div>
-      <input type="search" id="filter" placeholder="Filter by address, postcode or parish">
       <p class="muted cr-count" id="count"></p>
       <ul id="transactions" class="items cr-items"></ul>
     </aside>
