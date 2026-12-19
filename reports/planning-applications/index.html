@@ -6,7 +6,7 @@
   <title>Isle of Man New Planning Applications</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/style.css?v=90589ad0ad">
+  <link rel="stylesheet" href="../assets/style.css?v=34fcf9cd90">
 </head>
 <body class="map-page">
   <header>
@@ -29,6 +29,35 @@
     document.querySelector(".info-toggle").addEventListener("click", function () {
       this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
     });
+    // On narrow screens a long legend folds to its first three lines, with a button under it to show it all.
+    // One that is only a little longer stays open, as folding it would hide next to nothing.
+    document.addEventListener("DOMContentLoaded", function () {
+      var narrow = window.matchMedia("(max-width: 700px)");
+      document.querySelectorAll("aside .legend").forEach(function (legend) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "legend-toggle";
+        button.setAttribute("aria-expanded", "false");
+        legend.after(button);
+        function check() {
+          var style = getComputedStyle(legend);
+          var folded = parseFloat(style.fontSize) * 4.6 + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+          var foldable = narrow.matches && legend.scrollHeight > folded * 1.6;
+          var open = legend.classList.contains("open");
+          legend.classList.toggle("folded", foldable && !open);
+          button.hidden = !foldable;
+          button.textContent = open ? "Show fewer ▴" : "Show all ▾";
+        }
+        button.addEventListener("click", function () {
+          button.setAttribute("aria-expanded", legend.classList.toggle("open"));
+          check();
+        });
+        new MutationObserver(check).observe(legend, {childList: true, subtree: true, characterData: true});
+        new ResizeObserver(check).observe(legend);
+        narrow.addEventListener("change", check);
+        check();
+      });
+    });
   </script>
   <div class="layout">
     <aside class="cr-aside">
@@ -40,8 +69,8 @@
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
         </select>
+        <input type="search" id="filter" placeholder="Filter by reference, proposal, postcode or address">
       </div>
-      <input type="search" id="filter" placeholder="Filter by reference, proposal, postcode or address">
       <p class="muted cr-count" id="count"></p>
       <ul id="applications" class="items cr-items"></ul>
     </aside>
