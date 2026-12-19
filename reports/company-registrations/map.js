@@ -22,6 +22,7 @@ const POPUP_LIMIT = 50;
 const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 
 const map = L.map("map", {preferCanvas: true});
+L.control.scale({metric: true, imperial: true}).addTo(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · ' +
