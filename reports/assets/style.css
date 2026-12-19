@@ -202,7 +202,8 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 #legend .cr-note { margin-top: 0.3em; font-size: 0.75rem; }
 #legend > div { display: flex; align-items: center; gap: 0.4em; }
 .cr-popup ul { list-style: none; margin: 0.3em 0 0; padding: 0; font-size: 0.85rem; }
-.cr-popup li { padding: 0.15em 0; }
+.cr-popup li { padding: 0.2em 0; }
+.cr-popup .cr-address { color: #555; font-size: 0.8rem; }
 .cr-popup li.current { background: #fff4c2; }
 .cr-popup p { margin: 0.4em 0 0; }
 .cr-table-controls { padding: 0; margin: 1rem 0 0.3rem; align-items: center; }
