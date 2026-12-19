@@ -35,7 +35,7 @@ const statusLabel = (s) => (s.task.statuses || {})[s.status] || "";
 // Links to edit: iD for the first feature, JOSM (with its remote control) for all of them, adding the tags
 function josmUrl(s) {
   const objects = s.elements.map((e) => e.type[0] + e.id).join(",");
-  let url = `${JOSM}/load_object?new_layer=false&relation_members=false&objects=${objects}`;
+  let url = `${JOSM}/load_object?new_layer=false&relation_members=true&objects=${objects}`;
   const tags = tagText(s.tags || {});
   if (tags.length) url += `&addtags=${encodeURIComponent(tags.join("|"))}`;
   return url;
