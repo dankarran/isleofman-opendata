@@ -5,6 +5,7 @@ import glob
 import json
 import html
 import hashlib
+import difflib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from shapely.geometry import shape, Point
@@ -33,7 +34,8 @@ Writes:
   index.html    map of registered addresses, with a list of the companies that can be filtered and sorted
   list.html     table of every company, sortable by date, name and the other columns
   summary.html  counts by year, district, type of registration, month and land use, the busiest
-                registered postcodes, and postcodes not yet in OpenStreetMap
+                registered postcodes, postcodes not yet in OpenStreetMap, and the buildings behind the
+                non-geographic (IM99) postcodes, to help map them
 """
 
 
@@ -49,6 +51,8 @@ MAP_NOTE = "Circle size: companies at the postcode. Dashed: placed at a postcode
 FIRST_YEAR = 2024
 
 companies_file = "data/gov.im/companies/outputs/companies-live.csv"
+# with the live companies, for the geographic postcodes other companies give for a building
+companies_non_live_file = "data/gov.im/companies/outputs/companies-non-live.csv"
 postcodes_dir = "data/openstreetmap/outputs/postcodes/"
 postcode_points_file = postcodes_dir + "postcodes.geojson"
 postcode_areas_file = postcodes_dir + "postcode_areas.geojson"
@@ -121,6 +125,7 @@ def company_registrations(output_dir):
     located = locate(companies, locations, landuse)
     approx = approximate(companies, located, boundaries)
     summary = summarise(companies, located, approx, places, boundaries)
+    summary["non_geographic_groups"] = non_geographic_groups(companies, locations)
     log(f"New company registrations: {summary['total']} since {FIRST_YEAR}, "
         f"{summary['mapped']} on the map ({summary['mapped_point']} at an address, "
         f"{summary['mapped_area']} at a postcode area), {summary['non_geographic']} non-geographic postcodes, "
@@ -177,6 +182,32 @@ def address_postcode(address):
     district, sector, unit = matches[-1]
     sector = sector.upper().replace("I", "1").replace("O", "0")
     return f"IM{district} {sector}{unit.upper()}"
+
+
+# A PO Box anywhere in an address: "PO Box 665", "P.O. BOX 1", "P O Box, 23", "Box 192"
+PO_BOX_RE = re.compile(r"\b(?:P\.?\s*O\.?\s*)?BOX\s*,?\s*(?:NO\.?\s*)?\d+\w*", re.I)
+# Parts of an address that name a floor or unit within a building, left out when matching addresses
+UNIT_PART_RE = re.compile(r"^(?:(?:ground|first|second|third|fourth|fifth|sixth|seventh|\d+(?:st|nd|rd|th))\s+floor"
+                          r"|level\s+\w+|suite\s+\w+|unit\s+\w+|\d+)$", re.I)
+
+
+def building_address(address):
+    """A registered address without its PO Box, postcode or country, e.g. "BRIDGE CHAMBERS, WEST QUAY, RAMSEY"
+    for "PO Box 665, BRIDGE CHAMBERS, WEST QUAY, RAMSEY, IM99 4PD, Isle of Man"."""
+    address = re.sub(r",?\s*" + ADDRESS_POSTCODE_RE.pattern, "", tidy_address(address), flags=re.I)
+    address = PO_BOX_RE.sub("", address)
+    parts = [p.strip() for p in address.split(",")]
+    # a PO Box number written apart from "PO Box" ("PO Box, 227, ...") is left as a bare number at the start
+    while parts and (not parts[0] or parts[0].isdigit()):
+        parts.pop(0)
+    return re.sub(r"\s+", " ", ", ".join(p for p in parts if p))
+
+
+def address_key(address):
+    """For matching addresses written differently: "2a Lord Street" and "2A LORD STREET", and the same
+    building with or without a floor ("2nd Floor, 2a Lord Street")."""
+    parts = [p.strip() for p in address.split(",") if not UNIT_PART_RE.match(p.strip())]
+    return re.sub(r"[^a-z0-9]", "", "".join(parts).lower())
 
 
 def tidy_address(address):
@@ -477,7 +508,9 @@ NAV = """<p class="tabs-links"><a href="index.html">Map</a> · <a href="list.htm
 
 
 def plural(n, word):
-    return f"{n:,} {word}{'' if n == 1 else 's'}"
+    if n == 1:
+        return f"{n:,} {word}"
+    return f"{n:,} {word[:-1] + 'ies' if word.endswith('y') else word + 's'}"
 
 
 def years_text(summary):
@@ -649,12 +682,153 @@ def year_headers(summary, latest):
     return "".join(cells) + '<th class="num">Total</th>'
 
 
+"""
+Non-geographic postcodes
+"""
+
+# Groups of companies listed for each non-geographic postcode, and the least companies a group needs
+MIN_GROUP_COMPANIES = 2
+
+
+def non_geographic_groups(companies, locations):
+    """Live companies with a non-geographic postcode, grouped by postcode and building (the address without its
+    PO Box), with the geographic postcode other companies at the same building give, to help map them.
+
+    Most IM99 postcodes are PO Boxes at a corporate service provider's office, so belong to one building,
+    though some (such as a PO Box that has moved) turn up at several."""
+    recent = {c["number"] for c in companies}
+    groups = {}
+    geographic = defaultdict(Counter)
+
+    for path in (companies_file, companies_non_live_file):
+        with open(path, newline="") as fp:
+            for row in csv.DictReader(fp):
+                address = (row["Registered Address"] or "").strip()
+                postcode = address_postcode(address)
+                if not postcode:
+                    continue
+                building = building_address(address)
+                key = address_key(building)
+                if postcode.split(" ")[0] not in NON_GEOGRAPHIC_DISTRICTS:
+                    if key:
+                        geographic[key][postcode] += 1
+                    continue
+                if path != companies_file:
+                    continue
+                group = groups.setdefault((postcode, key), {
+                    "postcode": postcode, "key": key, "variants": Counter(), "live": 0, "recent": 0})
+                group["variants"][building] += 1
+                group["live"] += 1
+                group["recent"] += row["Number"] in recent
+
+    merged = merge_similar(groups.values())
+    by_postcode = Counter()
+    for g in merged:
+        by_postcode[g["postcode"]] += g["live"]
+    # IM99 postcodes mistyped without one of the 9s look like IM9 ones, so aren't evidence of a building
+    mistyped = {"IM9 " + g["postcode"].split(" ")[1] for g in merged}
+
+    result = []
+    for g in merged:
+        if g["live"] < MIN_GROUP_COMPANIES and not g["recent"]:
+            continue
+        # the same building with a geographic postcode, under any of the ways its address is written
+        found = Counter()
+        for key in g["keys"]:
+            found.update(geographic.get(key, Counter()))
+        candidates = [(code, n) for code, n in found.most_common() if code not in mistyped]
+        suggestion = None
+        if candidates:
+            code, n = candidates[0]
+            location = locations.get(code)
+            suggestion = {"postcode": code, "companies": n,
+                          "lat": round(location["lat"], COORD_PRECISION) if location else None,
+                          "lon": round(location["lon"], COORD_PRECISION) if location else None}
+        mapped = locations.get(g["postcode"])
+        result.append({
+            "postcode": g["postcode"],
+            "address": g["variants"].most_common(1)[0][0] or "(PO Box only)",
+            "live": g["live"],
+            "recent": g["recent"],
+            "in_osm": {"lat": round(mapped["lat"], COORD_PRECISION), "lon": round(mapped["lon"], COORD_PRECISION)}
+            if mapped else None,
+            "suggestion": suggestion,
+        })
+    result.sort(key=lambda g: (-by_postcode[g["postcode"]], g["postcode"], -g["live"]))
+    return result
+
+
+# How alike two addresses need to be (difflib ratio of their keys) to count as the same building
+SIMILAR_ADDRESS = 0.85
+
+
+def merge_similar(groups):
+    """Groups with the same postcode whose addresses are the same building written differently (a typo, or
+    one inside the other, such as "10a Prospect Hill" in "Level 6, 10A Prospect Hill"), merged into the
+    biggest."""
+    merged = []
+    for g in sorted(groups, key=lambda g: -g["live"]):
+        target = next((m for m in merged if m["postcode"] == g["postcode"] and similar_keys(m["key"], g["key"])), None)
+        if target:
+            target["variants"].update(g["variants"])
+            target["live"] += g["live"]
+            target["recent"] += g["recent"]
+            target["keys"].add(g["key"])
+        else:
+            merged.append(dict(g, variants=Counter(g["variants"]), keys={g["key"]}))
+    return merged
+
+
+def similar_keys(a, b):
+    if not a or not b:
+        return a == b
+    return a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= SIMILAR_ADDRESS
+
+
+def osm_map_url(lat, lon, zoom=19):
+    return f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map={zoom}/{lat}/{lon}"
+
+
+def non_geographic_rows(groups):
+    e = html.escape
+    rows = []
+    for g in groups:
+        if g["in_osm"]:
+            where = f'<a href="{osm_map_url(g["in_osm"]["lat"], g["in_osm"]["lon"])}">Already in OpenStreetMap</a>'
+        elif g["suggestion"]:
+            sug = g["suggestion"]
+            code = sug["postcode"]
+            where = (f'<a href="../postcodes/index.html#{code.replace(" ", "%20")}">{e(code)}</a> '
+                     f'<span class="muted">{plural(sug["companies"], "company")}</span>')
+            if sug["lat"] is not None:
+                where += (f'<br><a href="https://www.openstreetmap.org/edit#map=19/{sug["lat"]}/{sug["lon"]}">'
+                          f'Edit there in OpenStreetMap</a>')
+            else:
+                where += '<br><span class="muted">not in OpenStreetMap either</span>'
+        else:
+            where = '<span class="muted">none found</span>'
+        query = f'{g["address"]}, Isle of Man'.replace(" ", "+")
+        search = (f'<a href="https://www.openstreetmap.org/search?query={html.escape(query)}">Search</a>'
+                  if not g["address"].startswith("(") else "")
+        rows.append(f'      <tr><td>{e(g["postcode"])}</td><td>{e(g["address"])}</td>'
+                    f'<td class="num">{g["recent"]:,}</td><td class="num">{g["live"]:,}</td>'
+                    f'<td>{where}</td><td>{search}</td></tr>')
+    return "\n".join(rows)
+
+
 def closest_link(closest):
     if not closest:
         return ""
     code = closest["code"]
     return (f'<a href="../postcodes/index.html#{code.replace(" ", "%20")}">{html.escape(code)}</a> '
             f'<span class="muted">{html.escape(closest["label"])}</span>')
+
+
+def places_cell(district):
+    text = html.escape(" · ".join(district["places"]))
+    if district["district"] in NON_GEOGRAPHIC_DISTRICTS:
+        return f'<a href="#non-geographic">{text}</a>'
+    return text
 
 
 def summary_html(summary, updated):
@@ -665,7 +839,7 @@ def summary_html(summary, updated):
 
     district_rows = "\n".join(
         f'      <tr><td><strong>{e(d["district"])}</strong></td>{year_cells(d)}'
-        f'<td class="muted">{e(" · ".join(d["places"]))}</td></tr>'
+        f'<td class="muted">{places_cell(d)}</td></tr>'
         for d in summary["districts"]
     )
     type_rows = "\n".join(f'      <tr><td>{e(t["type"])}</td>{year_cells(t)}</tr>' for t in summary["types"])
@@ -765,6 +939,21 @@ def summary_html(summary, updated):
         <th>Most common registered address</th></tr></thead>
       <tbody>
 {missing_rows}
+      </tbody>
+    </table>
+
+    <h2 id="non-geographic">Non-geographic (IM99) postcodes</h2>
+    <p>IM99 postcodes are meant to be non-geographic, mostly PO Boxes, so they are left off the map. But most
+      belong to one office, often a corporate service provider's, so could be mapped as an address there. These
+      are the buildings in the registered addresses of live companies with an IM99 postcode (with the PO Box
+      taken out), grouped by postcode. Same building elsewhere is the geographic postcode other companies,
+      live or dissolved, give for that building: a good clue to where it is, and a link to edit it in
+      OpenStreetMap. Buildings with only one company, none registered since {FIRST_YEAR}, are left out.</p>
+    <table class="cr-summary cr-im99">
+      <thead><tr><th>Postcode</th><th>Building</th><th class="num">Since {FIRST_YEAR}</th>
+        <th class="num">All live</th><th>Same building elsewhere</th><th>Find</th></tr></thead>
+      <tbody>
+{non_geographic_rows(summary["non_geographic_groups"])}
       </tbody>
     </table>
   </main>
