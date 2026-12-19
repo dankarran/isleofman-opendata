@@ -3328,10 +3328,11 @@
         "name": "Cushag Drive",
         "name:en": "Cushag Drive",
         "name:gv": "Imman Cushag",
+        "name:gv:signed": "yes",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 10,
         "osm_id": 25985993,
         "lon": -4.67718877588871,
         "lat": 54.22297152416894,
@@ -12284,10 +12285,12 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Park",
+        "name:en": "Ballaquane Park",
+        "name:gv": "Pairk Valley Quane",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:13Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T12:16:45Z",
+        "osm_version": 10,
         "osm_id": 25986222,
         "lon": -4.6794175475111475,
         "lat": 54.22394576537196,
@@ -21996,11 +21999,11 @@
       "properties": {
         "abutters": "residential",
         "highway": "residential",
-        "name": "Rearyt Carnane",
-        "name:gv": "Rearyt Carnane",
+        "name": "Reayrt Carnane",
+        "name:gv": "Reayrt Carnane",
         "surface": "paved",
-        "osm_timestamp": "2023-05-28T12:33:38Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T21:15:56Z",
+        "osm_version": 4,
         "osm_id": 25986511,
         "lon": -4.490494658228409,
         "lat": 54.16591629113864,
@@ -29155,12 +29158,12 @@
       "properties": {
         "abutters": "residential",
         "highway": "residential",
-        "name": "Balllaquark",
-        "name:en": "Balllaquark",
+        "name": "Ballaquark",
+        "name:en": "Ballaquark",
         "name:gv": "Balley Quark",
         "surface": "paved",
-        "osm_timestamp": "2025-12-19T11:04:21Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T21:12:35Z",
+        "osm_version": 4,
         "osm_id": 25986686,
         "lon": -4.5219145,
         "lat": 54.1505415,
@@ -32232,6 +32235,14 @@
         "type": "LineString",
         "coordinates": [
           [
+            -4.444465,
+            54.368465
+          ],
+          [
+            -4.44441,
+            54.368477
+          ],
+          [
             -4.444314,
             54.368506
           ],
@@ -32250,6 +32261,10 @@
           [
             -4.444166,
             54.368678
+          ],
+          [
+            -4.444164,
+            54.368703
           ],
           [
             -4.444158,
@@ -32310,15 +32325,15 @@
         ]
       },
       "properties": {
-        "highway": "residential",
+        "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Cooil Ny Chibbyr",
         "name:gv": "Cooil Ny Chibbyr",
-        "osm_timestamp": "2023-05-26T19:45:15Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T01:41:11Z",
+        "osm_version": 10,
         "osm_id": 25986776,
-        "lon": -4.444109885624167,
-        "lat": 54.368914598809745,
+        "lon": -4.444142185880792,
+        "lat": 54.36886478970293,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986776"
       }
@@ -33104,8 +33119,16 @@
             54.279419
           ],
           [
+            -4.585975,
+            54.27964
+          ],
+          [
             -4.586424,
-            54.279925
+            54.279933
+          ],
+          [
+            -4.587215,
+            54.280446
           ],
           [
             -4.587555,
@@ -33144,11 +33167,11 @@
         "name:en": "Douglas Road",
         "ref": "A3",
         "sidewalk:right": "separate",
-        "osm_timestamp": "2023-08-11T23:33:10Z",
-        "osm_version": 11,
+        "osm_timestamp": "2026-12-18T16:15:24Z",
+        "osm_version": 13,
         "osm_id": 25986792,
-        "lon": -4.586867405984869,
-        "lat": 54.28023262265363,
+        "lon": -4.586865966179367,
+        "lat": 54.28023484559765,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986792"
       }
@@ -36807,12 +36830,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Close Corlett",
+        "name:gv": "Close Corlett",
         "postal_code": "IM5 1QH",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6,
         "osm_id": 25986901,
         "lon": -4.678652936093941,
         "lat": 54.2226264284351,
@@ -37012,20 +37036,8 @@
             54.368449
           ],
           [
-            -4.444544,
-            54.368457
-          ],
-          [
-            -4.444477,
-            54.368464
-          ],
-          [
-            -4.44441,
-            54.368477
-          ],
-          [
-            -4.444314,
-            54.368506
+            -4.444589,
+            54.368456
           ]
         ]
       },
@@ -37033,11 +37045,11 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Larivane Meadow",
-        "osm_timestamp": "2023-05-26T17:47:13Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T01:41:11Z",
+        "osm_version": 6,
         "osm_id": 25986905,
-        "lon": -4.444942804948158,
-        "lat": 54.36844839901623,
+        "lon": -4.445082737704674,
+        "lat": 54.368441398398815,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986905"
       }
@@ -43406,6 +43418,10 @@
             54.222591
           ],
           [
+            -4.688711,
+            54.222568
+          ],
+          [
             -4.688767,
             54.222544
           ]
@@ -43416,14 +43432,15 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Cubbon",
+        "name:gv": "Close Cubbon",
         "postal_code": "IM5 1NS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 10,
         "osm_id": 25987083,
-        "lon": -4.687826318730386,
-        "lat": 54.22281715026501,
+        "lon": -4.687826325585285,
+        "lat": 54.22281716254008,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987083"
       }
@@ -45738,12 +45755,13 @@
         "maxweight:conditional": "none @ destination",
         "name": "Rowan Avenue",
         "name:en": "Rowan Avenue",
+        "name:gv:signed": "no",
         "postal_code": "IM5 1WF;IM5 1WG",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 11,
         "osm_id": 25987129,
         "lon": -4.6775266592767775,
         "lat": 54.22363575313863,
@@ -46949,12 +46967,24 @@
             54.284945
           ],
           [
-            -4.583445,
-            54.284706
+            -4.583429,
+            54.284697
           ],
           [
-            -4.583899,
+            -4.583642,
+            54.284534
+          ],
+          [
+            -4.583835,
+            54.284431
+          ],
+          [
+            -4.583872,
             54.284421
+          ],
+          [
+            -4.583936,
+            54.284449
           ]
         ]
       },
@@ -46962,11 +46992,11 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Slieau Curn Park",
-        "osm_timestamp": "2026-03-14T00:05:02Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T16:39:22Z",
+        "osm_version": 6,
         "osm_id": 25987159,
-        "lon": -4.583378485755163,
-        "lat": 54.28475027809158,
+        "lon": -4.583390914533979,
+        "lat": 54.2847257919755,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987159"
       }
@@ -51807,8 +51837,12 @@
             54.223463
           ],
           [
-            -4.692704,
-            54.22361
+            -4.692669,
+            54.223613
+          ],
+          [
+            -4.692666,
+            54.223664
           ],
           [
             -4.692537,
@@ -51840,11 +51874,11 @@
         "parking:right": "no",
         "sidewalk:both": "yes",
         "surface": "asphalt",
-        "osm_timestamp": "2026-10-27T10:14:51Z",
-        "osm_version": 18,
+        "osm_timestamp": "2026-12-18T16:16:19Z",
+        "osm_version": 19,
         "osm_id": 25987284,
-        "lon": -4.692405518144505,
-        "lat": 54.223378289684135,
+        "lon": -4.692397201203598,
+        "lat": 54.22337400957856,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987284"
       }
@@ -52557,11 +52591,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Close Cronk",
+        "name:gv": "Close Cronk",
         "postal_code": "IM5 1DW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-09-30T14:59:43Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-18T11:04:37Z",
+        "osm_version": 8,
         "osm_id": 25987305,
         "lon": -4.697046767078042,
         "lat": 54.21744804703221,
@@ -57340,6 +57375,10 @@
             54.223235
           ],
           [
+            -4.689246,
+            54.223216
+          ],
+          [
             -4.689096,
             54.223075
           ],
@@ -57382,12 +57421,13 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Derby Drive",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2025-11-20T13:15:35Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 7,
         "osm_id": 25987431,
-        "lon": -4.688672355085723,
-        "lat": 54.22265337342392,
+        "lon": -4.688672360959017,
+        "lat": 54.22265336740659,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987431"
       }
@@ -64029,10 +64069,12 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Park",
+        "name:en": "Ballaquane Park",
+        "name:gv": "Pairk Valley Quane",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:14Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-18T12:16:45Z",
+        "osm_version": 8,
         "osm_id": 25987617,
         "lon": -4.679821034587015,
         "lat": 54.22476061793023,
@@ -64295,8 +64337,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.692704,
-            54.22361
+            -4.692669,
+            54.223613
           ],
           [
             -4.692914,
@@ -64319,12 +64361,14 @@
         "lit": "yes",
         "maxspeed": "30 mph",
         "name": "Duke Street",
+        "postal_code": "IM5 1NG",
+        "source:postal_code": "Isle of Man Government Planning Applications",
         "surface": "asphalt",
-        "osm_timestamp": "2026-08-28T11:49:07Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-18T16:16:19Z",
+        "osm_version": 8,
         "osm_id": 25987633,
-        "lon": -4.6931794909391575,
-        "lat": 54.22370496394925,
+        "lon": -4.6931625329284445,
+        "lat": 54.223702561496985,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987633"
       }
@@ -67091,10 +67135,11 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Close Corlett",
+        "name:gv": "Close Corlett",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:58Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5,
         "osm_id": 25987722,
         "lon": -4.679074538513545,
         "lat": 54.222266045765366,
@@ -72555,9 +72600,11 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Road",
+        "name:en": "Ballaquane Road",
+        "name:gv": "Raad Balley Quane",
         "surface": "paved",
-        "osm_timestamp": "2023-01-31T11:36:46Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-18T12:13:30Z",
+        "osm_version": 11,
         "osm_id": 25987869,
         "lon": -4.679333959900344,
         "lat": 54.2227692357913,
@@ -75027,11 +75074,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Close Cronk",
+        "name:gv": "Close Cronk",
         "postal_code": "IM5 1DW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-09-30T14:59:43Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T11:04:37Z",
+        "osm_version": 7,
         "osm_id": 25987925,
         "lon": -4.696463731059307,
         "lat": 54.21737751626159,
@@ -87701,9 +87749,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Ballakneale Avenue",
+        "name:gv:signed": "yes",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:08Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T12:23:22Z",
+        "osm_version": 6,
         "osm_id": 25988240,
         "lon": -4.752301231257737,
         "lat": 54.0885019470948,
@@ -91405,8 +91454,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Birch Drive",
-        "osm_timestamp": "2016-03-30T09:51:37Z",
-        "osm_version": 3,
+        "name:en": "Birch Drive",
+        "name:gv": "Imman Beih",
+        "osm_timestamp": "2026-12-18T11:02:49Z",
+        "osm_version": 4,
         "osm_id": 25988349,
         "lon": -4.6745677813048685,
         "lat": 54.22511793979721,
@@ -103222,11 +103273,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "postal_code": "IM5 1PY;IM5 1PZ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6,
         "osm_id": 25988635,
         "lon": -4.680065930802959,
         "lat": 54.22121514167368,
@@ -105263,12 +105315,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Fuchsia Avenue",
+        "name:gv:signed": "yes",
         "postal_code": "IM5 1WY",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 8,
         "osm_id": 25988711,
         "lon": -4.676629865338855,
         "lat": 54.22241075405395,
@@ -107073,10 +107126,11 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Hawthorn Drive",
+        "name:gv:signed": "no",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 7,
         "osm_id": 25988752,
         "lon": -4.676715976953512,
         "lat": 54.22462611080452,
@@ -111495,10 +111549,11 @@
         "abutters": "residential",
         "highway": "residential",
         "maxspeed": "30 mph",
-        "name": "Cubbons Close",
+        "name": "Close Cubbon",
+        "name:gv": "Close Cubbon",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:52:17Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 6,
         "osm_id": 25988892,
         "lon": -4.687132500000001,
         "lat": 54.222717,
@@ -112150,36 +112205,44 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.590825,
-            54.284954
+            -4.590827,
+            54.284957
           ],
           [
-            -4.59103,
-            54.284816
+            -4.591011,
+            54.284818
           ],
           [
-            -4.591047,
-            54.284782
+            -4.591021,
+            54.284781
           ],
           [
-            -4.591051,
-            54.28466
+            -4.591034,
+            54.284631
           ],
           [
-            -4.591062,
-            54.284592
+            -4.591052,
+            54.284573
           ],
           [
-            -4.591106,
-            54.284529
+            -4.5911,
+            54.284523
           ],
           [
-            -4.591195,
-            54.284481
+            -4.591199,
+            54.284483
           ],
           [
-            -4.591355,
-            54.284451
+            -4.591359,
+            54.284453
+          ],
+          [
+            -4.591504,
+            54.284454
+          ],
+          [
+            -4.591795,
+            54.2845
           ]
         ]
       },
@@ -112189,11 +112252,11 @@
         "name": "Close Cullyn",
         "postal_code": "IM6 1HS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-10-04T17:20:47Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T15:40:06Z",
+        "osm_version": 7,
         "osm_id": 25988916,
-        "lon": -4.591073283317675,
-        "lat": 54.284673576546965,
+        "lon": -4.591245691845229,
+        "lat": 54.28459769242597,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25988916"
       }
@@ -114547,11 +114610,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "postal_code": "IM5 1PY;IM5 1PZ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6,
         "osm_id": 25988957,
         "lon": -4.679555847421453,
         "lat": 54.22152592102592,
@@ -120402,9 +120466,11 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Ballaquane Park",
+        "name:en": "Ballaquane Park",
+        "name:gv": "Pairk Valley Quane",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:14Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T12:16:45Z",
+        "osm_version": 7,
         "osm_id": 25989120,
         "lon": -4.679015934617389,
         "lat": 54.22384187634701,
@@ -126631,10 +126697,12 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "Queens Drive",
+        "name:en": "Queens Drive",
+        "name:gv": "Imman y Venrein",
         "sidewalk:both": "yes",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-02T14:09:11Z",
-        "osm_version": 12,
+        "osm_timestamp": "2026-12-18T12:20:28Z",
+        "osm_version": 13,
         "osm_id": 25989294,
         "lon": -4.691679774439922,
         "lat": 54.21998239039714,
@@ -128381,12 +128449,13 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Chiarn",
+        "name:gv": "Close Chiarn",
         "postal_code": "IM5 1TF",
         "source:alt_name": "Isle of Man Government Land Registry Land Transactions",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-06-12T19:58:48Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:06:36Z",
+        "osm_version": 6,
         "osm_id": 25989354,
         "lon": -4.701340500000001,
         "lat": 54.21786550000001,
@@ -133455,13 +133524,14 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Magher Drine",
+        "name:gv": "Magher Drine",
         "postal_code": "IM5 1XE",
         "sidewalk": "no",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 9,
         "osm_id": 25989477,
         "lon": -4.67690941863639,
         "lat": 54.22120106200934,
@@ -135411,6 +135481,10 @@
             54.220593
           ],
           [
+            -4.681186,
+            54.220625
+          ],
+          [
             -4.680427,
             54.221475
           ],
@@ -135438,11 +135512,11 @@
         "name:en": "Ballaquane Road",
         "name:gv": "Raad Balley Quane",
         "surface": "paved",
-        "osm_timestamp": "2023-08-30T13:41:16Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 10,
         "osm_id": 25989546,
-        "lon": -4.6802670233798445,
-        "lat": 54.221647182919924,
+        "lon": -4.680266976147992,
+        "lat": 54.22164713999016,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25989546"
       }
@@ -135884,9 +135958,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Cubbon",
+        "name:gv": "Close Cubbon",
         "surface": "paved",
-        "osm_timestamp": "2016-06-02T20:13:17Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 8,
         "osm_id": 25989565,
         "lon": -4.6879700042843755,
         "lat": 54.222719494431594,
@@ -139484,9 +139559,11 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Ballaquane Park",
+        "name:en": "Ballaquane Park",
+        "name:gv": "Pairk Valley Quane",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:14Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-18T12:16:45Z",
+        "osm_version": 5,
         "osm_id": 25989672,
         "lon": -4.6787075,
         "lat": 54.22406099999999,
@@ -140187,9 +140264,11 @@
         "maxspeed": "30 mph",
         "name": "Beach Street",
         "oneway": "yes",
+        "postal_code": "IM5 1NJ",
+        "source:postal_code": "Isle of Man Government Planning Applications",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-07T13:15:57Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-18T16:16:19Z",
+        "osm_version": 10,
         "osm_id": 25989704,
         "lon": -4.693750089677917,
         "lat": 54.223727547323996,
@@ -168215,11 +168294,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Road",
+        "name:en": "Ballaquane Road",
+        "name:gv": "Raad Balley Quane",
         "postal_code": "IM5 1PP;IM5 1PS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-12-15T19:21:34Z",
-        "osm_version": 14,
+        "osm_timestamp": "2026-12-18T12:13:30Z",
+        "osm_version": 15,
         "osm_id": 40716548,
         "lon": -4.6812336177931675,
         "lat": 54.22376869645074,
@@ -172545,10 +172626,12 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Park",
+        "name:en": "Ballaquane Park",
+        "name:gv": "Pairk Valley Quane",
         "source:maxweight": "survey",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:51:14Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T12:16:45Z",
+        "osm_version": 6,
         "osm_id": 58935536,
         "lon": -4.678968,
         "lat": 54.224498,
@@ -173668,6 +173751,10 @@
             54.077146
           ],
           [
+            -4.639253,
+            54.077191
+          ],
+          [
             -4.639308,
             54.077317
           ],
@@ -173695,11 +173782,11 @@
         "name": "King William's Road",
         "name:en": "King William's Road",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-10-31T21:27:12Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-18T16:24:48Z",
+        "osm_version": 7,
         "osm_id": 59996945,
-        "lon": -4.639301349786544,
-        "lat": 54.07749701008876,
+        "lon": -4.6393013777170315,
+        "lat": 54.077496997482626,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/59996945"
       }
@@ -182830,71 +182917,6 @@
     },
     {
       "type": "Feature",
-      "id": 91977630,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.472891,
-            54.144305
-          ],
-          [
-            -4.472823,
-            54.144343
-          ],
-          [
-            -4.472802,
-            54.144355
-          ],
-          [
-            -4.472707,
-            54.144364
-          ],
-          [
-            -4.472646,
-            54.144344
-          ],
-          [
-            -4.472576,
-            54.144344
-          ],
-          [
-            -4.472455,
-            54.144364
-          ],
-          [
-            -4.472337,
-            54.144364
-          ],
-          [
-            -4.472112,
-            54.144377
-          ],
-          [
-            -4.471597,
-            54.144308
-          ],
-          [
-            -4.47149,
-            54.144286
-          ]
-        ]
-      },
-      "properties": {
-        "access": "private",
-        "highway": "service",
-        "name": "Harold Tower",
-        "osm_timestamp": "2023-05-01T16:59:45Z",
-        "osm_version": 3,
-        "osm_id": 91977630,
-        "lon": -4.47219605421058,
-        "lat": 54.14434703477253,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/91977630"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 91977631,
       "geometry": {
         "type": "LineString",
@@ -186306,8 +186328,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.584164,
-            54.285014
+            -4.58414,
+            54.28504
           ],
           [
             -4.584328,
@@ -186334,8 +186356,8 @@
         "osm_timestamp": "2026-03-14T00:05:02Z",
         "osm_version": 5,
         "osm_id": 108813716,
-        "lon": -4.584199098202987,
-        "lat": 54.28534447573076,
+        "lon": -4.584194457160238,
+        "lat": 54.28535069485633,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/108813716"
       }
@@ -186351,8 +186373,8 @@
             54.285014
           ],
           [
-            -4.590825,
-            54.284954
+            -4.590827,
+            54.284957
           ],
           [
             -4.589955,
@@ -186412,8 +186434,8 @@
         "osm_timestamp": "2024-04-12T10:14:05Z",
         "osm_version": 9,
         "osm_id": 110687552,
-        "lon": -4.589298041097641,
-        "lat": 54.28411980062729,
+        "lon": -4.589297916722123,
+        "lat": 54.28412001095641,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/110687552"
       }
@@ -188355,9 +188377,10 @@
         "highway": "service",
         "maxspeed": "30 mph",
         "name": "Lhoan Ruy",
+        "name:gv": "Lhoan Ruy",
         "surface": "concrete",
-        "osm_timestamp": "2024-08-03T10:44:10Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:48:47Z",
+        "osm_version": 6,
         "osm_id": 120169819,
         "lon": -4.694990565520812,
         "lat": 54.22292380084694,
@@ -201322,9 +201345,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:52:00Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 4,
         "osm_id": 162749660,
         "lon": -4.679493,
         "lat": 54.2217455,
@@ -201353,9 +201377,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:52:00Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 4,
         "osm_id": 162749661,
         "lon": -4.6803705,
         "lat": 54.2209345,
@@ -205053,8 +205078,8 @@
             54.171945
           ],
           [
-            -4.539255,
-            54.171917
+            -4.539213,
+            54.171909
           ],
           [
             -4.53889,
@@ -205095,8 +205120,8 @@
         "osm_timestamp": "2024-08-04T13:23:52Z",
         "osm_version": 7,
         "osm_id": 163463286,
-        "lon": -4.539029599667047,
-        "lat": 54.17199705491684,
+        "lon": -4.539029606393463,
+        "lat": 54.17199700607609,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/163463286"
       }
@@ -207806,9 +207831,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Cubbon",
+        "name:gv": "Close Cubbon",
         "surface": "paved",
-        "osm_timestamp": "2016-06-02T20:13:17Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 6,
         "osm_id": 164657832,
         "lon": -4.6879314999999995,
         "lat": 54.222645,
@@ -212155,12 +212181,12 @@
         "abutters": "residential",
         "highway": "residential",
         "maxspeed": "20 mph",
-        "name": "Balllaquark",
-        "name:en": "Balllaquark",
+        "name": "Ballaquark",
+        "name:en": "Ballaquark",
         "name:gv": "Balley Quark",
         "surface": "paved",
-        "osm_timestamp": "2025-12-19T11:04:21Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T21:12:35Z",
+        "osm_version": 4,
         "osm_id": 165560610,
         "lon": -4.523174433023282,
         "lat": 54.150801005539414,
@@ -257392,9 +257418,11 @@
         "highway": "service",
         "maxspeed": "30 mph",
         "name": "Mill Road",
+        "name:en": "Mill Road",
+        "name:gv": "Bayr y Wyllin",
         "surface": "paved",
-        "osm_timestamp": "2026-06-12T19:58:48Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T12:19:39Z",
+        "osm_version": 6,
         "osm_id": 543208061,
         "lon": -4.700533259893604,
         "lat": 54.21946810518438,
@@ -270252,10 +270280,11 @@
       "properties": {
         "highway": "residential",
         "name": "Ballacross Road",
+        "name:gv": "Raad Valley Cross",
         "postal_code": "IM5 1QP",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-04-06T16:49:24Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T12:11:19Z",
+        "osm_version": 6,
         "osm_id": 1013324824,
         "lon": -4.679403901316095,
         "lat": 54.218718328387624,
@@ -270447,6 +270476,14 @@
             54.076884
           ],
           [
+            -4.643019,
+            54.076747
+          ],
+          [
+            -4.643014,
+            54.076737
+          ],
+          [
             -4.643,
             54.076706
           ]
@@ -270457,11 +270494,11 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "James Road",
-        "osm_timestamp": "2021-12-18T23:57:58Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-18T16:24:48Z",
+        "osm_version": 2,
         "osm_id": 1013408646,
-        "lon": -4.6430405,
-        "lat": 54.076795000000004,
+        "lon": -4.643040606115574,
+        "lat": 54.07679494924271,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1013408646"
       }
@@ -274047,12 +274084,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-10-06T11:13:40Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6,
         "osm_id": 1092705858,
         "lon": -4.677498244628,
         "lat": 54.221923063739254,
@@ -274083,12 +274121,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5,
         "osm_id": 1092705859,
         "lon": -4.678063673258392,
         "lat": 54.22180515005612,
@@ -274119,12 +274158,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5,
         "osm_id": 1092705860,
         "lon": -4.677847200557728,
         "lat": 54.22148161590869,
@@ -274163,12 +274203,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5,
         "osm_id": 1092705861,
         "lon": -4.677549766216756,
         "lat": 54.221630218264885,
@@ -359847,9 +359888,10 @@
         "highway": "service",
         "maxspeed": "30 mph",
         "name": "Close Chiarn",
+        "name:gv": "Close Chiarn",
         "surface": "paved",
-        "osm_timestamp": "2026-06-12T19:58:48Z",
-        "osm_version": 2,
+        "osm_timestamp": "2026-12-18T11:06:36Z",
+        "osm_version": 3,
         "osm_id": 1299551679,
         "lon": -4.701416208422487,
         "lat": 54.217284113358104,
@@ -363970,11 +364012,12 @@
       "properties": {
         "highway": "residential",
         "name": "Close Skeddan",
+        "name:gv": "Close Skeddan",
         "postal_code": "IM5 1DZ",
         "source:name": "marketing",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-11-16T11:47:20Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-18T12:08:59Z",
+        "osm_version": 4,
         "osm_id": 1319638547,
         "lon": -4.693269099090179,
         "lat": 54.21639477186313,
@@ -364407,12 +364450,13 @@
       "properties": {
         "highway": "residential",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-10-06T11:13:40Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 2,
         "osm_id": 1321587948,
         "lon": -4.676886194993469,
         "lat": 54.22157479877176,
@@ -378141,9 +378185,11 @@
       },
       "properties": {
         "highway": "residential",
-        "name": "Balllaquark",
-        "osm_timestamp": "2026-04-01T12:57:56Z",
-        "osm_version": 1,
+        "name": "Ballaquark",
+        "name:en": "Ballaquark",
+        "name:gv": "Balley Quark",
+        "osm_timestamp": "2026-12-18T21:12:35Z",
+        "osm_version": 2,
         "osm_id": 1495050492,
         "lon": -4.523327500000001,
         "lat": 54.1520485,
@@ -388295,9 +388341,10 @@
         "fixme": "approx geometry",
         "highway": "construction",
         "name": "Raad Scarrag",
+        "name:gv": "Raad Scarrag",
         "source": "marketing",
-        "osm_timestamp": "2026-11-15T23:10:25Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-18T12:08:59Z",
+        "osm_version": 2,
         "osm_id": 1580000064,
         "lon": -4.693948011780914,
         "lat": 54.215640639658716,
@@ -388326,9 +388373,10 @@
         "fixme": "approx geometry",
         "highway": "construction",
         "name": "Raad Astan",
+        "name:gv": "Raad Astan",
         "source:name": "marketing",
-        "osm_timestamp": "2026-11-15T23:10:25Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-18T12:08:59Z",
+        "osm_version": 2,
         "osm_id": 1580000065,
         "lon": -4.6931925,
         "lat": 54.21567500000001,
@@ -388361,9 +388409,10 @@
         "fixme": "approx geometry",
         "highway": "construction",
         "name": "Raad Astan",
+        "name:gv": "Raad Astan",
         "source:name": "marketing",
-        "osm_timestamp": "2026-11-15T23:10:25Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-18T12:08:59Z",
+        "osm_version": 2,
         "osm_id": 1580000066,
         "lon": -4.692991318148258,
         "lat": 54.21520263896296,
@@ -389248,6 +389297,143 @@
         "lat": 54.10041668593718,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1595098345"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1595414536,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.444589,
+            54.368456
+          ],
+          [
+            -4.444544,
+            54.368457
+          ],
+          [
+            -4.444465,
+            54.368465
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Cooil Ny Chibbyr",
+        "name:gv": "Cooil Ny Chibbyr",
+        "osm_timestamp": "2026-12-18T01:41:11Z",
+        "osm_version": 1,
+        "osm_id": 1595414536,
+        "lon": -4.444526930459886,
+        "lat": 54.36845937198275,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1595414536"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1595562758,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.641728,
+            54.076909
+          ],
+          [
+            -4.641005,
+            54.076986
+          ]
+        ]
+      },
+      "properties": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "Mona Terrace",
+        "osm_timestamp": "2026-12-18T16:24:48Z",
+        "osm_version": 1,
+        "osm_id": 1595562758,
+        "lon": -4.6413665,
+        "lat": 54.0769475,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1595562758"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1595562759,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.641728,
+            54.076909
+          ],
+          [
+            -4.64214,
+            54.076858
+          ],
+          [
+            -4.64291,
+            54.076752
+          ],
+          [
+            -4.642951,
+            54.076756
+          ]
+        ]
+      },
+      "properties": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "The Promenade",
+        "osm_timestamp": "2026-12-18T16:24:48Z",
+        "osm_version": 1,
+        "osm_id": 1595562759,
+        "lon": -4.6423396515910005,
+        "lat": 54.07682971456973,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1595562759"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1595562761,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.641005,
+            54.076986
+          ],
+          [
+            -4.640607,
+            54.077033
+          ],
+          [
+            -4.639373,
+            54.077167
+          ],
+          [
+            -4.63933,
+            54.077186
+          ]
+        ]
+      },
+      "properties": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "The Promenade",
+        "osm_timestamp": "2026-12-18T16:24:48Z",
+        "osm_version": 1,
+        "osm_id": 1595562761,
+        "lon": -4.640165845489632,
+        "lat": 54.0770806557855,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1595562761"
       }
     }
   ]

@@ -12707,12 +12707,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Close Corlett",
+        "name:gv": "Close Corlett",
         "postal_code": "IM5 1QH",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6
       }
     },
     {
@@ -14032,6 +14033,10 @@
             54.222591
           ],
           [
+            -4.688711,
+            54.222568
+          ],
+          [
             -4.688767,
             54.222544
           ]
@@ -14042,11 +14047,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Cubbon",
+        "name:gv": "Close Cubbon",
         "postal_code": "IM5 1NS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-18T11:59:31Z",
+        "osm_version": 10
       }
     },
     {
@@ -14449,12 +14455,13 @@
         "maxweight:conditional": "none @ destination",
         "name": "Rowan Avenue",
         "name:en": "Rowan Avenue",
+        "name:gv:signed": "no",
         "postal_code": "IM5 1WF;IM5 1WG",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 10
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 11
       }
     },
     {
@@ -16079,11 +16086,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Close Cronk",
+        "name:gv": "Close Cronk",
         "postal_code": "IM5 1DW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-09-30T14:59:43Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-18T11:04:37Z",
+        "osm_version": 8
       }
     },
     {
@@ -19007,6 +19015,44 @@
     },
     {
       "type": "Feature",
+      "id": 25987633,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.692669,
+            54.223613
+          ],
+          [
+            -4.692914,
+            54.223638
+          ],
+          [
+            -4.693346,
+            54.223734
+          ],
+          [
+            -4.693646,
+            54.223837
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "residential",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "30 mph",
+        "name": "Duke Street",
+        "postal_code": "IM5 1NG",
+        "source:postal_code": "Isle of Man Government Planning Applications",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-18T16:16:19Z",
+        "osm_version": 8
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25987646,
       "geometry": {
         "type": "LineString",
@@ -21246,11 +21292,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Close Cronk",
+        "name:gv": "Close Cronk",
         "postal_code": "IM5 1DW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-09-30T14:59:43Z",
-        "osm_version": 6
+        "osm_timestamp": "2026-12-18T11:04:37Z",
+        "osm_version": 7
       }
     },
     {
@@ -26263,11 +26310,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "postal_code": "IM5 1PY;IM5 1PZ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6
       }
     },
     {
@@ -26778,12 +26826,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Fuchsia Avenue",
+        "name:gv:signed": "yes",
         "postal_code": "IM5 1WY",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-18T11:19:04Z",
+        "osm_version": 8
       }
     },
     {
@@ -28299,36 +28348,44 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.590825,
-            54.284954
+            -4.590827,
+            54.284957
           ],
           [
-            -4.59103,
-            54.284816
+            -4.591011,
+            54.284818
           ],
           [
-            -4.591047,
-            54.284782
+            -4.591021,
+            54.284781
           ],
           [
-            -4.591051,
-            54.28466
+            -4.591034,
+            54.284631
           ],
           [
-            -4.591062,
-            54.284592
+            -4.591052,
+            54.284573
           ],
           [
-            -4.591106,
-            54.284529
+            -4.5911,
+            54.284523
           ],
           [
-            -4.591195,
-            54.284481
+            -4.591199,
+            54.284483
           ],
           [
-            -4.591355,
-            54.284451
+            -4.591359,
+            54.284453
+          ],
+          [
+            -4.591504,
+            54.284454
+          ],
+          [
+            -4.591795,
+            54.2845
           ]
         ]
       },
@@ -28338,8 +28395,8 @@
         "name": "Close Cullyn",
         "postal_code": "IM6 1HS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-10-04T17:20:47Z",
-        "osm_version": 6
+        "osm_timestamp": "2026-12-18T15:40:06Z",
+        "osm_version": 7
       }
     },
     {
@@ -28761,11 +28818,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Quane",
+        "name:gv": "Close Quane",
         "postal_code": "IM5 1PY;IM5 1PZ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6
       }
     },
     {
@@ -31396,12 +31454,13 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Close Chiarn",
+        "name:gv": "Close Chiarn",
         "postal_code": "IM5 1TF",
         "source:alt_name": "Isle of Man Government Land Registry Land Transactions",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-06-12T19:58:48Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T11:06:36Z",
+        "osm_version": 6
       }
     },
     {
@@ -32641,13 +32700,14 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Magher Drine",
+        "name:gv": "Magher Drine",
         "postal_code": "IM5 1XE",
         "sidewalk": "no",
         "source:maxweight": "survey",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt",
-        "osm_timestamp": "2024-07-07T16:15:12Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 9
       }
     },
     {
@@ -34034,6 +34094,44 @@
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-06-12T22:20:31Z",
         "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25989704,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.693919,
+            54.223501
+          ],
+          [
+            -4.693886,
+            54.223583
+          ],
+          [
+            -4.693646,
+            54.223837
+          ],
+          [
+            -4.693573,
+            54.223951
+          ]
+        ]
+      },
+      "properties": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lane_markings": "no",
+        "maxspeed": "30 mph",
+        "name": "Beach Street",
+        "oneway": "yes",
+        "postal_code": "IM5 1NJ",
+        "source:postal_code": "Isle of Man Government Planning Applications",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-18T16:16:19Z",
+        "osm_version": 10
       }
     },
     {
@@ -35687,11 +35785,13 @@
         "maxweight": "7.5",
         "maxweight:conditional": "none @ destination",
         "name": "Ballaquane Road",
+        "name:en": "Ballaquane Road",
+        "name:gv": "Raad Balley Quane",
         "postal_code": "IM5 1PP;IM5 1PS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-12-15T19:21:34Z",
-        "osm_version": 14
+        "osm_timestamp": "2026-12-18T12:13:30Z",
+        "osm_version": 15
       }
     },
     {
@@ -48633,50 +48733,6 @@
     },
     {
       "type": "Feature",
-      "id": 410386585,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.483137,
-            54.146853
-          ],
-          [
-            -4.482944,
-            54.146881
-          ],
-          [
-            -4.482966,
-            54.146975
-          ],
-          [
-            -4.483176,
-            54.146964
-          ],
-          [
-            -4.483137,
-            54.146853
-          ]
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:housename": "Trafalgar House",
-        "addr:street": "The Tongue",
-        "building": "yes",
-        "building:levels": "2",
-        "club": "yachting",
-        "name": "Douglas Bay Yacht Club",
-        "postal_code": "IM1 5AX",
-        "roof:shape": "flat",
-        "source": "Isle of Man Government aerial imagery (2001);Bing;photo",
-        "website": "https://www.douglasbayyachtclub.com/",
-        "osm_timestamp": "2022-05-23T10:53:04Z",
-        "osm_version": 3
-      }
-    },
-    {
-      "type": "Feature",
       "id": 415157514,
       "geometry": {
         "type": "LineString",
@@ -53609,10 +53665,11 @@
       "properties": {
         "highway": "residential",
         "name": "Ballacross Road",
+        "name:gv": "Raad Valley Cross",
         "postal_code": "IM5 1QP",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-04-06T16:49:24Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T12:11:19Z",
+        "osm_version": 6
       }
     },
     {
@@ -54306,12 +54363,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-10-06T11:13:40Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 6
       }
     },
     {
@@ -54337,12 +54395,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -54368,12 +54427,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -54407,12 +54467,13 @@
       "properties": {
         "highway": "living_street",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -54470,10 +54531,11 @@
       "properties": {
         "landuse": "residential",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-03-16T16:09:31Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 4
       }
     },
     {
@@ -58348,11 +58410,12 @@
       "properties": {
         "highway": "residential",
         "name": "Close Skeddan",
+        "name:gv": "Close Skeddan",
         "postal_code": "IM5 1DZ",
         "source:name": "marketing",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-11-16T11:47:20Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-18T12:08:59Z",
+        "osm_version": 4
       }
     },
     {
@@ -58674,12 +58737,13 @@
       "properties": {
         "highway": "residential",
         "name": "Oak Park",
+        "name:gv": "Pairk Durragh",
         "oneway": "no",
         "postal_code": "IM5 1XH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-10-06T11:13:40Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-18T11:13:05Z",
+        "osm_version": 2
       }
     },
     {

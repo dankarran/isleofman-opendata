@@ -10189,6 +10189,7 @@
         "addr:city": "Port Erin",
         "addr:country": "IM",
         "addr:housenumber": "9",
+        "addr:postcode": "IM9 6AE",
         "addr:street": "Station Road",
         "building": "yes",
         "building:levels": "3",
@@ -10198,8 +10199,9 @@
         "phone": "+44 1624 830686",
         "shop": "pet",
         "source": "survey",
-        "osm_timestamp": "2023-02-23T23:30:14Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T20:16:04Z",
+        "osm_version": 5
       }
     },
     {
@@ -18563,15 +18565,18 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:postcode": "IM1 5AQ",
         "addr:street": "The Tongue",
         "building": "yes",
         "building:levels": "2",
         "description": "\"Chandlery & Yacht Charter\"",
+        "fixme": "shop to be replaced by Lifeboat station; planning ref 26/00065/B",
         "name": "Manx Marine",
         "roof:shape": "flat",
         "shop": "chandler",
-        "osm_timestamp": "2016-04-15T01:22:07Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-18T15:30:15Z",
+        "osm_version": 2
       }
     },
     {
@@ -20007,19 +20012,24 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM1 2HE",
         "addr:street": "Marina Road",
         "building": "retail",
         "building:colour": "red",
         "building:levels": "4",
         "building:material": "plaster",
         "check_date": "2024-09-29",
+        "contact:facebook": "https://www.facebook.com/p/Marina-Beauty-IOM-61586519338105/",
+        "name": "Marina Beauty",
         "old_name": "Holloways",
         "roof:levels": "1",
-        "shop": "vacant",
-        "osm_timestamp": "2024-09-29T12:51:51Z",
-        "osm_version": 2
+        "shop": "beauty",
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
+        "osm_timestamp": "2026-12-18T15:50:28Z",
+        "osm_version": 3
       }
     },
     {
