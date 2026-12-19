@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, street_names, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, fixme, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -111,6 +111,23 @@ TASKS = [
                "other ways, and change <code>addr:street</code> on any addresses that use the wrong spelling. "
                "The name used on more of the street is suggested, but that isn't always the right one.",
         "find": street_names.name_variants,
+        "options": {},
+    },
+    {
+        "id": "fixme",
+        "title": "Resolve a fixme note",
+        "mode": "remote",
+        "colour": "#1b9e77",
+        "sources": ["osm"],
+        "summary": "Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper "
+                   "about something they weren't sure of or couldn't finish. The same note on features close "
+                   "together is one suggestion. The oldest are listed first, as the most likely to have been "
+                   "dealt with but not removed.",
+        "how": "Read the note and fix what it asks, using imagery or other open data, or a visit when it needs "
+               "one (a name, a sign, whether something is still there). Then remove the <code>fixme</code> tag. "
+               "If it can't be resolved yet, leave it, adding to the note what you found.",
+        "statuses": fixme.STATUSES,
+        "find": fixme.find,
         "options": {},
     },
     tag_check(

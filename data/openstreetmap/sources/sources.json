@@ -66,6 +66,14 @@
       "sort_columns": ["osm_id"]
     },
     {
+      "label": "fixme",
+      "title": "Fixme notes (fixme)",
+      "query": "(nw['fixme'](54,-5,54.5,-4);nw['FIXME'](54,-5,54.5,-4););",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["fixme", "FIXME", "name", "highway", "building", "amenity", "shop", "landuse", "natural", "leisure", "tourism", "man_made", "barrier", "addr:housenumber", "addr:street"],
+      "sort_columns": ["osm_id"]
+    },
+    {
       "label": "food-and-drink",
       "title": "Food and drink",
       "query": "nw['amenity'~'^(pub|bar|cafe|restaurant|fast_food)$'](54,-5,54.5,-4);",
