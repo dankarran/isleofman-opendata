@@ -11,7 +11,7 @@
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
     <p class="updated muted">Last updated 19 December 2026 (date the page was generated)</p>
-    <p>5,503 suggestions for improving OpenStreetMap from 8 tasks: 2,196 can be done from home (armchair mapping) and 3,307 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
+    <p>5,872 suggestions for improving OpenStreetMap from 9 tasks: 2,565 can be done from home (armchair mapping) and 3,307 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">land transactions</a>,
@@ -32,6 +32,9 @@
       <tr><td><a href="#street-name-variant">Check a street name spelt two ways</a></td><td>Remote</td>
         <td class="num">3</td><td>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</td>
         <td><a href="index.html#street-name-variant">Map</a> · <a href="tasks/street-name-variant.geojson">GeoJSON</a></td></tr>
+      <tr><td><a href="#fixme">Resolve a fixme note</a></td><td>Remote</td>
+        <td class="num">369</td><td>Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper about something they weren't sure of or couldn't finish. The same note on features close together is one suggestion. The oldest are listed first, as the most likely to have been dealt with but not removed.</td>
+        <td><a href="index.html#fixme">Map</a> · <a href="tasks/fixme.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-signed">Read the Manx name on the street sign</a></td><td>In person</td>
         <td class="num">19</td><td>Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx name, but with no <code>name:gv</code> yet.</td>
         <td><a href="index.html#manx-name-signed">Map</a> · <a href="tasks/manx-name-signed.geojson">GeoJSON</a></td></tr>
@@ -11063,6 +11066,1863 @@
         <td>Port Way / Portway</td><td><code>name=Portway</code></td>
         <td>Ways named Port Way (2, 60 m) and Portway (1, 400 m) meet; addresses within 500 m use Port Way once and Portway 0 times. Portway is used on more of the street, so Port Way may be misspelt: check before renaming. Change addr:street on the address using Port Way too.<br><code>name=Port Way</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25988817">way 25988817</a>, <a href="https://www.openstreetmap.org/way/457693021">way 457693021</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <h2 id="fixme">Resolve a fixme note <span class="badge ms-mode-remote">Remote</span></h2>
+    <p>Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper about something they weren't sure of or couldn't finish. The same note on features close together is one suggestion. The oldest are listed first, as the most likely to have been dealt with but not removed.</p>
+    <p class="muted">Read the note and fix what it asks, using imagery or other open data, or a visit when it needs one (a name, a sign, whether something is still there). Then remove the <code>fixme</code> tag. If it can't be resolved yet, leave it, adding to the note what you found.</p>
+    <p>369 suggestions · <a href="index.html#fixme">Map</a> ·
+      <a href="tasks/fixme.geojson">GeoJSON</a></p>
+    <p>Not edited for over 5 years: 31 · Not edited for 2 to 5 years: 196 · Edited in the last 2 years: 142</p>
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>Bare rock</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “unknown”. Last edited 2020-07-31, 6 years 4 months ago (version 1).<br><code>fixme=unknown</code><br><code>natural=bare_rock</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832410984">way 832410984</a></td>
+      </tr>
+      <tr>
+        <td>Cairn (2 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “rock?”. Last edited 2020-07-31, 6 years 4 months ago.<br><code>fixme=rock?</code><br><code>man_made=cairn</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7771449030">node 7771449030</a>, <a href="https://www.openstreetmap.org/node/7771449031">node 7771449031</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “shown as water on 2007 map but not apparent on aerial imagery, perhaps old quarry”. Last edited 2020-07-31, 6 years 4 months ago (version 1).<br><code>fixme=shown as water on 2007 map but not apparent on aerial imagery, perhaps old quarry</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832419228">way 832419228</a></td>
+      </tr>
+      <tr>
+        <td>Ruins (12 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “may have been temporary features, not obvious in recent imagery”. Last edited 2020-07-31, 6 years 4 months ago.<br><code>fixme=may have been temporary features, not obvious in recent imagery</code><br><code>historic=ruins</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832403414">way 832403414</a>, <a href="https://www.openstreetmap.org/way/832403415">way 832403415</a>, <a href="https://www.openstreetmap.org/way/832403416">way 832403416</a>, <a href="https://www.openstreetmap.org/way/832403417">way 832403417</a>, <a href="https://www.openstreetmap.org/way/832403418">way 832403418</a>, <a href="https://www.openstreetmap.org/way/832403419">way 832403419</a>, <a href="https://www.openstreetmap.org/way/832403420">way 832403420</a>, <a href="https://www.openstreetmap.org/way/832403421">way 832403421</a>, <a href="https://www.openstreetmap.org/way/832403425">way 832403425</a>, <a href="https://www.openstreetmap.org/way/832403426">way 832403426</a>, <a href="https://www.openstreetmap.org/way/832403427">way 832403427</a>, <a href="https://www.openstreetmap.org/way/832403428">way 832403428</a></td>
+      </tr>
+      <tr>
+        <td>Ruins (3 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “not obvious in recent imagery”. Last edited 2020-07-31, 6 years 4 months ago.<br><code>fixme=not obvious in recent imagery</code><br><code>historic=ruins</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832403422">way 832403422</a>, <a href="https://www.openstreetmap.org/way/832403423">way 832403423</a>, <a href="https://www.openstreetmap.org/way/832403424">way 832403424</a></td>
+      </tr>
+      <tr>
+        <td>Untagged way (2 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “probably a chasm”. Last edited 2020-07-31, 6 years 4 months ago.<br><code>fixme=probably a chasm</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/832649766">way 832649766</a>, <a href="https://www.openstreetmap.org/way/832649767">way 832649767</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7781783633">node 7781783633</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7781783657">node 7781783657</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node (2 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago.<br><code>fixme=what&#x27;s this?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7779625113">node 7779625113</a>, <a href="https://www.openstreetmap.org/way/833373658">way 833373658</a></td>
+      </tr>
+      <tr>
+        <td>Untagged way</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/833373659">way 833373659</a></td>
+      </tr>
+      <tr>
+        <td>Bunker</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “looks likely from aerial imagery but not 100% clear”. Last edited 2020-08-04, 6 years 4 months ago (version 1).<br><code>fixme=looks likely from aerial imagery but not 100% clear</code><br><code>building=bunker</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/834036127">way 834036127</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “possible pillbox bunker?”. Last edited 2020-08-07, 6 years 4 months ago (version 1).<br><code>fixme=possible pillbox bunker?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7795159519">node 7795159519</a></td>
+      </tr>
+      <tr>
+        <td>Path</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “Not obvious from aerial imagery”. Last edited 2020-12-24, 5 years 12 months ago (version 1).<br><code>fixme=Not obvious from aerial imagery</code><br><code>highway=path</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/888229541">way 888229541</a></td>
+      </tr>
+      <tr>
+        <td>Knockaloe Beg</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “label individual buildings as B&amp;B, self catering, etc.”. Last edited 2021-01-02, 5 years 11 months ago (version 6).<br><code>fixme=label individual buildings as B&amp;B, self catering, etc.</code><br><code>name=Knockaloe Beg</code><br><code>tourism=guest_house</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393405">node 475393405</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “light;shape”. Last edited 2021-01-03, 5 years 11 months ago (version 1).<br><code>fixme=light;shape</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8287581098">node 8287581098</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “check route”. Last edited 2021-01-16, 5 years 11 months ago (version 1).<br><code>fixme=check route</code><br><code>waterway=stream</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/895848935">way 895848935</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “check access rights”. Last edited 2021-01-30, 5 years 10 months ago (version 1).<br><code>fixme=check access rights</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/902021306">way 902021306</a></td>
+      </tr>
+      <tr>
+        <td>Footway (2 features)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2021-01-30, 5 years 10 months ago.<br><code>fixme=check location</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/901997119">way 901997119</a>, <a href="https://www.openstreetmap.org/way/901997121">way 901997121</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “continuation”. Last edited 2021-01-30, 5 years 10 months ago (version 1).<br><code>fixme=continuation</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8378507621">node 8378507621</a></td>
+      </tr>
+      <tr>
+        <td>Locality</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “name is used by various locals, needs confirming”. Last edited 2021-02-01, 5 years 10 months ago (version 1).<br><code>fixme=name is used by various locals, needs confirming</code><br><code>place=locality</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8382357175">node 8382357175</a></td>
+      </tr>
+      <tr>
+        <td>Grass</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “reservoir?”. Last edited 2021-02-13, 5 years 10 months ago (version 1).<br><code>fixme=reservoir?</code><br><code>landuse=grass</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/906930870">way 906930870</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “feature?”. Last edited 2021-02-13, 5 years 10 months ago (version 1).<br><code>fixme=feature?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8420119137">node 8420119137</a></td>
+      </tr>
+      <tr>
+        <td>Bare rock</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “reservoir construction?”. Last edited 2021-02-14, 5 years 10 months ago (version 1).<br><code>fixme=reservoir construction?</code><br><code>natural=bare_rock</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/907017258">way 907017258</a></td>
+      </tr>
+      <tr>
+        <td>Glen Rushen Road</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “motor vehicle restriction added per notes, need to confirm western part”. Last edited 2021-02-19, 5 years 10 months ago (version 11).<br><code>fixme=motor vehicle restriction added per notes, need to confirm western part</code><br><code>name=Glen Rushen Road</code><br><code>highway=unclassified</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25989537">way 25989537</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “needs completed”. Last edited 2021-02-28, 5 years 9 months ago (version 2).<br><code>fixme=needs completed</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/233810902">way 233810902</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “route?”. Last edited 2021-04-17, 5 years 8 months ago (version 1).<br><code>fixme=route?</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/931718833">way 931718833</a></td>
+      </tr>
+      <tr>
+        <td>Untagged way</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “miniature Broogh Fort?”. Last edited 2021-08-07, 5 years 4 months ago (version 2).<br><code>fixme=miniature Broogh Fort?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/892462770">way 892462770</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “Survey river flow direction”. Last edited 2021-10-30, 5 years 1 month ago (version 6).<br><code>fixme=Survey river flow direction</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283478924">node 283478924</a></td>
+      </tr>
+      <tr>
+        <td>Grass</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “identify”. Last edited 2021-11-20, 5 years 1 month ago (version 1).<br><code>fixme=identify</code><br><code>landuse=grass</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1004744433">way 1004744433</a></td>
+      </tr>
+      <tr>
+        <td>N.W. end of Logh Cranstal (various flints)</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “other side of Lough Cranstal?”. Last edited 2021-11-21, 5 years ago (version 3).<br><code>fixme=other side of Lough Cranstal?</code><br><code>name=N.W. end of Logh Cranstal (various flints)</code><br><code>historic=archaeological_site</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/1832153917">node 1832153917</a></td>
+      </tr>
+      <tr>
+        <td>Ruins</td><td>Not edited for over 5 years</td><td></td>
+        <td>Fixme: “possible keeill outline?”. Last edited 2021-11-26, 5 years ago (version 1).<br><code>fixme=possible keeill outline?</code><br><code>historic=ruins</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9286671847">node 9286671847</a></td>
+      </tr>
+      <tr>
+        <td>Feature (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Tag as rooms of pub”. Last edited 2022-02-24, 4 years 9 months ago.<br><code>fixme=Tag as rooms of pub</code><br><code>name=Director&#x27;s Box</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/2935278197">node 2935278197</a>, <a href="https://www.openstreetmap.org/node/2935283905">node 2935283905</a></td>
+      </tr>
+      <tr>
+        <td>Mann Auto Car Sales</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate location”. Last edited 2022-02-24, 4 years 9 months ago (version 5).<br><code>fixme=approximate location</code><br><code>name=Mann Auto Car Sales</code><br><code>shop=car</code><br><code>building=yes</code><br><code>addr:housenumber=2</code><br><code>addr:street=Snugborough Trading Estate</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/78036149">way 78036149</a></td>
+      </tr>
+      <tr>
+        <td>Water</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Survey this”. Last edited 2022-02-24, 4 years 9 months ago (version 4).<br><code>fixme=Survey this</code><br><code>natural=water</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/110437367">way 110437367</a></td>
+      </tr>
+      <tr>
+        <td>Kenaa Holiday Accommodation</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate location”. Last edited 2022-05-23, 4 years 7 months ago (version 4).<br><code>fixme=approximate location</code><br><code>name=Kenaa Holiday Accommodation</code><br><code>tourism=chalet</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/502533095">node 502533095</a></td>
+      </tr>
+      <tr>
+        <td>Stream (3 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “route looks like it needs checking”. Last edited 2022-09-26, 4 years 2 months ago.<br><code>fixme=route looks like it needs checking</code><br><code>waterway=stream</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986430">way 25986430</a>, <a href="https://www.openstreetmap.org/way/1098106207">way 1098106207</a>, <a href="https://www.openstreetmap.org/way/1098106208">way 1098106208</a></td>
+      </tr>
+      <tr>
+        <td>Cave</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10135859526">node 10135859526</a></td>
+      </tr>
+      <tr>
+        <td>Cave</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10135859527">node 10135859527</a></td>
+      </tr>
+      <tr>
+        <td>Costa</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.</code><br><code>name=Costa</code><br><code>amenity=cafe</code><br><code>shop=coffee</code><br><code>source=survey</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1107791004">way 1107791004</a></td>
+      </tr>
+      <tr>
+        <td>Cronk ny Arrey Laa</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “location unclear from 1:25,000 map”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=location unclear from 1:25,000 map</code><br><code>name=Cronk ny Arrey Laa</code><br><code>natural=peak</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10135755273">node 10135755273</a></td>
+      </tr>
+      <tr>
+        <td>Natural Arch</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Natural Arch</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10135859524">node 10135859524</a></td>
+      </tr>
+      <tr>
+        <td>Wall (5 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “What is this? They are 5 walls, but why are they?”. Last edited 2022-11-22, 4 years ago.<br><code>fixme=What is this? They are 5 walls, but why are they?</code><br><code>barrier=wall</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/831400025">way 831400025</a>, <a href="https://www.openstreetmap.org/way/1116372922">way 1116372922</a>, <a href="https://www.openstreetmap.org/way/1116372923">way 1116372923</a>, <a href="https://www.openstreetmap.org/way/1116372924">way 1116372924</a>, <a href="https://www.openstreetmap.org/way/1116372925">way 1116372925</a></td>
+      </tr>
+      <tr>
+        <td>Steam Heritage Trail</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Disused bridge for second track to north?”. Last edited 2022-11-25, 4 years ago (version 1).<br><code>fixme=Disused bridge for second track to north?</code><br><code>name=Steam Heritage Trail</code><br><code>railway=abandoned</code><br><code>highway=bridleway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1117153214">way 1117153214</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Source of waterway?”. Last edited 2022-12-13, 4 years ago (version 4).<br><code>FIXME=Source of waterway?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283516520">node 283516520</a></td>
+      </tr>
+      <tr>
+        <td>Stream (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “correct route”. Last edited 2022-12-18, 4 years ago.<br><code>fixme=correct route</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1007456648">way 1007456648</a>, <a href="https://www.openstreetmap.org/way/1123207825">way 1123207825</a></td>
+      </tr>
+      <tr>
+        <td>Residential</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Missing name/ref”. Last edited 2022-12-24, 3 years 12 months ago (version 7).<br><code>fixme=Missing name/ref</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988316">way 25988316</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is road still here?”. Last edited 2022-12-31, 3 years 11 months ago (version 3).<br><code>fixme=is road still here?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986944">way 25986944</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “does this connect up as aerial imagery suggests?”. Last edited 2023-01-06, 3 years 11 months ago (version 1).<br><code>fixme=does this connect up as aerial imagery suggests?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1127904805">way 1127904805</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “does this connect up as aerial imagery suggests?”. Last edited 2023-01-06, 3 years 11 months ago (version 1).<br><code>fixme=does this connect up as aerial imagery suggests?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1127904808">way 1127904808</a></td>
+      </tr>
+      <tr>
+        <td>Milntown Farm</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2023-01-06, 3 years 11 months ago (version 5).<br><code>fixme=check location</code><br><code>name=Milntown Farm</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475395144">node 475395144</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check path”. Last edited 2023-01-07, 3 years 11 months ago (version 4).<br><code>fixme=check path</code><br><code>waterway=stream</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986225">way 25986225</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Maughold Village Hall?”. Last edited 2023-02-11, 3 years 10 months ago (version 1).<br><code>fixme=is this Maughold Village Hall?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1143946618">way 1143946618</a></td>
+      </tr>
+      <tr>
+        <td>Ballakerkey Cottage</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “tourist accommodation may have gone”. Last edited 2023-02-15, 3 years 10 months ago (version 4).<br><code>fixme=tourist accommodation may have gone</code><br><code>name=Ballakerkey Cottage</code><br><code>tourism=chalet</code><br><code>building=house</code><br><code>addr:street=Shore Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/159381722">way 159381722</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey location of stream - probably goes through the water bodies and between the two footpaths”. Last edited 2023-02-16, 3 years 10 months ago (version 8).<br><code>fixme=survey location of stream - probably goes through the water bodies and between the two footpaths</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986695">way 25986695</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe Beaumont House, as marked on old NLS map”. Last edited 2023-02-17, 3 years 10 months ago (version 2).<br><code>fixme=maybe Beaumont House, as marked on old NLS map</code><br><code>building=yes</code><br><code>addr:street=Bowring Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963223769">way 963223769</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe Bay View as marked on old NLS maps”. Last edited 2023-02-17, 3 years 10 months ago (version 2).<br><code>fixme=maybe Bay View as marked on old NLS maps</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963223829">way 963223829</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe Hayton Ville as marked on old NLS map”. Last edited 2023-02-17, 3 years 10 months ago (version 2).<br><code>fixme=maybe Hayton Ville as marked on old NLS map</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963223849">way 963223849</a></td>
+      </tr>
+      <tr>
+        <td>Cooyrt Balleigh</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “determine which building(s) this applies to”. Last edited 2023-02-17, 3 years 10 months ago (version 1).<br><code>fixme=determine which building(s) this applies to</code><br><code>name=Cooyrt Balleigh</code><br><code>amenity=social_facility</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10673109799">node 10673109799</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “not sure road name at this point”. Last edited 2023-02-18, 3 years 10 months ago (version 2).<br><code>fixme=not sure road name at this point</code><br><code>building=house</code><br><code>addr:housenumber=2</code><br><code>addr:street=Glen Maye Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1145602051">way 1145602051</a></td>
+      </tr>
+      <tr>
+        <td>Ruins</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate location of tholtan based on description from Ballacrye Beg website”. Last edited 2023-02-21, 3 years 10 months ago (version 1).<br><code>fixme=approximate location of tholtan based on description from Ballacrye Beg website</code><br><code>historic=ruins</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10683492837">node 10683492837</a></td>
+      </tr>
+      <tr>
+        <td>Wood</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe wetland?”. Last edited 2023-02-21, 3 years 10 months ago (version 1).<br><code>fixme=maybe wetland?</code><br><code>natural=wood</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1148238676">way 1148238676</a></td>
+      </tr>
+      <tr>
+        <td>Broughjairg Beg</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2023-02-24, 3 years 9 months ago (version 4).<br><code>fixme=check location</code><br><code>name=Broughjairg Beg</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393283">node 475393283</a></td>
+      </tr>
+      <tr>
+        <td>Ruins</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “source? not apparent from aerial imagery”. Last edited 2023-03-01, 3 years 9 months ago (version 3).<br><code>fixme=source? not apparent from aerial imagery</code><br><code>historic=ruins</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1015116616">way 1015116616</a></td>
+      </tr>
+      <tr>
+        <td>Heath</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “split up”. Last edited 2023-03-10, 3 years 9 months ago (version 4).<br><code>fixme=split up</code><br><code>natural=heath</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/526689440">way 526689440</a></td>
+      </tr>
+      <tr>
+        <td>Beaconsfield Towers</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “part of Beaconsfield Tower Nursing Home?”. Last edited 2023-03-11, 3 years 9 months ago (version 4).<br><code>fixme=part of Beaconsfield Tower Nursing Home?</code><br><code>name=Beaconsfield Towers</code><br><code>man_made=windmill</code><br><code>building=house</code><br><code>addr:housename=Old Mill House</code><br><code>addr:street=Jurby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1127914641">way 1127914641</a></td>
+      </tr>
+      <tr>
+        <td>Clybane Mooragh Promenade</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate location”. Last edited 2023-03-12, 3 years 9 months ago (version 8).<br><code>fixme=approximate location</code><br><code>addr:housename=Clybane</code><br><code>addr:street=Mooragh Promenade</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/685516475">node 685516475</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “marked as no longer passable due to note - needs survey”. Last edited 2023-03-12, 3 years 9 months ago (version 5).<br><code>fixme=marked as no longer passable due to note - needs survey</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283505465">node 283505465</a></td>
+      </tr>
+      <tr>
+        <td>Glen Auldyn River (3 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “correct route”. Last edited 2023-03-12, 3 years 9 months ago.<br><code>fixme=correct route</code><br><code>name=Glen Auldyn River</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/552234670">way 552234670</a>, <a href="https://www.openstreetmap.org/way/1127904818">way 1127904818</a>, <a href="https://www.openstreetmap.org/way/1127904820">way 1127904820</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “estimated route”. Last edited 2023-03-13, 3 years 9 months ago (version 1).<br><code>fixme=estimated route</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1153986575">way 1153986575</a></td>
+      </tr>
+      <tr>
+        <td>Lyndhurst</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check which property this refers to”. Last edited 2023-03-14, 3 years 9 months ago (version 5).<br><code>fixme=check which property this refers to</code><br><code>name=Lyndhurst</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475393982">node 475393982</a></td>
+      </tr>
+      <tr>
+        <td>Rhencullen House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check which property this refers to”. Last edited 2023-03-14, 3 years 9 months ago (version 5).<br><code>fixme=check which property this refers to</code><br><code>name=Rhencullen House</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394496">node 475394496</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe also IM2 4RH;IM2 4AD”. Last edited 2023-03-16, 3 years 9 months ago (version 1).<br><code>fixme=maybe also IM2 4RH;IM2 4AD</code><br><code>building=yes</code><br><code>addr:housename=Imperial Court</code><br><code>addr:street=Castle Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154807702">way 1154807702</a></td>
+      </tr>
+      <tr>
+        <td>Substation</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2023-03-16, 3 years 9 months ago (version 3).<br><code>fixme=check location</code><br><code>power=substation</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/463207453">node 463207453</a></td>
+      </tr>
+      <tr>
+        <td>Pine View The Hope</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approx location”. Last edited 2023-03-17, 3 years 9 months ago (version 1).<br><code>fixme=approx location</code><br><code>addr:housename=Pine View</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10741302424">node 10741302424</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “verify existence;estimated route from corner of field to bridge visible on bing”. Last edited 2023-03-20, 3 years 9 months ago (version 2).<br><code>fixme=verify existence;estimated route from corner of field to bridge visible on bing</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1153986574">way 1153986574</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “permission granted in 2021 to demolish and build 5 light industrial units”. Last edited 2023-03-24, 3 years 9 months ago (version 4).<br><code>fixme=permission granted in 2021 to demolish and build 5 light industrial units</code><br><code>building=yes</code><br><code>addr:street=Kirk Michael Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/112582297">way 112582297</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Bride Road or Nassau Road?”. Last edited 2023-03-27, 3 years 8 months ago (version 2).<br><code>fixme=Bride Road or Nassau Road?</code><br><code>building=yes</code><br><code>addr:housename=Ballanea</code><br><code>addr:street=Bride Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1017692791">way 1017692791</a></td>
+      </tr>
+      <tr>
+        <td>Northern Delivery Office</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Does Poyll Dooey Road turn into Gladstone Way? Post Office lists Delivery Office address as Gladstone Way”. Last edited 2023-03-28, 3 years 8 months ago (version 4).<br><code>fixme=Does Poyll Dooey Road turn into Gladstone Way? Post Office lists Delivery Office address as Gladstone Way</code><br><code>name=Northern Delivery Office</code><br><code>amenity=post_depot</code><br><code>building=industrial</code><br><code>addr:street=Gladstone Way</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963255610">way 963255610</a></td>
+      </tr>
+      <tr>
+        <td>Harding Lewis</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “may have renamed to Atla Group and moved to 77 Parliament St?”. Last edited 2023-04-03, 3 years 8 months ago (version 3).<br><code>fixme=may have renamed to Atla Group and moved to 77 Parliament St?</code><br><code>name=Harding Lewis</code><br><code>office=accountant</code><br><code>building=yes</code><br><code>addr:housenumber=2</code><br><code>addr:street=Bowring Road</code><br><code>source=streetside;mapillary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/102856108">way 102856108</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route; map depicted in legislation and aerial imagery don&#x27;t align”. Last edited 2023-04-16, 3 years 8 months ago (version 1).<br><code>fixme=check route; map depicted in legislation and aerial imagery don&#x27;t align</code><br><code>highway=footway</code><br><code>source=legislation</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1163021586">way 1163021586</a></td>
+      </tr>
+      <tr>
+        <td>Beach</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “tag for sea defences”. Last edited 2023-04-17, 3 years 8 months ago (version 3).<br><code>fixme=tag for sea defences</code><br><code>natural=beach</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/825381517">way 825381517</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “connection to east not obvious”. Last edited 2023-04-18, 3 years 8 months ago (version 1).<br><code>fixme=connection to east not obvious</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10822051160">node 10822051160</a></td>
+      </tr>
+      <tr>
+        <td>Mona Cottage Kirk Michael Main Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “postcode likely wrong”. Last edited 2023-04-19, 3 years 8 months ago (version 5).<br><code>fixme=postcode likely wrong</code><br><code>addr:housename=Mona Cottage</code><br><code>addr:street=Kirk Michael Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/1283209295">node 1283209295</a></td>
+      </tr>
+      <tr>
+        <td>Callow&#x27;s Yard</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate geometry”. Last edited 2023-04-28, 3 years 7 months ago (version 13).<br><code>fixme=approximate geometry</code><br><code>name=Callow&#x27;s Yard</code><br><code>landuse=retail</code><br><code>place=estate</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/100443840">way 100443840</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is there really a second channel running parallel? perhaps mill race rather than stream?”. Last edited 2023-04-29, 3 years 7 months ago (version 4).<br><code>fixme=is there really a second channel running parallel? perhaps mill race rather than stream?</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986328">way 25986328</a></td>
+      </tr>
+      <tr>
+        <td>Stream (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “not obvious on imagery”. Last edited 2023-04-30, 3 years 7 months ago.<br><code>fixme=not obvious on imagery</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/901966250">way 901966250</a>, <a href="https://www.openstreetmap.org/way/1111112053">way 1111112053</a></td>
+      </tr>
+      <tr>
+        <td>Ayre United AFC</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2023-05-01, 3 years 7 months ago (version 2).<br><code>fixme=check location</code><br><code>name=Ayre United AFC</code><br><code>addr:street=Andreas Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10771051250">node 10771051250</a></td>
+      </tr>
+      <tr>
+        <td>Ballacorlett Farm</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check this is in the right place ... Cronk Aashen signed up this way”. Last edited 2023-05-01, 3 years 7 months ago (version 4).<br><code>fixme=check this is in the right place ... Cronk Aashen signed up this way</code><br><code>name=Ballacorlett Farm</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394008">node 475394008</a></td>
+      </tr>
+      <tr>
+        <td>Cronk Aashen Farm</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “facilities and various self catering cottages as well”. Last edited 2023-05-01, 3 years 7 months ago (version 2).<br><code>fixme=facilities and various self catering cottages as well</code><br><code>name=Cronk Aashen Farm</code><br><code>tourism=camp_site</code><br><code>addr:street=Barregarrow Crossroads</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/991780874">way 991780874</a></td>
+      </tr>
+      <tr>
+        <td>Wall</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “gate along here somewhere?”. Last edited 2023-05-01, 3 years 7 months ago (version 1).<br><code>fixme=gate along here somewhere?</code><br><code>barrier=wall</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1167777895">way 1167777895</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “direction seems unlikely”. Last edited 2023-05-04, 3 years 7 months ago (version 3).<br><code>fixme=direction seems unlikely</code><br><code>waterway=stream</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/162961259">way 162961259</a></td>
+      </tr>
+      <tr>
+        <td>Terrace</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Hughenden Terrace?”. Last edited 2023-05-04, 3 years 7 months ago (version 3).<br><code>fixme=Hughenden Terrace?</code><br><code>building=terrace</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/963422457">way 963422457</a></td>
+      </tr>
+      <tr>
+        <td>Post box</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this box still in use?”. Last edited 2023-06-02, 3 years 6 months ago (version 4).<br><code>fixme=is this box still in use?</code><br><code>amenity=post_box</code><br><code>source=streetside</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283500648">node 283500648</a></td>
+      </tr>
+      <tr>
+        <td>Parking</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey”. Last edited 2023-06-16, 3 years 6 months ago (version 2).<br><code>fixme=survey</code><br><code>amenity=parking</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1150564648">way 1150564648</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “needs survey”. Last edited 2023-06-16, 3 years 6 months ago (version 2).<br><code>fixme=needs survey</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1150564651">way 1150564651</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Continues”. Last edited 2023-06-18, 3 years 6 months ago (version 1).<br><code>fixme=Continues</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10984741128">node 10984741128</a></td>
+      </tr>
+      <tr>
+        <td>Ruins (3 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “keill?”. Last edited 2023-06-27, 3 years 5 months ago.<br><code>fixme=keill?</code><br><code>historic=ruins</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1185247126">way 1185247126</a>, <a href="https://www.openstreetmap.org/way/1185247128">way 1185247128</a>, <a href="https://www.openstreetmap.org/way/1185247130">way 1185247130</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is there really a separate footbridge here, or just sharing the service road?”. Last edited 2023-06-30, 3 years 5 months ago (version 4).<br><code>fixme=is there really a separate footbridge here, or just sharing the service road?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988156">way 25988156</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “picnic tables?”. Last edited 2023-07-01, 3 years 5 months ago (version 1).<br><code>fixme=picnic tables?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11017812388">node 11017812388</a></td>
+      </tr>
+      <tr>
+        <td>Archaeological site</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “if there is more than one, map them separately and as areas, preferably”. Last edited 2023-07-15, 3 years 5 months ago (version 5).<br><code>fixme=if there is more than one, map them separately and as areas, preferably</code><br><code>historic=archaeological_site</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8505053509">node 8505053509</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “marked as PROW on 25k map”. Last edited 2023-07-21, 3 years 5 months ago (version 1).<br><code>fixme=marked as PROW on 25k map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1191226015">way 1191226015</a></td>
+      </tr>
+      <tr>
+        <td>Cronk Grianagh Park</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “does the park boundary extend to the NW?”. Last edited 2023-07-22, 3 years 5 months ago (version 7).<br><code>fixme=does the park boundary extend to the NW?</code><br><code>name=Cronk Grianagh Park</code><br><code>leisure=park</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1107572466">way 1107572466</a></td>
+      </tr>
+      <tr>
+        <td>Stream</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “not obvious on imagery; check route”. Last edited 2023-07-23, 3 years 5 months ago (version 3).<br><code>fixme=not obvious on imagery; check route</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1167623840">way 1167623840</a></td>
+      </tr>
+      <tr>
+        <td>Track (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “where does this connect up?”. Last edited 2023-07-25, 3 years 4 months ago.<br><code>fixme=where does this connect up?</code><br><code>highway=track</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/526766557">way 526766557</a>, <a href="https://www.openstreetmap.org/way/1192213624">way 1192213624</a></td>
+      </tr>
+      <tr>
+        <td>Unclassified</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey - signed as unsuitable for motors/cul-de-sac/no turning space; maybe Murray&#x27;s Road, from MER halt name?”. Last edited 2023-07-25, 3 years 4 months ago (version 2).<br><code>fixme=survey - signed as unsuitable for motors/cul-de-sac/no turning space; maybe Murray&#x27;s Road, from MER halt name?</code><br><code>highway=unclassified</code><br><code>source=OS Second War Revision 1940. Pub 1942;Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1192053564">way 1192053564</a></td>
+      </tr>
+      <tr>
+        <td>Colby Main Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this stretch Ballagawne Road?”. Last edited 2023-07-26, 3 years 4 months ago (version 15).<br><code>fixme=is this stretch Ballagawne Road?</code><br><code>name=Colby Main Road</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/38633216">way 38633216</a></td>
+      </tr>
+      <tr>
+        <td>Footway (4 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route”. Last edited 2023-07-29, 3 years 4 months ago.<br><code>fixme=check route</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1191275392">way 1191275392</a>, <a href="https://www.openstreetmap.org/way/1191275393">way 1191275393</a>, <a href="https://www.openstreetmap.org/way/1191276867">way 1191276867</a>, <a href="https://www.openstreetmap.org/way/1191276869">way 1191276869</a></td>
+      </tr>
+      <tr>
+        <td>Manx Northern Railway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “footpath along eastern end of this stretch?”. Last edited 2023-07-29, 3 years 4 months ago (version 12).<br><code>fixme=footpath along eastern end of this stretch?</code><br><code>name=Manx Northern Railway</code><br><code>railway=abandoned</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/40700184">way 40700184</a></td>
+      </tr>
+      <tr>
+        <td>Track</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “does this public footpath go somewhere? or lead to a viewpoint perhaps? seems odd that it just ends ...”. Last edited 2023-07-29, 3 years 4 months ago (version 2).<br><code>fixme=does this public footpath go somewhere? or lead to a viewpoint perhaps? seems odd that it just ends ...</code><br><code>highway=track</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1191275389">way 1191275389</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check connections here”. Last edited 2023-07-30, 3 years 4 months ago (version 1).<br><code>fixme=check connections here</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11076671543">node 11076671543</a></td>
+      </tr>
+      <tr>
+        <td>Substation</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “name”. Last edited 2023-07-31, 3 years 4 months ago (version 4).<br><code>fixme=name</code><br><code>power=substation</code><br><code>barrier=fence</code><br><code>source=Mapbox</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/467815676">way 467815676</a></td>
+      </tr>
+      <tr>
+        <td>Bedstead Corner</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check names”. Last edited 2023-08-10, 3 years 4 months ago (version 6).<br><code>fixme=check names</code><br><code>name=Bedstead Corner</code><br><code>tourism=attraction</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283523051">node 283523051</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check footpath route”. Last edited 2023-08-11, 3 years 4 months ago (version 1).<br><code>fixme=check footpath route</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1197166898">way 1197166898</a></td>
+      </tr>
+      <tr>
+        <td>Footway (4 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “improve positioning”. Last edited 2023-08-11, 3 years 4 months ago.<br><code>fixme=improve positioning</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/901997109">way 901997109</a>, <a href="https://www.openstreetmap.org/way/901997110">way 901997110</a>, <a href="https://www.openstreetmap.org/way/901997111">way 901997111</a>, <a href="https://www.openstreetmap.org/way/901997114">way 901997114</a></td>
+      </tr>
+      <tr>
+        <td>House (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Brambles/Roseanne may be other way round”. Last edited 2023-08-15, 3 years 4 months ago.<br><code>fixme=Brambles/Roseanne may be other way round</code><br><code>building=house</code><br><code>addr:housename=Roseanne</code><br><code>addr:street=Minorca Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1198473824">way 1198473824</a>, <a href="https://www.openstreetmap.org/way/1198473825">way 1198473825</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check if whole building is registered or just part”. Last edited 2023-08-23, 3 years 3 months ago (version 2).<br><code>fixme=check if whole building is registered or just part</code><br><code>building=house</code><br><code>addr:housename=Thurot Cottage</code><br><code>addr:street=Thurot Cottage Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1151354063">way 1151354063</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “determine route”. Last edited 2023-08-29, 3 years 3 months ago (version 1).<br><code>fixme=determine route</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1203123464">way 1203123464</a></td>
+      </tr>
+      <tr>
+        <td>Primary</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “find name”. Last edited 2023-08-29, 3 years 3 months ago (version 9).<br><code>fixme=find name</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986212">way 25986212</a></td>
+      </tr>
+      <tr>
+        <td>River Meadow Land</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check naming - signed as River Meadow Land / Claddagh by the Ginger Hall”. Last edited 2023-08-30, 3 years 3 months ago (version 4).<br><code>fixme=check naming - signed as River Meadow Land / Claddagh by the Ginger Hall</code><br><code>name=River Meadow Land</code><br><code>highway=secondary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1177939062">way 1177939062</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “connection or continuation in parallel to road?”. Last edited 2023-08-30, 3 years 3 months ago (version 2).<br><code>fixme=connection or continuation in parallel to road?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/5116719489">node 5116719489</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “This seems more likely to be the PROW than the version shown on the 1:25k map just to the west, but can&#x27;t see how it connects up at the southern end. Helpfully the footpath signs have been removed.”. Last edited 2023-09-01, 3 years 3 months ago (version 1).<br><code>fixme=This seems more likely to be the PROW than the version shown on the 1:25k map just to the west, but can&#x27;t see how it connects up at the southern end. Helpfully the footpath signs have been removed.</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11161441108">node 11161441108</a></td>
+      </tr>
+      <tr>
+        <td>Ballahick Lane</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “don&#x27;t think this exists now; PROW shifting to SW”. Last edited 2023-09-04, 3 years 3 months ago (version 1).<br><code>fixme=don&#x27;t think this exists now; PROW shifting to SW</code><br><code>name=Ballahick Lane</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1204946639">way 1204946639</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “update when new imagery available”. Last edited 2023-09-13, 3 years 3 months ago (version 1).<br><code>fixme=update when new imagery available</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1207433058">way 1207433058</a></td>
+      </tr>
+      <tr>
+        <td>Ghaw Doo</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check whether cave, cove, gully or other”. Last edited 2023-09-22, 3 years 2 months ago (version 1).<br><code>fixme=check whether cave, cove, gully or other</code><br><code>name=Ghaw Doo</code><br><code>natural=cave</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11210666761">node 11210666761</a></td>
+      </tr>
+      <tr>
+        <td>Kerrowkeil Methodist Chapel</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check current use - converted for residential use according to IOM HER record?”. Last edited 2023-09-22, 3 years 2 months ago (version 9).<br><code>fixme=check current use - converted for residential use according to IOM HER record?</code><br><code>name=Kerrowkeil Methodist Chapel</code><br><code>amenity=place_of_worship</code><br><code>building=church</code><br><code>addr:housename=Kerrowkeil Chapel</code><br><code>addr:street=Kerrowkeil Road</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/59582063">way 59582063</a></td>
+      </tr>
+      <tr>
+        <td>Lhoob ny Charran</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe a gully rather than a bay? https://digital.nls.uk/early-gaelic-book-collections/archive/82102540?mode=transcription”. Last edited 2023-09-22, 3 years 2 months ago (version 2).<br><code>fixme=maybe a gully rather than a bay? https://digital.nls.uk/early-gaelic-book-collections/archive/82102540?mode=transcription</code><br><code>name=Lhoob ny Charran</code><br><code>natural=bay</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7711865699">node 7711865699</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “yurt?”. Last edited 2023-09-22, 3 years 2 months ago (version 1).<br><code>fixme=yurt?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11210199614">node 11210199614</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “eastern extent may be separate building”. Last edited 2023-09-25, 3 years 2 months ago (version 4).<br><code>fixme=eastern extent may be separate building</code><br><code>building=yes</code><br><code>addr:housename=Elderbank</code><br><code>addr:street=The Crofts</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/100442374">way 100442374</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “locate other nearby buildings as part of this registration”. Last edited 2023-09-25, 3 years 2 months ago (version 2).<br><code>fixme=locate other nearby buildings as part of this registration</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1151434657">way 1151434657</a></td>
+      </tr>
+      <tr>
+        <td>Point of Ayre Lighthouse</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “better way to represent registered group of buildings”. Last edited 2023-09-25, 3 years 2 months ago (version 2).<br><code>fixme=better way to represent registered group of buildings</code><br><code>name=Point of Ayre Lighthouse</code><br><code>landuse=industrial</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1146742433">way 1146742433</a></td>
+      </tr>
+      <tr>
+        <td>Bride Hill Shelter</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check ref and existence of stop on other side; stops combined onto shelter on eastern side”. Last edited 2023-09-26, 3 years 2 months ago (version 4).<br><code>fixme=check ref and existence of stop on other side; stops combined onto shelter on eastern side</code><br><code>name=Bride Hill Shelter</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/951575052">node 951575052</a></td>
+      </tr>
+      <tr>
+        <td>Burroo Ned</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate extent”. Last edited 2023-09-27, 3 years 2 months ago (version 8).<br><code>fixme=approximate extent</code><br><code>name=Burroo Ned</code><br><code>historic=archaeological_site</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/831480172">way 831480172</a></td>
+      </tr>
+      <tr>
+        <td>Old Lead Mine</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey/source”. Last edited 2023-09-27, 3 years 2 months ago (version 2).<br><code>fixme=survey/source</code><br><code>name=Old Lead Mine</code><br><code>historic=archaeological_site</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/5122183693">node 5122183693</a></td>
+      </tr>
+      <tr>
+        <td>Old Lead Mine (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey/source”. Last edited 2023-09-27, 3 years 2 months ago.<br><code>fixme=survey/source</code><br><code>name=Old Lead Mine</code><br><code>historic=archaeological_site</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/5122193578">node 5122193578</a>, <a href="https://www.openstreetmap.org/way/903195507">way 903195507</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “separate plaque here?”. Last edited 2023-09-28, 3 years 2 months ago (version 3).<br><code>fixme=separate plaque here?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/5115156457">node 5115156457</a></td>
+      </tr>
+      <tr>
+        <td>Billown Stone Circle</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “position needs improving”. Last edited 2023-09-29, 3 years 2 months ago (version 6).<br><code>fixme=position needs improving</code><br><code>name=Billown Stone Circle</code><br><code>historic=archaeological_site</code><br><code>source=Isle of Man Government 1:25000 map (2007);Archaeology Data Service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8357701333">node 8357701333</a></td>
+      </tr>
+      <tr>
+        <td>Port St Mary Ledges &amp; Kallow Point ASSI</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “define area”. Last edited 2023-10-03, 3 years 2 months ago (version 2).<br><code>fixme=define area</code><br><code>name=Port St Mary Ledges &amp; Kallow Point ASSI</code><br><code>place=locality</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11215356556">node 11215356556</a></td>
+      </tr>
+      <tr>
+        <td>Manx Electric Railway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Bridges”. Last edited 2023-10-07, 3 years 2 months ago (version 16).<br><code>fixme=Bridges</code><br><code>name=Manx Electric Railway</code><br><code>railway=light_rail</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/481201177">way 481201177</a></td>
+      </tr>
+      <tr>
+        <td>Manx Electric Railway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Bridges”. Last edited 2023-10-08, 3 years 2 months ago (version 11).<br><code>fixme=Bridges</code><br><code>name=Manx Electric Railway</code><br><code>railway=light_rail</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/436537901">way 436537901</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check naming”. Last edited 2023-10-09, 3 years 2 months ago (version 6).<br><code>fixme=check naming</code><br><code>building=house</code><br><code>addr:housename=Cae Cottage</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/83743312">way 83743312</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “possible archaeological site”. Last edited 2023-10-18, 3 years 2 months ago (version 2).<br><code>fixme=possible archaeological site</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8336041856">node 8336041856</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “continue”. Last edited 2023-10-19, 3 years 2 months ago (version 3).<br><code>fixme=continue</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283489864">node 283489864</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “steps in here?”. Last edited 2023-10-23, 3 years 1 month ago (version 1).<br><code>fixme=steps in here?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1217783736">way 1217783736</a></td>
+      </tr>
+      <tr>
+        <td>Building (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “single/multiple property? inscriptions from registered building doc”. Last edited 2023-10-26, 3 years 1 month ago.<br><code>fixme=single/multiple property? inscriptions from registered building doc</code><br><code>building=yes</code><br><code>addr:housename=Church Cottages</code><br><code>addr:street=Ballamodha Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1155117044">way 1155117044</a>, <a href="https://www.openstreetmap.org/way/1155117045">way 1155117045</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “not clear if Cronkbourne Place is separate building”. Last edited 2023-10-26, 3 years 1 month ago (version 3).<br><code>fixme=not clear if Cronkbourne Place is separate building</code><br><code>building=house</code><br><code>addr:housename=Cronkbourne House</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1153861827">way 1153861827</a></td>
+      </tr>
+      <tr>
+        <td>Ambulance station</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is ambulance station the building just SE of here?”. Last edited 2023-12-09, 3 years ago (version 6).<br><code>fixme=is ambulance station the building just SE of here?</code><br><code>emergency=ambulance_station</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283505490">node 283505490</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route / convert southern end to service road?”. Last edited 2023-12-09, 3 years ago (version 3).<br><code>fixme=check route / convert southern end to service road?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25987271">way 25987271</a></td>
+      </tr>
+      <tr>
+        <td>Ramsey and District Cottage Hospital</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check extent”. Last edited 2023-12-09, 3 years ago (version 2).<br><code>fixme=check extent</code><br><code>name=Ramsey and District Cottage Hospital</code><br><code>amenity=hospital</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1127979365">way 1127979365</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “continues(!)”. Last edited 2024-02-28, 2 years 9 months ago (version 1).<br><code>FIXME=continues(!)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11674094002">node 11674094002</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “continues(!)”. Last edited 2024-02-28, 2 years 9 months ago.<br><code>FIXME=continues(!)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11674094001">node 11674094001</a>, <a href="https://www.openstreetmap.org/node/11674094020">node 11674094020</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “onward connection”. Last edited 2024-03-12, 2 years 9 months ago.<br><code>fixme=onward connection</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11723944517">node 11723944517</a>, <a href="https://www.openstreetmap.org/node/11723944518">node 11723944518</a></td>
+      </tr>
+      <tr>
+        <td>Majestic</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2024-03-28, 2 years 8 months ago (version 1).<br><code>fixme=check location</code><br><code>name=Majestic</code><br><code>amenity=restaurant</code><br><code>addr:street=Central Promenade</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11769042155">node 11769042155</a></td>
+      </tr>
+      <tr>
+        <td>Ballaquane</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “does Ballaquane still exist, or did it get absorbed into estate?”. Last edited 2024-04-06, 2 years 8 months ago (version 4).<br><code>fixme=does Ballaquane still exist, or did it get absorbed into estate?</code><br><code>name=Ballaquane</code><br><code>place=locality</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394369">node 475394369</a></td>
+      </tr>
+      <tr>
+        <td>Or Vooar</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “tourist attraction / cliff / peak? combine with one of nearby elevations and/or other Or Vooar to NW?”. Last edited 2024-04-10, 2 years 8 months ago (version 2).<br><code>fixme=tourist attraction / cliff / peak? combine with one of nearby elevations and/or other Or Vooar to NW?</code><br><code>name=Or Vooar</code><br><code>tourism=attraction</code><br><code>note=‘Great edge.’ The name of a cliff on the Calf.</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9851665917">node 9851665917</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Gorse Mill Cottage (Druidale, Ballaugh, IM7 5JA)?”. Last edited 2024-04-13, 2 years 8 months ago (version 2).<br><code>fixme=is this Gorse Mill Cottage (Druidale, Ballaugh, IM7 5JA)?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/525903279">way 525903279</a></td>
+      </tr>
+      <tr>
+        <td>Chibbyr Drine</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is there still a well near hear somewhere?”. Last edited 2024-04-13, 2 years 8 months ago (version 3).<br><code>fixme=is there still a well near hear somewhere?</code><br><code>name=Chibbyr Drine</code><br><code>place=locality</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10141570930">node 10141570930</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “access road over bridge shared with footpath, or separate bridge?”. Last edited 2024-04-29, 2 years 7 months ago (version 1).<br><code>fixme=access road over bridge shared with footpath, or separate bridge?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11867032691">node 11867032691</a></td>
+      </tr>
+      <tr>
+        <td>Track</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?”. Last edited 2024-05-02, 2 years 7 months ago (version 3).<br><code>fixme=sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?</code><br><code>highway=track</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/59995970">way 59995970</a></td>
+      </tr>
+      <tr>
+        <td>BallaKarran Meat Company</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check position within farm”. Last edited 2024-05-04, 2 years 7 months ago (version 2).<br><code>fixme=check position within farm</code><br><code>name=BallaKarran Meat Company</code><br><code>shop=butcher</code><br><code>addr:housename=Cronk Beg</code><br><code>source=Isle of Man Government Companies Registry</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11878969755">node 11878969755</a></td>
+      </tr>
+      <tr>
+        <td>Gorselands Holiday Cottage</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check whether it&#x27;s the cottage or the house”. Last edited 2024-05-04, 2 years 7 months ago (version 1).<br><code>fixme=check whether it&#x27;s the cottage or the house</code><br><code>name=Gorselands Holiday Cottage</code><br><code>tourism=chalet</code><br><code>addr:housename=Gorselands</code><br><code>addr:street=Foxdale Road</code><br><code>source=streetside;Isle of Man Government Companies Registry</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11879076094">node 11879076094</a></td>
+      </tr>
+      <tr>
+        <td>Memorabilia</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “company has ceased, may have closed”. Last edited 2024-05-08, 2 years 7 months ago (version 2).<br><code>fixme=company has ceased, may have closed</code><br><code>name=Memorabilia</code><br><code>shop=collector</code><br><code>addr:housenumber=21</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10829691490">node 10829691490</a></td>
+      </tr>
+      <tr>
+        <td>The Central</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check housenumber - assuming it takes up two numbers”. Last edited 2024-05-09, 2 years 7 months ago (version 4).<br><code>fixme=check housenumber - assuming it takes up two numbers</code><br><code>name=The Central</code><br><code>amenity=pub</code><br><code>building=yes</code><br><code>addr:housenumber=12-14</code><br><code>addr:street=Castle Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/146907353">way 146907353</a></td>
+      </tr>
+      <tr>
+        <td>Water point</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Location not based upon any known feature”. Last edited 2024-05-10, 2 years 7 months ago (version 2).<br><code>fixme=Location not based upon any known feature</code><br><code>amenity=water_point</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11889147627">node 11889147627</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “extend path”. Last edited 2024-05-15, 2 years 7 months ago (version 3).<br><code>fixme=extend path</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/7757124732">node 7757124732</a></td>
+      </tr>
+      <tr>
+        <td>Manx Telecom</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is Greenhill the site name?”. Last edited 2024-05-31, 2 years 6 months ago (version 2).<br><code>fixme=is Greenhill the site name?</code><br><code>name=Manx Telecom</code><br><code>landuse=commercial</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/186074059">way 186074059</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route under tree cover”. Last edited 2024-06-18, 2 years 6 months ago (version 2).<br><code>fixme=check route under tree cover</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1193118311">way 1193118311</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Beach Cottage?”. Last edited 2024-06-21, 2 years 6 months ago (version 1).<br><code>fixme=Beach Cottage?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1294863127">way 1294863127</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “probably needs an addr:substreet for a terrace name”. Last edited 2024-06-22, 2 years 6 months ago (version 1).<br><code>fixme=probably needs an addr:substreet for a terrace name</code><br><code>building=house</code><br><code>addr:housenumber=2</code><br><code>addr:street=Poplar Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1294975264">way 1294975264</a></td>
+      </tr>
+      <tr>
+        <td>Victoria Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “No postbox found on 2024-06-23, resurvey to remove”. Last edited 2024-06-23, 2 years 5 months ago (version 3).<br><code>fixme=No postbox found on 2024-06-23, resurvey to remove</code><br><code>name=Victoria Road</code><br><code>amenity=post_box</code><br><code>source=survey</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/842298222">node 842298222</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “substreet/building name?”. Last edited 2024-06-25, 2 years 5 months ago (version 2).<br><code>fixme=substreet/building name?</code><br><code>building=yes</code><br><code>addr:housenumber=1-6</code><br><code>addr:housename=Tromode Park Cottages</code><br><code>addr:street=Johnny Watterson&#x27;s Lane</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1083153444">way 1083153444</a></td>
+      </tr>
+      <tr>
+        <td>Laureston Manor Ballaquayle Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check this is the actual manor”. Last edited 2024-06-25, 2 years 5 months ago (version 1).<br><code>fixme=check this is the actual manor</code><br><code>addr:housename=Laureston Manor</code><br><code>addr:street=Ballaquayle Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12009522456">node 12009522456</a></td>
+      </tr>
+      <tr>
+        <td>Parking space</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Parking restrictions”. Last edited 2024-06-25, 2 years 5 months ago (version 1).<br><code>fixme=Parking restrictions</code><br><code>amenity=parking_space</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1296087230">way 1296087230</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check The Spinney/Spinney Lodge differentiation”. Last edited 2024-06-26, 2 years 5 months ago (version 1).<br><code>fixme=check The Spinney/Spinney Lodge differentiation</code><br><code>building=yes</code><br><code>addr:housename=The Spinney</code><br><code>addr:street=Baldrine Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1296444721">way 1296444721</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check house name”. Last edited 2024-06-28, 2 years 5 months ago (version 2).<br><code>fixme=check house name</code><br><code>building=yes</code><br><code>addr:housename=Horizon House</code><br><code>addr:street=Baldrine Main Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1238605597">way 1238605597</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “survey on ground”. Last edited 2024-06-28, 2 years 5 months ago (version 1).<br><code>fixme=survey on ground</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1297143993">way 1297143993</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Eyreton Farm Cottages?”. Last edited 2024-07-04, 2 years 5 months ago (version 1).<br><code>fixme=is this Eyreton Farm Cottages?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1299145636">way 1299145636</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check street”. Last edited 2024-07-06, 2 years 5 months ago (version 2).<br><code>fixme=check street</code><br><code>building=yes</code><br><code>addr:housenumber=7</code><br><code>addr:street=Station Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/146890250">way 146890250</a></td>
+      </tr>
+      <tr>
+        <td>Millennium Stone, Andreas</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2024-07-12, 2 years 5 months ago (version 4).<br><code>fixme=check location</code><br><code>name=Millennium Stone, Andreas</code><br><code>historic=monument</code><br><code>source=https://prescott-iom.co.uk/portfolio/millennium-groves/;Bing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11009987915">node 11009987915</a></td>
+      </tr>
+      <tr>
+        <td>Millennium Stone, Lezayre</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check this is the Lezayre stone”. Last edited 2024-07-12, 2 years 5 months ago (version 4).<br><code>fixme=check this is the Lezayre stone</code><br><code>name=Millennium Stone, Lezayre</code><br><code>historic=monument</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10865630700">node 10865630700</a></td>
+      </tr>
+      <tr>
+        <td>Millennium Stone, Onchan</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2024-07-12, 2 years 5 months ago (version 4).<br><code>fixme=check location</code><br><code>name=Millennium Stone, Onchan</code><br><code>historic=monument</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11013747615">node 11013747615</a></td>
+      </tr>
+      <tr>
+        <td>Kerrowglass</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is Kerrowglass actually the property directly east of this one, which is connected to Stockfield Road? There&#x27;s also one to the west...?”. Last edited 2024-07-25, 2 years 4 months ago (version 5).<br><code>fixme=is Kerrowglass actually the property directly east of this one, which is connected to Stockfield Road? There&#x27;s also one to the west...?</code><br><code>name=Kerrowglass</code><br><code>place=farm</code><br><code>addr:street=Stockfield Road</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394232">node 475394232</a></td>
+      </tr>
+      <tr>
+        <td>Ballabeg Grove</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “may have changed name from Ballabeg Grove to Greeba Grove?”. Last edited 2024-08-04, 2 years 4 months ago (version 7).<br><code>fixme=may have changed name from Ballabeg Grove to Greeba Grove?</code><br><code>name=Ballabeg Grove</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1086228184">way 1086228184</a></td>
+      </tr>
+      <tr>
+        <td>Peel Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “split around traffic island/crossing”. Last edited 2024-08-04, 2 years 4 months ago (version 8).<br><code>fixme=split around traffic island/crossing</code><br><code>name=Peel Road</code><br><code>highway=trunk</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1101185709">way 1101185709</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route”. Last edited 2024-08-13, 2 years 4 months ago (version 1).<br><code>fixme=check route</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1307540273">way 1307540273</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check where path crosses river (over and back, both entrances on SW side of river)”. Last edited 2024-08-16, 2 years 4 months ago (version 1).<br><code>fixme=check where path crosses river (over and back, both entrances on SW side of river)</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1308282693">way 1308282693</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route”. Last edited 2024-08-16, 2 years 4 months ago.<br><code>fixme=check route</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12115319618">node 12115319618</a>, <a href="https://www.openstreetmap.org/way/68570737">way 68570737</a></td>
+      </tr>
+      <tr>
+        <td>Industrial</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate outline”. Last edited 2024-08-20, 2 years 4 months ago (version 1).<br><code>fixme=approximate outline</code><br><code>building=industrial</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1309077685">way 1309077685</a></td>
+      </tr>
+      <tr>
+        <td>Post box</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check details”. Last edited 2024-08-21, 2 years 4 months ago (version 1).<br><code>fixme=check details</code><br><code>amenity=post_box</code><br><code>note=Replica line-side postbox</code><br><code>source=https://www.flickr.com/photos/jhluxton/28172367367/</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12124514865">node 12124514865</a></td>
+      </tr>
+      <tr>
+        <td>11th Milestone</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “Tag milestone both directions”. Last edited 2024-08-31, 2 years 3 months ago (version 3).<br><code>fixme=Tag milestone both directions</code><br><code>name=11th Milestone</code><br><code>tourism=attraction</code><br><code>highway=milestone</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9918871435">node 9918871435</a></td>
+      </tr>
+      <tr>
+        <td>Cronk-Y-Voddy Crossroads</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “It&#x27;s the shelter stop both directions?”. Last edited 2024-08-31, 2 years 3 months ago (version 3).<br><code>fixme=It&#x27;s the shelter stop both directions?</code><br><code>name=Cronk-Y-Voddy Crossroads</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9192577867">node 9192577867</a></td>
+      </tr>
+      <tr>
+        <td>Grass</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “most of this seems to have disappeared”. Last edited 2024-09-05, 2 years 3 months ago (version 4).<br><code>fixme=most of this seems to have disappeared</code><br><code>landuse=grass</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/914010085">way 914010085</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check spelling, maybe Muirfield”. Last edited 2024-09-06, 2 years 3 months ago (version 5).<br><code>fixme=check spelling, maybe Muirfield</code><br><code>building=house</code><br><code>addr:housename=Muitfield</code><br><code>addr:street=Bradda West Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/104339301">way 104339301</a></td>
+      </tr>
+      <tr>
+        <td>Path</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check path existence/route”. Last edited 2024-09-06, 2 years 3 months ago (version 2).<br><code>fixme=check path existence/route</code><br><code>highway=path</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/672898580">way 672898580</a></td>
+      </tr>
+      <tr>
+        <td>Vale House Peel Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check which property road sign actually refers to”. Last edited 2024-09-06, 2 years 3 months ago (version 2).<br><code>fixme=check which property road sign actually refers to</code><br><code>addr:housename=Vale House</code><br><code>addr:street=Peel Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10858161604">node 10858161604</a></td>
+      </tr>
+      <tr>
+        <td>Cain&#x27;s Strand</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “which beach does this apply to?”. Last edited 2024-09-18, 2 years 3 months ago (version 2).<br><code>fixme=which beach does this apply to?</code><br><code>name=Cain&#x27;s Strand</code><br><code>place=locality</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10135859528">node 10135859528</a></td>
+      </tr>
+      <tr>
+        <td>Regency Hotel</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “approximate location”. Last edited 2024-09-20, 2 years 3 months ago (version 8).<br><code>fixme=approximate location</code><br><code>name=Regency Hotel</code><br><code>tourism=hotel</code><br><code>building=yes</code><br><code>addr:street=Queens Promenade</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/80822489">way 80822489</a></td>
+      </tr>
+      <tr>
+        <td>Atm</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is ATM still here after post office closure in 2023?”. Last edited 2024-09-21, 2 years 2 months ago (version 3).<br><code>fixme=is ATM still here after post office closure in 2023?</code><br><code>amenity=atm</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10012448882">node 10012448882</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this 3-5 Douglas Street?”. Last edited 2024-09-21, 2 years 2 months ago (version 2).<br><code>fixme=is this 3-5 Douglas Street?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/146972105">way 146972105</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this 1 Douglas Street?”. Last edited 2024-09-21, 2 years 2 months ago (version 2).<br><code>fixme=is this 1 Douglas Street?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/146972139">way 146972139</a></td>
+      </tr>
+      <tr>
+        <td>Reayrt ny Cronk</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “land transactions suggests this is also known as Slieau Whallian View, which doesn&#x27;t seem like a direct translation of the Manx?”. Last edited 2024-09-23, 2 years 2 months ago (version 7).<br><code>fixme=land transactions suggests this is also known as Slieau Whallian View, which doesn&#x27;t seem like a direct translation of the Manx?</code><br><code>name=Reayrt ny Cronk</code><br><code>landuse=residential</code><br><code>source=Maxar</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/809162630">way 809162630</a></td>
+      </tr>
+      <tr>
+        <td>Ballamona Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe a grassy sidewalk?”. Last edited 2024-09-29, 2 years 2 months ago (version 4).<br><code>fixme=maybe a grassy sidewalk?</code><br><code>name=Ballamona Road</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1163466743">way 1163466743</a></td>
+      </tr>
+      <tr>
+        <td>Heron</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check official name”. Last edited 2024-10-03, 2 years 2 months ago (version 1).<br><code>fixme=check official name</code><br><code>name=Heron</code><br><code>tourism=artwork</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12218335383">node 12218335383</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Old Bank House (IM6 1ED)?”. Last edited 2024-10-04, 2 years 2 months ago (version 4).<br><code>fixme=is this Old Bank House (IM6 1ED)?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/112574864">way 112574864</a></td>
+      </tr>
+      <tr>
+        <td>Arvioghen</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this actually Aavioghey (per Land Transactions)?”. Last edited 2024-10-05, 2 years 2 months ago (version 5).<br><code>fixme=is this actually Aavioghey (per Land Transactions)?</code><br><code>name=Arvioghen</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475392995">node 475392995</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Thie Noa?”. Last edited 2024-10-05, 2 years 2 months ago (version 2).<br><code>fixme=is this Thie Noa?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/457437615">way 457437615</a></td>
+      </tr>
+      <tr>
+        <td>Clenagh Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this really a bridge? what does/did it bridge over?”. Last edited 2024-10-05, 2 years 2 months ago (version 5).<br><code>fixme=is this really a bridge? what does/did it bridge over?</code><br><code>name=Clenagh Road</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/817779657">way 817779657</a></td>
+      </tr>
+      <tr>
+        <td>Semidetached house</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this Elm View?”. Last edited 2024-10-05, 2 years 2 months ago (version 1).<br><code>fixme=is this Elm View?</code><br><code>building=semidetached_house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1321472249">way 1321472249</a></td>
+      </tr>
+      <tr>
+        <td>The Rule Lane</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check name”. Last edited 2024-10-05, 2 years 2 months ago (version 7).<br><code>fixme=check name</code><br><code>name=The Rule Lane</code><br><code>highway=unclassified</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986013">way 25986013</a></td>
+      </tr>
+      <tr>
+        <td>Apartments</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this also part of Slieau Ree Apartments?”. Last edited 2024-10-06, 2 years 2 months ago (version 2).<br><code>fixme=is this also part of Slieau Ree Apartments?</code><br><code>building=apartments</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1148598275">way 1148598275</a></td>
+      </tr>
+      <tr>
+        <td>Track</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this also part of Trollaby Lane?”. Last edited 2024-10-06, 2 years 2 months ago (version 4).<br><code>fixme=is this also part of Trollaby Lane?</code><br><code>highway=track</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/527254419">way 527254419</a></td>
+      </tr>
+      <tr>
+        <td>Crossing</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this actually a crossing?”. Last edited 2024-10-08, 2 years 2 months ago (version 7).<br><code>fixme=is this actually a crossing?</code><br><code>highway=crossing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/1784278242">node 1784278242</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check route, not obvious from aerial imagery or map in legislation”. Last edited 2024-10-08, 2 years 2 months ago (version 3).<br><code>fixme=check route, not obvious from aerial imagery or map in legislation</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1163025765">way 1163025765</a></td>
+      </tr>
+      <tr>
+        <td>Strathallan Road</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check name at this end”. Last edited 2024-10-10, 2 years 2 months ago (version 3).<br><code>fixme=check name at this end</code><br><code>name=Strathallan Road</code><br><code>highway=secondary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1317699431">way 1317699431</a></td>
+      </tr>
+      <tr>
+        <td>1 Minorca Hill</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe a terrace name here?”. Last edited 2024-10-11, 2 years 2 months ago (version 1).<br><code>fixme=maybe a terrace name here?</code><br><code>addr:housenumber=1</code><br><code>addr:street=Minorca Hill</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12244902489">node 12244902489</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “maybe King Edward Park?”. Last edited 2024-10-11, 2 years 2 months ago (version 2).<br><code>fixme=maybe King Edward Park?</code><br><code>building=house</code><br><code>addr:housenumber=8</code><br><code>addr:street=King Edward Close</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1128332872">way 1128332872</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “terrace name”. Last edited 2024-10-11, 2 years 2 months ago (version 1).<br><code>fixme=terrace name</code><br><code>building=house</code><br><code>addr:housenumber=1</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1323269855">way 1323269855</a></td>
+      </tr>
+      <tr>
+        <td>Lakeside Road No.</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “house number”. Last edited 2024-10-11, 2 years 2 months ago (version 2).<br><code>fixme=house number</code><br><code>name=Lakeside Road No.</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9192636991">node 9192636991</a></td>
+      </tr>
+      <tr>
+        <td>Parking</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “better tagging for drop-off zone”. Last edited 2024-10-12, 2 years 2 months ago (version 3).<br><code>fixme=better tagging for drop-off zone</code><br><code>amenity=parking</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1167941230">way 1167941230</a></td>
+      </tr>
+      <tr>
+        <td>ENTr</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “floor no.”. Last edited 2024-10-15, 2 years 2 months ago (version 1).<br><code>fixme=floor no.</code><br><code>name=ENTr</code><br><code>amenity=clinic</code><br><code>addr:housenumber=53</code><br><code>addr:street=Victoria Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1324194638">way 1324194638</a></td>
+      </tr>
+      <tr>
+        <td>The Tide</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check house number, 22 would be down the road on the other side”. Last edited 2024-10-18, 2 years 2 months ago (version 3).<br><code>fixme=check house number, 22 would be down the road on the other side</code><br><code>name=The Tide</code><br><code>shop=clothes;gift</code><br><code>addr:housenumber=22</code><br><code>addr:housename=Victoria Buildings</code><br><code>addr:street=Parliament Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11808126309">node 11808126309</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “2 houses?”. Last edited 2024-10-20, 2 years 2 months ago (version 1).<br><code>fixme=2 houses?</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1326355843">way 1326355843</a></td>
+      </tr>
+      <tr>
+        <td>House (2 features)</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check geometry”. Last edited 2024-10-20, 2 years 2 months ago.<br><code>fixme=check geometry</code><br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1323713462">way 1323713462</a>, <a href="https://www.openstreetmap.org/way/1323713463">way 1323713463</a></td>
+      </tr>
+      <tr>
+        <td>River Meadow Land</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check naming - signed as River Meadow Land / Claddagh by the Ginger Hall”. Last edited 2024-10-21, 2 years 1 month ago (version 4).<br><code>fixme=check naming - signed as River Meadow Land / Claddagh by the Ginger Hall</code><br><code>name=River Meadow Land</code><br><code>highway=secondary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1185921060">way 1185921060</a></td>
+      </tr>
+      <tr>
+        <td>Falkland Drive No.24</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check housenumber, evens are opposite”. Last edited 2024-10-24, 2 years 1 month ago (version 2).<br><code>fixme=check housenumber, evens are opposite</code><br><code>name=Falkland Drive No.24</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9189973797">node 9189973797</a></td>
+      </tr>
+      <tr>
+        <td>Falkland Drive No.9</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “check housenumber, this side is evens”. Last edited 2024-10-24, 2 years 1 month ago (version 2).<br><code>fixme=check housenumber, this side is evens</code><br><code>name=Falkland Drive No.9</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/9189973796">node 9189973796</a></td>
+      </tr>
+      <tr>
+        <td>Living street</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this part of Mylchreest Drive?”. Last edited 2024-11-04, 2 years 1 month ago (version 6).<br><code>fixme=is this part of Mylchreest Drive?</code><br><code>highway=living_street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1094746435">way 1094746435</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Not edited for 2 to 5 years</td><td></td>
+        <td>Fixme: “is this foot only at the top end?”. Last edited 2024-11-30, 2 years ago (version 5).<br><code>fixme=is this foot only at the top end?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/264245247">way 264245247</a></td>
+      </tr>
+      <tr>
+        <td>Building (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 1 year 11 months ago.<br><code>fixme=approximate geometry</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1242533944">way 1242533944</a>, <a href="https://www.openstreetmap.org/way/1309085783">way 1309085783</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 1 year 11 months ago (version 1).<br><code>fixme=approximate geometry</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1347293991">way 1347293991</a></td>
+      </tr>
+      <tr>
+        <td>Grenaby Studios</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check site layout”. Last edited 2024-12-30, 1 year 11 months ago (version 1).<br><code>fixme=check site layout</code><br><code>name=Grenaby Studios</code><br><code>shop=art</code><br><code>addr:housename=Grenaby Studios</code><br><code>addr:street=Grenaby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12462845529">node 12462845529</a></td>
+      </tr>
+      <tr>
+        <td>Hampton Farm Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check Manx spelling”. Last edited 2024-12-30, 1 year 11 months ago (version 9).<br><code>fixme=Check Manx spelling </code><br><code>name=Hampton Farm Road</code><br><code>highway=residential</code><br><code>source=survey;legislation</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/164539377">way 164539377</a></td>
+      </tr>
+      <tr>
+        <td>Apartments</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check name”. Last edited 2024-12-31, 1 year 11 months ago (version 3).<br><code>fixme=Check name</code><br><code>building=apartments</code><br><code>addr:housenumber=10</code><br><code>addr:housename=Carrick Bay Apartments</code><br><code>addr:street=Primrose Terrace</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/101954720">way 101954720</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “? Court”. Last edited 2024-12-31, 1 year 11 months ago (version 2).<br><code>fixme=? Court</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/101799722">way 101799722</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Looks like building should be split in two”. Last edited 2024-12-31, 1 year 11 months ago (version 6).<br><code>fixme=Looks like building should be split in two</code><br><code>building=yes</code><br><code>addr:housename=Seacliffe House</code><br><code>addr:street=Bay View Road</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/101812276">way 101812276</a></td>
+      </tr>
+      <tr>
+        <td>Post box</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check existence; maybe replaced/moved around corner to Glencrutchery Road”. Last edited 2024-12-31, 1 year 11 months ago (version 3).<br><code>fixme=check existence; maybe replaced/moved around corner to Glencrutchery Road</code><br><code>amenity=post_box</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283520673">node 283520673</a></td>
+      </tr>
+      <tr>
+        <td>Shop</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check what this is, no signage”. Last edited 2024-12-31, 1 year 11 months ago (version 1).<br><code>fixme=check what this is, no signage</code><br><code>shop=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12465463028">node 12465463028</a></td>
+      </tr>
+      <tr>
+        <td>Water works</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “water/sewage?”. Last edited 2025-01-01, 1 year 11 months ago (version 2).<br><code>fixme=water/sewage?</code><br><code>man_made=water_works</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1347592636">way 1347592636</a></td>
+      </tr>
+      <tr>
+        <td>Office</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “postcode may be IM9 2RB according to Paradise Papers”. Last edited 2025-01-02, 1 year 11 months ago (version 3).<br><code>fixme=postcode may be IM9 2RB according to Paradise Papers</code><br><code>building=office</code><br><code>addr:housename=Global House</code><br><code>addr:street=Station Road</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/79122801">way 79122801</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name on the ground”. Last edited 2025-01-03, 1 year 11 months ago (version 2).<br><code>fixme=check name on the ground</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1311762063">way 1311762063</a></td>
+      </tr>
+      <tr>
+        <td>Age Concern Isle of Man</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check position”. Last edited 2025-05-14, 1 year 7 months ago (version 2).<br><code>fixme=check position</code><br><code>name=Age Concern Isle of Man</code><br><code>shop=charity</code><br><code>addr:housenumber=87</code><br><code>addr:street=Parliament Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11800214430">node 11800214430</a></td>
+      </tr>
+      <tr>
+        <td>Baldrine Equestrian Centre</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is this also known as Baldrine Stables?”. Last edited 2025-05-14, 1 year 7 months ago (version 2).<br><code>fixme=is this also known as Baldrine Stables?</code><br><code>name=Baldrine Equestrian Centre</code><br><code>leisure=horse_riding</code><br><code>addr:housename=Baldrine Farm</code><br><code>addr:street=Baldrine Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1297170858">way 1297170858</a></td>
+      </tr>
+      <tr>
+        <td>Crovan Court</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “determine which building(s) this applies to”. Last edited 2025-05-14, 1 year 7 months ago (version 2).<br><code>fixme=determine which building(s) this applies to</code><br><code>name=Crovan Court</code><br><code>amenity=social_facility</code><br><code>addr:street=Alkest Way</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10673109798">node 10673109798</a></td>
+      </tr>
+      <tr>
+        <td>Green Mann Spring</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “confirm location”. Last edited 2025-05-14, 1 year 7 months ago (version 2).<br><code>fixme=confirm location</code><br><code>name=Green Mann Spring</code><br><code>shop=water</code><br><code>addr:housename=Ballabrooie</code><br><code>addr:street=Patrick Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12097395612">node 12097395612</a></td>
+      </tr>
+      <tr>
+        <td>LJ Fiduciary</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “unlikely to actually be 1 Bowring Road as listed on company website”. Last edited 2025-05-14, 1 year 7 months ago (version 4).<br><code>fixme=unlikely to actually be 1 Bowring Road as listed on company website</code><br><code>name=LJ Fiduciary</code><br><code>office=yes</code><br><code>building=yes</code><br><code>addr:housenumber=1</code><br><code>addr:housename=Commerce House</code><br><code>addr:street=Bowring Road</code><br><code>source=mapillary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/102856165">way 102856165</a></td>
+      </tr>
+      <tr>
+        <td>The Matrix Arena</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “find more appropriate tag to combine all activities”. Last edited 2025-07-29, 1 year 4 months ago (version 5).<br><code>fixme=find more appropriate tag to combine all activities</code><br><code>name=The Matrix Arena</code><br><code>shop=video_games</code><br><code>building=yes</code><br><code>addr:housename=Strand Shopping Centre</code><br><code>addr:street=Strand Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/415157479">way 415157479</a></td>
+      </tr>
+      <tr>
+        <td>Millennium Stone, Maughold</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2025-08-07, 1 year 4 months ago (version 7).<br><code>fixme=check location</code><br><code>name=Millennium Stone, Maughold</code><br><code>historic=monument</code><br><code>source=https://prescott-iom.co.uk/portfolio/millennium-groves/;Bing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11009962491">node 11009962491</a></td>
+      </tr>
+      <tr>
+        <td>Old Chapel</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is it still amenity=place_of_worship / religion=christian?”. Last edited 2025-08-29, 1 year 3 months ago (version 2).<br><code>fixme=is it still amenity=place_of_worship / religion=christian?</code><br><code>name=Old Chapel</code><br><code>building=chapel</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1303765548">way 1303765548</a></td>
+      </tr>
+      <tr>
+        <td>Charles Street;Queen Street</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “add numbering to relevant buildings, obtain registered building listing document”. Last edited 2025-09-20, 1 year 3 months ago (version 3).<br><code>fixme=add numbering to relevant buildings, obtain registered building listing document</code><br><code>addr:street=Charles Street;Queen Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10710822613">node 10710822613</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “to completely delete route”. Last edited 2025-10-11, 1 year 2 months ago (version 3).<br><code>fixme=to completely delete route</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/765926987">way 765926987</a></td>
+      </tr>
+      <tr>
+        <td>Apartments (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “multiple postcodes, maybe one per floor?”. Last edited 2025-10-22, 1 year 1 month ago.<br><code>fixme=multiple postcodes, maybe one per floor?</code><br><code>building=apartments</code><br><code>addr:housename=Kings Court</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/102634954">way 102634954</a>, <a href="https://www.openstreetmap.org/way/102634960">way 102634960</a></td>
+      </tr>
+      <tr>
+        <td>Gas Works Steps</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “split into sections with/without handrail”. Last edited 2025-10-22, 1 year 1 month ago (version 11).<br><code>fixme=split into sections with/without handrail</code><br><code>name=Gas Works Steps</code><br><code>highway=steps</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/38756272">way 38756272</a></td>
+      </tr>
+      <tr>
+        <td>Gate</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “gate or stile?”. Last edited 2025-10-22, 1 year 1 month ago (version 2).<br><code>fixme=gate or stile?</code><br><code>barrier=gate</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12553670665">node 12553670665</a></td>
+      </tr>
+      <tr>
+        <td>Glen Auldyn River (3 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “correct route”. Last edited 2025-10-23, 1 year 1 month ago.<br><code>fixme=correct route</code><br><code>name=Glen Auldyn River</code><br><code>waterway=stream</code><br><code>source=OS Second War Revision 1940. Pub 1942</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/552234671">way 552234671</a>, <a href="https://www.openstreetmap.org/way/1215769756">way 1215769756</a>, <a href="https://www.openstreetmap.org/way/1215769757">way 1215769757</a></td>
+      </tr>
+      <tr>
+        <td>Coast</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is Coast next to rather than inside Claremont? Seems to share same address”. Last edited 2025-10-24, 1 year 1 month ago (version 8).<br><code>fixme=is Coast next to rather than inside Claremont? Seems to share same address</code><br><code>name=Coast</code><br><code>amenity=restaurant</code><br><code>building=yes</code><br><code>addr:housenumber=18-22</code><br><code>addr:street=Loch Promenade</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/81446777">way 81446777</a></td>
+      </tr>
+      <tr>
+        <td>Seaview Hotel</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “planning permission in progress for conversion into HMO - re-check in future”. Last edited 2025-10-24, 1 year 1 month ago (version 1).<br><code>fixme=planning permission in progress for conversion into HMO - re-check in future</code><br><code>name=Seaview Hotel</code><br><code>tourism=hotel</code><br><code>building=yes</code><br><code>addr:housenumber=13;15</code><br><code>addr:housename=Seaview Hotel</code><br><code>addr:street=Empress Drive</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1444498169">way 1444498169</a></td>
+      </tr>
+      <tr>
+        <td>Bradda West Lane</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “this part may be Bradda West Road based on addresses on houses?”. Last edited 2025-10-31, 1 year 1 month ago (version 12).<br><code>fixme=this part may be Bradda West Road based on addresses on houses?</code><br><code>name=Bradda West Lane</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986935">way 25986935</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “fix geometry using other imagery”. Last edited 2025-11-11, 1 year 1 month ago (version 2).<br><code>fixme=fix geometry using other imagery</code><br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1449657409">way 1449657409</a></td>
+      </tr>
+      <tr>
+        <td>13 Victoria Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “maybe 13 Princes Road?”. Last edited 2025-11-19, 1 year 1 month ago (version 3).<br><code>fixme=maybe 13 Princes Road?</code><br><code>addr:housenumber=13</code><br><code>addr:street=Victoria Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10674039088">node 10674039088</a></td>
+      </tr>
+      <tr>
+        <td>Ballavarteen</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check location, Land Transactions suggests this is on Grenaby Road”. Last edited 2025-11-19, 1 year 1 month ago (version 6).<br><code>fixme=check location, Land Transactions suggests this is on Grenaby Road</code><br><code>name=Ballavarteen</code><br><code>place=locality</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/475394793">node 475394793</a></td>
+      </tr>
+      <tr>
+        <td>Crossing</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground / compare with crossing marked slightly to the north”. Last edited 2025-11-19, 1 year 1 month ago (version 1).<br><code>fixme=check on the ground / compare with crossing marked slightly to the north</code><br><code>highway=crossing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13316395230">node 13316395230</a></td>
+      </tr>
+      <tr>
+        <td>Platform</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground / compare with stop marked slightly to the north”. Last edited 2025-11-19, 1 year 1 month ago (version 1).<br><code>fixme=check on the ground / compare with stop marked slightly to the north</code><br><code>public_transport=platform</code><br><code>highway=bus_stop</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13316395229">node 13316395229</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check accessibility, looks rather narrow in a lot of places”. Last edited 2025-11-20, 1 year ago (version 2).<br><code>fixme=check accessibility, looks rather narrow in a lot of places</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1167815546">way 1167815546</a></td>
+      </tr>
+      <tr>
+        <td>84 Lakeside Road (4 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check numbering”. Last edited 2025-11-23, 1 year ago.<br><code>fixme=check numbering</code><br><code>addr:housenumber=84</code><br><code>addr:street=Lakeside Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13324409360">node 13324409360</a>, <a href="https://www.openstreetmap.org/node/13324409364">node 13324409364</a>, <a href="https://www.openstreetmap.org/node/13324409365">node 13324409365</a>, <a href="https://www.openstreetmap.org/node/13324409389">node 13324409389</a></td>
+      </tr>
+      <tr>
+        <td>Post box</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “moved further up to other side of road between Alpine Close and Mount View Road?”. Last edited 2025-11-24, 1 year ago (version 5).<br><code>fixme=moved further up to other side of road between Alpine Close and Mount View Road?</code><br><code>amenity=post_box</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283491838">node 283491838</a></td>
+      </tr>
+      <tr>
+        <td>Bonton Fabrics</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check existence”. Last edited 2025-12-02, 1 year ago (version 5).<br><code>fixme=Check existence</code><br><code>name=Bonton Fabrics</code><br><code>shop=fabric</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/4897707824">node 4897707824</a></td>
+      </tr>
+      <tr>
+        <td>Poundland</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Dealz rather than Poundland?”. Last edited 2025-12-02, 1 year ago (version 5).<br><code>fixme=Dealz rather than Poundland?</code><br><code>name=Poundland</code><br><code>shop=variety_store</code><br><code>building=retail</code><br><code>addr:street=Strand Street</code><br><code>source=Bing;photograph</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/417401595">way 417401595</a></td>
+      </tr>
+      <tr>
+        <td>Faaie Ny Cabbal</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “various postcodes starting IM6 2 in use”. Last edited 2025-12-03, 1 year ago (version 9).<br><code>fixme=various postcodes starting IM6 2 in use</code><br><code>name=Faaie Ny Cabbal</code><br><code>highway=unclassified</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25985962">way 25985962</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check connections”. Last edited 2025-12-04, 1 year ago (version 1).<br><code>fixme=check connections</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13353420374">node 13353420374</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “does path go south from here through field?”. Last edited 2025-12-12, 1 year ago (version 1).<br><code>fixme=does path go south from here through field?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13372845949">node 13372845949</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is St Patrick&#x27;s Well / Chibbyr Pheric here, or nearby?”. Last edited 2025-12-13, 1 year ago (version 3).<br><code>fixme=is St Patrick&#x27;s Well / Chibbyr Pheric here, or nearby?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/283508897">node 283508897</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check existence and width”. Last edited 2025-12-15, 1 year ago (version 2).<br><code>fixme=check existence and width</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1196822888">way 1196822888</a></td>
+      </tr>
+      <tr>
+        <td>Primary (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “find name”. Last edited 2025-12-17, 1 year ago.<br><code>fixme=find name</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988490">way 25988490</a>, <a href="https://www.openstreetmap.org/way/25989015">way 25989015</a></td>
+      </tr>
+      <tr>
+        <td>17 Close Cowley</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “maybe next one over?”. Last edited 2025-12-19, 1 year ago (version 2).<br><code>fixme=maybe next one over?</code><br><code>addr:housenumber=17</code><br><code>addr:street=Close Cowley</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13384398574">node 13384398574</a></td>
+      </tr>
+      <tr>
+        <td>Post box</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Should be upgraded if Royal Cypher, and Cypher listing corrected (ER not a valid Cypher and either EIIR (most likely), EVIR, or EVIIIR). Requires local inspection to determine.”. Last edited 2025-12-20, 12 months ago (version 5).<br><code>fixme=Should be upgraded if Royal Cypher, and Cypher listing corrected (ER not a valid Cypher and either EIIR (most likely), EVIR, or EVIIIR). Requires local inspection to determine.</code><br><code>amenity=post_box</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/3964723822">node 3964723822</a></td>
+      </tr>
+      <tr>
+        <td>Millennium Stone, Peel</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check location”. Last edited 2026-01-09, 11 months ago (version 5).<br><code>fixme=check location</code><br><code>name=Millennium Stone, Peel</code><br><code>historic=monument</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/11013929383">node 11013929383</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground... entrance on Kingswood Grove, so maybe 2 Kingswood Grove”. Last edited 2026-01-10, 11 months ago (version 4).<br><code>fixme=check on the ground... entrance on Kingswood Grove, so maybe 2 Kingswood Grove</code><br><code>building=house</code><br><code>addr:housenumber=32</code><br><code>addr:street=Windsor Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154139331">way 1154139331</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name - Stoney House or Sydney House - unclear on Mapillary”. Last edited 2026-01-10, 11 months ago (version 4).<br><code>fixme=check name - Stoney House or Sydney House - unclear on Mapillary</code><br><code>building=house</code><br><code>addr:housenumber=1</code><br><code>addr:housename=Sydney House</code><br><code>addr:street=Christian Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1322147186">way 1322147186</a></td>
+      </tr>
+      <tr>
+        <td>House (9 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “split into separate buildings”. Last edited 2026-01-10, 11 months ago.<br><code>fixme=split into separate buildings</code><br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1446355891">way 1446355891</a>, <a href="https://www.openstreetmap.org/way/1466082712">way 1466082712</a>, <a href="https://www.openstreetmap.org/way/1466082713">way 1466082713</a>, <a href="https://www.openstreetmap.org/way/1466082714">way 1466082714</a>, <a href="https://www.openstreetmap.org/way/1466082715">way 1466082715</a>, <a href="https://www.openstreetmap.org/way/1466082716">way 1466082716</a>, <a href="https://www.openstreetmap.org/way/1466082717">way 1466082717</a>, <a href="https://www.openstreetmap.org/way/1466082718">way 1466082718</a>, <a href="https://www.openstreetmap.org/way/1466082719">way 1466082719</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “walkway to car park?”. Last edited 2026-01-10, 11 months ago (version 1).<br><code>fixme=walkway to car park?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13446593500">node 13446593500</a></td>
+      </tr>
+      <tr>
+        <td>1 Ballaquayle Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground, maybe next building along, if Birchfield House is 1 York Road”. Last edited 2026-01-11, 11 months ago (version 5).<br><code>fixme=check on the ground, maybe next building along, if Birchfield House is 1 York Road</code><br><code>addr:housenumber=1</code><br><code>addr:street=Ballaquayle Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/8327950805">node 8327950805</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “may need to be combined with next building along”. Last edited 2026-01-11, 11 months ago (version 3).<br><code>fixme=may need to be combined with next building along</code><br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1151438877">way 1151438877</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “footpath south to Ballakermeen Close?”. Last edited 2026-01-11, 11 months ago (version 1).<br><code>fixme=footpath south to Ballakermeen Close?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13448349352">node 13448349352</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “which street is this one?”. Last edited 2026-01-12, 11 months ago (version 2).<br><code>fixme=which street is this one?</code><br><code>building=yes</code><br><code>addr:housenumber=28</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154142834">way 1154142834</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check address”. Last edited 2026-01-12, 11 months ago (version 4).<br><code>fixme=check address</code><br><code>building=house</code><br><code>addr:housenumber=49</code><br><code>addr:street=Derby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1154142856">way 1154142856</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check if 1 and 3”. Last edited 2026-01-15, 11 months ago (version 4).<br><code>fixme=check if 1 and 3</code><br><code>building=yes</code><br><code>addr:housenumber=3</code><br><code>addr:street=York Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1449692953">way 1449692953</a></td>
+      </tr>
+      <tr>
+        <td>House (6 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “split into individual buildings”. Last edited 2026-01-15, 11 months ago.<br><code>fixme=split into individual buildings</code><br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1446335789">way 1446335789</a>, <a href="https://www.openstreetmap.org/way/1467275802">way 1467275802</a>, <a href="https://www.openstreetmap.org/way/1467275803">way 1467275803</a>, <a href="https://www.openstreetmap.org/way/1467275804">way 1467275804</a>, <a href="https://www.openstreetmap.org/way/1467275805">way 1467275805</a>, <a href="https://www.openstreetmap.org/way/1467275806">way 1467275806</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check number”. Last edited 2026-01-16, 11 months ago (version 3).<br><code>fixme=check number</code><br><code>building=house</code><br><code>addr:housenumber=3</code><br><code>addr:street=Derby Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1303757580">way 1303757580</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check numbering”. Last edited 2026-01-17, 11 months ago (version 1).<br><code>fixme=check numbering</code><br><code>building=yes</code><br><code>addr:housenumber=30</code><br><code>addr:street=Cannan Avenue</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1467777411">way 1467777411</a></td>
+      </tr>
+      <tr>
+        <td>Punch &amp; Judy</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground; companies registry suggests 1a, on other side of road”. Last edited 2026-01-17, 11 months ago (version 2).<br><code>fixme=check on the ground; companies registry suggests 1a, on other side of road</code><br><code>name=Punch &amp; Judy</code><br><code>shop=newsagent</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/943742955">node 943742955</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “foot connection to back lane?”. Last edited 2026-01-17, 11 months ago (version 1).<br><code>fixme=foot connection to back lane?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13462149965">node 13462149965</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check if still medical centre or not; Palatine Group now at Strang”. Last edited 2026-01-18, 11 months ago (version 3).<br><code>fixme=check if still medical centre or not; Palatine Group now at Strang</code><br><code>building=yes</code><br><code>addr:street=Palatine Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1450902761">way 1450902761</a></td>
+      </tr>
+      <tr>
+        <td>Manx Fun Farm</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “better tagging”. Last edited 2026-01-18, 11 months ago (version 1).<br><code>fixme=better tagging</code><br><code>name=Manx Fun Farm</code><br><code>leisure=indoor_play</code><br><code>addr:street=Whitebridge Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13464949046">node 13464949046</a></td>
+      </tr>
+      <tr>
+        <td>Farmland</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “vineyard or orchard, not farmland?”. Last edited 2026-01-19, 11 months ago (version 2).<br><code>fixme=vineyard or orchard, not farmland?</code><br><code>landuse=farmland</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1003284349">way 1003284349</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “maybe part of one of the neighbouring buildings”. Last edited 2026-01-20, 11 months ago (version 1).<br><code>fixme=maybe part of one of the neighbouring buildings</code><br><code>building=house</code><br><code>addr:street=Cronkbourne Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1468798999">way 1468798999</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check housenumber”. Last edited 2026-01-22, 11 months ago (version 2).<br><code>fixme=check housenumber</code><br><code>building=house</code><br><code>addr:housenumber=10</code><br><code>addr:street=Cronk Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1469451321">way 1469451321</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check housenumber”. Last edited 2026-01-22, 11 months ago (version 2).<br><code>fixme=check housenumber</code><br><code>building=house</code><br><code>addr:housenumber=2</code><br><code>addr:street=Cronk Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1469451323">way 1469451323</a></td>
+      </tr>
+      <tr>
+        <td>River Dhoo (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Fix path of river; specifically under trees”. Last edited 2026-01-27, 10 months ago.<br><code>fixme=Fix path of river; specifically under trees</code><br><code>name=River Dhoo</code><br><code>waterway=river</code><br><code>source=OS Second War Revision 1940. Pub 1942;Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25989427">way 25989427</a>, <a href="https://www.openstreetmap.org/way/562058106">way 562058106</a></td>
+      </tr>
+      <tr>
+        <td>Public Right of Way No: 159 (3 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Path may not be aligned with admin boundary as there is also a stone wall which is more likely the boundary. When I crossed the wall, no evidence of path towards top. Needs survey.”. Last edited 2026-02-05, 10 months ago.<br><code>fixme=Path may not be aligned with admin boundary as there is also a stone wall which is more likely the boundary. When I crossed the wall, no evidence of path towards top. Needs survey.</code><br><code>name=Public Right of Way No: 159</code><br><code>highway=footway</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/902310868">way 902310868</a>, <a href="https://www.openstreetmap.org/way/1474255774">way 1474255774</a>, <a href="https://www.openstreetmap.org/way/1474255775">way 1474255775</a></td>
+      </tr>
+      <tr>
+        <td>Unclassified (7 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name”. Last edited 2026-02-07, 10 months ago.<br><code>fixme=check name</code><br><code>highway=unclassified</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986802">way 25986802</a>, <a href="https://www.openstreetmap.org/way/25987274">way 25987274</a>, <a href="https://www.openstreetmap.org/way/25988220">way 25988220</a>, <a href="https://www.openstreetmap.org/way/58474535">way 58474535</a>, <a href="https://www.openstreetmap.org/way/58474537">way 58474537</a>, <a href="https://www.openstreetmap.org/way/167025110">way 167025110</a>, <a href="https://www.openstreetmap.org/way/1475012513">way 1475012513</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check address - missing 7?”. Last edited 2026-02-08, 10 months ago (version 3).<br><code>fixme=check address - missing 7?</code><br><code>building=house</code><br><code>addr:housenumber=5</code><br><code>addr:street=Selborne Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1465813038">way 1465813038</a></td>
+      </tr>
+      <tr>
+        <td>Living street</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “name?”. Last edited 2026-02-13, 10 months ago (version 6).<br><code>fixme=name?</code><br><code>highway=living_street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988049">way 25988049</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check address”. Last edited 2026-02-17, 10 months ago (version 3).<br><code>fixme=check address</code><br><code>building=yes</code><br><code>addr:housenumber=3</code><br><code>addr:housename=Hibernia</code><br><code>addr:street=Tromode Park</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1083153284">way 1083153284</a></td>
+      </tr>
+      <tr>
+        <td>Building (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check number”. Last edited 2026-02-17, 10 months ago.<br><code>fixme=check number</code><br><code>building=yes</code><br><code>addr:housenumber=13</code><br><code>addr:street=Cronk-Liauyr</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/232550503">way 232550503</a>, <a href="https://www.openstreetmap.org/way/1083153406">way 1083153406</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check address”. Last edited 2026-02-18, 10 months ago (version 1).<br><code>fixme=check address</code><br><code>building=yes</code><br><code>addr:housenumber=23A</code><br><code>addr:street=Douglas Street</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1480407272">way 1480407272</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Boilley Spittal Lane?”. Last edited 2026-02-18, 10 months ago (version 7).<br><code>fixme=Boilley Spittal Lane?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986829">way 25986829</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Kaighen&#x27;s Lane per bus stop name?”. Last edited 2026-02-25, 9 months ago (version 5).<br><code>fixme=Kaighen&#x27;s Lane per bus stop name?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25988525">way 25988525</a></td>
+      </tr>
+      <tr>
+        <td>Feature</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check location since new developments”. Last edited 2026-03-02, 9 months ago (version 4).<br><code>fixme=check location since new developments</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/448710445">way 448710445</a></td>
+      </tr>
+      <tr>
+        <td>Ashley Hill School</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approximate geometry”. Last edited 2026-03-03, 9 months ago (version 7).<br><code>fixme=approximate geometry</code><br><code>name=Ashley Hill School</code><br><code>amenity=school</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/77963984">way 77963984</a></td>
+      </tr>
+      <tr>
+        <td>Track</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check on the ground”. Last edited 2026-03-08, 9 months ago (version 3).<br><code>fixme=check on the ground</code><br><code>highway=track</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/526170350">way 526170350</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check number”. Last edited 2026-03-11, 9 months ago (version 2).<br><code>fixme=check number</code><br><code>building=house</code><br><code>addr:housenumber=32</code><br><code>addr:street=Demesne Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1465372759">way 1465372759</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Add covered walkway section”. Last edited 2026-03-14, 9 months ago (version 6).<br><code>fixme=Add covered walkway section</code><br><code>building=yes</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/60007309">way 60007309</a></td>
+      </tr>
+      <tr>
+        <td>Martha &amp; Molly’s Cake Workshop</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check tagging”. Last edited 2026-03-14, 9 months ago (version 2).<br><code>fixme=Check tagging</code><br><code>name=Martha &amp; Molly’s Cake Workshop</code><br><code>amenity=events_venue</code><br><code>addr:housenumber=2</code><br><code>addr:street=Orchard Walk</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12456180804">node 12456180804</a></td>
+      </tr>
+      <tr>
+        <td>12 Cronk View Crescent</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check number”. Last edited 2026-03-16, 9 months ago (version 1).<br><code>fixme=check number</code><br><code>addr:housenumber=12</code><br><code>addr:street=Cronk View Crescent</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13652604890">node 13652604890</a></td>
+      </tr>
+      <tr>
+        <td>Sand</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “better classification”. Last edited 2026-03-17, 9 months ago (version 3).<br><code>fixme=better classification</code><br><code>natural=sand</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1127911169">way 1127911169</a></td>
+      </tr>
+      <tr>
+        <td>Path</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “survey existence on the ground”. Last edited 2026-03-29, 8 months ago (version 2).<br><code>fixme=survey existence on the ground</code><br><code>highway=path</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/672898577">way 672898577</a></td>
+      </tr>
+      <tr>
+        <td>The Nunnery</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “This building appears to be &quot;The Nunnery&quot; so I have moved &quot;International Centre ..&quot; name to operator. Correct? https://nunnery.im/”. Last edited 2026-03-29, 8 months ago (version 11).<br><code>fixme=This building appears to be &quot;The Nunnery&quot; so I have moved &quot;International Centre ..&quot; name to operator. Correct? https://nunnery.im/</code><br><code>name=The Nunnery</code><br><code>amenity=university</code><br><code>building=yes</code><br><code>addr:housename=The Mansion House</code><br><code>addr:street=Old Castletown Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/59384695">way 59384695</a></td>
+      </tr>
+      <tr>
+        <td>Track</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “needs survey - not obvious on imagery”. Last edited 2026-03-29, 8 months ago (version 1).<br><code>fixme=needs survey - not obvious on imagery</code><br><code>highway=track</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1494066835">way 1494066835</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check if 11 is this or the one behind”. Last edited 2026-03-30, 8 months ago (version 2).<br><code>fixme=check if 11 is this or the one behind</code><br><code>building=house</code><br><code>addr:housenumber=11</code><br><code>addr:street=Ballanoa Meadow</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1175187161">way 1175187161</a></td>
+      </tr>
+      <tr>
+        <td>Foxdale Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.”. Last edited 2026-03-31, 8 months ago (version 14).<br><code>fixme=Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.</code><br><code>name=Foxdale Road</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/38777433">way 38777433</a></td>
+      </tr>
+      <tr>
+        <td>Government House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “better tag than garden? does path along western edge go inside or outside estate?”. Last edited 2026-04-04, 8 months ago (version 2).<br><code>fixme=better tag than garden? does path along western edge go inside or outside estate?</code><br><code>name=Government House</code><br><code>leisure=garden</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1271586404">way 1271586404</a></td>
+      </tr>
+      <tr>
+        <td>Steps</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check position of steps”. Last edited 2026-04-13, 8 months ago (version 1).<br><code>fixme=check position of steps</code><br><code>highway=steps</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1499031094">way 1499031094</a></td>
+      </tr>
+      <tr>
+        <td>43 Cronk Y Berry</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check number”. Last edited 2026-04-15, 8 months ago (version 1).<br><code>fixme=check number</code><br><code>addr:housenumber=43</code><br><code>addr:street=Cronk Y Berry</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13733575726">node 13733575726</a></td>
+      </tr>
+      <tr>
+        <td>Fence</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check if passable”. Last edited 2026-04-15, 8 months ago (version 3).<br><code>fixme=check if passable</code><br><code>barrier=fence</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/1757249203">node 1757249203</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “informal entrance to open space?”. Last edited 2026-04-15, 8 months ago (version 1).<br><code>fixme=informal entrance to open space?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13732588743">node 13732588743</a></td>
+      </tr>
+      <tr>
+        <td>Guest house (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check if still exists”. Last edited 2026-04-16, 8 months ago.<br><code>fixme=check if still exists</code><br><code>name=Inglewood</code><br><code>tourism=guest_house</code><br><code>building=house</code><br><code>addr:housenumber=26</code><br><code>addr:street=Queens Promenade</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1499126337">way 1499126337</a>, <a href="https://www.openstreetmap.org/way/1499126338">way 1499126338</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check connections”. Last edited 2026-04-18, 8 months ago (version 1).<br><code>fixme=check connections</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13741157874">node 13741157874</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check house number”. Last edited 2026-04-21, 8 months ago (version 2).<br><code>fixme=check house number</code><br><code>building=house</code><br><code>addr:housenumber=25</code><br><code>addr:street=Glebe Aalin</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1466718058">way 1466718058</a></td>
+      </tr>
+      <tr>
+        <td>Path</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approx geometry from Strava heatmap; joins living street without pavement after about 5m”. Last edited 2026-04-27, 7 months ago (version 6).<br><code>fixme=approx geometry from Strava heatmap; joins living street without pavement after about 5m</code><br><code>highway=path</code><br><code>source=strava</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1211004297">way 1211004297</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check route and access”. Last edited 2026-04-27, 7 months ago (version 1).<br><code>fixme=check route and access</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13768228760">node 13768228760</a></td>
+      </tr>
+      <tr>
+        <td>67 Shimmin Road (7 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Approx location”. Last edited 2026-04-28, 7 months ago.<br><code>fixme=Approx location</code><br><code>addr:housenumber=67</code><br><code>addr:street=Shimmin Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12780076030">node 12780076030</a>, <a href="https://www.openstreetmap.org/node/12780076032">node 12780076032</a>, <a href="https://www.openstreetmap.org/node/12780076034">node 12780076034</a>, <a href="https://www.openstreetmap.org/node/12780076035">node 12780076035</a>, <a href="https://www.openstreetmap.org/node/12780076036">node 12780076036</a>, <a href="https://www.openstreetmap.org/node/12780076037">node 12780076037</a>, <a href="https://www.openstreetmap.org/node/13770214413">node 13770214413</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “also 36 King Edward Road? sign visible on Mapillary”. Last edited 2026-05-04, 7 months ago (version 3).<br><code>fixme=also 36 King Edward Road? sign visible on Mapillary</code><br><code>building=yes</code><br><code>addr:housenumber=66</code><br><code>addr:street=Harbour Road</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1128332885">way 1128332885</a></td>
+      </tr>
+      <tr>
+        <td>Marine Drive</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check name:gv spelling”. Last edited 2026-05-14, 7 months ago (version 12).<br><code>fixme=Check name:gv spelling</code><br><code>name=Marine Drive</code><br><code>highway=primary</code><br><code>source=IOM Gov 1:25000</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986790">way 25986790</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “stile/gate?”. Last edited 2026-05-14, 7 months ago (version 1).<br><code>fixme=stile/gate?</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/13827677013">node 13827677013</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “path to school?”. Last edited 2026-05-21, 7 months ago (version 2).<br><code>fixme=path to school?</code><br><code>highway=footway</code><br><code>source=mapillary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1485107210">way 1485107210</a></td>
+      </tr>
+      <tr>
+        <td>House (4 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “maybe Harcroft Terrace?”. Last edited 2026-05-22, 7 months ago.<br><code>fixme=maybe Harcroft Terrace?</code><br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1451605033">way 1451605033</a>, <a href="https://www.openstreetmap.org/way/1451605034">way 1451605034</a>, <a href="https://www.openstreetmap.org/way/1451605035">way 1451605035</a>, <a href="https://www.openstreetmap.org/way/1451605036">way 1451605036</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “where does this come out at the bottom?”. Last edited 2026-05-24, 6 months ago (version 4).<br><code>fixme=where does this come out at the bottom?</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/334150746">way 334150746</a></td>
+      </tr>
+      <tr>
+        <td>Maple Terrace (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Check name - no street sign, and not a terrace”. Last edited 2026-06-11, 6 months ago.<br><code>fixme=Check name - no street sign, and not a terrace</code><br><code>name=Maple Terrace</code><br><code>highway=unclassified</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25987825">way 25987825</a>, <a href="https://www.openstreetmap.org/way/1191874279">way 1191874279</a></td>
+      </tr>
+      <tr>
+        <td>Old River Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Oneway except buses?”. Last edited 2026-06-12, 6 months ago (version 9).<br><code>fixme=Oneway except buses?</code><br><code>name=Old River Road</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25989081">way 25989081</a></td>
+      </tr>
+      <tr>
+        <td>Villa Gaiety</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “should probably keep Gaiety Theatre name, with VillaGaiety applying to wider complex?”. Last edited 2026-07-12, 5 months ago (version 11).<br><code>fixme=should probably keep Gaiety Theatre name, with VillaGaiety applying to wider complex?</code><br><code>name=Villa Gaiety</code><br><code>amenity=theatre</code><br><code>building=yes</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/59285946">way 59285946</a></td>
+      </tr>
+      <tr>
+        <td>Untagged node (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Connection”. Last edited 2026-08-08, 4 months ago.<br><code>fixme=Connection</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10984832239">node 10984832239</a>, <a href="https://www.openstreetmap.org/node/14080511412">node 14080511412</a></td>
+      </tr>
+      <tr>
+        <td>13 Saint Paul&#x27;s Square</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “shop type?”. Last edited 2026-08-26, 3 months ago (version 3).<br><code>fixme=shop type?</code><br><code>addr:housenumber=13</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/10829691485">node 10829691485</a></td>
+      </tr>
+      <tr>
+        <td>Travel World Ramsey</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check housenumber, 1 and 3 Market Hill seem to be on the opposite side of the road”. Last edited 2026-08-26, 3 months ago (version 7).<br><code>fixme=check housenumber, 1 and 3 Market Hill seem to be on the opposite side of the road</code><br><code>name=Travel World Ramsey</code><br><code>shop=travel_agency</code><br><code>building=yes</code><br><code>addr:housenumber=1</code><br><code>addr:street=Market Hill</code><br><code>source=survey</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/102638504">way 102638504</a></td>
+      </tr>
+      <tr>
+        <td>Bradda Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “signed Bradda East/Bradda Hiar at eastern end”. Last edited 2026-09-02, 3 months ago (version 17).<br><code>fixme=signed Bradda East/Bradda Hiar at eastern end</code><br><code>name=Bradda Road</code><br><code>highway=primary</code><br><code>source=Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25986425">way 25986425</a></td>
+      </tr>
+      <tr>
+        <td>Cranstal Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “assuming Cranstal Road from addresses along the southern half, but it may change further north”. Last edited 2026-09-03, 3 months ago (version 10).<br><code>fixme=assuming Cranstal Road from addresses along the southern half, but it may change further north</code><br><code>name=Cranstal Road</code><br><code>highway=primary</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/81650447">way 81650447</a></td>
+      </tr>
+      <tr>
+        <td>Foxdale Main Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Main Road through village, Brookfield Terrace, Chapel Row on eastern side”. Last edited 2026-09-07, 3 months ago (version 4).<br><code>fixme=Main Road through village, Brookfield Terrace, Chapel Row on eastern side</code><br><code>name=Foxdale Main Road</code><br><code>highway=trunk</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1195188243">way 1195188243</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Parr Street Lane? There&#x27;s an old name tag at the letter box of the house in the middle which says &quot;6-8 Par Street Lane&quot;. Can anyone make sense of this?”. Last edited 2026-09-08, 3 months ago (version 4).<br><code>fixme=Parr Street Lane? There&#x27;s an old name tag at the letter box of the house in the middle which says &quot;6-8 Par Street Lane&quot;. Can anyone make sense of this?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/165560691">way 165560691</a></td>
+      </tr>
+      <tr>
+        <td>21 Faragher Road (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Approx location”. Last edited 2026-09-17, 3 months ago.<br><code>fixme=Approx location</code><br><code>addr:housenumber=21</code><br><code>addr:street=Faragher Road</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12780076031">node 12780076031</a>, <a href="https://www.openstreetmap.org/way/1559984398">way 1559984398</a></td>
+      </tr>
+      <tr>
+        <td>Ruins</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is this &quot;Kate&#x27;s Cottage&quot;?”. Last edited 2026-09-18, 3 months ago (version 3).<br><code>fixme=is this &quot;Kate&#x27;s Cottage&quot;?</code><br><code>building=ruins</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/827164788">way 827164788</a></td>
+      </tr>
+      <tr>
+        <td>Market Place</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “one way? does it go all the way along, or just the top and bottom segments?”. Last edited 2026-10-08, 2 months ago (version 6).<br><code>fixme=one way? does it go all the way along, or just the top and bottom segments?</code><br><code>name=Market Place</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25989619">way 25989619</a></td>
+      </tr>
+      <tr>
+        <td>Royal India</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “restaurant probably only takes up half of this building”. Last edited 2026-10-15, 2 months ago (version 8).<br><code>fixme=restaurant probably only takes up half of this building</code><br><code>name=Royal India</code><br><code>amenity=restaurant</code><br><code>building=yes</code><br><code>addr:housenumber=6</code><br><code>addr:street=Atholl Place</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/147191861">way 147191861</a></td>
+      </tr>
+      <tr>
+        <td>Bay View</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name; may be a terrace name on Windsor Mount”. Last edited 2026-10-20, 2 months ago (version 10).<br><code>fixme=check name; may be a terrace name on Windsor Mount</code><br><code>name=Bay View</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25987279">way 25987279</a></td>
+      </tr>
+      <tr>
+        <td>Coburg Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check postal_code:right is correct”. Last edited 2026-10-20, 2 months ago (version 12).<br><code>fixme=check postal_code:right is correct</code><br><code>name=Coburg Road</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25987165">way 25987165</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approx geometry”. Last edited 2026-11-15, 1 month ago (version 1).<br><code>fixme=approx geometry</code><br><code>highway=service</code><br><code>source=social media;Peter Killey</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1580000063">way 1580000063</a></td>
+      </tr>
+      <tr>
+        <td>Mona Street</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “is this end one way as well?”. Last edited 2026-11-24, under a month ago (version 4).<br><code>fixme=is this end one way as well?</code><br><code>name=Mona Street</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1148077532">way 1148077532</a></td>
+      </tr>
+      <tr>
+        <td>Pitch (3 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check surface”. Last edited 2026-11-24, under a month ago.<br><code>fixme=check surface</code><br><code>leisure=pitch</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/61649826">way 61649826</a>, <a href="https://www.openstreetmap.org/way/61649827">way 61649827</a>, <a href="https://www.openstreetmap.org/way/102872498">way 102872498</a></td>
+      </tr>
+      <tr>
+        <td>Plumber (2 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name”. Last edited 2026-11-24, under a month ago.<br><code>fixme=check name</code><br><code>name=CE Richmond</code><br><code>craft=plumber</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/12465463027">node 12465463027</a>, <a href="https://www.openstreetmap.org/way/25988801">way 25988801</a></td>
+      </tr>
+      <tr>
+        <td>Service</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Barrack Lane?”. Last edited 2026-11-24, under a month ago (version 2).<br><code>fixme=Barrack Lane?</code><br><code>highway=service</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1159051945">way 1159051945</a></td>
+      </tr>
+      <tr>
+        <td>Farm</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “Belle Abbey Mansion House?”. Last edited 2026-11-25, under a month ago (version 1).<br><code>fixme=Belle Abbey Mansion House?</code><br><code>building=farm</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1584623287">way 1584623287</a></td>
+      </tr>
+      <tr>
+        <td>Footway</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check connection”. Last edited 2026-12-04, under a month ago (version 1).<br><code>fixme=check connection</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1589863894">way 1589863894</a></td>
+      </tr>
+      <tr>
+        <td>The Bay Queen</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approx geometry”. Last edited 2026-12-11, under a month ago (version 7).<br><code>fixme=approx geometry</code><br><code>name=The Bay Queen</code><br><code>building=residential</code><br><code>addr:street=The Promenade</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/101799781">way 101799781</a></td>
+      </tr>
+      <tr>
+        <td>Brookfield Terrace</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check Manx name, signed”. Last edited 2026-12-15, under a month ago (version 2).<br><code>fixme=check Manx name, signed</code><br><code>name=Brookfield Terrace</code><br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1155013574">way 1155013574</a></td>
+      </tr>
+      <tr>
+        <td>Building</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check numbering”. Last edited 2026-12-15, under a month ago (version 3).<br><code>fixme=check numbering</code><br><code>building=yes</code><br><code>addr:housenumber=14</code><br><code>addr:street=Ballagyr Park</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/151086130">way 151086130</a></td>
+      </tr>
+      <tr>
+        <td>Poyll Dooey Road</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “name may change to Gladstone Way at some point; name also referred to in Old Railway Line, Ramsey (Public Path) Order 2020”. Last edited 2026-12-15, under a month ago (version 10).<br><code>fixme=name may change to Gladstone Way at some point; name also referred to in Old Railway Line, Ramsey (Public Path) Order 2020</code><br><code>name=Poyll Dooey Road</code><br><code>highway=residential</code><br><code>source=Bing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/289997743">way 289997743</a></td>
+      </tr>
+      <tr>
+        <td>British Isles</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “make relation”. Last edited 2026-12-16, under a month ago (version 5).<br><code>fixme=make relation</code><br><code>name=British Isles</code><br><code>place=archipelago</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/node/5284251522">node 5284251522</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “housenumber 13 (interpolation) or 14 (land registry)?”. Last edited 2026-12-17, under a month ago (version 9).<br><code>fixme=housenumber 13 (interpolation) or 14 (land registry)?</code><br><code>building=house</code><br><code>addr:street=Ballaquayle Road</code><br><code>source=bing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/362438570">way 362438570</a></td>
+      </tr>
+      <tr>
+        <td>Close Chiarn</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check name/alt_name”. Last edited 2026-12-18, under a month ago (version 6).<br><code>fixme=check name/alt_name</code><br><code>name=Close Chiarn</code><br><code>highway=residential</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/25989354">way 25989354</a></td>
+      </tr>
+      <tr>
+        <td>Construction (3 features)</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “approx geometry”. Last edited 2026-12-18, under a month ago.<br><code>fixme=approx geometry</code><br><code>name=Raad Scarrag</code><br><code>highway=construction</code><br><code>source=marketing</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1580000064">way 1580000064</a>, <a href="https://www.openstreetmap.org/way/1580000065">way 1580000065</a>, <a href="https://www.openstreetmap.org/way/1580000066">way 1580000066</a></td>
+      </tr>
+      <tr>
+        <td>House</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “check outline”. Last edited 2026-12-18, under a month ago (version 3).<br><code>fixme=check outline</code><br><code>building=house</code><br><code>addr:housenumber=1</code><br><code>addr:street=Central Promenade</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1317165615">way 1317165615</a></td>
+      </tr>
+      <tr>
+        <td>Manx Marine</td><td>Edited in the last 2 years</td><td></td>
+        <td>Fixme: “shop to be replaced by Lifeboat station; planning ref 26/00065/B”. Last edited 2026-12-18, under a month ago (version 2).<br><code>fixme=shop to be replaced by Lifeboat station; planning ref 26/00065/B</code><br><code>name=Manx Marine</code><br><code>shop=chandler</code><br><code>building=yes</code><br><code>addr:street=The Tongue</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/410386593">way 410386593</a></td>
       </tr>
       </tbody>
     </table>
