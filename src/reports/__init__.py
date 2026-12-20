@@ -2,7 +2,7 @@ import os
 import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
-    company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions
+    company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions, urban_landuse
 from src.reports.updated import format_date
 
 """
@@ -124,6 +124,16 @@ REPORTS = [
         "description": "A page for each city, town and village in OpenStreetMap, with a map and list of its streets.",
         "summary": "A page for each city, town and village with a map and list of its streets from OpenStreetMap.",
         "build": gazetteer.gazetteer,
+    },
+    {
+        "slug": "urban-landuse",
+        "title": urban_landuse.TITLE,
+        "short_title": urban_landuse.SHORT_TITLE,
+        "sources": ["osm"],
+        "description": "Urban land use areas (residential, commercial, retail, industrial ...) mapped in OpenStreetMap, with their names and the town or village each is in.",
+        "summary": "A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their "
+                   "names and the city, town or village (or parish) each falls within.",
+        "build": urban_landuse.urban_landuse,
     },
     {
         "slug": "mapping-suggestions",
