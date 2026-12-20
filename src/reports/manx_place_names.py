@@ -74,7 +74,8 @@ WHOLE_ISLAND_PLACES = {"country", "archipelago"}
 # already be a Manx name, which could be copied to name:gv
 MANX_ELEMENTS = ["beg", "veg", "mooar", "moar", "voar", "ard", "bal", "-e-", "-y-", "-na-", "-ny-", " ny ", "ker",
                  "knock", "dhoo", "gob", "cronk", "close", "croit", "poyll", "pooil", "gue", "cooil", "cor", "creg",
-                 "eary", "eairy", "glion", "gren", "lag", "lh", "mull", "mwyl", "ren", "rhe", "slieau"]
+                 "eary", "eairy", "glion", "gren", "lag", "lh", "mull", "mwyl", "ren", "rhe", "slieau", "chibbyr",
+                 "bane", "vane", "booil"]
 
 
 def manx_elements(name):
