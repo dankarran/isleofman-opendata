@@ -146,7 +146,10 @@ TASKS = [
                "imagery as <code>landuse=farmyard</code>, with the farm's name. Postcode: check the address is "
                "this farm (farm names are used more than once on the island), then add <code>postal_code</code> "
                "with <code>source:postal_code</code>. Full address: add the address tags to the farmyard, or to "
-               "the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard.",
+               "the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard. "
+               "If it no longer looks like a working farm (the buildings converted to houses, or gone), change "
+               "<code>place=farm</code> to <code>place=locality</code> and map the area as what it is now, "
+               "such as <code>landuse=residential</code>, instead of a farmyard.",
         "statuses": farms.STATUSES,
         "find": farms.find,
         # datasets with addresses, in order of preference for source:postal_code where more than one agrees
