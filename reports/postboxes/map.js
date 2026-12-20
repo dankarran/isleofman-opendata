@@ -56,9 +56,9 @@ DATA.boxes.forEach((b) => {
     .addTo(layers[b.status]);
 });
 
-// Legend with counts and a toggle per status
+// Legend with counts and a toggle per status, leaving out statuses no postbox has
 const legend = document.getElementById("legend");
-legend.innerHTML = Object.entries(DATA.statuses).map(([s, label]) =>
+legend.innerHTML = Object.entries(DATA.statuses).filter(([s]) => DATA.summary.by_status[s]).map(([s, label]) =>
   `<label><input type="checkbox" data-status="${s}" checked>` +
   `<span class="dot" style="background:${COLOURS[s]}"></span> ${esc(label)}` +
   `<span class="muted">${DATA.summary.by_status[s]}</span></label>`).join("");
