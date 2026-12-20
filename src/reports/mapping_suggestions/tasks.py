@@ -148,8 +148,9 @@ TASKS = [
                "with <code>source:postal_code</code>. Full address: add the address tags to the farmyard, or to "
                "the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard. "
                "If it no longer looks like a working farm (the buildings converted to houses, or gone), change "
-               "<code>place=farm</code> to <code>place=locality</code> and map the area as what it is now, "
-               "such as <code>landuse=residential</code>, instead of a farmyard.",
+               "<code>place=farm</code> to <code>place=locality</code> (or <code>place=isolated_dwelling</code> "
+               "where the name is now that of a single house) and map the area as what it is now, such as "
+               "<code>landuse=residential</code>, instead of a farmyard.",
         "statuses": farms.STATUSES,
         "find": farms.find,
         # datasets with addresses, in order of preference for source:postal_code where more than one agrees
