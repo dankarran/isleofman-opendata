@@ -6199,14 +6199,14 @@
       "properties": {
         "addr:city": "Andreas",
         "addr:country": "IM",
+        "addr:place": "Blue Point",
         "addr:postcode": "IM7 3EQ",
-        "addr:street": "Blue Point",
         "club": "sport",
         "name": "Ayre Clay Target Club",
         "sport": "shooting",
         "website": "https://ayreclaytargetclub.com/",
-        "osm_timestamp": "2022-08-10T13:59:19Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-19T12:31:12Z",
+        "osm_version": 4
       }
     },
     {
@@ -11901,12 +11901,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housename": "Peveril Buildings",
+        "addr:postcode": "IM99 1RZ",
         "addr:street": "Peveril Square",
         "name": "Suntera Global",
         "office": "company",
         "website": "https://www.suntera.com",
-        "osm_timestamp": "2023-05-16T10:28:12Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-19T14:08:13Z",
+        "osm_version": 2
       }
     },
     {
@@ -13594,13 +13595,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housename": "Langness Lighthouse",
+        "addr:place": "Langness",
         "addr:postcode": "IM9 1UB",
-        "addr:street": "Langness",
         "name": "West Cottage",
         "tourism": "chalet",
         "website": "https://www.isle-of-man-holiday.com/accommodation/west/",
-        "osm_timestamp": "2024-04-10T12:58:19Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-19T12:29:53Z",
+        "osm_version": 2
       }
     },
     {
@@ -13617,13 +13618,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housename": "Langness Lighthouse",
+        "addr:place": "Langness",
         "addr:postcode": "IM9 1UB",
-        "addr:street": "Langness",
         "name": "East Cottage",
         "tourism": "chalet",
         "website": "https://www.isle-of-man-holiday.com/accommodation/west/",
-        "osm_timestamp": "2024-04-10T12:58:19Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-19T12:29:53Z",
+        "osm_version": 2
       }
     },
     {
@@ -13698,35 +13699,12 @@
     },
     {
       "type": "Feature",
-      "id": 11815398704,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.38285,
-          54.322023
-        ]
-      },
-      "properties": {
-        "addr:city": "Ramsey",
-        "addr:country": "IM",
-        "addr:housenumber": "31B",
-        "addr:street": "Parliament Street",
-        "contact:facebook": "https://www.facebook.com/people/Ollan-Aalin/100083297123486/?sk=about",
-        "craft": "knitware;handicraft;clothes",
-        "entrance": "main",
-        "name": "Ollan Aalin",
-        "osm_timestamp": "2024-06-25T16:11:37Z",
-        "osm_version": 2
-      }
-    },
-    {
-      "type": "Feature",
       "id": 11815398706,
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.382909,
-          54.32204
+          -4.382918,
+          54.322015
         ]
       },
       "properties": {
@@ -13739,8 +13717,8 @@
         "name": "OMA sustainable living",
         "shop": "boutique",
         "source:addr:postcode": "Isle of Man Government Companies Registry",
-        "osm_timestamp": "2024-05-09T12:11:44Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:28:03Z",
+        "osm_version": 3
       }
     },
     {
@@ -15001,10 +14979,13 @@
       },
       "properties": {
         "addr:city": "Castletown",
+        "addr:country": "IM",
         "addr:housenumber": "103",
+        "addr:postcode": "IM9 1LX",
         "addr:street": "Malew Street",
-        "osm_timestamp": "2024-08-15T21:35:51Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 2
       }
     },
     {
@@ -15880,11 +15861,14 @@
       },
       "properties": {
         "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Ard Aalin",
+        "addr:postcode": "IM4 7HW",
         "addr:street": "Pinfold Hill",
         "source:addr:housename": "streetside",
-        "osm_timestamp": "2024-10-11T21:00:00Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T21:50:59Z",
+        "osm_version": 2
       }
     },
     {
@@ -16659,19 +16643,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.382867,
-          54.322028
+          -4.382872,
+          54.322003
         ]
       },
       "properties": {
+        "addr:city": "Ramsey",
+        "addr:country": "IM",
         "addr:housenumber": "31",
-        "addr:postcode": "IM81AT",
-        "addr:street": "Parliament Stree",
+        "addr:postcode": "IM8 1AT",
+        "addr:street": "Parliament Street",
         "description": "Bike shop",
-        "entrance": "shop",
         "name": "Watts Up Performance",
-        "osm_timestamp": "2025-05-26T11:12:57Z",
-        "osm_version": 2
+        "shop": "bicycle",
+        "website": "https://wattsupperformance.com",
+        "osm_timestamp": "2026-12-19T12:28:03Z",
+        "osm_version": 3
       }
     },
     {
@@ -21161,10 +21148,12 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM3 2DW",
         "addr:street": "Windermere Drive",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-04T13:54:19Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T21:46:55Z",
+        "osm_version": 2
       }
     },
     {
@@ -43452,11 +43441,13 @@
         "addr:country": "IM",
         "addr:housename": "Arch House",
         "addr:housenumber": "1",
+        "addr:postcode": "IM9 1AY",
         "addr:street": "Douglas Street",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-03-07T02:26:49Z",
-        "osm_version": 6
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 7
       }
     },
     {
@@ -43857,11 +43848,13 @@
         "addr:country": "IM",
         "addr:housename": "Thie ny Boandyr",
         "addr:housenumber": "8",
+        "addr:postcode": "IM9 1AY",
         "addr:street": "Douglas Street",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-03-07T02:26:49Z",
-        "osm_version": 6
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 7
       }
     },
     {
@@ -44252,11 +44245,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housename": "How Yngren",
+        "addr:postcode": "IM9 1AY",
         "addr:street": "Douglas Street",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-03-07T02:26:49Z",
-        "osm_version": 6
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 7
       }
     },
     {
@@ -48962,13 +48957,13 @@
         "addr:city": "Braddan",
         "addr:country": "IM",
         "addr:postcode": "IM4 4TQ",
-        "addr:street": "Braddan School Road",
+        "addr:street": "Braddan Road",
         "amenity": "school",
         "name": "Braddan School",
         "source": "Isle of Man Government aerial imagery (2001)",
         "website": "https://braddan.sch.im",
-        "osm_timestamp": "2025-11-10T09:31:02Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-19T12:33:55Z",
+        "osm_version": 9
       }
     },
     {
@@ -53745,12 +53740,15 @@
         ]
       },
       "properties": {
+        "addr:country": "IM",
         "addr:housename": "The Old Chapel",
+        "addr:postcode": "IM4 7DP",
         "addr:street": "Minorca Hill",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2023-08-15T20:50:14Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 3
       }
     },
     {
@@ -61842,12 +61840,14 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "100",
+        "addr:postcode": "IM1 4HG",
         "addr:street": "Ballabrooie Drive",
         "building": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2023-03-16T13:45:22Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:22:48Z",
+        "osm_version": 3
       }
     },
     {
@@ -70947,32 +70947,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.65586,
-            54.077398
+            -4.655864,
+            54.077418
           ],
           [
-            -4.655982,
-            54.077415
+            -4.655986,
+            54.077435
           ],
           [
-            -4.656013,
-            54.077419
+            -4.656017,
+            54.077439
           ],
           [
-            -4.655997,
-            54.077465
+            -4.656001,
+            54.077484
           ],
           [
-            -4.655946,
-            54.077465
+            -4.65595,
+            54.077484
           ],
           [
-            -4.655841,
-            54.077457
+            -4.655845,
+            54.077477
           ],
           [
-            -4.65586,
-            54.077398
+            -4.655864,
+            54.077418
           ]
         ]
       },
@@ -77345,11 +77345,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housename": "Mannin Veen",
+        "addr:postcode": "IM9 1BF",
         "addr:street": "Shore Road",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2021-11-26T04:20:54Z",
-        "osm_version": 5
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:19:57Z",
+        "osm_version": 6
       }
     },
     {
@@ -84086,10 +84088,12 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housename": "Mill House",
+        "addr:postcode": "IM9 1AG",
         "addr:street": "Mill Street",
         "building": "house",
-        "osm_timestamp": "2022-01-24T21:29:21Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 3
       }
     },
     {
@@ -84400,12 +84404,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Castletown",
+        "addr:country": "IM",
         "addr:housenumber": "11",
+        "addr:postcode": "IM9 1AT",
         "addr:street": "Bank Street",
         "building": "yes",
         "building:levels": "2",
-        "osm_timestamp": "2024-08-05T11:04:59Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -84597,12 +84605,14 @@
         "addr:country": "IM",
         "addr:housename": "Fy Yerrey",
         "addr:housenumber": "15",
+        "addr:postcode": "IM9 1AT",
         "addr:street": "Bank Street",
         "building": "house",
         "building:levels": "3",
         "building:material": "plaster",
-        "osm_timestamp": "2022-03-13T00:34:52Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 5
       }
     },
     {
@@ -84694,13 +84704,15 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM9 1AT",
         "addr:street": "Bank Street",
         "building": "house",
         "building:colour": "blue",
         "building:levels": "2",
         "building:material": "plaster",
-        "osm_timestamp": "2022-02-13T02:54:50Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -85225,10 +85237,12 @@
         "addr:country": "IM",
         "addr:housename": "Castle Cottage",
         "addr:housenumber": "10A",
+        "addr:postcode": "IM9 1AT",
         "addr:street": "Bank Street",
         "building": "yes",
-        "osm_timestamp": "2022-02-13T02:54:50Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 3
       }
     },
     {
@@ -86536,10 +86550,12 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "39",
+        "addr:postcode": "IM9 1LL",
         "addr:street": "Arbory Street",
         "building": "yes",
-        "osm_timestamp": "2022-04-24T22:15:16Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -86795,12 +86811,14 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "31",
+        "addr:postcode": "IM9 1LL",
         "addr:street": "Arbory Street",
         "building": "house",
         "building:levels": "3",
         "roof:levels": "1",
-        "osm_timestamp": "2022-04-24T22:15:16Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -95501,12 +95519,14 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM9 1LJ",
         "addr:street": "Arbory Street",
         "building": "yes",
         "name": "Memory Lane Sweet Shop",
         "shop": "confectionery",
-        "osm_timestamp": "2019-12-17T21:23:40Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 3
       }
     },
     {
@@ -116337,20 +116357,16 @@
             54.322045
           ],
           [
-            -4.382909,
-            54.32204
+            -4.382906,
+            54.322039
           ],
           [
             -4.382879,
             54.322032
           ],
           [
-            -4.382867,
-            54.322028
-          ],
-          [
-            -4.38285,
-            54.322023
+            -4.382855,
+            54.322025
           ],
           [
             -4.382835,
@@ -116387,8 +116403,8 @@
         "addr:street": "Parliament Street",
         "building": "yes",
         "start_date": "1888",
-        "osm_timestamp": "2025-05-25T13:58:44Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-19T12:28:03Z",
+        "osm_version": 6
       }
     },
     {
@@ -117861,10 +117877,12 @@
         "addr:city": "Ramsey",
         "addr:country": "IM",
         "addr:housename": "Bridge Chambers",
+        "addr:postcode": "IM99 4PD",
         "addr:street": "West Quay",
         "building": "yes",
-        "osm_timestamp": "2023-04-14T22:36:34Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-19T13:39:28Z",
+        "osm_version": 4
       }
     },
     {
@@ -125146,11 +125164,13 @@
         "addr:country": "IM",
         "addr:housename": "Ingleside",
         "addr:housenumber": "2",
+        "addr:postcode": "IM9 1BF",
         "addr:street": "Shore Road",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-01-16T02:35:49Z",
-        "osm_version": 6
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:19:57Z",
+        "osm_version": 7
       }
     },
     {
@@ -142168,9 +142188,11 @@
         "addr:country": "IM",
         "addr:housename": "Ballalough House",
         "addr:place": "Smeale Road",
+        "addr:postcode": "IM7 4JA",
         "building": "yes",
-        "osm_timestamp": "2022-10-26T18:11:02Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:26:35Z",
+        "osm_version": 4
       }
     },
     {
@@ -164000,11 +164022,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM9 1ET",
         "addr:street": "Bridge Street",
         "building": "house",
         "building:levels": "2",
-        "osm_timestamp": "2022-03-04T22:19:58Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 5
       }
     },
     {
@@ -168859,11 +168883,13 @@
       "properties": {
         "addr:city": "Douglas",
         "addr:housename": "Clearwater",
+        "addr:postcode": "IM2 3RQ",
         "addr:street": "Quarterbridge Road",
         "building": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-12-22T18:57:07Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:23:39Z",
+        "osm_version": 3
       }
     },
     {
@@ -175528,13 +175554,15 @@
         "addr:housename": "Patrick Old School Rooms",
         "addr:place": "Patrick Corner",
         "addr:postcode": "IM5 3AL",
+        "alt_name": "The Old School House",
         "building": "yes",
         "name": "Knockaloe Internment Camp & Patrick Visitor Centre",
         "source": "Bing",
+        "source:alt_name": "mapillary",
         "tourism": "museum",
         "website": "https://www.knockaloe.im/",
-        "osm_timestamp": "2023-02-23T16:10:27Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-19T18:27:56Z",
+        "osm_version": 6
       }
     },
     {
@@ -191477,10 +191505,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "6",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191524,10 +191557,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "7",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191559,10 +191597,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "4",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191626,10 +191669,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "5",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191685,10 +191733,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "9",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2026-12-07T10:08:42Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191728,9 +191781,53 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 263394858,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.67506,
+            54.100205
+          ],
+          [
+            -4.67505,
+            54.100133
+          ],
+          [
+            -4.674821,
+            54.100145
+          ],
+          [
+            -4.674832,
+            54.100217
+          ],
+          [
+            -4.67506,
+            54.100205
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
+        "building": "detached",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
         "osm_version": 2
       }
     },
@@ -191779,10 +191876,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "3",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191814,10 +191916,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2025-10-02T08:23:26Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
       }
     },
     {
@@ -191865,9 +191972,163 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2026-12-07T10:08:42Z",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 263394882,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.67547,
+            54.100201
+          ],
+          [
+            -4.675551,
+            54.100198
+          ],
+          [
+            -4.675546,
+            54.100131
+          ],
+          [
+            -4.675514,
+            54.100132
+          ],
+          [
+            -4.675512,
+            54.100105
+          ],
+          [
+            -4.675298,
+            54.100111
+          ],
+          [
+            -4.675303,
+            54.100176
+          ],
+          [
+            -4.675468,
+            54.100171
+          ],
+          [
+            -4.67547,
+            54.100201
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
+        "building": "detached",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 263394886,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.676016,
+            54.100181
+          ],
+          [
+            -4.676001,
+            54.100057
+          ],
+          [
+            -4.675815,
+            54.100065
+          ],
+          [
+            -4.675825,
+            54.100145
+          ],
+          [
+            -4.675935,
+            54.100141
+          ],
+          [
+            -4.67594,
+            54.100184
+          ],
+          [
+            -4.676016,
+            54.100181
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
+        "building": "detached",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 263394890,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.675287,
+            54.100168
+          ],
+          [
+            -4.675274,
+            54.10009
+          ],
+          [
+            -4.675058,
+            54.100103
+          ],
+          [
+            -4.675081,
+            54.100234
+          ],
+          [
+            -4.675156,
+            54.100229
+          ],
+          [
+            -4.675147,
+            54.100177
+          ],
+          [
+            -4.675287,
+            54.100168
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
+        "building": "detached",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
         "osm_version": 2
       }
     },
@@ -191916,9 +192177,69 @@
         ]
       },
       "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
         "addr:housenumber": "10",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
         "building": "detached",
-        "osm_timestamp": "2026-12-07T10:08:42Z",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 263394902,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.67579,
+            54.100157
+          ],
+          [
+            -4.675775,
+            54.100081
+          ],
+          [
+            -4.675563,
+            54.100096
+          ],
+          [
+            -4.675577,
+            54.100169
+          ],
+          [
+            -4.675648,
+            54.100164
+          ],
+          [
+            -4.675655,
+            54.100199
+          ],
+          [
+            -4.675767,
+            54.100192
+          ],
+          [
+            -4.67576,
+            54.100159
+          ],
+          [
+            -4.67579,
+            54.100157
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ballabeg",
+        "addr:country": "IM",
+        "addr:postcode": "IM9 4EJ",
+        "addr:street": "Greyfriars Close",
+        "building": "detached",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:33:22Z",
         "osm_version": 2
       }
     },
@@ -205628,6 +205949,7 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "4",
+        "addr:postcode": "IM9 1LJ",
         "addr:street": "Arbory Street",
         "building": "retail",
         "building:colour": "white",
@@ -205637,8 +205959,9 @@
         "name": "Loui's Barbers",
         "opening_hours": "Tu,Th,Fr 09:15-17:00, Sa 09:00-13:00",
         "shop": "hairdresser",
-        "osm_timestamp": "2019-12-18T22:51:53Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -219602,6 +219925,62 @@
     },
     {
       "type": "Feature",
+      "id": 527527830,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.540825,
+            54.248361
+          ],
+          [
+            -4.54081,
+            54.2483
+          ],
+          [
+            -4.540767,
+            54.248304
+          ],
+          [
+            -4.540758,
+            54.248268
+          ],
+          [
+            -4.540806,
+            54.248264
+          ],
+          [
+            -4.540797,
+            54.248229
+          ],
+          [
+            -4.540892,
+            54.248221
+          ],
+          [
+            -4.540924,
+            54.248353
+          ],
+          [
+            -4.540825,
+            54.248361
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Kirk Michael",
+        "addr:country": "IM",
+        "addr:housename": "Brandywell Cottage",
+        "addr:postcode": "IM6 1BE",
+        "addr:street": "Sartfell Road",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T23:37:01Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 531471591,
       "geometry": {
         "type": "LineString",
@@ -227817,6 +228196,98 @@
     },
     {
       "type": "Feature",
+      "id": 891543067,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.694431,
+            54.203982
+          ],
+          [
+            -4.694314,
+            54.20396
+          ],
+          [
+            -4.694322,
+            54.203939
+          ],
+          [
+            -4.694222,
+            54.203932
+          ],
+          [
+            -4.694233,
+            54.203898
+          ],
+          [
+            -4.694337,
+            54.203907
+          ],
+          [
+            -4.694343,
+            54.203896
+          ],
+          [
+            -4.694465,
+            54.203917
+          ],
+          [
+            -4.694431,
+            54.203982
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "3",
+        "building": "yes",
+        "source:addr:housenumber": "mapillary",
+        "osm_timestamp": "2026-12-19T18:27:56Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 891543069,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.694409,
+            54.204023
+          ],
+          [
+            -4.694327,
+            54.204007
+          ],
+          [
+            -4.694292,
+            54.204001
+          ],
+          [
+            -4.694314,
+            54.20396
+          ],
+          [
+            -4.694431,
+            54.203982
+          ],
+          [
+            -4.694409,
+            54.204023
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "2",
+        "building": "yes",
+        "source:addr:housenumber": "mapillary",
+        "osm_timestamp": "2026-12-19T14:58:16Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 891558729,
       "geometry": {
         "type": "LineString",
@@ -233440,10 +233911,10 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:street": "Traie Twoiae",
+        "addr:street": "Traie Twoaie",
         "building": "yes",
-        "osm_timestamp": "2024-10-05T15:45:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:18:36Z",
+        "osm_version": 3
       }
     },
     {
@@ -233477,10 +233948,10 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:street": "Traie Twoiae",
+        "addr:street": "Traie Twoaie",
         "building": "yes",
-        "osm_timestamp": "2024-10-05T15:45:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:18:36Z",
+        "osm_version": 3
       }
     },
     {
@@ -233514,10 +233985,10 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:street": "Traie Twoiae",
+        "addr:street": "Traie Twoaie",
         "building": "yes",
-        "osm_timestamp": "2024-10-05T15:45:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:18:36Z",
+        "osm_version": 3
       }
     },
     {
@@ -249824,8 +250295,8 @@
       "properties": {
         "addr:city": "Kirk Michael",
         "addr:country": "IM",
+        "addr:place": "Barregarrow Crossroads",
         "addr:postcode": "IM6 1HQ",
-        "addr:street": "Barregarrow Crossroads",
         "caravans": "yes",
         "fee": "yes",
         "fixme": "facilities and various self catering cottages as well",
@@ -249833,8 +250304,8 @@
         "tents": "yes",
         "tourism": "camp_site",
         "website": "https://www.cronkaashen.co.uk",
-        "osm_timestamp": "2023-05-01T21:18:54Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:55:32Z",
+        "osm_version": 3
       }
     },
     {
@@ -253602,10 +254073,12 @@
         "addr:country": "IM",
         "addr:housename": "Pear Tree Cottage",
         "addr:housenumber": "54",
+        "addr:postcode": "IM9 1AH",
         "addr:street": "Mill Street",
         "building": "house",
-        "osm_timestamp": "2022-03-16T02:02:36Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 3
       }
     },
     {
@@ -253695,10 +254168,12 @@
         "addr:country": "IM",
         "addr:housename": "Ash Cottage",
         "addr:housenumber": "23",
+        "addr:postcode": "IM9 1AG",
         "addr:street": "Mill Street",
         "building": "yes",
-        "osm_timestamp": "2022-01-20T20:19:47Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 2
       }
     },
     {
@@ -253910,10 +254385,12 @@
         "addr:country": "IM",
         "addr:housename": "Ard Mor",
         "addr:housenumber": "60",
+        "addr:postcode": "IM9 1AH",
         "addr:street": "Mill Street",
         "building": "yes",
-        "osm_timestamp": "2022-01-20T20:19:47Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 2
       }
     },
     {
@@ -256387,11 +256864,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "4",
+        "addr:postcode": "IM9 1AQ",
         "addr:street": "Paradise Court",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-03-18T15:05:15Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 2
       }
     },
     {
@@ -256430,11 +256909,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "7",
+        "addr:postcode": "IM9 1AQ",
         "addr:street": "Paradise Court",
         "building": "house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2022-03-18T15:05:15Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T21:15:50Z",
+        "osm_version": 2
       }
     },
     {
@@ -276854,10 +277335,10 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:street": "Traie Twoiae",
+        "addr:street": "Traie Twoaie",
         "building": "yes",
-        "osm_timestamp": "2024-10-05T15:45:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:18:36Z",
+        "osm_version": 3
       }
     },
     {
@@ -276931,10 +277412,10 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
-        "addr:street": "Traie Twoiae",
+        "addr:street": "Traie Twoaie",
         "building": "yes",
-        "osm_timestamp": "2024-10-05T15:45:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-19T12:18:36Z",
+        "osm_version": 3
       }
     },
     {
@@ -278419,13 +278900,16 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "18",
+        "addr:postcode": "IM3 2AE",
         "addr:street": "King Edward Park",
         "building": "house",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-10-11T21:44:06Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T21:49:23Z",
+        "osm_version": 3
       }
     },
     {
@@ -285366,6 +285850,49 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2023-02-18T20:18:53Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1145602056,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.704348,
+            54.184136
+          ],
+          [
+            -4.704243,
+            54.18421
+          ],
+          [
+            -4.704067,
+            54.184123
+          ],
+          [
+            -4.704172,
+            54.18405
+          ],
+          [
+            -4.704348,
+            54.184136
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Glen Maye",
+        "addr:country": "IM",
+        "addr:postcode": "IM5 3BB",
+        "addr:street": "Glen Maye Hill",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "methodist",
+        "name": "Glen Maye Methodist Chapel",
+        "religion": "christian",
+        "website": "https://www.methodist.org.im/chapels-communities/glen-maye.html",
+        "osm_timestamp": "2026-12-19T19:11:05Z",
+        "osm_version": 2
       }
     },
     {
@@ -324468,11 +324995,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Waverley",
+        "addr:postcode": "IM4 7DU",
         "addr:street": "Quarry Road",
         "building": "house",
-        "osm_timestamp": "2023-08-15T07:08:38Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -324616,11 +325147,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Fuchsia Cottage",
+        "addr:postcode": "IM4 7DU",
         "addr:street": "Quarry Road",
         "building": "house",
-        "osm_timestamp": "2023-08-15T20:50:14Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -325071,11 +325606,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Sundawn",
+        "addr:postcode": "IM4 7DP",
         "addr:street": "Minorca Hill",
         "building": "house",
-        "osm_timestamp": "2023-08-15T20:50:14Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -325327,12 +325866,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Roseanne",
+        "addr:postcode": "IM4 7DX",
         "addr:street": "Minorca Hill",
         "building": "house",
-        "fixme": "Brambles/Roseanne may be other way round",
-        "osm_timestamp": "2023-08-15T20:50:14Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -325396,12 +325938,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
         "addr:housename": "Brambles",
         "addr:street": "Minorca Hill",
         "building": "house",
-        "fixme": "Brambles/Roseanne may be other way round",
-        "osm_timestamp": "2023-08-15T20:50:14Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-19T14:26:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -338045,12 +338588,15 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "13",
+        "addr:postcode": "IM3 2EW",
         "addr:street": "Manor Park",
         "building": "house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2024-08-28T18:36:02Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 3
       }
     },
     {
@@ -339988,13 +340534,16 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "19",
+        "addr:postcode": "IM3 2EW",
         "addr:street": "Manor Park",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-08-28T18:36:02Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 3
       }
     },
     {
@@ -340083,13 +340632,16 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "16",
+        "addr:postcode": "IM3 2EP",
         "addr:street": "Manor Park",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "streetside",
-        "osm_timestamp": "2024-09-01T08:53:27Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 4
       }
     },
     {
@@ -340201,13 +340753,16 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "11",
+        "addr:postcode": "IM3 2EW",
         "addr:street": "Manor Park",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-08-28T18:36:02Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 3
       }
     },
     {
@@ -340787,13 +341342,16 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM3 2EW",
         "addr:street": "Manor Park",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-08-03T08:59:04Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 4
       }
     },
     {
@@ -342168,13 +342726,16 @@
         ]
       },
       "properties": {
+        "addr:country": "IM",
         "addr:housenumber": "50",
+        "addr:postcode": "IM3 2ER",
         "addr:street": "Banks Howe",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-03-07T12:14:22Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 3
       }
     },
     {
@@ -342276,13 +342837,16 @@
         ]
       },
       "properties": {
+        "addr:country": "IM",
         "addr:housenumber": "46",
+        "addr:postcode": "IM3 2ER",
         "addr:street": "Banks Howe",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-03-07T12:14:22Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-18T21:46:14Z",
+        "osm_version": 3
       }
     },
     {
@@ -352983,11 +353547,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "5",
+        "addr:postcode": "IM1 4ES",
         "addr:street": "Ballabrooie Way",
         "building": "semidetached_house",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-04-26T23:13:33Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T21:24:23Z",
+        "osm_version": 2
       }
     },
     {
@@ -355145,11 +355711,14 @@
       },
       "properties": {
         "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "64",
+        "addr:postcode": "IM3 2AT",
         "addr:street": "King Edward Road",
         "building": "semidetached_house",
-        "osm_timestamp": "2024-05-17T16:29:24Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-18T21:48:02Z",
+        "osm_version": 2
       }
     },
     {
@@ -374836,28 +375405,28 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.656057,
-            54.077349
+            -4.656061,
+            54.077368
           ],
           [
-            -4.656045,
-            54.077379
+            -4.656049,
+            54.077398
           ],
           [
-            -4.655998,
-            54.077372
+            -4.656002,
+            54.077391
           ],
           [
-            -4.655874,
-            54.077354
+            -4.655878,
+            54.077374
           ],
           [
-            -4.655888,
-            54.077317
+            -4.655886,
+            54.077336
           ],
           [
-            -4.656057,
-            54.077349
+            -4.656061,
+            54.077368
           ]
         ]
       },
@@ -449798,9 +450367,10 @@
       "properties": {
         "addr:housenumber": "14",
         "building": "yes",
+        "fixme": "check street name - South Barrule Ave already has a 14 in sequence around the corner",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-03-16T13:33:41Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-19T14:37:55Z",
+        "osm_version": 2
       }
     },
     {
