@@ -6,15 +6,26 @@ The Isle of Man Government publishes various open datasets as part of their [Pro
 
 ## Datasets
 
-  * :file_folder: [Companies](https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/companies/)
-  * :file_folder: [Land transactions](https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/)
-  * :file_folder: [Planning applications](https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/planning-applications/)
-  * :file_folder: [Registered Buildings](https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/registered-buildings/)
-  * :file_folder: [OpenStreetMap](https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/)
-  * :file_folder: [Microsoft Global ML Building Footprints](https://github.com/dankarran/isleofman-opendata/tree/main/data/microsoft/global-ml-building-footprints/)
-  * :file_folder: [Mapillary image sequences](https://github.com/dankarran/isleofman-opendata/tree/main/data/mapillary/)
+CSV and GeoJSON files, with a summary of each dataset and download links, listed at [dankarran.github.io/isleofman-opendata](https://dankarran.github.io/isleofman-opendata/#datasets). The folders below have further details of each provider's datasets.
 
-See individual README files in relevant part of `data` directory for further details.
+**[Isle of Man Government](https://dankarran.github.io/isleofman-opendata/#datasets-govim)**
+
+  * :file_folder: [Companies](data/gov.im/companies/)
+  * :file_folder: [Land transactions](data/gov.im/land-transactions/)
+  * :file_folder: [Planning applications](data/gov.im/planning-applications/)
+  * :file_folder: [Registered buildings](data/gov.im/registered-buildings/)
+
+**[OpenStreetMap](https://dankarran.github.io/isleofman-opendata/#datasets-osm)**
+
+  * :file_folder: [OpenStreetMap datasets](data/openstreetmap/): addresses, buildings, places, Manx names, shops, boundaries and more
+
+**[Microsoft](https://dankarran.github.io/isleofman-opendata/#datasets-microsoft)**
+
+  * :file_folder: [Global ML Building Footprints](data/microsoft/global-ml-building-footprints/)
+
+**[Mapillary](https://dankarran.github.io/isleofman-opendata/#datasets-mapillary)**
+
+  * :file_folder: [Image sequences](data/mapillary/)
 
 ## Reports
 
