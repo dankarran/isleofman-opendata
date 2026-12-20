@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man open data</title>
   <meta name="description" content="New data products built from open data for the Isle of Man.">
-  <link rel="stylesheet" href="reports/assets/style.css?v=5d30faaf6d">
+  <link rel="stylesheet" href="reports/assets/style.css?v=5a740e3261">
   <style>
     .page h2 { font-size: 1.15rem; margin: 1.8em 0 0.5em; }
     .lede { font-size: 1.05rem; color: #444; max-width: 44rem; }
@@ -103,13 +103,207 @@
     </ul>
 
     <h2 id="datasets">Datasets</h2>
-    <ul class="plain">
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/companies/">Companies</a></li>
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">Land transactions</a></li>
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/planning-applications/">Planning applications</a></li>
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/registered-buildings/">Registered buildings</a></li>
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/">OpenStreetMap</a></li>
-      <li><a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/microsoft/global-ml-building-footprints/">Microsoft Global ML Building Footprints</a></li>
+    <p>Each dataset is a CSV or GeoJSON file in the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data">GitHub repository</a>. Follow a dataset's name for details of what's in it, or a format to download it.</p>
+
+    <h3 id="datasets-govim"><span class="badge badge-govim">Isle of Man Government</span></h3>
+    <ul class="cards">
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/README.md">Companies</a>
+        <p class="group">Companies Registry</p>
+        <p>Companies, business names, foundations and partnerships registered on the Island, live and dissolved, with their former names.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/companies-live.csv">Live CSV</a> <span class="size">10.2 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/companies-non-live.csv">Non-live CSV</a> <span class="size">34.9 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/old-names.csv">Old names CSV</a> <span class="size">4.7 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/registries.csv">Registries CSV</a> <span class="size">285 bytes</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/README.md">Land transactions</a>
+        <p class="group">Land Registry</p>
+        <p>Land and property transactions from about 2001 onwards, with addresses and prices, partly cleaned up.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/land-transactions.csv">CSV</a> <span class="size">7.1 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/issues.csv">Issues CSV</a> <span class="size">291 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/README.md">Land transaction addresses</a>
+        <p class="group">Land Registry</p>
+        <p>The addresses, streets, localities, towns, postcodes and parishes that appear in land transactions.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/addresses.csv">Addresses CSV</a> <span class="size">2.0 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/streets.csv">Streets CSV</a> <span class="size">106 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/localities.csv">Localities CSV</a> <span class="size">8.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/towns.csv">Towns CSV</a> <span class="size">1.6 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/postcodes.csv">Postcodes CSV</a> <span class="size">36.8 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/parishes.csv">Parishes CSV</a> <span class="size">165 bytes</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning applications</a>
+        <p class="group">Planning</p>
+        <p>Planning applications from 2011 onwards: to 2023 from the annual lists, and since then from the weekly lists.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/planning-applications.csv">2011-2023 CSV</a> <span class="size">6.2 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/planning-applications-weekly.csv">2023-now CSV</a> <span class="size">1.6 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Delegated planning decisions</a>
+        <p class="group">Planning</p>
+        <p>Planning decisions made by officers under delegated powers, 2011 to 2023.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/delegated-decisions.csv">CSV</a> <span class="size">5.0 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning appeals</a>
+        <p class="group">Planning</p>
+        <p>Appeals against planning decisions, 2011 to 2023.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/appeals.csv">CSV</a> <span class="size">545 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning application postcodes</a>
+        <p class="group">Planning</p>
+        <p>The postcodes that appear in planning application addresses.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/addressing/postcodes.csv">CSV</a> <span class="size">34.8 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/registered-buildings/README.md">Registered buildings</a>
+        <p class="group">Protected Buildings Register</p>
+        <p>An index of the buildings on the Protected Buildings Register, with links to their registration documents.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/registered-buildings/outputs/index.csv">CSV</a> <span class="size">179 KB</span></span></p>
+      </li>
+    </ul>
+
+    <h3 id="datasets-osm"><span class="badge badge-osm">OpenStreetMap</span> <a class="more" href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">About these datasets</a></h3>
+    <ul class="cards">
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Addresses</a>
+        <p class="group">Addressing</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.csv">CSV</a> <span class="size">1.8 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.geojson">GeoJSON</a> <span class="size">11.6 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Administrative boundaries (country, sheadings, parishes, towns and villages)</a>
+        <p class="group">Boundaries</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.csv">CSV</a> <span class="size">5.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson">GeoJSON</a> <span class="size">2.1 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Archaeological sites</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/archaeological-sites/archaeological-sites.csv">CSV</a> <span class="size">38.0 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/archaeological-sites/archaeological-sites.geojson">GeoJSON</a> <span class="size">189 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Buildings</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/buildings/buildings.csv">CSV</a> <span class="size">5.4 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/buildings/buildings.geojson">GeoJSON</a> <span class="size">34.9 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Bus stops</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/bus-stops/bus-stops.csv">CSV</a> <span class="size">128 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/bus-stops/bus-stops.geojson">GeoJSON</a> <span class="size">615 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Charging stations</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charging-stations/charging-stations.csv">CSV</a> <span class="size">9.0 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charging-stations/charging-stations.geojson">GeoJSON</a> <span class="size">60.6 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Charities</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charities/charities.csv">CSV</a> <span class="size">10.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charities/charities.geojson">GeoJSON</a> <span class="size">58.2 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Construction areas</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/construction/construction.csv">CSV</a> <span class="size">8.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/construction/construction.geojson">GeoJSON</a> <span class="size">75.2 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Defibrillators</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/defibrillators/defibrillators.csv">CSV</a> <span class="size">8.9 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/defibrillators/defibrillators.geojson">GeoJSON</a> <span class="size">32.3 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Farmyards (landuse=farmyard)</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/farmyards/farmyards.csv">CSV</a> <span class="size">26.8 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/farmyards/farmyards.geojson">GeoJSON</a> <span class="size">318 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Fixme notes (fixme)</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fixme/fixme.csv">CSV</a> <span class="size">95.3 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fixme/fixme.geojson">GeoJSON</a> <span class="size">567 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Food and drink</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/food-and-drink/food-and-drink.csv">CSV</a> <span class="size">89.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/food-and-drink/food-and-drink.geojson">GeoJSON</a> <span class="size">435 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Fuel (petrol stations)</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fuel/fuel.csv">CSV</a> <span class="size">3.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fuel/fuel.geojson">GeoJSON</a> <span class="size">22.1 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Healthcare</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/healthcare/healthcare.csv">CSV</a> <span class="size">20.4 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/healthcare/healthcare.geojson">GeoJSON</a> <span class="size">95.6 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Isle of Man TT Mountain Course</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tt-course/tt-course.csv">CSV</a> <span class="size">51.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tt-course/tt-course.geojson">GeoJSON</a> <span class="size">490 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Manx names</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names/manx-names.csv">CSV</a> <span class="size">371 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names/manx-names.geojson">GeoJSON</a> <span class="size">3.0 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Manx names signed (name:gv:signed)</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names-signed/manx-names-signed.csv">CSV</a> <span class="size">10.7 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names-signed/manx-names-signed.geojson">GeoJSON</a> <span class="size">81.1 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Named highways</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-highways/named-highways.csv">CSV</a> <span class="size">1.1 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-highways/named-highways.geojson">GeoJSON</a> <span class="size">8.2 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Named natural features</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-natural/named-natural.csv">CSV</a> <span class="size">43.0 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-natural/named-natural.geojson">GeoJSON</a> <span class="size">530 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Named places</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-places/named-places.csv">CSV</a> <span class="size">195 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-places/named-places.geojson">GeoJSON</a> <span class="size">1.1 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Offices</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.csv">CSV</a> <span class="size">56.3 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.geojson">GeoJSON</a> <span class="size">265 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Places of worship</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/places-of-worship/places-of-worship.csv">CSV</a> <span class="size">23.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/places-of-worship/places-of-worship.geojson">GeoJSON</a> <span class="size">150 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Postal codes (postal_code)</a>
+        <p class="group">Addressing</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postal_codes/postal_codes.csv">CSV</a> <span class="size">218 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postal_codes/postal_codes.geojson">GeoJSON</a> <span class="size">1.6 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Postboxes</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postboxes/postboxes.csv">CSV</a> <span class="size">37.3 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postboxes/postboxes.geojson">GeoJSON</a> <span class="size">146 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Postcode boundaries</a>
+        <p class="group">Addressing</p>
+        <p>Approximate postcode areas, from districts (IM1) down to full postcodes (IM1 1AA), each drawn around the mapped features with that postcode.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_districts.geojson">Districts GeoJSON</a> <span class="size">5.3 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_sectors.geojson">Sectors GeoJSON</a> <span class="size">22.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_sector_alphas.geojson">Sectors plus alpha GeoJSON</a> <span class="size">131 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_areas.geojson">Full postcodes GeoJSON</a> <span class="size">642 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Postcodes (addr:postcode)</a>
+        <p class="group">Addressing</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcodes.csv">CSV</a> <span class="size">750 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcodes.geojson">GeoJSON</a> <span class="size">5.6 MB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Registered buildings</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.csv">CSV</a> <span class="size">90.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson">GeoJSON</a> <span class="size">619 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Shops</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/shops/shops.csv">CSV</a> <span class="size">171 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/shops/shops.geojson">GeoJSON</a> <span class="size">817 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Tourism</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tourism/tourism.csv">CSV</a> <span class="size">100 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tourism/tourism.geojson">GeoJSON</a> <span class="size">598 KB</span></span></p>
+      </li>
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Urban land use areas (residential, commercial, retail, industrial and similar)</a>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.csv">CSV</a> <span class="size">69.9 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson">GeoJSON</a> <span class="size">1.4 MB</span></span></p>
+      </li>
+    </ul>
+
+    <h3 id="datasets-microsoft"><span class="badge badge-microsoft">Microsoft</span></h3>
+    <ul class="cards">
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/microsoft/global-ml-building-footprints/README.md">Building footprints</a>
+        <p class="group">Global ML Building Footprints</p>
+        <p>Building outlines detected automatically from aerial and satellite imagery, in two tiles covering the north and south of the Island.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/microsoft/global-ml-building-footprints/sources/31311023.geojson">North GeoJSON</a> <span class="size">12.0 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/microsoft/global-ml-building-footprints/sources/31311201.geojson">South GeoJSON</a> <span class="size">6.3 MB</span></span></p>
+      </li>
+    </ul>
+
+    <h3 id="datasets-mapillary"><span class="badge badge-mapillary">Mapillary</span></h3>
+    <ul class="cards">
+      <li>
+        <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/mapillary/README.md">Street-level image sequences</a>
+        <p>Where and when the Island&#x27;s street-level photos were taken, whether they&#x27;re 360° and their resolution, with a link to each sequence on Mapillary.</p>
+        <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/mapillary/outputs/sequences/sequences.csv">CSV</a> <span class="size">212 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/mapillary/outputs/sequences/sequences.geojson">GeoJSON</a> <span class="size">2.2 MB</span></span></p>
+      </li>
     </ul>
 
     <h2 id="sources">Open data providers</h2>
@@ -117,15 +311,15 @@
       <li><a href="https://www.gov.im/about-the-government/government/open-data/">Isle of Man Government</a></li>
       <li><a href="https://www.openstreetmap.org/#map=10/54.2283/-4.5792">OpenStreetMap</a></li>
       <li><a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a></li>
+      <li><a href="https://www.mapillary.com">Mapillary</a></li>
     </ul>
 
     <footer>
-      <p>Contains public sector information licensed under the
-        <a href="https://www.gov.im/about-this-site/open-government-licence/">Isle of Man Open Government Licence</a>.
-        Contains data from OpenStreetMap licensed under the
-        <a href="https://www.openstreetmap.org/copyright">Open Database License</a>.
-        Contains data from Microsoft licensed under the Open Data Commons
-        <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a> (ODbL).</p>
+      <p>
+        Contains public sector information licensed under the <a href="https://www.gov.im/about-this-site/open-government-licence/">Isle of Man Open Government Licence</a>.
+        Contains data from OpenStreetMap licensed under the <a href="https://www.openstreetmap.org/copyright">Open Database License</a>.
+        Contains data from Microsoft licensed under the Open Data Commons <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a> (ODbL).
+        Contains data from <a href="https://www.mapillary.com">Mapillary</a> licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </footer>
   </main>
 </body>
