@@ -183,6 +183,9 @@
       "slug": "tt-course",
       "title": "Isle of Man TT Mountain Course",
       "summary": "The TT Mountain Course as one line from the start line, with its roads, corners, milestones and other features in order and how far along the course each one is.",
+      "reports": [
+        "tt-course"
+      ],
       "files": [
         {
           "path": "outputs/tt-course/tt-course.csv"
@@ -222,6 +225,9 @@
       "slug": "named-natural",
       "title": "Named natural features",
       "summary": "Named bays, hills, headlands, beaches, lakes, woods and other natural features, with heights where known.",
+      "reports": [
+        "manx-place-names"
+      ],
       "files": [
         {
           "path": "outputs/named-natural/named-natural.csv"
@@ -235,6 +241,9 @@
       "slug": "named-places",
       "title": "Named places",
       "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx names where known.",
+      "reports": [
+        "manx-place-names"
+      ],
       "files": [
         {
           "path": "outputs/named-places/named-places.csv"
@@ -248,6 +257,10 @@
       "slug": "named-highways",
       "title": "Named roads and paths",
       "summary": "Every named road, street, lane and path, with its other names and road number. A long street can be split into several pieces.",
+      "reports": [
+        "gazetteer",
+        "manx-street-names"
+      ],
       "files": [
         {
           "path": "outputs/named-highways/named-highways.csv"
@@ -300,6 +313,9 @@
       "slug": "postboxes",
       "title": "Postboxes",
       "summary": "Postboxes, with their box numbers, collection times, type and royal cypher.",
+      "reports": [
+        "postboxes"
+      ],
       "files": [
         {
           "path": "outputs/postboxes/postboxes.csv"
@@ -331,6 +347,9 @@
           "label": "Full postcodes",
           "path": "outputs/postcodes/postcode_areas.geojson"
         }
+      ],
+      "reports": [
+        "postcodes"
       ]
     },
     {
@@ -338,6 +357,9 @@
       "title": "Postcodes of addresses",
       "group": "Addressing",
       "summary": "Every mapped address with a postcode, with its street and, where recorded, where the postcode came from.",
+      "reports": [
+        "postcodes"
+      ],
       "files": [
         {
           "path": "outputs/postcodes/postcodes.csv"
@@ -365,6 +387,9 @@
       "slug": "registered-buildings",
       "title": "Registered buildings",
       "summary": "Mapped buildings that are on the Protected Buildings Register, with their register number and links to the register and Wikidata.",
+      "reports": [
+        "registered-buildings"
+      ],
       "files": [
         {
           "path": "outputs/registered-buildings/registered-buildings.csv"
@@ -404,6 +429,9 @@
       "slug": "urban-landuse",
       "title": "Urban land use areas",
       "summary": "Residential, commercial, retail, industrial and other built-up areas, with any names. Fields, woods and other rural land are left out.",
+      "reports": [
+        "urban-landuse"
+      ],
       "files": [
         {
           "path": "outputs/urban-landuse/urban-landuse.csv"

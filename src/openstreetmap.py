@@ -504,6 +504,8 @@ def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
             entry["group"] = source["group"]
         if source.get("summary"):
             entry["summary"] = source["summary"]
+        if source.get("reports"):
+            entry["reports"] = source["reports"]
         entry["files"] = [{"path": "outputs/" + dataset_dir + "/" + source["label"] + "." + fmt}
                           for fmt in ["csv", "geojson"] if fmt in source["output_formats"]]
         return entry
@@ -518,6 +520,7 @@ def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
         "files": [{"label": label, "path": "outputs/" + source["directory"] + "/" + source["label"] + ".geojson"}
                   for label, source in zip(["Districts", "Sectors", "Sectors plus alpha", "Full postcodes"],
                                            postcode_boundary_sources)],
+        "reports": ["postcodes"],
     })
     datasets += [dataset(source) for source in other_sources]
     datasets.sort(key=lambda d: d["title"].lower())

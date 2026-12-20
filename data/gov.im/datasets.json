@@ -13,6 +13,7 @@
       "group": "Companies Registry",
       "summary": "Companies, business names, foundations and partnerships registered on the Island, live and dissolved, with their former names.",
       "readme": "companies/README.md",
+      "reports": ["company-registrations"],
       "files": [
         {"label": "Live", "path": "companies/outputs/companies-live.csv"},
         {"label": "Non-live", "path": "companies/outputs/companies-non-live.csv"},
@@ -26,6 +27,7 @@
       "group": "Land Registry",
       "summary": "Land and property transactions from about 2001 onwards, with addresses and prices, partly cleaned up.",
       "readme": "land-transactions/README.md",
+      "reports": ["land-transactions"],
       "files": [
         {"path": "land-transactions/outputs/land-transactions.csv"},
         {"label": "Issues", "path": "land-transactions/outputs/issues.csv"}
@@ -52,6 +54,7 @@
       "group": "Planning",
       "summary": "Planning applications from 2011 onwards: to 2023 from the annual lists, and since then from the weekly lists.",
       "readme": "planning-applications/README.md",
+      "reports": ["planning-applications"],
       "files": [
         {"label": "2011-2023", "path": "planning-applications/outputs/planning-applications.csv"},
         {"label": "2023-now", "path": "planning-applications/outputs/planning-applications-weekly.csv"}
@@ -93,6 +96,7 @@
       "group": "Protected Buildings Register",
       "summary": "An index of the buildings on the Protected Buildings Register, with links to their registration documents.",
       "readme": "registered-buildings/README.md",
+      "reports": ["registered-buildings"],
       "files": [
         {"path": "registered-buildings/outputs/index.csv"}
       ]
