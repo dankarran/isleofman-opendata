@@ -1,0 +1,35 @@
+# Mapping suggestions
+
+**[View the report](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/)**
+
+Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done remotely (armchair mapping); others need a visit to check something on the ground.
+
+## What's in it
+
+  * A map of tasks that can be filtered by where, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
+  * A table page, and a GeoJSON file for each task.
+
+## Tasks
+
+  * **Address postcodes**: adding `addr:postcode` to OpenStreetMap addresses that match a land transaction, planning application or Companies Registry address, with a `source:addr:postcode` naming the dataset (the first of those three where more than one agrees).
+    * Matches are on house number or name and street, kept only near features that already have that postcode, or in its sector where it isn't mapped yet.
+    * Each has a confidence based on how near it is, with a top level for postcodes not yet in OpenStreetMap that are close to others in their sector plus alpha, and conflicts where the datasets disagree.
+  * **Address street names**: fixing addresses whose `addr:street` isn't any name of a street within 500 m (`name`, `alt_name`, `name:en`, `name:gv` and others), suggesting a street nearby spelt nearly the same; and addresses with a house number but no street.
+  * **Street name spellings**: checking street names spelt two nearly identical ways where their ways meet, suggesting the spelling used on more of the street.
+  * **Buildings in residential areas**: drawing the buildings in residential areas (`landuse=residential`) with none mapped yet, largest first.
+  * **Farms**: improving farms mapped as `place=farm`: naming the farmyard a farm node is in or next to, drawing a farmyard where there's none, adding a `postal_code` or a full address on the farmyard (from land transactions, planning applications or company addresses with the farm's name, with or without "Farm", whose postcode is near the farm), and drawing the buildings in farmyards with none.
+  * **Fixme notes**: resolving `fixme` notes, the oldest first, with the same note on features close together taken together.
+  * **Manx names on signs**: reading the Manx name off signs where a feature has `name:gv:signed=yes` but no `name:gv`.
+  * **Street signs to check**: checking the signs of named streets with neither `name:gv` nor `name:gv:signed` for a Manx name, those within 100 m of a street that has one first. The ways of a street are taken together, so a street with either tag on any of its ways is left out.
+  * **Rural building names**: finding the names of rural buildings (outside the urban land use areas, within 200 m of a named road, with no name or address), with buildings within 50 m of each other taken together.
+  * **House numbers**: adding house numbers along streets that are mostly in urban areas, with at least 3 buildings within 50 m but fewer than 3 addresses mapped (with a house number or name, and an `addr:street` that is one of the street's names).
+  * **Construction sites**: checking construction sites (`landuse=construction`), those with a passed `opening_date` first, then those not edited in OpenStreetMap or checked (`check_date`) for longest.
+
+## Data sources
+
+  * [OpenStreetMap](https://www.openstreetmap.org), including the `farmyards` and `manx-names-signed` datasets
+  * [Isle of Man Government](https://www.gov.im/about-the-government/government/open-data/) land transactions, planning applications and Companies Registry
+
+## How it's built
+
+Tasks are set up in `src/reports/mapping_suggestions/tasks.py`, where new ones can be added. Simple tasks that look for features with some tags but not others (`tag_check`) need no code of their own.

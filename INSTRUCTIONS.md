@@ -1,0 +1,81 @@
+# Instructions
+
+The project is intended to be useful without having to install or update anything yourself. However, if you wish to do so, this page should be useful.
+
+## Updating data
+
+The update script (`update.py`) can be run in two modes: interactive or argument-driven.
+
+### Install packages
+
+Setup virtualenv
+```
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Ensure `pip` is up-to-date
+```
+python3 -m pip install --upgrade pip
+```
+
+Install requirements
+```
+python3 -m pip install -r requirements.txt
+```
+
+### Interactive Mode
+
+To run in interactive mode, which will prompt you for each major data category, simply run the script without any arguments:
+
+```bash
+python update.py
+```
+
+The script will ask whether you want to update each dataset (Companies, Land Transactions, etc.).
+
+### Argument-driven Mode
+
+To run specific updates without interactive prompts, you can use command-line arguments. This is useful for automated or targeted updates. Providing any argument will disable interactive mode.
+
+**General dataset updates:**
+
+*   `--land-transactions`: Run the Land Transactions update.
+*   `--planning-applications`: Run the full Planning Applications update.
+*   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use). Every feature records when it was last edited in OpenStreetMap and its version (`osm_timestamp` and `osm_version` in the CSV files and the tag query GeoJSON files, `@timestamp` and `@version` in the relation and area GeoJSON files). For a way or relation this is when the way or relation itself was last changed, which moving its nodes doesn't change.
+*   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
+*   `--mapillary`: Run the Mapillary image sequences update: where and when the island's street-level photos were taken, whether they're 360° and their resolution. Needs a Mapillary client access token in `MAPILLARY_ACCESS_TOKEN` or `.env` (see the [Mapillary README](https://github.com/dankarran/isleofman-opendata/tree/main/data/mapillary/)).
+*   `--reports`: Regenerate the HTML reports in `reports/`.
+
+**Granular task updates:**
+
+* Companies
+  * `--companies-latest`: Run the Companies Registry latest update.
+  * `--companies-unindexed`: Fetch additional company details for latest companies.
+  * `--companies-latest-details`: Run the unindexed company number search.
+  * `--companies-details-live`: Run the company details lookup for live companies.
+  * `--companies-details-non-live`: Run the company details lookup for non-live companies.
+  * `--companies-details-new`: Run the company details lookup for new companies not previously fetched.
+* Planning
+  * `--update-weekly-planning`: Run only the weekly planning application list update.
+  * `--update-annual-planning`: Run only the annual planning application list update.
+* OpenStreetMap
+  * `--openstreetmap-overpass`: Run the OpenStreetMap update by querying the Overpass API instead of using the Geofabrik extract (slower, but up to the minute rather than daily).
+  * `--generate-postcode-boundaries`: Run only the postcode boundary generation from OpenStreetMap data.
+  * `--openstreetmap-markdown`: Run only the OpenStreetMap markdown generation.
+
+**Configuration:**
+
+* Land Transactions
+  * `--land-transactions-skip-download`: Skip download of file (e.g. if manual processing required first)
+
+* Companies
+  * `--companies-details-min-sleep`: Minimum sleep time (default 1s)
+  * `--companies-details-max-sleep`: Minimum sleep time (default 3s)
+  * `--companies-details-force`: Force re-checking details for companies already fetched
+
+You can combine multiple arguments. For example, to run a weekly/monthly update:
+
+```bash
+python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --generate-postcode-boundaries --reports
+```
