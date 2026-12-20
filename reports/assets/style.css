@@ -249,6 +249,14 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
 .cr-page-tabs button { flex: none; padding: 0.45em 1.2em; }
 .lu-approx { background: #00a6a6; }
 
+/* Urban land use */
+.items li.ul-group { cursor: default; font-weight: bold; font-size: 0.8rem; color: #555; background: #f7f7f7; padding-top: 0.5em; }
+.items li.ul-group:hover { background: #f7f7f7; }
+.items li.selected { background: #fdecea; }
+.ul-items li > span:nth-child(2) { flex: 1; min-width: 0; }
+.ul-items li > span:last-child { white-space: nowrap; }
+.ul-table .dot { display: inline-block; margin-right: 0.4em; }
+
 /* Gazetteer */
 #streets.gz-streets li > span:first-child { flex: 1; min-width: 0; }
 #streets.gz-streets li .muted { white-space: nowrap; }
