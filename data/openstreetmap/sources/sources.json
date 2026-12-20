@@ -218,6 +218,16 @@
   ],
   "areas": [
     {
+      "label": "farmyards",
+      "title": "Farmyards (landuse=farmyard)",
+      "tags": {"landuse": ["farmyard"]},
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["landuse", "name", "name:en", "name:gv", "place", "postal_code", "addr:housename", "addr:street", "addr:place", "addr:postcode"],
+      "sort_columns": ["name"]
+    },
+    {
       "label": "urban-landuse",
       "title": "Urban land use areas (residential, commercial, retail, industrial and similar)",
       "tags": {"landuse": ["residential", "commercial", "retail", "industrial", "construction", "brownfield", "garages", "depot", "railway", "religious", "education", "institutional", "healthcare"]},

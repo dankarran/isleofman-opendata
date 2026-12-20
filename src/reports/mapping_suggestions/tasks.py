@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, fixme, residential, street_names, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, farms, fixme, residential, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -128,6 +128,29 @@ TASKS = [
         "statuses": residential.STATUSES,
         "find": residential.find,
         "options": {},
+    },
+    {
+        "id": "farm",
+        "title": "Improve the mapping of a farm",
+        "mode": "remote",
+        "colour": "#bcbd22",
+        "sources": ["osm", "govim"],
+        "summary": "Farms mapped as a <code>place=farm</code> node (often from the 1:25,000 map, which didn't "
+                   "always make clear which buildings a name was for), checked against the farmyards "
+                   "(<code>landuse=farmyard</code>) and the government datasets with addresses: name a farmyard the "
+                   "node is in or next to, draw a farmyard where there's none, add a postcode or a full address "
+                   "found under the farm's name (with or without \"Farm\") near where the farm is, and draw the "
+                   "buildings in farmyards that have none.",
+        "how": "Name the farmyard: add the farm's <code>name</code> to the farmyard, checking on imagery that it "
+               "is the farm's. Draw the farmyard: trace the yard and buildings around the farm node from aerial "
+               "imagery as <code>landuse=farmyard</code>, with the farm's name. Postcode: check the address is "
+               "this farm (farm names are used more than once on the island), then add <code>postal_code</code> "
+               "with <code>source:postal_code</code>. Full address: add the address tags to the farmyard, or to "
+               "the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard.",
+        "statuses": farms.STATUSES,
+        "find": farms.find,
+        # datasets with addresses, in order of preference for source:postal_code where more than one agrees
+        "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
     },
     {
         "id": "fixme",
