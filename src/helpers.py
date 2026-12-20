@@ -1,4 +1,5 @@
 from hashlib import md5
+import os
 import pandas as pd
 from typing import Optional, Iterable
 import requests
@@ -18,6 +19,28 @@ def log(*args, **kwargs):
 def prompt(message):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     return input(f"[{timestamp}] {message}")
+
+
+"""
+Settings helpers
+"""
+
+ENV_FILE = ".env"
+
+
+def setting(name):
+    """A setting such as an access token: from the environment variable, else from .env in the repository root
+    (NAME=value lines, not committed; see .env.example), else None."""
+    value = os.environ.get(name)
+    if value and value.strip():
+        return value.strip()
+    if os.path.exists(ENV_FILE):
+        with open(ENV_FILE) as fp:
+            for line in fp:
+                key, _, value = line.partition("=")
+                if key.strip() == name and value.strip():
+                    return value.strip().strip('"').strip("'")
+    return None
 
 
 """

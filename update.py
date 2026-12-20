@@ -5,6 +5,7 @@ from src.land_transactions import land_transactions
 from src.planning_applications import planning_applications
 from src.openstreetmap import openstreetmap, generate_postcode_boundaries, print_datasets_markdown
 from src.global_ml_building_footprints import global_ml_building_footprints
+from src.mapillary import mapillary
 from src.reports import reports
 from src.helpers import log
 
@@ -62,6 +63,9 @@ if __name__ == '__main__':
         action='store_true',
         help='Run the Global ML Building Footprints update'
     )
+
+    parser.add_argument('--mapillary', action='store_true',
+                        help='Run the Mapillary image sequences update (needs MAPILLARY_ACCESS_TOKEN)')
 
     parser.add_argument('--reports', action='store_true', help='Regenerate the HTML reports in reports/')
 
@@ -142,6 +146,11 @@ if __name__ == '__main__':
     if args.global_ml_building_footprints or run_all:
         log('Updating Global ML Building Footprints data...')
         global_ml_building_footprints(interactive=interactive)
+
+    # Mapillary
+    if args.mapillary or run_all:
+        log('Updating Mapillary sequences...')
+        mapillary(interactive=interactive)
 
     # Reports
     if args.reports or run_all:

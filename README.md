@@ -10,6 +10,7 @@ This project aims to take open data for the Isle of Man and create new data prod
   * :file_folder: [Registered Buildings](https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/registered-buildings/)
   * :file_folder: [OpenStreetMap](https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/)
   * :file_folder: [Microsoft Global ML Building Footprints](https://github.com/dankarran/isleofman-opendata/tree/main/data/microsoft/global-ml-building-footprints/)
+  * :file_folder: [Mapillary image sequences](https://github.com/dankarran/isleofman-opendata/tree/main/data/mapillary/)
 
 See individual README files in relevant part of `data` directory for further details.
 
@@ -34,6 +35,7 @@ Static HTML pages built from the datasets, in the `reports` directory (open `rep
   * [Isle of Man Government](https://www.gov.im/about-the-government/government/open-data/)
   * [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792)
   * [Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)
+  * [Mapillary](https://www.mapillary.com)
 
 ## TODO
 
@@ -83,6 +85,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 *   `--planning-applications`: Run the full Planning Applications update.
 *   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use). Every feature records when it was last edited in OpenStreetMap and its version (`osm_timestamp` and `osm_version` in the CSV files and the tag query GeoJSON files, `@timestamp` and `@version` in the relation and area GeoJSON files). For a way or relation this is when the way or relation itself was last changed, which moving its nodes doesn't change.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
+*   `--mapillary`: Run the Mapillary image sequences update: where and when the island's street-level photos were taken, whether they're 360° and their resolution. Needs a Mapillary client access token in `MAPILLARY_ACCESS_TOKEN` or `.env` (see the [Mapillary README](https://github.com/dankarran/isleofman-opendata/tree/main/data/mapillary/)).
 *   `--reports`: Regenerate the HTML reports in `reports/`.
 
 **Granular task updates:**
@@ -129,3 +132,4 @@ python update.py --companies-latest --companies-unindexed --companies-latest-det
   * Contains public sector information licensed under the [Isle of Man Open Government Licence](https://www.gov.im/about-this-site/open-government-licence/).
   * Contains data from [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792) licensed under the [Open Database License](https://www.openstreetmap.org/copyright).
   * Contains data from Microsoft licensed under the Open Data Commons [Open Database License](https://opendatacommons.org/licenses/odbl/) (ODbL).
+  * Contains data from [Mapillary](https://www.mapillary.com) licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
