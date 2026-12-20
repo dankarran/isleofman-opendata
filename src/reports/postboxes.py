@@ -247,12 +247,12 @@ def map_html(summary, data, updated):
     <aside>
       <div class="legend" id="legend"></div>
       <div class="tabs" id="tabs">
-        <button data-tab="gaps" class="active">Missing numbers</button>
-        <button data-tab="boxes">All postboxes</button>
+        <button data-tab="boxes" class="active">All postboxes</button>
+        <button data-tab="gaps">Missing numbers</button>
       </div>
-      <input id="filter" type="search" placeholder="Filter by number or name" hidden>
-      <ul id="gaps" class="items"></ul>
-      <ul id="boxes" class="items" hidden></ul>
+      <input id="filter" type="search" placeholder="Filter by number or name">
+      <ul id="boxes" class="items"></ul>
+      <ul id="gaps" class="items" hidden></ul>
     </aside>
     <div id="map"></div>
   </div>
@@ -308,7 +308,7 @@ def list_html(summary, boxes, gaps, updated):
 
     status_counts = " · ".join(
         f'<span class="{s}"><span class="dot"></span> {e(label)}: {summary["by_status"][s]}</span>'
-        for s, label in STATUSES.items()
+        for s, label in STATUSES.items() if summary["by_status"][s]
     )
 
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
