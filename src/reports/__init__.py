@@ -3,7 +3,6 @@ import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
     company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions, urban_landuse
-from src.reports.updated import format_date
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -164,39 +163,9 @@ def reports(interactive=True):
     write_index()
 
 
-def badges_html(report):
-    return " ".join(f'<span class="badge badge-{key}">{SOURCES[key]}</span>' for key in report["sources"])
-
-
 def write_index():
-    items = "\n".join(
-        f'      <li><a href="{r["slug"]}/index.html">{r["short_title"]}</a> {badges_html(r)} - {r["description"]}'
-        + (f' <span class="muted">Updated {format_date(r["updated"]["date"])}</span>' if r.get("updated") else "")
-        + '</li>'
-        for r in REPORTS
-    )
-    html = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isle of Man open data reports</title>
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-  <main class="page">
-    <h1>Isle of Man open data reports</h1>
-    <ul>
-{items}
-    </ul>
-  </main>
-</body>
-</html>
-"""
-    with open(os.path.join(reports_dir, "index.html"), "w") as fp:
-        fp.write(html)
-
-    # The publish workflow builds the report cards on the site's home page from this
+    # There's no index page of the reports: the publish workflow lists them on the site's home page
+    # (on the gh-pages branch), which their breadcrumbs link to (../../index.html), from this
     listing = [
         {"slug": r["slug"], "title": r["title"], "short_title": r["short_title"], "summary": r.get("summary") or r["description"],
          "sources": [{"key": key, "label": SOURCES[key]} for key in r["sources"]],

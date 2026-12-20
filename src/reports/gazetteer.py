@@ -445,7 +445,7 @@ def place_html(summary, data, image, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  {map_header(f'<a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a>',
+  {map_header(f'<a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a>',
                html.escape(name), updated,
                f'''<p>{summary["type"].capitalize()} · {count} · {summary["length_km"]} km of road ·
       <a href="{image}">Map image</a></p>
@@ -501,7 +501,7 @@ def write_index(output_dir, summaries, updated):
 </head>
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a></p>
+    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a></p>
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>The streets of each city, town and village (<code>place=city</code>, <code>town</code> or

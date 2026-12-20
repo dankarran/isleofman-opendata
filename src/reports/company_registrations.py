@@ -601,7 +601,7 @@ def map_html(summary, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../index.html">Reports</a>', TITLE, updated,
+  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
                f'''<p>{html.escape(stats_text(summary))} {html.escape(map_stats_text(summary))}</p>
       <p class="narrow-only muted">{html.escape(MAP_NOTE)}</p>
       <p><a href="list.html">Table of all companies</a> · <a href="summary.html">Summary by year and district</a></p>''')}
@@ -640,7 +640,7 @@ def list_html(summary, updated):
     return HEAD.format(title=f"{TITLE}: all companies", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
@@ -870,7 +870,7 @@ def summary_html(summary, updated):
     return HEAD.format(title=f"{TITLE}: summary", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))} {e(map_stats_text(summary))}</p>

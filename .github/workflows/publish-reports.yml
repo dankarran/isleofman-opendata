@@ -45,9 +45,21 @@ jobs:
           find site/reports -name '*.html' -exec \
             perl -pi -e "s#(href|src)=\"(\.\./)+data/#\$1=\"${repo_url}#g" {} +
 
-          # Link the reports index back to the site's home page.
-          perl -0pi -e 's#<main class="page">\n(?!\s*<p class="crumbs">)#<main class="page">\n    <p class="crumbs"><a href="../index.html">Isle of Man open data</a></p>\n#' \
-            site/reports/index.html
+          # The reports are listed on the home page, so send old links to reports/ there.
+          cat > site/reports/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Isle of Man open data</title>
+            <meta http-equiv="refresh" content="0; url=../index.html#reports">
+            <link rel="canonical" href="../index.html#reports">
+          </head>
+          <body>
+            <p>The reports are listed on the <a href="../index.html#reports">Isle of Man open data</a> home page.</p>
+          </body>
+          </html>
+          HTML
 
       - name: Update report cards on the home page
         run: |

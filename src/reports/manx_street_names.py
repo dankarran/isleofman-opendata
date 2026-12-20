@@ -360,7 +360,7 @@ def place_html(summary, data, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  {map_header(f'<a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a>', title, updated,
+  {map_header(f'<a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a>', title, updated,
                f'''<p id="stats"></p>
       <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
   <div class="layout">
@@ -402,7 +402,7 @@ def write_place_index(output_dir, summaries, updated):
 </head>
 <body>
   <main class="page">
-    <p class="crumbs"><a href="../index.html">Reports</a></p>
+    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a></p>
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>Named streets from the OpenStreetMap

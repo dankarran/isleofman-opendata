@@ -287,7 +287,7 @@ def map_html(summary, data, updated):
                      f'<optgroup label="{OUTSIDE}">{options(r for r in summary["by_place"] if not r["in_place"])}</optgroup>')
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../index.html">Reports</a>', TITLE, updated,
+  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Tables of land use by place and of every area</a></p>')}
   <div class="layout">
     <aside class="cr-aside">
@@ -356,7 +356,7 @@ def list_html(summary, areas, updated):
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
