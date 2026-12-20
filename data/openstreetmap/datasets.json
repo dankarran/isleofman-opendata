@@ -12,6 +12,7 @@
       "slug": "addresses",
       "title": "Addresses",
       "group": "Addressing",
+      "summary": "Every mapped address, with its house number or name, flat, street, locality, town and postcode.",
       "files": [
         {
           "path": "outputs/addresses/addresses.csv"
@@ -23,8 +24,9 @@
     },
     {
       "slug": "admin-boundaries",
-      "title": "Administrative boundaries (country, sheadings, parishes, towns and villages)",
+      "title": "Administrative boundaries",
       "group": "Boundaries",
+      "summary": "The boundaries of the Island, its sheadings and parishes, and the towns and villages with their own commissioners.",
       "files": [
         {
           "path": "outputs/admin-boundaries/admin-boundaries.csv"
@@ -37,6 +39,7 @@
     {
       "slug": "archaeological-sites",
       "title": "Archaeological sites",
+      "summary": "Archaeological sites such as burial mounds, cairns, keeills, earthworks and forts, with links to the Isle of Man Historic Environment Record where known.",
       "files": [
         {
           "path": "outputs/archaeological-sites/archaeological-sites.csv"
@@ -49,6 +52,7 @@
     {
       "slug": "buildings",
       "title": "Buildings",
+      "summary": "Every mapped building, with its type and any name or address.",
       "files": [
         {
           "path": "outputs/buildings/buildings.csv"
@@ -61,6 +65,7 @@
     {
       "slug": "bus-stops",
       "title": "Bus stops",
+      "summary": "Bus stops, with their names in English and Manx and their stop numbers.",
       "files": [
         {
           "path": "outputs/bus-stops/bus-stops.csv"
@@ -73,6 +78,7 @@
     {
       "slug": "charging-stations",
       "title": "Charging stations",
+      "summary": "Electric vehicle charging points, with who runs them and how many vehicles each can charge at once.",
       "files": [
         {
           "path": "outputs/charging-stations/charging-stations.csv"
@@ -85,6 +91,7 @@
     {
       "slug": "charities",
       "title": "Charities",
+      "summary": "Charity shops, lifeboat stations and other places run by charities, with their registered charity number and contact details where known.",
       "files": [
         {
           "path": "outputs/charities/charities.csv"
@@ -97,6 +104,7 @@
     {
       "slug": "construction",
       "title": "Construction areas",
+      "summary": "Building sites and other land under construction, with what's being built and when it's due to open where known.",
       "files": [
         {
           "path": "outputs/construction/construction.csv"
@@ -109,6 +117,7 @@
     {
       "slug": "defibrillators",
       "title": "Defibrillators",
+      "summary": "Public access defibrillators, with where to find them, who can use them and when.",
       "files": [
         {
           "path": "outputs/defibrillators/defibrillators.csv"
@@ -120,7 +129,8 @@
     },
     {
       "slug": "farmyards",
-      "title": "Farmyards (landuse=farmyard)",
+      "title": "Farmyards",
+      "summary": "The yards around farm buildings, with the farm's name, address and postcode where known.",
       "files": [
         {
           "path": "outputs/farmyards/farmyards.csv"
@@ -132,7 +142,8 @@
     },
     {
       "slug": "fixme",
-      "title": "Fixme notes (fixme)",
+      "title": "Fixme notes",
+      "summary": "Features that mappers have marked as needing to be checked or fixed, with the note they left.",
       "files": [
         {
           "path": "outputs/fixme/fixme.csv"
@@ -145,6 +156,7 @@
     {
       "slug": "food-and-drink",
       "title": "Food and drink",
+      "summary": "Pubs, bars, cafés, restaurants and takeaways, with addresses and contact details.",
       "files": [
         {
           "path": "outputs/food-and-drink/food-and-drink.csv"
@@ -155,20 +167,9 @@
       ]
     },
     {
-      "slug": "fuel",
-      "title": "Fuel (petrol stations)",
-      "files": [
-        {
-          "path": "outputs/fuel/fuel.csv"
-        },
-        {
-          "path": "outputs/fuel/fuel.geojson"
-        }
-      ]
-    },
-    {
       "slug": "healthcare",
       "title": "Healthcare",
+      "summary": "Pharmacies, dentists, GP surgeries, clinics, hospitals and other healthcare, with addresses, contact details and opening hours.",
       "files": [
         {
           "path": "outputs/healthcare/healthcare.csv"
@@ -181,6 +182,7 @@
     {
       "slug": "tt-course",
       "title": "Isle of Man TT Mountain Course",
+      "summary": "The TT Mountain Course as one line from the start line, with its roads, corners, milestones and other features in order and how far along the course each one is.",
       "files": [
         {
           "path": "outputs/tt-course/tt-course.csv"
@@ -193,6 +195,7 @@
     {
       "slug": "manx-names",
       "title": "Manx names",
+      "summary": "Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.",
       "files": [
         {
           "path": "outputs/manx-names/manx-names.csv"
@@ -204,7 +207,8 @@
     },
     {
       "slug": "manx-names-signed",
-      "title": "Manx names signed (name:gv:signed)",
+      "title": "Manx names on signs",
+      "summary": "Streets and other features recorded as having, or not having, their Manx name on their signs.",
       "files": [
         {
           "path": "outputs/manx-names-signed/manx-names-signed.csv"
@@ -215,20 +219,9 @@
       ]
     },
     {
-      "slug": "named-highways",
-      "title": "Named highways",
-      "files": [
-        {
-          "path": "outputs/named-highways/named-highways.csv"
-        },
-        {
-          "path": "outputs/named-highways/named-highways.geojson"
-        }
-      ]
-    },
-    {
       "slug": "named-natural",
       "title": "Named natural features",
+      "summary": "Named bays, hills, headlands, beaches, lakes, woods and other natural features, with heights where known.",
       "files": [
         {
           "path": "outputs/named-natural/named-natural.csv"
@@ -241,6 +234,7 @@
     {
       "slug": "named-places",
       "title": "Named places",
+      "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx names where known.",
       "files": [
         {
           "path": "outputs/named-places/named-places.csv"
@@ -251,8 +245,22 @@
       ]
     },
     {
+      "slug": "named-highways",
+      "title": "Named roads and paths",
+      "summary": "Every named road, street, lane and path, with its other names and road number. A long street can be split into several pieces.",
+      "files": [
+        {
+          "path": "outputs/named-highways/named-highways.csv"
+        },
+        {
+          "path": "outputs/named-highways/named-highways.geojson"
+        }
+      ]
+    },
+    {
       "slug": "offices",
       "title": "Offices",
+      "summary": "Offices of companies, lawyers, government, estate agents and other organisations, with addresses and contact details.",
       "files": [
         {
           "path": "outputs/offices/offices.csv"
@@ -263,8 +271,22 @@
       ]
     },
     {
+      "slug": "fuel",
+      "title": "Petrol stations",
+      "summary": "Petrol stations, with their brand and who runs them.",
+      "files": [
+        {
+          "path": "outputs/fuel/fuel.csv"
+        },
+        {
+          "path": "outputs/fuel/fuel.geojson"
+        }
+      ]
+    },
+    {
       "slug": "places-of-worship",
       "title": "Places of worship",
+      "summary": "Churches, chapels and other places of worship, with their religion, denomination, service times and contact details.",
       "files": [
         {
           "path": "outputs/places-of-worship/places-of-worship.csv"
@@ -275,21 +297,9 @@
       ]
     },
     {
-      "slug": "postal_codes",
-      "title": "Postal codes (postal_code)",
-      "group": "Addressing",
-      "files": [
-        {
-          "path": "outputs/postal_codes/postal_codes.csv"
-        },
-        {
-          "path": "outputs/postal_codes/postal_codes.geojson"
-        }
-      ]
-    },
-    {
       "slug": "postboxes",
       "title": "Postboxes",
+      "summary": "Postboxes, with their box numbers, collection times, type and royal cypher.",
       "files": [
         {
           "path": "outputs/postboxes/postboxes.csv"
@@ -325,8 +335,9 @@
     },
     {
       "slug": "postcodes",
-      "title": "Postcodes (addr:postcode)",
+      "title": "Postcodes of addresses",
       "group": "Addressing",
+      "summary": "Every mapped address with a postcode, with its street and, where recorded, where the postcode came from.",
       "files": [
         {
           "path": "outputs/postcodes/postcodes.csv"
@@ -337,8 +348,23 @@
       ]
     },
     {
+      "slug": "postal_codes",
+      "title": "Postcodes of streets and places",
+      "group": "Addressing",
+      "summary": "The postcodes given to whole streets, places, farms and other areas, rather than to single addresses.",
+      "files": [
+        {
+          "path": "outputs/postal_codes/postal_codes.csv"
+        },
+        {
+          "path": "outputs/postal_codes/postal_codes.geojson"
+        }
+      ]
+    },
+    {
       "slug": "registered-buildings",
       "title": "Registered buildings",
+      "summary": "Mapped buildings that are on the Protected Buildings Register, with their register number and links to the register and Wikidata.",
       "files": [
         {
           "path": "outputs/registered-buildings/registered-buildings.csv"
@@ -351,6 +377,7 @@
     {
       "slug": "shops",
       "title": "Shops",
+      "summary": "Shops of every kind, with addresses and contact details.",
       "files": [
         {
           "path": "outputs/shops/shops.csv"
@@ -363,6 +390,7 @@
     {
       "slug": "tourism",
       "title": "Tourism",
+      "summary": "Attractions, hotels, guest houses, holiday chalets, museums, viewpoints, campsites and other places for visitors.",
       "files": [
         {
           "path": "outputs/tourism/tourism.csv"
@@ -374,7 +402,8 @@
     },
     {
       "slug": "urban-landuse",
-      "title": "Urban land use areas (residential, commercial, retail, industrial and similar)",
+      "title": "Urban land use areas",
+      "summary": "Residential, commercial, retail, industrial and other built-up areas, with any names. Fields, woods and other rural land are left out.",
       "files": [
         {
           "path": "outputs/urban-landuse/urban-landuse.csv"

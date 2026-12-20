@@ -3,6 +3,7 @@
     {
       "label": "addresses",
       "title": "Addresses",
+      "summary": "Every mapped address, with its house number or name, flat, street, locality, town and postcode.",
       "group": "Addressing",
       "query": "(nw['addr:unit'](54,-5,54.5,-4);nw['addr:housename'](54,-5,54.5,-4);nw['addr:housenumber'](54,-5,54.5,-4);nw['addr:substreet'](54,-5,54.5,-4);nw['addr:street'](54,-5,54.5,-4);nw['addr:locality'](54,-5,54.5,-4);nw['addr:place'](54,-5,54.5,-4);nw['addr:city'](54,-5,54.5,-4);nw['addr:postcode'](54,-5,54.5,-4);nw['addr:country'](54,-5,54.5,-4););",
       "output_formats": ["geojson", "csv"],
@@ -12,6 +13,7 @@
     {
       "label": "archaeological-sites",
       "title": "Archaeological sites",
+      "summary": "Archaeological sites such as burial mounds, cairns, keeills, earthworks and forts, with links to the Isle of Man Historic Environment Record where known.",
       "query": "nw['historic'='archaeological_site'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "archaeological_site", "ref:GB:imher", "url:imher", "wikidata", "source"],
@@ -20,6 +22,7 @@
     {
       "label": "buildings",
       "title": "Buildings",
+      "summary": "Every mapped building, with its type and any name or address.",
       "query": "nw['building'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["building", "name", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:place", "addr:city", "addr:postcode"],
@@ -28,6 +31,7 @@
     {
       "label": "bus-stops",
       "title": "Bus stops",
+      "summary": "Bus stops, with their names in English and Manx and their stop numbers.",
       "query": "node['highway'='bus_stop'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "ref"],
@@ -36,6 +40,7 @@
     {
       "label": "charging-stations",
       "title": "Charging stations",
+      "summary": "Electric vehicle charging points, with who runs them and how many vehicles each can charge at once.",
       "query": "nw['amenity'='charging_station'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["amenity", "capacity", "name", "operator", "ref"],
@@ -44,6 +49,7 @@
     {
       "label": "charities",
       "title": "Charities",
+      "summary": "Charity shops, lifeboat stations and other places run by charities, with their registered charity number and contact details where known.",
       "query": "nw['charity'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "charity", "ref:charity", "operator", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
@@ -52,6 +58,7 @@
     {
       "label": "construction",
       "title": "Construction areas",
+      "summary": "Building sites and other land under construction, with what's being built and when it's due to open where known.",
       "query": "nw['landuse'='construction'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["landuse", "construction", "name", "operator", "opening_date", "website"],
@@ -60,6 +67,7 @@
     {
       "label": "defibrillators",
       "title": "Defibrillators",
+      "summary": "Public access defibrillators, with where to find them, who can use them and when.",
       "query": "node['emergency'='defibrillator'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["emergency", "defibrillator:location", "access", "wheelchair", "opening_hours", "ref"],
@@ -67,7 +75,8 @@
     },
     {
       "label": "fixme",
-      "title": "Fixme notes (fixme)",
+      "title": "Fixme notes",
+      "summary": "Features that mappers have marked as needing to be checked or fixed, with the note they left.",
       "query": "(nw['fixme'](54,-5,54.5,-4);nw['FIXME'](54,-5,54.5,-4););",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["fixme", "FIXME", "name", "highway", "building", "amenity", "shop", "landuse", "natural", "leisure", "tourism", "man_made", "barrier", "addr:housenumber", "addr:street"],
@@ -76,6 +85,7 @@
     {
       "label": "food-and-drink",
       "title": "Food and drink",
+      "summary": "Pubs, bars, cafés, restaurants and takeaways, with addresses and contact details.",
       "query": "nw['amenity'~'^(pub|bar|cafe|restaurant|fast_food)$'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "amenity", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
@@ -83,7 +93,8 @@
     },
     {
       "label": "fuel",
-      "title": "Fuel (petrol stations)",
+      "title": "Petrol stations",
+      "summary": "Petrol stations, with their brand and who runs them.",
       "query": "nw['amenity'='fuel'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["amenity", "name", "brand", "operator"],
@@ -92,6 +103,7 @@
     {
       "label": "healthcare",
       "title": "Healthcare",
+      "summary": "Pharmacies, dentists, GP surgeries, clinics, hospitals and other healthcare, with addresses, contact details and opening hours.",
       "query": "nw['healthcare'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "amenity", "healthcare", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook", "opening_hours"],
@@ -100,6 +112,7 @@
     {
       "label": "manx-names",
       "title": "Manx names",
+      "summary": "Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.",
       "query": "nw['name:gv'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "name:gv:signed", "highway", "railway", "place", "natural"],
@@ -107,7 +120,8 @@
     },
     {
       "label": "manx-names-signed",
-      "title": "Manx names signed (name:gv:signed)",
+      "title": "Manx names on signs",
+      "summary": "Streets and other features recorded as having, or not having, their Manx name on their signs.",
       "query": "nw['name:gv:signed'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "name:gv:signed", "highway", "railway", "place", "natural", "amenity"],
@@ -115,7 +129,8 @@
     },
     {
       "label": "named-highways",
-      "title": "Named highways",
+      "title": "Named roads and paths",
+      "summary": "Every named road, street, lane and path, with its other names and road number. A long street can be split into several pieces.",
       "query": "way['highway']['name'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "alt_name", "ref", "highway"],
@@ -124,6 +139,7 @@
     {
       "label": "named-natural",
       "title": "Named natural features",
+      "summary": "Named bays, hills, headlands, beaches, lakes, woods and other natural features, with heights where known.",
       "query": "nw['natural']['name'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "natural", "ele", "wikidata"],
@@ -132,6 +148,7 @@
     {
       "label": "named-places",
       "title": "Named places",
+      "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx names where known.",
       "query": "nw['place']['name'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "place", "wikidata"],
@@ -140,6 +157,7 @@
     {
       "label": "offices",
       "title": "Offices",
+      "summary": "Offices of companies, lawyers, government, estate agents and other organisations, with addresses and contact details.",
       "query": "nw['office'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "office", "addr:unit", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email"],
@@ -148,6 +166,7 @@
     {
       "label": "places-of-worship",
       "title": "Places of worship",
+      "summary": "Churches, chapels and other places of worship, with their religion, denomination, service times and contact details.",
       "query": "nw['amenity'='place_of_worship'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "religion", "denomination", "service_times", "addr:housename", "addr:housenumber", "addr:substreet", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
@@ -156,6 +175,7 @@
     {
       "label": "postboxes",
       "title": "Postboxes",
+      "summary": "Postboxes, with their box numbers, collection times, type and royal cypher.",
       "query": "node['amenity'='post_box'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "ref", "ref_name", "ref:signed", "royal_cypher",
@@ -164,7 +184,8 @@
     },
     {
       "label": "postal_codes",
-      "title": "Postal codes (postal_code)",
+      "title": "Postcodes of streets and places",
+      "summary": "The postcodes given to whole streets, places, farms and other areas, rather than to single addresses.",
       "group": "Addressing",
       "query": "nw['postal_code'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -173,7 +194,8 @@
     },
     {
       "label": "postcodes",
-      "title": "Postcodes (addr:postcode)",
+      "title": "Postcodes of addresses",
+      "summary": "Every mapped address with a postcode, with its street and, where recorded, where the postcode came from.",
       "group": "Addressing",
       "query": "nw['addr:postcode'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -183,6 +205,7 @@
     {
       "label": "registered-buildings",
       "title": "Registered buildings",
+      "summary": "Mapped buildings that are on the Protected Buildings Register, with their register number and links to the register and Wikidata.",
       "query": "nw['listed_status'='Registered'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "listed_status", "ref:registered_building", "url:registered_building", "wikidata"],
@@ -191,6 +214,7 @@
     {
       "label": "shops",
       "title": "Shops",
+      "summary": "Shops of every kind, with addresses and contact details.",
       "query": "nw['shop'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "shop", "addr:unit", "addr:housename", "addr:housenumber", "addr:street", "addr:locality", "addr:place", "addr:city", "addr:postcode", "addr:country", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
@@ -199,6 +223,7 @@
     {
       "label": "tourism",
       "title": "Tourism",
+      "summary": "Attractions, hotels, guest houses, holiday chalets, museums, viewpoints, campsites and other places for visitors.",
       "query": "nw['tourism'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "tourism", "wikidata", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
@@ -208,7 +233,8 @@
   "boundaries": [
     {
       "label": "admin-boundaries",
-      "title": "Administrative boundaries (country, sheadings, parishes, towns and villages)",
+      "title": "Administrative boundaries",
+      "summary": "The boundaries of the Island, its sheadings and parishes, and the towns and villages with their own commissioners.",
       "group": "Boundaries",
       "tags": {"boundary": "administrative", "admin_level": null},
       "bbox": [54, -5, 54.5, -4],
@@ -219,7 +245,8 @@
   "areas": [
     {
       "label": "farmyards",
-      "title": "Farmyards (landuse=farmyard)",
+      "title": "Farmyards",
+      "summary": "The yards around farm buildings, with the farm's name, address and postcode where known.",
       "tags": {"landuse": ["farmyard"]},
       "ways": true,
       "bbox": [54, -5, 54.5, -4],
@@ -229,7 +256,8 @@
     },
     {
       "label": "urban-landuse",
-      "title": "Urban land use areas (residential, commercial, retail, industrial and similar)",
+      "title": "Urban land use areas",
+      "summary": "Residential, commercial, retail, industrial and other built-up areas, with any names. Fields, woods and other rural land are left out.",
       "tags": {"landuse": ["residential", "commercial", "retail", "industrial", "construction", "brownfield", "garages", "depot", "railway", "religious", "education", "institutional", "healthcare"]},
       "ways": true,
       "bbox": [54, -5, 54.5, -4],
@@ -242,6 +270,7 @@
     {
       "label": "tt-course",
       "title": "Isle of Man TT Mountain Course",
+      "summary": "The TT Mountain Course as one line from the start line, with its roads, corners, milestones and other features in order and how far along the course each one is.",
       "relation_id": 188240,
       "start_node": 283514446,
       "nearby": [
