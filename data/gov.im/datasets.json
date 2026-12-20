@@ -1,0 +1,101 @@
+{
+  "provider": {
+    "key": "govim",
+    "name": "Isle of Man Government",
+    "url": "https://www.gov.im/about-the-government/government/open-data/",
+    "attribution": "Contains public sector information licensed under the <a href=\"https://www.gov.im/about-this-site/open-government-licence/\">Isle of Man Open Government Licence</a>."
+  },
+  "order": 1,
+  "datasets": [
+    {
+      "slug": "companies",
+      "title": "Companies",
+      "group": "Companies Registry",
+      "summary": "Companies, business names, foundations and partnerships registered on the Island, live and dissolved, with their former names.",
+      "readme": "companies/README.md",
+      "files": [
+        {"label": "Live", "path": "companies/outputs/companies-live.csv"},
+        {"label": "Non-live", "path": "companies/outputs/companies-non-live.csv"},
+        {"label": "Old names", "path": "companies/outputs/old-names.csv"},
+        {"label": "Registries", "path": "companies/outputs/registries.csv"}
+      ]
+    },
+    {
+      "slug": "land-transactions",
+      "title": "Land transactions",
+      "group": "Land Registry",
+      "summary": "Land and property transactions from about 2001 onwards, with addresses and prices, partly cleaned up.",
+      "readme": "land-transactions/README.md",
+      "files": [
+        {"path": "land-transactions/outputs/land-transactions.csv"},
+        {"label": "Issues", "path": "land-transactions/outputs/issues.csv"}
+      ]
+    },
+    {
+      "slug": "land-transaction-addresses",
+      "title": "Land transaction addresses",
+      "group": "Land Registry",
+      "summary": "The addresses, streets, localities, towns, postcodes and parishes that appear in land transactions.",
+      "readme": "land-transactions/README.md",
+      "files": [
+        {"label": "Addresses", "path": "land-transactions/outputs/addressing/addresses.csv"},
+        {"label": "Streets", "path": "land-transactions/outputs/addressing/streets.csv"},
+        {"label": "Localities", "path": "land-transactions/outputs/addressing/localities.csv"},
+        {"label": "Towns", "path": "land-transactions/outputs/addressing/towns.csv"},
+        {"label": "Postcodes", "path": "land-transactions/outputs/addressing/postcodes.csv"},
+        {"label": "Parishes", "path": "land-transactions/outputs/addressing/parishes.csv"}
+      ]
+    },
+    {
+      "slug": "planning-applications",
+      "title": "Planning applications",
+      "group": "Planning",
+      "summary": "Planning applications from 2011 onwards: to 2023 from the annual lists, and since then from the weekly lists.",
+      "readme": "planning-applications/README.md",
+      "files": [
+        {"label": "2011-2023", "path": "planning-applications/outputs/planning-applications.csv"},
+        {"label": "2023-now", "path": "planning-applications/outputs/planning-applications-weekly.csv"}
+      ]
+    },
+    {
+      "slug": "delegated-decisions",
+      "title": "Delegated planning decisions",
+      "group": "Planning",
+      "summary": "Planning decisions made by officers under delegated powers, 2011 to 2023.",
+      "readme": "planning-applications/README.md",
+      "files": [
+        {"path": "planning-applications/outputs/delegated-decisions.csv"}
+      ]
+    },
+    {
+      "slug": "planning-appeals",
+      "title": "Planning appeals",
+      "group": "Planning",
+      "summary": "Appeals against planning decisions, 2011 to 2023.",
+      "readme": "planning-applications/README.md",
+      "files": [
+        {"path": "planning-applications/outputs/appeals.csv"}
+      ]
+    },
+    {
+      "slug": "planning-postcodes",
+      "title": "Planning application postcodes",
+      "group": "Planning",
+      "summary": "The postcodes that appear in planning application addresses.",
+      "readme": "planning-applications/README.md",
+      "files": [
+        {"path": "planning-applications/outputs/addressing/postcodes.csv"}
+      ]
+    },
+    {
+      "slug": "registered-buildings",
+      "title": "Registered buildings",
+      "group": "Protected Buildings Register",
+      "summary": "An index of the buildings on the Protected Buildings Register, with links to their registration documents.",
+      "readme": "registered-buildings/README.md",
+      "files": [
+        {"path": "registered-buildings/outputs/index.csv"}
+      ]
+    }
+  ]
+}

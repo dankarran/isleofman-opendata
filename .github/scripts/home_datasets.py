@@ -1,0 +1,126 @@
+"""
+Fill in the Datasets section, the list of open data providers and the licence footer of the
+GitHub Pages home page from the datasets.json file in each provider's data directory
+(data/*/datasets.json), with a tile for each dataset linking to its CSV and GeoJSON files.
+
+Usage: python3 home_datasets.py <main checkout> <home page>
+
+datasets.json:
+  provider     key (badge-<key> in reports/assets/style.css), name, url and attribution (HTML for the footer)
+  order        where the provider comes on the page
+  readme       optional: the provider's README, relative to the file, for datasets without their own
+  datasets     each with a title, optional group and summary, an optional readme, and files: a path
+               (relative to the datasets.json file) and an optional label, such as "2011-2023"
+"""
+
+import glob
+import html
+import json
+import os
+import re
+import sys
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "dankarran/isleofman-opendata")
+FORMATS = {".csv": "CSV", ".geojson": "GeoJSON"}
+
+
+def size(path):
+    n = os.path.getsize(path)
+    for unit in ["bytes", "KB", "MB", "GB"]:
+        if n < 1000 or unit == "GB":
+            return f"{n:.0f} {unit}" if unit == "bytes" or n >= 100 else f"{n:.1f} {unit}"
+        n /= 1000
+
+
+def load(main):
+    providers = []
+    for path in glob.glob(os.path.join(main, "data", "*", "datasets.json")):
+        with open(path) as fp:
+            provider = json.load(fp)
+        provider["dir"] = os.path.relpath(os.path.dirname(path), main)
+        providers.append(provider)
+    return sorted(providers, key=lambda p: (p.get("order", 99), p["provider"]["name"]))
+
+
+def tile(main, provider, dataset):
+    base = provider["dir"]
+    readme = dataset.get("readme") or provider.get("readme")
+    title = html.escape(dataset["title"])
+    if readme:
+        title = f'<a href="https://github.com/{REPO}/blob/main/{base}/{readme}">{title}</a>'
+    else:
+        title = f"<strong>{title}</strong>"
+
+    links = []
+    for f in dataset["files"]:
+        local = os.path.join(main, base, f["path"])
+        fmt = FORMATS.get(os.path.splitext(f["path"])[1], os.path.splitext(f["path"])[1][1:].upper())
+        text = html.escape(f"{f['label']} {fmt}" if f.get("label") else fmt)
+        url = f"https://raw.githubusercontent.com/{REPO}/main/{base}/{f['path']}"
+        extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
+        links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
+
+    lines = ["      <li>", f"        {title}"]
+    if dataset.get("group"):
+        lines.append(f'        <p class="group">{html.escape(dataset["group"])}</p>')
+    if dataset.get("summary"):
+        lines.append(f"        <p>{html.escape(dataset['summary'])}</p>")
+    lines.append(f'        <p class="files">{" · ".join(links)}</p>')
+    lines.append("      </li>")
+    return "\n".join(lines)
+
+
+def datasets_html(main, providers):
+    parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
+             f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
+             'Follow a dataset\'s name for details of what\'s in it, or a format to download it.</p>']
+    for p in providers:
+        info = p["provider"]
+        more = ""
+        if p.get("readme"):
+            more = f' <a class="more" href="https://github.com/{REPO}/blob/main/{p["dir"]}/{p["readme"]}">About these datasets</a>'
+        parts.append(f'\n    <h3 id="datasets-{html.escape(info["key"])}">'
+                     f'<span class="badge badge-{html.escape(info["key"])}">{html.escape(info["name"])}</span>{more}</h3>')
+        parts.append('    <ul class="cards">')
+        parts += [tile(main, p, d) for d in p["datasets"]]
+        parts.append("    </ul>")
+    return "\n".join(parts)
+
+
+def providers_html(providers):
+    items = [f'      <li><a href="{html.escape(p["provider"]["url"])}">{html.escape(p["provider"]["name"])}</a></li>'
+             for p in providers]
+    return '    <ul class="plain">\n' + "\n".join(items) + "\n    </ul>"
+
+
+def footer_html(providers):
+    lines = [f"        {p['provider']['attribution']}" for p in providers if p["provider"].get("attribution")]
+    return "<footer>\n      <p>\n" + "\n".join(lines) + "</p>\n    </footer>"
+
+
+def replace(page, pattern, text, what):
+    page, count = re.subn(pattern, lambda m: m.group(1) + text + m.group(2), page, count=1, flags=re.S)
+    if not count:
+        raise SystemExit(f"{what} not found in the home page")
+    return page
+
+
+def main():
+    main_dir, home = sys.argv[1], sys.argv[2]
+    providers = load(main_dir)
+    with open(home) as fp:
+        page = fp.read()
+
+    page = replace(page, r'(<h2 id="datasets">[^<]*</h2>\n).*?(\n\s*<h2 )', datasets_html(main_dir, providers),
+                   "Datasets section")
+    page = replace(page, r'(<h2 id="sources">[^<]*</h2>\n).*?(\n\s*(?:<h2 |<footer>))', providers_html(providers),
+                   "Open data providers list")
+    page = replace(page, r'(\n\s*)<footer>.*?</footer>()', footer_html(providers), "Footer")
+
+    with open(home, "w") as fp:
+        fp.write(page)
+    print(f"{sum(len(p['datasets']) for p in providers)} datasets from {len(providers)} providers")
+
+
+if __name__ == "__main__":
+    main()

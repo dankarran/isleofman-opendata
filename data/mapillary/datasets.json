@@ -1,0 +1,21 @@
+{
+  "provider": {
+    "key": "mapillary",
+    "name": "Mapillary",
+    "url": "https://www.mapillary.com",
+    "attribution": "Contains data from <a href=\"https://www.mapillary.com\">Mapillary</a> licensed under <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>."
+  },
+  "order": 4,
+  "datasets": [
+    {
+      "slug": "sequences",
+      "title": "Street-level image sequences",
+      "summary": "Where and when the Island's street-level photos were taken, whether they're 360° and their resolution, with a link to each sequence on Mapillary.",
+      "readme": "README.md",
+      "files": [
+        {"path": "outputs/sequences/sequences.csv"},
+        {"path": "outputs/sequences/sequences.geojson"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "provider": {
+    "key": "microsoft",
+    "name": "Microsoft",
+    "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+    "attribution": "Contains data from Microsoft licensed under the Open Data Commons <a href=\"https://opendatacommons.org/licenses/odbl/\">Open Database License</a> (ODbL)."
+  },
+  "order": 3,
+  "datasets": [
+    {
+      "slug": "global-ml-building-footprints",
+      "title": "Building footprints",
+      "group": "Global ML Building Footprints",
+      "summary": "Building outlines detected automatically from aerial and satellite imagery, in two tiles covering the north and south of the Island.",
+      "readme": "global-ml-building-footprints/README.md",
+      "files": [
+        {"label": "North", "path": "global-ml-building-footprints/sources/31311023.geojson"},
+        {"label": "South", "path": "global-ml-building-footprints/sources/31311201.geojson"}
+      ]
+    }
+  ]
+}

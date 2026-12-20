@@ -56,7 +56,7 @@ if __name__ == '__main__':
     parser.add_argument('--generate-postcode-boundaries', action='store_true',
                         help='Run only the postcode boundaries generation from OpenStreetMap data')
     parser.add_argument('--openstreetmap-markdown', action='store_true',
-                        help='Run only the OpenStreetMap markdown generation')
+                        help='Run only the OpenStreetMap markdown generation (and datasets.json)')
 
     parser.add_argument(
         '--global-ml-building-footprints',

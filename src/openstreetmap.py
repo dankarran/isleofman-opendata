@@ -491,6 +491,57 @@ def generate_postcode_boundaries(interactive=True):
         log("    ", len(convex_hull), plural, "added")
 
 
+def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
+    """
+    Write datasets.json, the list of OpenStreetMap datasets on the GitHub Pages home page
+    (built by the publish-reports workflow, alongside the other providers' datasets.json files).
+    The postcode boundaries share one tile, with a file for each level.
+    """
+    def dataset(source):
+        dataset_dir = source.get("directory", source["label"])
+        entry = {"slug": source["label"], "title": source["title"]}
+        if source.get("group"):
+            entry["group"] = source["group"]
+        if source.get("summary"):
+            entry["summary"] = source["summary"]
+        entry["files"] = [{"path": "outputs/" + dataset_dir + "/" + source["label"] + "." + fmt}
+                          for fmt in ["csv", "geojson"] if fmt in source["output_formats"]]
+        return entry
+
+    datasets = [dataset(source) for source in tag_sources]
+    datasets.append({
+        "slug": "postcode-boundaries",
+        "title": "Postcode boundaries",
+        "group": "Addressing",
+        "summary": "Approximate postcode areas, from districts (IM1) down to full postcodes (IM1 1AA), "
+                   "each drawn around the mapped features with that postcode.",
+        "files": [{"label": label, "path": "outputs/" + source["directory"] + "/" + source["label"] + ".geojson"}
+                  for label, source in zip(["Districts", "Sectors", "Sectors plus alpha", "Full postcodes"],
+                                           postcode_boundary_sources)],
+    })
+    datasets += [dataset(source) for source in other_sources]
+    datasets.sort(key=lambda d: d["title"].lower())
+
+    output = {
+        "provider": {
+            "key": "osm",
+            "name": "OpenStreetMap",
+            "url": "https://www.openstreetmap.org/#map=10/54.2283/-4.5792",
+            "attribution": "Contains data from OpenStreetMap licensed under the "
+                           "<a href=\"https://www.openstreetmap.org/copyright\">Open Database License</a>.",
+        },
+        "order": 2,
+        "readme": "README.md",
+        "datasets": datasets,
+    }
+
+    with open(data_dir + "datasets.json", "w") as fp:
+        json.dump(output, fp, indent=2, ensure_ascii=False)
+        fp.write("\n")
+
+    log("    ", len(datasets), "datasets written to", data_dir + "datasets.json")
+
+
 def print_datasets_markdown(interactive=True):
     run_update = False
     if interactive:
@@ -541,6 +592,9 @@ def print_datasets_markdown(interactive=True):
 
     combined_sources = (sources["overpass"] + additional_sources + sources.get("relations", [])
                         + area_sources(sources))
+
+    write_datasets_json(sources["overpass"], additional_sources,
+                        sources.get("relations", []) + area_sources(sources))
 
     groups = {}
 

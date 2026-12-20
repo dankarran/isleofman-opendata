@@ -1,7 +1,8 @@
 name: Publish reports to GitHub Pages
 
 # Copies reports/ from main onto the gh-pages branch, which also holds the
-# site's overview page (index.html). Runs when reports change, or by hand.
+# site's overview page (index.html). Runs when reports or the dataset lists
+# (data/*/datasets.json) change, or by hand.
 on:
   push:
     branches: [main]
@@ -9,6 +10,8 @@ on:
       - "reports/**"
       - ".github/workflows/publish-reports.yml"
       - ".github/scripts/cache_bust.py"
+      - ".github/scripts/home_datasets.py"
+      - "data/*/datasets.json"
   workflow_dispatch:
 
 permissions:
@@ -92,6 +95,9 @@ jobs:
           with open(path, "w") as fp:
               fp.write(page)
           EOF
+
+      - name: Update dataset tiles, providers and licences on the home page
+        run: python3 main/.github/scripts/home_datasets.py main site/index.html
 
       - name: Version asset links
         # map.js -> map.js?v=<hash>, so browsers fetch changed scripts and styles straight away

@@ -62,7 +62,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 * OpenStreetMap
   * `--openstreetmap-overpass`: Run the OpenStreetMap update by querying the Overpass API instead of using the Geofabrik extract (slower, but up to the minute rather than daily).
   * `--generate-postcode-boundaries`: Run only the postcode boundary generation from OpenStreetMap data.
-  * `--openstreetmap-markdown`: Run only the OpenStreetMap markdown generation.
+  * `--openstreetmap-markdown`: Run only the OpenStreetMap markdown generation, which also rewrites `data/openstreetmap/datasets.json` from `sources.json`.
 
 **Configuration:**
 
@@ -79,3 +79,7 @@ You can combine multiple arguments. For example, to run a weekly/monthly update:
 ```bash
 python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --generate-postcode-boundaries --reports
 ```
+
+## Datasets on GitHub Pages
+
+The Datasets section of the GitHub Pages home page is built by the publish workflow (`.github/scripts/home_datasets.py`) from a `datasets.json` file in each provider's data directory (`data/gov.im`, `data/openstreetmap`, `data/microsoft`, `data/mapillary`). Each file names the provider and lists its datasets, each with a title, an optional group and summary, its README and its CSV and GeoJSON files (paths relative to the file). Add a dataset by adding it to its provider's file; a new provider needs a new `datasets.json` and, for its badge colour, a `badge-<key>` style in `reports/assets/style.css`. The OpenStreetMap file is generated from `sources.json` with `--openstreetmap-markdown`, so edit `sources.json` rather than the generated file.

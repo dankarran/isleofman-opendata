@@ -1,0 +1,388 @@
+{
+  "provider": {
+    "key": "osm",
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/#map=10/54.2283/-4.5792",
+    "attribution": "Contains data from OpenStreetMap licensed under the <a href=\"https://www.openstreetmap.org/copyright\">Open Database License</a>."
+  },
+  "order": 2,
+  "readme": "README.md",
+  "datasets": [
+    {
+      "slug": "addresses",
+      "title": "Addresses",
+      "group": "Addressing",
+      "files": [
+        {
+          "path": "outputs/addresses/addresses.csv"
+        },
+        {
+          "path": "outputs/addresses/addresses.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "admin-boundaries",
+      "title": "Administrative boundaries (country, sheadings, parishes, towns and villages)",
+      "group": "Boundaries",
+      "files": [
+        {
+          "path": "outputs/admin-boundaries/admin-boundaries.csv"
+        },
+        {
+          "path": "outputs/admin-boundaries/admin-boundaries.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "archaeological-sites",
+      "title": "Archaeological sites",
+      "files": [
+        {
+          "path": "outputs/archaeological-sites/archaeological-sites.csv"
+        },
+        {
+          "path": "outputs/archaeological-sites/archaeological-sites.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "buildings",
+      "title": "Buildings",
+      "files": [
+        {
+          "path": "outputs/buildings/buildings.csv"
+        },
+        {
+          "path": "outputs/buildings/buildings.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "bus-stops",
+      "title": "Bus stops",
+      "files": [
+        {
+          "path": "outputs/bus-stops/bus-stops.csv"
+        },
+        {
+          "path": "outputs/bus-stops/bus-stops.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "charging-stations",
+      "title": "Charging stations",
+      "files": [
+        {
+          "path": "outputs/charging-stations/charging-stations.csv"
+        },
+        {
+          "path": "outputs/charging-stations/charging-stations.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "charities",
+      "title": "Charities",
+      "files": [
+        {
+          "path": "outputs/charities/charities.csv"
+        },
+        {
+          "path": "outputs/charities/charities.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "construction",
+      "title": "Construction areas",
+      "files": [
+        {
+          "path": "outputs/construction/construction.csv"
+        },
+        {
+          "path": "outputs/construction/construction.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "defibrillators",
+      "title": "Defibrillators",
+      "files": [
+        {
+          "path": "outputs/defibrillators/defibrillators.csv"
+        },
+        {
+          "path": "outputs/defibrillators/defibrillators.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "farmyards",
+      "title": "Farmyards (landuse=farmyard)",
+      "files": [
+        {
+          "path": "outputs/farmyards/farmyards.csv"
+        },
+        {
+          "path": "outputs/farmyards/farmyards.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "fixme",
+      "title": "Fixme notes (fixme)",
+      "files": [
+        {
+          "path": "outputs/fixme/fixme.csv"
+        },
+        {
+          "path": "outputs/fixme/fixme.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "food-and-drink",
+      "title": "Food and drink",
+      "files": [
+        {
+          "path": "outputs/food-and-drink/food-and-drink.csv"
+        },
+        {
+          "path": "outputs/food-and-drink/food-and-drink.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "fuel",
+      "title": "Fuel (petrol stations)",
+      "files": [
+        {
+          "path": "outputs/fuel/fuel.csv"
+        },
+        {
+          "path": "outputs/fuel/fuel.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "title": "Healthcare",
+      "files": [
+        {
+          "path": "outputs/healthcare/healthcare.csv"
+        },
+        {
+          "path": "outputs/healthcare/healthcare.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "tt-course",
+      "title": "Isle of Man TT Mountain Course",
+      "files": [
+        {
+          "path": "outputs/tt-course/tt-course.csv"
+        },
+        {
+          "path": "outputs/tt-course/tt-course.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "manx-names",
+      "title": "Manx names",
+      "files": [
+        {
+          "path": "outputs/manx-names/manx-names.csv"
+        },
+        {
+          "path": "outputs/manx-names/manx-names.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "manx-names-signed",
+      "title": "Manx names signed (name:gv:signed)",
+      "files": [
+        {
+          "path": "outputs/manx-names-signed/manx-names-signed.csv"
+        },
+        {
+          "path": "outputs/manx-names-signed/manx-names-signed.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "named-highways",
+      "title": "Named highways",
+      "files": [
+        {
+          "path": "outputs/named-highways/named-highways.csv"
+        },
+        {
+          "path": "outputs/named-highways/named-highways.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "named-natural",
+      "title": "Named natural features",
+      "files": [
+        {
+          "path": "outputs/named-natural/named-natural.csv"
+        },
+        {
+          "path": "outputs/named-natural/named-natural.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "named-places",
+      "title": "Named places",
+      "files": [
+        {
+          "path": "outputs/named-places/named-places.csv"
+        },
+        {
+          "path": "outputs/named-places/named-places.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "offices",
+      "title": "Offices",
+      "files": [
+        {
+          "path": "outputs/offices/offices.csv"
+        },
+        {
+          "path": "outputs/offices/offices.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "places-of-worship",
+      "title": "Places of worship",
+      "files": [
+        {
+          "path": "outputs/places-of-worship/places-of-worship.csv"
+        },
+        {
+          "path": "outputs/places-of-worship/places-of-worship.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "postal_codes",
+      "title": "Postal codes (postal_code)",
+      "group": "Addressing",
+      "files": [
+        {
+          "path": "outputs/postal_codes/postal_codes.csv"
+        },
+        {
+          "path": "outputs/postal_codes/postal_codes.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "postboxes",
+      "title": "Postboxes",
+      "files": [
+        {
+          "path": "outputs/postboxes/postboxes.csv"
+        },
+        {
+          "path": "outputs/postboxes/postboxes.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "postcode-boundaries",
+      "title": "Postcode boundaries",
+      "group": "Addressing",
+      "summary": "Approximate postcode areas, from districts (IM1) down to full postcodes (IM1 1AA), each drawn around the mapped features with that postcode.",
+      "files": [
+        {
+          "label": "Districts",
+          "path": "outputs/postcodes/postcode_districts.geojson"
+        },
+        {
+          "label": "Sectors",
+          "path": "outputs/postcodes/postcode_sectors.geojson"
+        },
+        {
+          "label": "Sectors plus alpha",
+          "path": "outputs/postcodes/postcode_sector_alphas.geojson"
+        },
+        {
+          "label": "Full postcodes",
+          "path": "outputs/postcodes/postcode_areas.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "postcodes",
+      "title": "Postcodes (addr:postcode)",
+      "group": "Addressing",
+      "files": [
+        {
+          "path": "outputs/postcodes/postcodes.csv"
+        },
+        {
+          "path": "outputs/postcodes/postcodes.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "registered-buildings",
+      "title": "Registered buildings",
+      "files": [
+        {
+          "path": "outputs/registered-buildings/registered-buildings.csv"
+        },
+        {
+          "path": "outputs/registered-buildings/registered-buildings.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "shops",
+      "title": "Shops",
+      "files": [
+        {
+          "path": "outputs/shops/shops.csv"
+        },
+        {
+          "path": "outputs/shops/shops.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "tourism",
+      "title": "Tourism",
+      "files": [
+        {
+          "path": "outputs/tourism/tourism.csv"
+        },
+        {
+          "path": "outputs/tourism/tourism.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "urban-landuse",
+      "title": "Urban land use areas (residential, commercial, retail, industrial and similar)",
+      "files": [
+        {
+          "path": "outputs/urban-landuse/urban-landuse.csv"
+        },
+        {
+          "path": "outputs/urban-landuse/urban-landuse.geojson"
+        }
+      ]
+    }
+  ]
+}
