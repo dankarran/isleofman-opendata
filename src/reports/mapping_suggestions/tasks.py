@@ -215,6 +215,8 @@ TASKS = [
             "so the street isn't checked again. A photo helps others check it.",
         statuses={"near": "Near streets with a Manx name", "other": "Other streets"},
         dataset="named-highways",
+        # also linked from the Manx names on signs dataset, where its answers are recorded
+        datasets=["osm:named-highways", "osm:manx-names-signed"],
         where={"highway": STREET_HIGHWAYS},
         missing=["name:gv", "name:gv:signed"],
         group_by="name",
