@@ -305,6 +305,7 @@ h3 .more { font-size: 0.85rem; font-weight: normal; margin-left: 0.5em; }
 .cards li.dataset p.files { margin-top: 0.6em; line-height: 1.6; }
 .cards li.dataset p.files a { font-weight: normal; }
 .cards li.dataset p.files .file { white-space: nowrap; }
+.cards li.dataset p.files.list .file { display: block; }
 .cards li.dataset p.files .size { color: #888; font-size: 0.8rem; }
 .cards li.dataset .ds-uses { margin-top: auto; padding: 0.6rem 1rem 0.75rem; border-top: 1px solid #eee;
   display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; }
