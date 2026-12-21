@@ -11,7 +11,8 @@ const map = L.map("map", {preferCanvas: true});
 L.control.scale({metric: true, imperial: true}).addTo(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+    'photo locations from <a href="https://www.mapillary.com">Mapillary</a>',
 }).addTo(map);
 map.setView([54.23, -4.55], 10);
 
@@ -39,6 +40,15 @@ function josmUrl(s) {
   const tags = tagText(s.tags || {});
   if (tags.length) url += `&addtags=${encodeURIComponent(tags.join("|"))}`;
   return url;
+}
+
+// Links to Mapillary's map at the places with photos nearby, such as the ends of a street, where its name signs are
+function photoLinks(photos) {
+  return `<h4>Mapillary photos nearby</h4><ul class="ms-photos">` + photos.map((p) =>
+    `<li><span aria-hidden="true">📷</span> <span>` +
+    ext(`https://www.mapillary.com/app/?lat=${p.lat}&lng=${p.lon}&z=18`,
+      `${p.end} end${p.at.length ? `, at ${p.at.join(" / ")}` : ""}`) +
+    ` <span class="muted">${esc(p.year)}${p.pano ? ", 360°" : ""}</span></span></li>`).join("") + `</ul>`;
 }
 
 function popup(s) {
@@ -70,6 +80,7 @@ function popup(s) {
     const more = (s.evidence_count || s.evidence.length) - s.evidence.length;
     if (more > 0) out += `<div class="muted">and ${more.toLocaleString()} more</div>`;
   }
+  if ((s.photos || []).length) out += photoLinks(s.photos);
   out += `<p class="how">${t.how}</p>`;
   const features = s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
   out += `<p class="links">View: ${features}<br>` +

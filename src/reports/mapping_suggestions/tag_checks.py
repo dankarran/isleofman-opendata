@@ -3,6 +3,7 @@ import math
 from shapely import STRtree
 from shapely.geometry import Point, shape
 from shapely.ops import transform, unary_union
+from src.reports.mapping_suggestions.street_ends import StreetEnds
 
 """
 Tag checks: a simple kind of task set up entirely in tasks.py
@@ -15,6 +16,9 @@ with the tag on some of its ways is left out.
 
 Optionally, suggestions can be split by whether they are near other features in the dataset (such as streets
 that already have a Manx name), with those near them listed first.
+
+Optionally, a suggestion about a street can have links to Mapillary at its ends, where there are photos
+(street_ends.py).
 """
 
 outputs_dir = "data/openstreetmap/outputs/"
@@ -97,6 +101,8 @@ def find(task):
         others = [(p, g) for p, g in features if matches(p, near["where"])]
         tree = STRtree([g for _, g in others])
 
+    street_ends = StreetEnds(features, metres) if options.get("street_photos") else None
+
     suggestions = []
     for g in groups:
         g.sort(key=lambda f: (f[0]["osm_type"], int(f[0]["osm_id"])))
@@ -116,18 +122,23 @@ def find(task):
             # which end of this one is likelier to be signed in Manx)
             here = unary_union([geometry for _, geometry in g])
             nearest = tree.nearest(here) if others else None
-            metres = here.distance(others[nearest][1]) if nearest is not None else math.inf
-            suggestion["status"] = "near" if metres <= near["metres"] else "other"
+            away = here.distance(others[nearest][1]) if nearest is not None else math.inf
+            suggestion["status"] = "near" if away <= near["metres"] else "other"
             if suggestion["status"] == "near":
                 other = others[nearest][0]
                 name = other.get("name") or "a feature"
                 gv = other.get("name:gv")
                 fields = {k.replace(":", "_"): v for k, v in other.items() if isinstance(v, str)}
-                fields.update(metres=round(metres), name=name,
+                fields.update(metres=round(away), name=name,
                               label=f"{name} ({gv})" if gv and gv != name else name,
-                              distance="Next to" if metres < 1 else f"{round(metres)} m from")
+                              distance="Next to" if away < 1 else f"{round(away)} m from")
                 text = near["note"].format(**fields)
                 suggestion["note"] = (suggestion["note"] + " " + text).strip()
+        if street_ends:
+            suggestion["photos"] = [
+                {"end": f["end"], "at": f["at"], "year": f["year"], "pano": f["pano"],
+                 "lat": round(f["y"] / LAT_METRES, 6), "lon": round(f["x"] / LON_METRES, 6)}
+                for f in street_ends.photos(g)]
         suggestions.append(suggestion)
 
     order = ["near", "other"]

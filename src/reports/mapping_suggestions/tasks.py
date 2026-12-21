@@ -26,6 +26,8 @@ To add a task, add an entry to TASKS:
                 tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit)
                 current    optional: relevant tags it has now, {key: value}
                 evidence   optional: [{source, text, url, address, value}], the records behind it
+                photos     optional: places with Mapillary photos nearby, [{end, at, year, pano, lat, lon}]
+                           (see photos in street_ends.py)
                 status     optional: one of the task's statuses
               in the order they should be listed
   options     anything find needs
@@ -36,7 +38,8 @@ data/openstreetmap/sources/sources.json).
 """
 
 
-def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", near=None, **task):
+def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", near=None,
+              street_photos=False, **task):
     """A task finding features in an OpenStreetMap dataset that match `where` but lack the `missing` tags.
 
     where: {key: value}, value a string, a list of strings, True (any value) or False (absent)
@@ -47,13 +50,15 @@ def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", 
           "metres": <how near>, "note": <added to the note of those near, with {metres} or
           {distance} ("Next to" or "<n> m from"), and the nearest one's {name}, {label} (its name with its
           Manx name, if different, in brackets) and other tags (: as _, such as {name_gv})>}
+    street_photos: whether to link to Mapillary at the ends of each street that have photos (street_ends.py)
     """
     return {
         **task,
         "datasets": task.get("datasets") or [f"osm:{dataset}"],
         "find": tag_checks.find,
         "options": {"dataset": dataset, "where": where, "missing": list(missing), "group_by": group_by,
-                    "show_tags": list(show_tags), "note": note, "near": near},
+                    "show_tags": list(show_tags), "note": note, "near": near,
+                    "street_photos": street_photos},
     }
 
 
@@ -208,23 +213,26 @@ TASKS = [
         title="Check a street sign for a Manx name",
         mode="survey",
         colour="#7570b3",
-        sources=["osm"],
+        sources=["osm", "mapillary"],
         summary="Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether "
                 "their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx "
                 "name first, as signs are often put up across an area at once.",
         how="Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt "
             "as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, "
-            "so the street isn't checked again. A photo helps others check it.",
+            "so the street isn't checked again. A photo helps others check it. Where there are Mapillary "
+            "photos near an end of the street, they may show the sign: check when they were taken, and only "
+            "add <code>name:gv:signed=no</code> from one if you can read the whole sign.",
         statuses={"near": "Near streets with a Manx name", "other": "Other streets"},
         dataset="named-highways",
         # also linked from the Manx names on signs dataset, where its answers are recorded
-        datasets=["osm:named-highways", "osm:manx-names-signed"],
+        datasets=["osm:named-highways", "osm:manx-names-signed", "mapillary:sequences"],
         where={"highway": STREET_HIGHWAYS},
         missing=["name:gv", "name:gv:signed"],
         group_by="name",
         show_tags=["highway"],
         near={"where": {"name:gv": True}, "metres": 100,
               "note": "{distance} {label}, which has a Manx name."},
+        street_photos=True,
     ),
     {
         "id": "rural-building",

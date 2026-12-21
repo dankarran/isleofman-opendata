@@ -17,6 +17,7 @@ SOURCES = {
     "osm": "OpenStreetMap",
     "wikidata": "Wikidata",
     "govim": "IoM Government",
+    "mapillary": "Mapillary",
 }
 
 # title: page headings and <title>; short_title: home page cards and the reports index
@@ -138,7 +139,7 @@ REPORTS = [
         "slug": "mapping-suggestions",
         "title": mapping_suggestions.TITLE,
         "short_title": mapping_suggestions.SHORT_TITLE,
-        "sources": ["govim", "osm"],
+        "sources": ["govim", "osm", "mapillary"],
         "description": "Tasks to improve OpenStreetMap, done remotely or by visiting, such as adding postcodes seen in land transaction, planning and company addresses.",
         "summary": "A map of tasks that would improve OpenStreetMap, from home (such as adding postcodes seen in "
                    "land transaction, planning application and company addresses) or in person (such as reading "

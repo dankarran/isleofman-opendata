@@ -165,7 +165,9 @@ SOURCES = """<p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
       <a href="../../data/gov.im/planning-applications/">planning applications</a> and
-      <a href="../../data/gov.im/companies/">Companies Registry</a> registered offices. Suggestions are
+      <a href="../../data/gov.im/companies/">Companies Registry</a> registered offices, with links to street-level
+      photos from <a href="https://www.mapillary.com">Mapillary</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Suggestions are
       worked out automatically, so check each one before editing: other datasets can be wrong or out of date,
       and OpenStreetMap may have been updated since. Tasks are set up in
       <code>src/reports/mapping_suggestions/tasks.py</code>.</p>"""
@@ -236,6 +238,18 @@ def evidence_html(s):
     return "<br>".join(items)
 
 
+def photos_html(s):
+    """Links to Mapillary at the places with photos nearby (the same as photoLinks in map.js)"""
+    e = html.escape
+    items = []
+    for p in s.get("photos", []):
+        at = f", at {' / '.join(p['at'])}" if p["at"] else ""
+        url = f"https://www.mapillary.com/app/?lat={p['lat']}&lng={p['lon']}&z=18"
+        items.append(f'<a href="{e(url)}">{e(p["end"])} end{e(at)}</a> '
+                     f'<span class="muted">{p["year"]}{", 360°" if p["pano"] else ""}</span>')
+    return "Mapillary photos:<br>" + "<br>".join(items) if items else ""
+
+
 def task_section(task):
     e = html.escape
     statuses = task.get("statuses", {})
@@ -245,7 +259,7 @@ def task_section(task):
         rows.append(f"""      <tr>
         <td>{e(s['title'])}</td>{status}<td>{tags_html(s.get('tags', {}))}</td>
         <td>{e(s.get('note', ''))}{('<br>' + tags_html(s['current'])) if s.get('current') else ''}</td>
-        <td>{evidence_html(s)}</td><td>{osm_links(s['elements'])}</td>
+        <td>{evidence_html(s)}{photos_html(s)}</td><td>{osm_links(s['elements'])}</td>
       </tr>""")
     counts = ""
     if statuses:

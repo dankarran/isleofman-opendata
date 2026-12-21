@@ -286,6 +286,8 @@ h2 .badge { vertical-align: middle; }
 .ms-popup p { margin: 0.4em 0 0; }
 .ms-popup h4 { margin: 0.7em 0 0.1em; font-size: 0.85rem; color: #444; }
 .ms-popup ul { margin: 0; padding-left: 1.1em; font-size: 0.85rem; max-height: 10em; overflow-y: auto; }
+.ms-popup ul.ms-photos { list-style: none; padding: 0; }
+.ms-photos li { display: flex; gap: 0.4em; margin: 0.15em 0; }
 .ms-popup .how { font-size: 0.8rem; color: #555; }
 .ms-tag button { font-size: 0.75rem; padding: 0 0.4em; cursor: pointer; }
 .ms-other { background: #fde0dd; padding: 0 0.3em; border-radius: 2px; font-size: 0.8rem; }
