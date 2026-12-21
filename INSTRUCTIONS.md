@@ -40,7 +40,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 
 **General dataset updates:**
 
-*   `--land-transactions`: Run the Land Transactions update.
+*   `--land-transactions`: Run the Land Transactions update. Finds the current CSV link on the gov.im page and updates `sources.json` if it has changed; if not, the update is skipped.
 *   `--planning-applications`: Run the full Planning Applications update.
 *   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use). Every feature records when it was last edited in OpenStreetMap and its version (`osm_timestamp` and `osm_version` in the CSV files and the tag query GeoJSON files, `@timestamp` and `@version` in the relation and area GeoJSON files). For a way or relation this is when the way or relation itself was last changed, which moving its nodes doesn't change.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
@@ -67,7 +67,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 **Configuration:**
 
 * Land Transactions
-  * `--land-transactions-skip-download`: Skip download of file (e.g. if manual processing required first)
+  * `--land-transactions-skip-download`: Skip the check for a new file and reprocess the local one (e.g. after adding corrections, or if manual processing required first). Use with `--land-transactions`.
 
 * Companies
   * `--companies-details-min-sleep`: Minimum sleep time (default 1s)

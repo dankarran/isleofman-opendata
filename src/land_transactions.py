@@ -2,6 +2,11 @@ import os
 import pandas as pd
 import csv
 import json
+import urllib.parse
+
+import bs4
+import requests
+
 from src.helpers import add_md5_hash_column, get_url, log, prompt
 
 
@@ -11,7 +16,8 @@ Land Transactions data processing
 """
 
 data_dir = 'data/gov.im/land-transactions/'
-source_file = 'land-transactions.csv'
+source_file_path = data_dir + 'sources/land-transactions.csv'
+sources_file = data_dir + 'sources/sources.json'
 
 invalid_streets_regex = '^$|[0-9]|[(]|Abutting|Adjacent |Adjoining |At |Allotment ' \
                             + '|^Land |^Lands |^Lane |^Off |Of Land |Opposite ' \
@@ -27,41 +33,91 @@ issue_rows = []
 def land_transactions(interactive=True, skip_download=False):
     log("# Land Transactions - Isle of Man Government")
 
-    with open(data_dir + "sources/sources.json") as fp:
+    with open(sources_file) as fp:
         sources = json.load(fp)
 
-    data = load_data(sources, interactive=interactive, skip_download=skip_download)
+    new_url = None
+
+    if should_download(interactive=interactive, skip_download=skip_download):
+        try:
+            latest_url = find_latest_url(sources["website"])
+
+            if latest_url == sources["url"] and os.path.isfile(source_file_path):
+                log(" - No new Land Transactions file since", latest_url)
+                log("    ", "Skipping (use --land-transactions-skip-download to reprocess the local file)")
+                return
+
+            download_data(latest_url)
+        except (requests.RequestException, ValueError) as e:
+            log(" - WARNING: Land Transactions not updated:", e)
+            return
+
+        new_url = latest_url
+
+    data = load_data()
     data = process_data(data)
     write_data(data)
 
     write_issues()
 
+    # Only record the new URL once everything has worked, so that a failed run is retried next time
+    if new_url and new_url != sources["url"]:
+        sources["url"] = new_url
+        with open(sources_file, "w") as fp:
+            json.dump(sources, fp, indent=2)
+        log(" - Updated URL in sources.json to", new_url)
 
-def load_data(sources, interactive=True, skip_download=False):
+
+def should_download(interactive=True, skip_download=False):
+    if not interactive:
+        return not skip_download
+
+    if not os.path.isfile(source_file_path):
+        return True
+
+    return prompt("Check for and download updated land transactions file? (y/N) ") == "y"
+
+
+def find_latest_url(page_url):
+    """The URL of the land transactions CSV linked from its gov.im page. The file name changes with each release."""
+    log(" - Checking for the latest Land Transactions file")
+
+    r = get_url(page_url)
+    r.raise_for_status()
+
+    urls = []
+    for link in bs4.BeautifulSoup(r.text, "html.parser").find_all("a", href=True):
+        url = urllib.parse.urljoin(page_url, link["href"].strip())
+        file_name = urllib.parse.urlparse(url).path.rsplit("/", 1)[-1].lower()
+        if file_name.endswith(".csv") and "land" in file_name and "transaction" in file_name and url not in urls:
+            urls.append(url)
+
+    if len(urls) != 1:
+        raise ValueError(f"expected one land transactions CSV link on {page_url}, found {len(urls)} {urls}")
+
+    return urls[0]
+
+
+def download_data(url):
+    log(" - Downloading", url)
+
+    r = get_url(url)
+    r.raise_for_status()
+
+    # gov.im can return an error page with a 200 status, so check before replacing the local copy
+    header = r.content.split(b"\n", 1)[0]
+    if b"Street_Name" not in header or b"Postcode" not in header:
+        raise ValueError(f"{url} doesn't look like the land transactions CSV")
+
+    with open(source_file_path, "wb") as fp:
+        fp.write(r.content)
+
+    log("    ", "Land Transactions retrieved and saved to source directory")
+
+
+def load_data():
     log(" - Loading Land Transactions")
 
-    source_file_path = data_dir + "sources/" + source_file
-
-    # retrieve file and save local copy in source directory
-    update = True # Default to update
-
-    if interactive:
-        if os.path.isfile(source_file_path):
-            update_text = prompt("Download updated land transactions file? (y/N) ")
-            if update_text != "y":
-                update = False
-        # If file doesn't exist, 'update' remains True (default)
-    else: # Non-interactive mode
-        # In non-interactive mode, we always want to update/download
-        update = not skip_download
-
-    if update:
-        r = get_url(sources["url"])
-
-        open(source_file_path, 'wb').write(r.content)
-        log("    ", "Land Transactions retrieved and saved to source directory")
-
-    # read data from local file into dataframe
     data = pd.read_csv(source_file_path)
 
     log("    ", len(data), "rows loaded")

@@ -31,8 +31,14 @@ into [sources/corrections/rows.csv](https://github.com/dankarran/isleofman-opend
 
 ## Updating data
 
-Before running the `update.py` script, you will need to update the land transactions source URL if there is a new file
-available. This can be updated in the [sources/sources.json](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/sources/sources.json) file. 
+Run `python update.py --land-transactions`. This finds the current CSV link on the gov.im
+[land transactions](https://www.gov.im/about-the-government/government/open-data/economy/land-transactions/) page and:
+
+  * if it's different from the URL in [sources/sources.json](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/sources/sources.json), downloads and processes the new file, then updates the URL there
+  * if it's the same, skips the update
+  * if the link can't be found or the file can't be downloaded, logs a warning and leaves the data as it was
+
+To reprocess the local file, such as after adding corrections, add `--land-transactions-skip-download`.
 
 ## License
 

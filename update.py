@@ -42,7 +42,7 @@ if __name__ == '__main__':
 
     parser.add_argument('--land-transactions', action='store_true', help='Run the Land Transactions update')
     parser.add_argument('--land-transactions-skip-download', action='store_true',
-                        help='Skip the download of the latest Land Transactions file')
+                        help='Reprocess the local Land Transactions file without checking for a new one')
 
     parser.add_argument('--planning-applications', action='store_true', help='Run the Planning Applications update')
     parser.add_argument('--update-weekly-planning', action='store_true',
