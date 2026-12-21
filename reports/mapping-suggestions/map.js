@@ -127,7 +127,7 @@ const statusSelect = document.getElementById("status");
 function drawStatuses() {
   const statuses = {};
   visibleTasks().forEach((t) => Object.assign(statuses, t.statuses || {}));
-  if (!(state.status in statuses)) state.status = "";
+  if (!Object.hasOwn(statuses, state.status)) state.status = "";
   statusSelect.hidden = !Object.keys(statuses).length;
   statusSelect.innerHTML = `<option value="">Any status</option>` + Object.entries(statuses).map(([k, label]) =>
     `<option value="${k}"${k === state.status ? " selected" : ""}>${esc(label)}</option>`).join("");
@@ -146,6 +146,7 @@ let current = [];
 let limit = MAX_LISTED;
 
 function update() {
+  saveState();
   const visible = new Set(visibleTasks().map((t) => t.id));
   current = items.filter((s) => visible.has(s.task.id) && (!state.status || s.status === state.status) &&
     (!state.q || s.search.includes(state.q)));
@@ -187,7 +188,20 @@ function setMode(mode) {
   update();
 }
 
-// index.html#<task id> opens on just that task
-const fromHash = tasks[decodeURIComponent(location.hash.slice(1))];
-if (fromHash) state.tasks = new Set([fromHash.id]);
-setMode("");
+// The page's address keeps what is shown (see assets/hash.js): a task after # when it's the only one ticked
+// (index.html#farm), otherwise tasks=<id>,<id> for those ticked (none: tasks=none); and mode=, status=, q= and the
+// map view. Any other text after # is the filter text.
+function saveState() {
+  const ticked = DATA.tasks.filter((t) => state.tasks.has(t.id)).map((t) => t.id);
+  pageHash.setMain(ticked.length === 1 ? ticked[0] : "");
+  pageHash.set("tasks", ticked.length === 1 || ticked.length === DATA.tasks.length ? "" : ticked.join(",") || "none");
+  pageHash.set("mode", state.mode);
+  pageHash.set("status", state.status);
+}
+const linked = pageHash.search((v) => Object.hasOwn(tasks, v));
+if (linked) state.tasks = new Set([linked]);
+else if (pageHash.has("tasks")) state.tasks = new Set(pageHash.list("tasks").filter((id) => Object.hasOwn(tasks, id)));
+state.status = pageHash.get("status");
+if (pageHash.input("q", filter, true)) state.q = filter.value.trim().toLowerCase();
+setMode(Object.hasOwn(DATA.modes, pageHash.get("mode")) ? pageHash.get("mode") : "");
+pageHash.map(map);

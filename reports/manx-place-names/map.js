@@ -92,6 +92,7 @@ function renderLegend() {
 legend.addEventListener("change", (e) => {
   const s = e.target.dataset.status;
   if (e.target.checked) state.statuses.add(s); else state.statuses.delete(s);
+  pageHash.setList("hide", Object.keys(DATA.statuses).filter((k) => !state.statuses.has(k)));
   update();
 });
 
@@ -127,6 +128,7 @@ tabs.addEventListener("click", (e) => {
   if (!button) return;
   tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === button));
   state.group = button.dataset.group;
+  pageHash.set("group", state.group === "all" ? "" : state.group);
   update();
 });
 
@@ -143,4 +145,16 @@ function update() {
   renderLegend();
 }
 
+// The group of places (group=), the statuses unticked (hide=), the filter text (q=, or any text after #) and the
+// map view are kept in the address (see assets/hash.js)
+pageHash.search();
+const linkedGroup = tabs.querySelector(`button[data-group="${CSS.escape(pageHash.get("group"))}"]`);
+if (linkedGroup) {
+  tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === linkedGroup));
+  state.group = linkedGroup.dataset.group;
+}
+pageHash.list("hide").forEach((s) => state.statuses.delete(s));
+const filterBox = document.getElementById("filter");
+if (pageHash.input("q", filterBox, true)) state.filter = filterBox.value.trim().toLowerCase();
 update();
+pageHash.map(map);

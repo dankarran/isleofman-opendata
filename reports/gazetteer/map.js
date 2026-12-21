@@ -100,15 +100,17 @@ function select(i, zoom) {
   });
   items[i].classList.add("selected");
   items[i].scrollIntoView({block: "nearest"});
-  history.replaceState(null, "", `#${DATA.streets[i].id}`);
+  pageHash.setMain(DATA.streets[i].id);
   if (zoom) {
     const [s, w, n, e] = DATA.streets[i].bounds;
     map.fitBounds([[s, w], [n, e]], {maxZoom: 18, padding: [30, 30]});
   }
 }
 
-// Open at a street given after # in the address, e.g. ramsey.html#poyll-dooey-road
-const fromHash = DATA.streets.findIndex((s) => s.id === decodeURIComponent(location.hash.slice(1)));
+// Open at a street given after # in the address, e.g. ramsey.html#poyll-dooey-road. The filter text (q=) and
+// the map view are kept there too (see assets/hash.js); any other text after # is the filter text.
+const linked = pageHash.search((v) => DATA.streets.some((s) => s.id === v));
+const fromHash = DATA.streets.findIndex((s) => s.id === linked);
 if (fromHash >= 0) select(fromHash, true);
 
 document.getElementById("filter").addEventListener("input", (e) => {
@@ -117,3 +119,5 @@ document.getElementById("filter").addEventListener("input", (e) => {
     li.hidden = q && !li.dataset.search.includes(q);
   });
 });
+pageHash.input("q", document.getElementById("filter"));
+pageHash.map(map);

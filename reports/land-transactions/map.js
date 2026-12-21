@@ -133,6 +133,7 @@ function drawLegend() {
 els.legend.addEventListener("change", (e) => {
   const k = e.target.dataset.landuse;
   if (e.target.checked) hiddenLanduse.delete(k); else hiddenLanduse.add(k);
+  pageHash.setList("hide", hiddenLanduse);
   applyLanduse();
 });
 
@@ -189,6 +190,13 @@ function update() {
 }
 [els.band, els.sort, els.filter].forEach((el) => el.addEventListener("input", update));
 
+// The filters, the land uses unticked in the key and the map view are kept in the page's address (assets/hash.js)
+pageHash.search(isPeriod);
+pageHash.input("band", els.band, true);
+pageHash.input("sort", els.sort, true);
+pageHash.input("q", els.filter, true);
+pageHash.list("hide").forEach((k) => hiddenLanduse.add(k));
+
 // Switching period loads its year files; a slower load for an earlier tab is ignored
 let request = 0;
 periodTabs(els.periods, async (key) => {
@@ -199,8 +207,9 @@ periodTabs(els.periods, async (key) => {
     if (mine !== request) return;
     transactions = loaded;
     update();
-    if (!fitted && markers.getLayers().length) {
-      map.fitBounds(L.featureGroup(markers.getLayers()).getBounds(), {padding: [20, 20]});
+    // the map view in the address, or else all of the first period's markers
+    if (!fitted && (pageHash.view() || markers.getLayers().length)) {
+      pageHash.map(map, () => map.fitBounds(L.featureGroup(markers.getLayers()).getBounds(), {padding: [20, 20]}));
       fitted = true;
     }
   } catch (err) {

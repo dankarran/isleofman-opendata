@@ -449,6 +449,7 @@ def list_html(summary, updated):
     </table>
   </main>
   <script src="data.js"></script>
+  <script src="../assets/hash.js"></script>
   <script src="years.js"></script>
   <script src="list.js"></script>
 </body>

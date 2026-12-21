@@ -13,7 +13,8 @@ def map_header(crumbs, title, updated, intro):
     crumbs and intro are HTML; title is already escaped. On wide screens the intro shows under the
     heading. On narrow screens it folds away behind an 'i' button and opens over the map, leaving
     the room for the map and its list. A long legend in the side panel also folds to three lines
-    there, with a button to show the rest.
+    there, with a button to show the rest. The page's state (filters and map view) is kept after # in its
+    address by assets/hash.js, for the report's own script to use.
     """
     return f"""<header>
     <div class="head">
@@ -29,6 +30,7 @@ def map_header(crumbs, title, updated, intro):
       {intro}
     </div>
   </header>
+  <script src="../assets/hash.js"></script>
   <script>
     document.querySelector(".info-toggle").addEventListener("click", function () {{
       this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));

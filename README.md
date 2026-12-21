@@ -31,6 +31,8 @@ CSV and GeoJSON files, with a summary of each dataset and download links, listed
 
 Maps and tables built from the datasets, published at [dankarran.github.io/isleofman-opendata](https://dankarran.github.io/isleofman-opendata/). Follow the "more" link beside a report for further details.
 
+A report's page keeps what it is showing in its address, after `#`, so copying the address gives a link that opens it the same way: `#<main>&<option>=<value>&...`. The main part is what each report links to (a period such as `#2026`, a task such as `#farm`, a postcode such as `#IM2%204D`, a street or a place), or otherwise text to filter by, so `#ballakilley` works on any page with a filter box. The options are `q=` (the filter text), `map=<zoom>/<lat>/<lon>` (the map view), `hide=` (legend entries unticked, separated by commas) and the report's own dropdowns and tabs by name, such as `type=`, `sort=`, `status=` or `group=`. For example, [`company-registrations/index.html#2025&q=bakery&sort=az&map=13/54.15/-4.48`](https://dankarran.github.io/isleofman-opendata/reports/company-registrations/index.html#2025&q=bakery&sort=az&map=13/54.15/-4.48). Settings left as they were aren't added, and the shared code is in `reports/assets/hash.js`.
+
 **Places and names**
 
   * [Gazetteer](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/): a page for each city, town and village, with a map and a list of its streets. ([more](reports/gazetteer/))

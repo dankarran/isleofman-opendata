@@ -67,6 +67,7 @@
       // dates and references newest first, everything else A to Z, on the first click
       sortDir = key === sortKey ? -sortDir : (key === "date" || key === "ref" ? -1 : 1);
       sortKey = key;
+      pageHash.set("sort", sortKey === "date" && sortDir < 0 ? "" : (sortDir < 0 ? "-" : "") + sortKey);
       headers.forEach((h) => h.removeAttribute("aria-sort"));
       th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
       render();
@@ -75,6 +76,19 @@
     th.addEventListener("keydown", (e) => { if (e.key === "Enter") sort(); });
   });
   [els.filter, els.type].forEach((el) => el.addEventListener("input", render));
+
+  // The filters and the column sorted by are kept in the page's address (assets/hash.js): sort=<column>, or
+  // sort=-<column> the other way round (newest first, for dates)
+  pageHash.search(isPeriod);
+  pageHash.input("q", els.filter, true);
+  pageHash.input("type", els.type, true);
+  const linkedSort = headers.find((h) => h.dataset.key === pageHash.get("sort").replace(/^-/, ""));
+  if (linkedSort) {
+    sortKey = linkedSort.dataset.key;
+    sortDir = pageHash.get("sort").startsWith("-") ? -1 : 1;
+    headers.forEach((h) => h.removeAttribute("aria-sort"));
+    linkedSort.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
+  }
 
   // a slower load for an earlier tab is ignored
   let request = 0;

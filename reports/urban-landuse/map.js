@@ -99,6 +99,7 @@ function drawLegend(matching) {
 els.legend.addEventListener("change", (e) => {
   const k = e.target.dataset.landuse;
   if (e.target.checked) hidden.delete(k); else hidden.add(k);
+  pageHash.setList("hide", hidden);
   update(false);
 });
 
@@ -175,12 +176,18 @@ DATA.areas.forEach((a) => {
 
 // The place can be given after # in the page address, such as index.html#Ramsey
 els.place.addEventListener("change", () => {
-  history.replaceState(null, "", els.place.value ? `#${encodeURIComponent(els.place.value)}` : location.pathname);
+  pageHash.setMain(els.place.value);
   update(true);
 });
 els.sort.addEventListener("change", () => update(false));
 els.filter.addEventListener("input", () => update(false));
 
-const fromHash = decodeURIComponent(location.hash.slice(1));
-if (fromHash && [...els.place.options].some((o) => o.value === fromHash)) els.place.value = fromHash;
-update(true);
+// The rest of what is shown is kept in the address too (see assets/hash.js): sort=, q=, the land uses unticked
+// (hide=) and the map view. Any other text after # is the filter text.
+const linked = pageHash.search((v) => [...els.place.options].some((o) => o.value === v));
+if (linked) els.place.value = linked;
+pageHash.input("sort", els.sort, true);
+pageHash.input("q", els.filter, true);
+pageHash.list("hide").forEach((k) => hidden.add(k));
+update(!pageHash.view());
+pageHash.map(map);

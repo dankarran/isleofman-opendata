@@ -142,3 +142,8 @@ document.getElementById("filter").addEventListener("input", (e) => {
     li.hidden = q && !li.dataset.search.includes(q);
   });
 });
+
+// The filter text (q=, or any text after #) and the map view are kept in the address (see assets/hash.js)
+pageHash.search();
+pageHash.input("q", document.getElementById("filter"));
+pageHash.map(map);
