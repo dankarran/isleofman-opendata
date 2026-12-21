@@ -127,6 +127,9 @@ let showPoints = true;
 function setLevel(key) {
   if (currentLevel) map.removeLayer(levelLayers[currentLevel]);
   currentLevel = key;
+  // in the address, unless it's the level of the boundary linked to (or districts, with none)
+  const linked = boundaryByCode[normalCode(pageHash.main)];
+  pageHash.set("level", key === (linked ? linked.level.key : "district") ? "" : key);
   map.addLayer(levelLayers[key]);
   document.querySelector(`input[name=level][value="${key}"]`).checked = true;
   updatePoints();
@@ -146,7 +149,11 @@ levelsBox.innerHTML = DATA.levels.map((l) => `<label><input type="radio" name="l
   `<label><input type="checkbox" id="show-points" checked> Addresses <span class="muted">from zoom ${POINTS_ZOOM}</span>
     <span class="muted count">${fmt(DATA.points.length)}</span></label>`;
 levelsBox.querySelectorAll("input[name=level]").forEach((input) => input.addEventListener("change", () => setLevel(input.value)));
-document.getElementById("show-points").addEventListener("change", (e) => { showPoints = e.target.checked; updatePoints(); });
+document.getElementById("show-points").addEventListener("change", (e) => {
+  showPoints = e.target.checked;
+  pageHash.set("addresses", showPoints ? "" : "off");
+  updatePoints();
+});
 
 // District summaries
 const list = document.getElementById("districts");
@@ -164,9 +171,11 @@ DATA.districts.forEach((d) => {
   li.addEventListener("click", (e) => {
     const sector = e.target.closest("button");
     if (sector) {
+      pageHash.setMain(sector.dataset.code);
       setLevel("sector");
       map.fitBounds(boundsByCode[sector.dataset.code], {padding: [30, 30]});
     } else {
+      pageHash.setMain(d.code);
       if (currentLevel === "area") setLevel("district");
       map.fitBounds(boundsByCode[d.code], {padding: [20, 20]});
     }
@@ -174,10 +183,15 @@ DATA.districts.forEach((d) => {
   list.appendChild(li);
 });
 
-// A link to a district, sector or postcode, e.g. index.html#IM2%204D, opens that boundary
+// A link to a district, sector or postcode, e.g. index.html#IM2%204D, opens that boundary. The rest of what is
+// shown is kept in the address too (see assets/hash.js): level= (the boundaries shown, if not the linked
+// one's), addresses=off and the map view.
+function normalCode(text) {
+  return text.trim().toUpperCase().replace(/\s+/g, " ");
+}
 function showLinked() {
-  const code = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase().replace(/\s+/g, " ");
-  const boundary = boundaryByCode[code];
+  const code = normalCode(pageHash.main);
+  const boundary = Object.hasOwn(boundaryByCode, code) ? boundaryByCode[code] : null;
   if (!boundary) return false;
   setLevel(boundary.level.key);
   const bounds = boundsByCode[code];
@@ -185,9 +199,17 @@ function showLinked() {
   openPopup(bounds.getCenter(), boundaryPopup(boundary.level, boundary.f));
   return true;
 }
-window.addEventListener("hashchange", showLinked);
-
+pageHash.search((v) => Object.hasOwn(boundaryByCode, normalCode(v)));
+pageHash.set("q", "");  // there's no filter box
+const linkedLevel = pageHash.get("level");  // read before setLevel() rewrites it
 if (!showLinked()) {
   setLevel("district");
   map.fitBounds(levelLayers.district.getBounds(), {padding: [20, 20]});
 }
+if (Object.hasOwn(levelLayers, linkedLevel)) setLevel(linkedLevel);
+if (pageHash.get("addresses") === "off") {
+  showPoints = false;
+  document.getElementById("show-points").checked = false;
+  updatePoints();
+}
+pageHash.map(map);

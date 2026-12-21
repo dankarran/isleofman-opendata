@@ -65,6 +65,7 @@ legend.innerHTML = Object.entries(DATA.statuses).filter(([s]) => DATA.summary.by
 legend.addEventListener("change", (e) => {
   const layer = layers[e.target.dataset.status];
   if (e.target.checked) layer.addTo(map); else map.removeLayer(layer);
+  pageHash.setList("hide", [...legend.querySelectorAll("input:not(:checked)")].map((i) => i.dataset.status));
 });
 
 // Highlight for the boxes either side of a gap and its possible matches. The rings are drawn over
@@ -122,8 +123,24 @@ filter.addEventListener("input", () => {
 document.getElementById("tabs").addEventListener("click", (e) => {
   const tab = e.target.dataset.tab;
   if (!tab) return;
+  pageHash.set("tab", tab === "boxes" ? "" : tab);
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   gapList.hidden = tab !== "gaps";
   boxList.hidden = tab !== "boxes";
   filter.hidden = tab !== "boxes";
 });
+
+// The list shown (tab=gaps), the filter text (q=, or any text after #), the statuses unticked (hide=) and the
+// map view are kept in the address (see assets/hash.js)
+pageHash.search();
+const linkedTab = document.querySelector(`#tabs button[data-tab="${CSS.escape(pageHash.get("tab"))}"]`);
+if (linkedTab) linkedTab.click();
+pageHash.input("q", filter);
+pageHash.list("hide").forEach((s) => {
+  const input = legend.querySelector(`input[data-status="${CSS.escape(s)}"]`);
+  if (input && input.checked) {
+    input.checked = false;
+    input.dispatchEvent(new Event("change", {bubbles: true}));
+  }
+});
+pageHash.map(map);

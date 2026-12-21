@@ -102,6 +102,7 @@ legend.innerHTML =
 legend.addEventListener("change", (e) => {
   const layer = e.target.dataset.layer === "miles" ? miles : layers[e.target.dataset.kind];
   if (e.target.checked) layer.addTo(map); else map.removeLayer(layer);
+  pageHash.setList("hide", [...legend.querySelectorAll("input:not(:checked)")].map((i) => i.dataset.kind || i.dataset.layer));
 });
 
 // Features in course order, with a filter
@@ -125,3 +126,16 @@ filter.addEventListener("input", () => {
   const q = filter.value.trim().toLowerCase();
   list.querySelectorAll("li").forEach((li) => { li.hidden = q && !li.dataset.search.includes(q); });
 });
+
+// The filter text (q=, or any text after #), the legend entries unticked (hide=) and the map view are kept in the
+// address (see assets/hash.js)
+pageHash.search();
+pageHash.input("q", filter);
+pageHash.list("hide").forEach((k) => {
+  const input = legend.querySelector(`input[data-kind="${CSS.escape(k)}"], input[data-layer="${CSS.escape(k)}"]`);
+  if (input && input.checked) {
+    input.checked = false;
+    input.dispatchEvent(new Event("change", {bubbles: true}));
+  }
+});
+pageHash.map(map);

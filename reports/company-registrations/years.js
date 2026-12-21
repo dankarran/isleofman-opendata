@@ -15,6 +15,9 @@ const PERIODS = [
   ...DATA.years.map((y, i) => ({key: String(y), label: String(y), count: DATA.year_totals[i], years: [y]})).reverse(),
 ];
 
+// Whether a key is one of the periods, which the page's address can name (see periodTabs)
+const isPeriod = (key) => PERIODS.some((p) => p.key === key);
+
 const yearLoads = {};
 
 function loadYear(year) {
@@ -50,13 +53,11 @@ async function loadPeriod(key) {
   return companies;
 }
 
-// Tabs for the periods in container. The open one is kept in the page's #hash, so it can be linked to;
+// Tabs for the periods in container. The open one is kept in the page's #hash (see assets/hash.js), so it can be linked to;
 // the latest year opens first. onChange(key) is called with the period to show, at the start too.
 function periodTabs(container, onChange) {
-  const fromHash = () => {
-    const key = decodeURIComponent(location.hash.slice(1));
-    return PERIODS.some((p) => p.key === key) ? key : String(DATA.years[DATA.years.length - 1]);
-  };
+  // the period in the address, if it names one (any other text there is taken as the filter text)
+  const linked = pageHash.search(isPeriod);
   container.innerHTML = PERIODS.map((p) =>
     `<button type="button" role="tab" data-key="${p.key}">${esc(p.label)} <span class="muted">${p.count.toLocaleString()}</span></button>`).join("");
   const select = (key) => {
@@ -68,9 +69,8 @@ function periodTabs(container, onChange) {
   };
   container.addEventListener("click", (e) => {
     const button = e.target.closest("button");
-    if (button) history.replaceState(null, "", "#" + button.dataset.key);
+    if (button) pageHash.setMain(button.dataset.key);
     if (button) select(button.dataset.key);
   });
-  window.addEventListener("hashchange", () => select(fromHash()));
-  select(fromHash());
+  select(linked || String(DATA.years[DATA.years.length - 1]));
 }
