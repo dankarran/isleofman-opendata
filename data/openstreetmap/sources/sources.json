@@ -250,6 +250,28 @@
   ],
   "areas": [
     {
+      "label": "facilities",
+      "title": "Facilities and sites",
+      "summary": "The grounds of schools, hospitals, shops, sports centres, campsites, quarries, sewage works and other sites, with any names.",
+      "any_tags": {
+        "amenity": ["school", "kindergarten", "college", "university", "hospital", "clinic", "prison", "police", "fire_station", "place_of_worship", "grave_yard", "community_centre", "fuel", "recycling", "restaurant", "pub", "cafe"],
+        "shop": null,
+        "leisure": ["sports_centre", "golf_course", "horse_riding", "marina", "park", "track"],
+        "tourism": ["zoo", "museum", "attraction", "hotel", "camp_site", "caravan_site"],
+        "landuse": ["quarry", "landfill", "cemetery", "military", "recreation_ground", "plant_nursery", "greenhouse_horticulture", "animal_keeping", "ferry_terminal"],
+        "man_made": ["wastewater_plant", "water_works", "pumping_station", "works", "pier", "breakwater"],
+        "power": ["plant", "substation"],
+        "aeroway": ["aerodrome"],
+        "historic": ["castle"],
+        "railway": ["station"]
+      },
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:en", "name:gv", "amenity", "shop", "leisure", "tourism", "landuse", "man_made", "power", "aeroway", "historic", "railway", "building", "operator", "wikidata"],
+      "sort_columns": ["name"]
+    },
+    {
       "label": "farmyards",
       "title": "Farmyards",
       "summary": "The yards around farm buildings, with the farm's name, address and postcode where known.",

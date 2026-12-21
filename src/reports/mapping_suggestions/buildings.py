@@ -2,6 +2,7 @@ from collections import defaultdict
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
+from src.helpers import log
 from src.reports.mapping_suggestions import tag_checks
 from src.reports.mapping_suggestions.address_postcodes import tokens
 from src.reports.mapping_suggestions.photos import link, nearest_on, read_sequences
@@ -12,8 +13,8 @@ Survey tasks about buildings, from the OpenStreetMap buildings, named highways, 
 datasets
 
   rural_unnamed   buildings outside the urban land use areas, near a road, with no name or address: a visit
-                  can find a house name on the gate or door. Buildings in a farmyard are left out, as part of
-                  the farm (farms.py). Other buildings close together (such as a farm with no farmyard mapped)
+                  can find a house name on the gate or door. Buildings in areas such as farmyards (part
+                  of the farm, see farms.py), schools and shops are left out (the ignore_areas option). Other buildings close together (such as a farm with no farmyard mapped)
                   are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet or a row of
                   houses with no land use mapped around it, so has a status of its own. Links to Mapillary
                   photos taken near the buildings are only to those of above average quality, for a better
@@ -22,21 +23,19 @@ datasets
                   addresses mapped (with a house number or house name, and addr:street set to the street's
                   name, or another name of it such as its alt_name): walking the street gives the numbers.
 
-Small buildings and those that don't usually have an address of their own (garages, sheds, barns ...) are
-left out. Distances are in metres, from the buildings' and streets' outlines and lines.
+Small buildings and those that don't usually have an address of their own (garages, sheds, barns ..., in the
+ignore_buildings option) are left out. Distances are in metres, from the buildings' and streets' outlines and lines.
 """
 
 STREET_HIGHWAYS = ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street",
                    "pedestrian", "trunk_link", "primary_link", "secondary_link", "tertiary_link"]
 
-# Buildings that don't usually have a name or address of their own
-MINOR_BUILDINGS = {"garage", "garages", "shed", "greenhouse", "roof", "hut", "ruins", "bunker", "carport",
-                   "construction", "service", "kiosk", "toilets", "transformer_tower", "container", "barn",
-                   "farm_auxiliary", "stable", "cowshed", "sty", "silo", "storage_tank", "water_tower", "boathouse",
-                   "bridge", "tent", "static_caravan", "outbuilding", "allotment_house", "shelter"}
 # Buildings tagged as homes, which are listed first among rural buildings
 HOME_BUILDINGS = {"house", "detached", "semidetached_house", "bungalow", "residential", "farm", "cottage",
                   "terrace", "farmhouse"}
+# The datasets with the areas a task can ignore the buildings in (its ignore_areas option). For an area with another
+# tag, add it to one of them in data/openstreetmap/sources/sources.json.
+AREA_DATASETS = ["farmyards", "facilities"]
 # Smallest building counted (square metres), to leave out sheds tagged building=yes
 MIN_AREA = 30
 # Other names of a street that its addresses may use in addr:street, as well as its name (several can be given,
@@ -95,19 +94,32 @@ class Areas:
         return line.intersection(unary_union(nearby)).length / line.length
 
 
-def read_areas(dataset):
-    return Areas([g if g.is_valid else g.buffer(0) for _, g in tag_checks.read(dataset)])
+def read_areas(dataset, wanted=None):
+    """wanted: only the areas with any of these tags, {key: value} as in tag_checks.matches"""
+    return Areas([g if g.is_valid else g.buffer(0) for p, g in tag_checks.read(dataset)
+                  if wanted is None or any(tag_checks.matches(p, {k: v}) for k, v in wanted.items())])
 
 
-def load():
-    """Buildings (with their outline as a polygon), streets, address points and the urban land use area."""
+def ignored_areas(wanted):
+    """The areas in AREA_DATASETS with any of the tags a task ignores. A tag that none of them has is logged, as
+    it may need adding to a dataset."""
+    features = [p for dataset in AREA_DATASETS for p, _ in tag_checks.read(dataset)]
+    for key, values in wanted.items():
+        for value in values if isinstance(values, (list, tuple, set)) else [values]:
+            if not any(tag_checks.matches(p, {key: value}) for p in features):
+                log(f"  Buildings: no areas with {key}={'*' if value is True else value} in {', '.join(AREA_DATASETS)}")
+    return Areas([g for dataset in AREA_DATASETS for g in read_areas(dataset, wanted).areas])
+
+
+def load(ignore_buildings=()):
+    """Buildings (with their outline as a polygon) other than the types to ignore, streets, address points and the urban land use area."""
     buildings = []
     for p, geometry in tag_checks.read("buildings"):
         if geometry.geom_type == "LineString" and geometry.is_closed and len(geometry.coords) >= 4:
             geometry = Polygon(geometry.coords)
             if not geometry.is_valid:
                 geometry = geometry.buffer(0)
-        if p.get("building") in MINOR_BUILDINGS or (geometry.area and geometry.area < MIN_AREA):
+        if p.get("building") in ignore_buildings or (geometry.area and geometry.area < MIN_AREA):
             continue
         buildings.append((p, geometry))
     streets = [f for f in tag_checks.read("named-highways") if f[0].get("highway") in STREET_HIGHWAYS]
@@ -134,15 +146,15 @@ def rural_unnamed(task):
     options = task.get("options", {})
     road_metres = options.get("road_metres", 200)
     cluster_metres = options.get("cluster_metres", 50)
-    buildings, streets, addresses, urban = load()
+    buildings, streets, addresses, urban = load(options.get("ignore_buildings", ()))
 
-    farmyards = read_areas("farmyards")
+    ignored = ignored_areas(options.get("ignore_areas", {}))
     address_points = STRtree([point for _, point in addresses])
     street_tree = STRtree([g for _, g in streets])
 
     found = []
     for p, g in buildings:
-        if has_name_or_address(p) or urban.contains(g.centroid) or farmyards.contains(g.centroid):
+        if has_name_or_address(p) or urban.contains(g.centroid) or ignored.contains(g.centroid):
             continue
         # an address on a node inside the building, or on an area around it
         if any(g.contains(address_points.geometries[i]) for i in address_points.query(g)):
@@ -203,7 +215,7 @@ def urban_numbers(task):
     min_buildings = options.get("min_buildings", 3)
     max_addresses = options.get("max_addresses", 2)
     urban_share = options.get("urban_share", 0.5)
-    buildings, streets, addresses, urban = load()
+    buildings, streets, addresses, urban = load(options.get("ignore_buildings", ()))
 
     building_tree = STRtree([g for _, g in buildings])
     by_street = defaultdict(list)  # street name words -> (("number" or "name", value), point) of addresses

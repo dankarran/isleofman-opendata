@@ -21,13 +21,13 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
   * **Fixme notes**: resolving `fixme` notes, the oldest first, with the same note on features close together taken together.
   * **Manx names on signs**: reading the Manx name off signs where a feature has `name:gv:signed=yes` but no `name:gv`.
   * **Street signs to check**: checking the signs of named streets with neither `name:gv` nor `name:gv:signed` for a Manx name, those within 100 m of a street that has one first. The ways of a street are taken together, so a street with either tag on any of its ways is left out.
-  * **Rural building names**: finding the names of rural buildings (outside the urban land use areas, within 200 m of a named road, with no name or address), with buildings within 50 m of each other taken together.
+  * **Rural building names**: finding the names of rural buildings (outside the urban land use areas, within 200 m of a named road, with no name or address), with buildings within 50 m of each other taken together. Buildings of types that don't usually have a name (such as barns and shelters) are left out, and so are those in farmyards and in the grounds of schools, shops, sports centres, quarries and other sites: the types and areas are set in the task's `ignore_buildings` and `ignore_areas` options in `tasks.py`. An area with a tag that isn't in the `farmyards` or `facilities` dataset needs adding to one of them in `data/openstreetmap/sources/sources.json` first.
   * **House numbers**: adding house numbers along streets that are mostly in urban areas, with at least 3 buildings within 50 m but fewer than 3 addresses mapped (with a house number or name, and an `addr:street` that is one of the street's names).
   * **Construction sites**: checking construction sites (`landuse=construction`), those with a passed `opening_date` first, then those not edited in OpenStreetMap or checked (`check_date`) for longest.
 
 ## Data sources
 
-  * [OpenStreetMap](https://www.openstreetmap.org), including the `farmyards` and `manx-names-signed` datasets
+  * [OpenStreetMap](https://www.openstreetmap.org), including the `farmyards`, `facilities` and `manx-names-signed` datasets
   * [Isle of Man Government](https://www.gov.im/about-the-government/government/open-data/) land transactions, planning applications and Companies Registry
 
 ## How it's built

@@ -19,6 +19,7 @@ takes every relation (and, optionally, every closed way) with the given tags as 
     title, group    as for the other datasets (for the README list)
     tags            tags the areas must have, e.g. {"boundary": "administrative"} (a value of null: any value; a list:
                     any of those values)
+    any_tags        instead of tags, in the same form: areas with at least one of them
     ways            true to include closed ways as well as multipolygon relations (default: relations only)
     bbox            [south, west, north, east]: areas with a point of their polygon outside this are left out
     output_formats  "geojson" and/or "csv"
@@ -42,6 +43,11 @@ def tags_match(tags, wanted):
                for k, v in wanted.items())
 
 
+def alternatives(source):
+    """The sets of tags an area can have to be in the dataset, any one of them being enough"""
+    return [{k: v} for k, v in source["any_tags"].items()] if "any_tags" in source else [source["tags"]]
+
+
 def in_bbox(geometry, bbox):
     south, west, north, east = bbox
     point = geometry.representative_point()
@@ -51,7 +57,7 @@ def in_bbox(geometry, bbox):
 def extract_pbf(pbf_filepath, sources):
     """Areas from the .osm.pbf extract, assembled into polygons by osmium: label -> GeoJSON"""
     # only assemble areas for relations with one of the tags asked for (each is checked in full below)
-    keys = sorted({k for source in sources for k in source["tags"]})
+    keys = sorted({k for source in sources for wanted in alternatives(source) for k in wanted})
     processor = osmium.FileProcessor(pbf_filepath).with_areas(osmium.filter.KeyFilter(*keys))
     factory = osmium.geom.GeoJSONFactory()
 
@@ -61,7 +67,8 @@ def extract_pbf(pbf_filepath, sources):
             continue
         element_type = "way" if obj.from_way() else "relation"
         tags = {tag.k: tag.v for tag in obj.tags}
-        matching = [s for s in sources if tags_match(tags, s["tags"]) and (element_type == "relation" or s.get("ways"))]
+        matching = [s for s in sources if any(tags_match(tags, wanted) for wanted in alternatives(s))
+                    and (element_type == "relation" or s.get("ways"))]
         if not matching:
             continue
         try:
@@ -85,11 +92,11 @@ def overpass_query(source):
         if isinstance(v, list):
             return f'["{k}"~"^({"|".join(v)})$"]'
         return f'["{k}"="{v}"]'
-    filters = "".join(tag_filter(k, v) for k, v in source["tags"].items())
     bbox = f"({south},{west},{north},{east})"
-    statements = f"relation{filters}{bbox};"
-    if source.get("ways"):
-        statements = f"(way{filters}{bbox};{statements});"
+    types = ["way", "relation"] if source.get("ways") else ["relation"]
+    statements = [element_type + "".join(tag_filter(k, v) for k, v in wanted.items()) + bbox + ";"
+                  for wanted in alternatives(source) for element_type in types]
+    statements = f"({''.join(statements)});" if len(statements) > 1 else statements[0]
     return f"[out:json][timeout:180];{statements}out meta geom;"
 
 
