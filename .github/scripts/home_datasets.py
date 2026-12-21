@@ -83,21 +83,34 @@ def tile(main, provider, dataset, reports, tasks):
         extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
         links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
 
-    lines = ["      <li>", f"        {title}"]
+    # a header with the name and group, the summary and files, then what uses the dataset: its reports and the
+    # mapping suggestions tasks, at the foot of the tile
+    lines = ['      <li class="dataset">', '        <div class="ds-head">', f"          {title}"]
     if dataset.get("group"):
-        lines.append(f'        <p class="group">{html.escape(dataset["group"])}</p>')
+        lines.append(f'          <p class="group">{html.escape(dataset["group"])}</p>')
+    lines.append("        </div>")
+    lines.append('        <div class="ds-body">')
     if dataset.get("summary"):
-        lines.append(f"        <p>{html.escape(dataset['summary'])}</p>")
-    lines.append(f'        <p class="files">{" · ".join(links)}</p>')
-    related = [f'<a href="reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a>'
-               for slug in dataset.get("reports", []) if slug in reports]
+        lines.append(f"          <p>{html.escape(dataset['summary'])}</p>")
+    lines.append(f'          <p class="files">{" · ".join(links)}</p>')
+    lines.append("        </div>")
+
+    uses = []
+    related = [slug for slug in dataset.get("reports", []) if slug in reports]
     if related:
-        lines.append(f'        <p class="report">View the report{"s" if len(related) > 1 else ""}: {", ".join(related)}</p>')
+        items = [f'<div class="ds-link"><a href="reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a></div>'
+                 for slug in related]
+        uses.append(f'<div class="ds-label">Report{"s" if len(related) > 1 else ""}</div>' + "".join(items))
     used = tasks.get(f'{provider["provider"]["key"]}:{dataset.get("slug")}', [])
     if used:
-        links = [f'<a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">{html.escape(t["title"])}</a>'
-                 f' <span class="count">{t["suggestions"]:,}</span>' for t in used]
-        lines.append(f'        <p class="report">Mapping suggestions: {", ".join(links)}</p>')
+        items = [f'<div class="ds-link"><a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">'
+                 f'{html.escape(t["title"])}</a> <span class="count" title="Suggestions">{t["suggestions"]:,}</span></div>'
+                 for t in used]
+        uses.append('<div class="ds-label">Mapping suggestions</div>' + "".join(items))
+    if uses:
+        lines.append('        <div class="ds-uses">')
+        lines += [f'          <div class="ds-group">{u}</div>' for u in uses]
+        lines.append("        </div>")
     lines.append("      </li>")
     return "\n".join(lines)
 

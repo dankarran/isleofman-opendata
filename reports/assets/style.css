@@ -294,11 +294,22 @@ h2 .badge { vertical-align: middle; }
 /* Dataset tiles on the home page */
 h3 .badge { font-size: 0.85rem; vertical-align: middle; }
 h3 .more { font-size: 0.85rem; font-weight: normal; margin-left: 0.5em; }
-.cards li p.group { margin: 0.1em 0 0; font-size: 0.8rem; color: #777; }
-.cards li p.files { margin-top: 0.5em; }
-.cards li p.files a { font-weight: normal; }
-.cards li p.files .file { white-space: nowrap; }
-.cards li p.report { margin-top: 0.3em; font-size: 0.85rem; }
-.cards li p.report a { font-weight: normal; }
-.cards li p.files .size { color: #888; font-size: 0.8rem; }
-.cards li p.report .count { color: #888; font-size: 0.8rem; }
+/* Each tile: a header band with the name and group, the summary and files, and at the foot (lined up across a
+   row) what uses the dataset: its reports and the mapping suggestions tasks, under small labels */
+.cards li.dataset { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.cards li.dataset .ds-head { padding: 0.65rem 1rem 0.55rem; background: #f5f6f8; border-bottom: 1px solid #e6e8eb; }
+.cards li.dataset .ds-head > a, .cards li.dataset .ds-head > strong { font-size: 1rem; }
+.cards li.dataset p.group { margin: 0.15em 0 0; font-size: 0.8rem; color: #777; }
+.cards li.dataset .ds-body { padding: 0.6rem 1rem 0.8rem; }
+.cards li.dataset .ds-body p { margin: 0; }
+.cards li.dataset p.files { margin-top: 0.6em; line-height: 1.6; }
+.cards li.dataset p.files a { font-weight: normal; }
+.cards li.dataset p.files .file { white-space: nowrap; }
+.cards li.dataset p.files .size { color: #888; font-size: 0.8rem; }
+.cards li.dataset .ds-uses { margin-top: auto; padding: 0.6rem 1rem 0.75rem; border-top: 1px solid #eee;
+  display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; }
+.cards li.dataset .ds-label { margin-bottom: 0.2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #888; }
+.cards li.dataset .ds-link { display: flex; align-items: baseline; gap: 0.6em; padding: 0.1rem 0; }
+.cards li.dataset .ds-link a { font-weight: normal; }
+.cards li.dataset .ds-link .count { margin-left: auto; color: #888; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
