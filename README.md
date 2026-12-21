@@ -2,7 +2,7 @@
 
 A repository of open data for the Isle of Man.
 
-The Isle of Man Government publishes various open datasets as part of their [Programme for Government 2016-20](https://www.gov.im/about-the-government/government/open-data), while the [OpenStreetMap](https://www.openstreetmap.org) project is a community project to map the Island, [Mapillary](https://mapillary.com) shares community provided street imagery, and Microsoft shares building outlines which have been automatically derived from satellite imagery.
+The Isle of Man Government publishes various open datasets as part of their [Programme for Government 2016-20](https://www.gov.im/about-the-government/government/open-data), while the [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792) project is a community project to map the Island, [Mapillary](https://mapillary.com) shares community provided street imagery, and Microsoft shares building outlines which have been automatically derived from satellite imagery.
 
 ## Datasets
 
@@ -63,6 +63,14 @@ A report's page keeps what it is showing in its address, after `#`, so copying t
   * [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792)
   * [Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)
   * [Mapillary](https://www.mapillary.com)
+
+## Projects using Isle of Man open data
+(not necessarily from this project)
+
+  * [Manx Theft Auto](https://manxtheftauto.com) Grand Theft Auto equivalent for the Isle of Man (game)
+  * [Raad - The daily road across the Isle of Man](https://play.billey.im/) map-based quiz (game)
+  * [Manx Property Prices](https://propertyprices.im) - listing of property transactions (finance)
+  * [Kivoon](https://wiki.openstreetmap.org/wiki/Kivoon) - public transport app (mobile app)
 
 ## Other resources
 
