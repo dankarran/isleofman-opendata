@@ -11,7 +11,7 @@
     <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
     <p class="updated muted">Last updated 21 December 2026 (date the page was generated)</p>
-    <p>6,795 suggestions for improving OpenStreetMap from 11 tasks: 3,488 can be done from home (armchair mapping) and 3,307 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
+    <p>6,742 suggestions for improving OpenStreetMap from 11 tasks: 3,488 can be done from home (armchair mapping) and 3,254 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -50,7 +50,7 @@
         <td class="num">1,294</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
         <td><a href="index.html#manx-name-unknown">Map</a> · <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#rural-building">Find the name of a rural building</a></td><td>In person</td>
-        <td class="num">1,077</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out.</td>
+        <td class="num">1,024</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>).</td>
         <td><a href="index.html#rural-building">Map</a> · <a href="tasks/rural-building.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#urban-house-numbers">Add house numbers along a street</a></td><td>In person</td>
         <td class="num">868</td><td>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first.</td>
@@ -24168,11 +24168,11 @@
       </tbody>
     </table>
     <h2 id="rural-building">Find the name of a rural building <span class="badge ms-mode-survey">In person</span></h2>
-    <p>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out.</p>
+    <p>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>).</p>
     <p class="muted">Look for a name or number on the gate, door or post box, or ask. Add it as <code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of houses may also need <code>landuse=residential</code> drawn around it. Where there are good quality Mapillary photos close by, the name may be readable in them.</p>
-    <p>1,077 suggestions · <a href="index.html#rural-building">Map</a> ·
+    <p>1,024 suggestions · <a href="index.html#rural-building">Map</a> ·
       <a href="tasks/rural-building.geojson">GeoJSON</a></p>
-    <p>Tagged as a house: 234 · Other buildings: 685 · Group of 5 or more buildings: 158</p>
+    <p>Tagged as a house: 225 · Other buildings: 670 · Group of 5 or more buildings: 129</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -24278,6 +24278,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1484919561">way 1484919561</a>, <a href="https://www.openstreetmap.org/way/1484919566">way 1484919566</a></td>
       </tr>
       <tr>
+        <td>Building near Ballabeg Main Road</td><td>Tagged as a house</td><td></td>
+        <td>No name or address. 111 m from Ballabeg Main Road.<br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1192464951">way 1192464951</a></td>
+      </tr>
+      <tr>
         <td>Building near Ballacaley Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 3 m from Ballacaley Road.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1321468684">way 1321468684</a></td>
@@ -24301,11 +24306,6 @@
         <td>Building near Ballachrink Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 8 m from Ballachrink Road.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1128001001">way 1128001001</a></td>
-      </tr>
-      <tr>
-        <td>3 buildings near Ballachrink Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 129 m from Ballachrink Road.<br><code>building=detached, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/768565630">way 768565630</a>, <a href="https://www.openstreetmap.org/way/372526326">way 372526326</a>, <a href="https://www.openstreetmap.org/way/768565628">way 768565628</a></td>
       </tr>
       <tr>
         <td>2 buildings near Ballacorey Road</td><td>Tagged as a house</td><td></td>
@@ -24428,11 +24428,6 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.097982&amp;lng=-4.71344&amp;z=18">3 m from the building</a> <span class="muted">2020, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1584623300">way 1584623300</a></td>
       </tr>
       <tr>
-        <td>Building near Ballakilpheric Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 9 m from Ballakilpheric Road.<br><code>building=house</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.097382&amp;lng=-4.712135&amp;z=18">14 m from the building</a> <span class="muted">2020, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1584623295">way 1584623295</a></td>
-      </tr>
-      <tr>
         <td>Building near Ballamoda Baldwin Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 41 m from Ballamoda Baldwin Road.<br><code>building=detached</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1312989812">way 1312989812</a></td>
@@ -24469,11 +24464,6 @@
       </tr>
       <tr>
         <td>Building near Ballaugh Main Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 6 m from Ballaugh Main Road.<br><code>building=house</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.312366&amp;lng=-4.525864&amp;z=18">3 m from the building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1594173956">way 1594173956</a></td>
-      </tr>
-      <tr>
-        <td>Building near Ballaugh Main Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 7 m from Ballaugh Main Road.<br><code>building=residential</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.311242&amp;lng=-4.534615&amp;z=18">6 m from the building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1594173984">way 1594173984</a></td>
       </tr>
@@ -24493,14 +24483,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.311101&amp;lng=-4.536055&amp;z=18">20 m from the building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1594173983">way 1594173983</a></td>
       </tr>
       <tr>
-        <td>Building near Ballaugh Main Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 154 m from Ballaugh Main Road.<br><code>building=house</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1594173991">way 1594173991</a></td>
-      </tr>
-      <tr>
         <td>2 buildings near Ballaugh Main Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 193 m from Ballaugh Main Road.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1594173997">way 1594173997</a>, <a href="https://www.openstreetmap.org/way/1594173995">way 1594173995</a></td>
+        <td>No name or address. 105 m from Ballaugh Main Road.<br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1594173962">way 1594173962</a>, <a href="https://www.openstreetmap.org/way/1594173971">way 1594173971</a></td>
       </tr>
       <tr>
         <td>2 buildings near Ballavagher Road</td><td>Tagged as a house</td><td></td>
@@ -24606,16 +24591,6 @@
         <td>Building near Bride Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 13 m from Bride Road.<br><code>building=house</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.35847&amp;lng=-4.385325&amp;z=18">15 m from the building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1594679830">way 1594679830</a></td>
-      </tr>
-      <tr>
-        <td>Building near Bride Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 31 m from Bride Road.<br><code>building=house</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1594687100">way 1594687100</a></td>
-      </tr>
-      <tr>
-        <td>3 buildings near Brough Jairg</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 88 m from Brough Jairg.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1465627343">way 1465627343</a>, <a href="https://www.openstreetmap.org/way/1465627342">way 1465627342</a>, <a href="https://www.openstreetmap.org/way/1465627344">way 1465627344</a></td>
       </tr>
       <tr>
         <td>4 buildings near Church Close</td><td>Tagged as a house</td><td></td>
@@ -24736,11 +24711,6 @@
         <td>Building near Cranstal Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 12 m from Cranstal Road.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/99582373">way 99582373</a></td>
-      </tr>
-      <tr>
-        <td>2 buildings near Cranstal Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 19 m from Cranstal Road.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/99582383">way 99582383</a>, <a href="https://www.openstreetmap.org/way/99582406">way 99582406</a></td>
       </tr>
       <tr>
         <td>3 buildings near Cranstal Road</td><td>Tagged as a house</td><td></td>
@@ -25018,6 +24988,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/231765460">way 231765460</a>, <a href="https://www.openstreetmap.org/way/231765464">way 231765464</a></td>
       </tr>
       <tr>
+        <td>2 buildings near New Road</td><td>Tagged as a house</td><td></td>
+        <td>No name or address. 7 m from New Road.<br><code>building=house, yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.083746&amp;lng=-4.674563&amp;z=18">North side, 3 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.083285&amp;lng=-4.674704&amp;z=18">South side, 4 m from a building</a> <span class="muted">2023, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1191660015">way 1191660015</a>, <a href="https://www.openstreetmap.org/way/103529523">way 103529523</a></td>
+      </tr>
+      <tr>
         <td>Building near Oatlands Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 54 m from Oatlands Road.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/889952390">way 889952390</a></td>
@@ -25033,11 +25008,6 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.122992&amp;lng=-4.549206&amp;z=18">North-east side, 1 m from a building</a> <span class="muted">2026</span></td><td><a href="https://www.openstreetmap.org/way/197596917">way 197596917</a>, <a href="https://www.openstreetmap.org/way/197594722">way 197594722</a>, <a href="https://www.openstreetmap.org/way/197594738">way 197594738</a></td>
       </tr>
       <tr>
-        <td>4 buildings near Old Castletown Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 3 m from Old Castletown Road.<br><code>building=house, yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.116652&amp;lng=-4.567942&amp;z=18">North-west side, 1 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/232183261">way 232183261</a>, <a href="https://www.openstreetmap.org/way/232183259">way 232183259</a>, <a href="https://www.openstreetmap.org/way/232183262">way 232183262</a>, <a href="https://www.openstreetmap.org/way/232183263">way 232183263</a></td>
-      </tr>
-      <tr>
         <td>3 buildings near Old Castletown Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 6 m from Old Castletown Road.<br><code>building=house, yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1152637815">way 1152637815</a>, <a href="https://www.openstreetmap.org/way/1152637814">way 1152637814</a>, <a href="https://www.openstreetmap.org/way/230522079">way 230522079</a></td>
@@ -25051,6 +25021,11 @@
         <td>4 buildings near Old Castletown Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 6 m from Old Castletown Road.<br><code>building=terrace, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.119124&amp;lng=-4.561309&amp;z=18">East side, 8 m from a building</a> <span class="muted">2023</span><br><a href="https://www.mapillary.com/app/?lat=54.11872&amp;lng=-4.562355&amp;z=18">South-west side, 12 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/232183447">way 232183447</a>, <a href="https://www.openstreetmap.org/way/232183450">way 232183450</a>, <a href="https://www.openstreetmap.org/way/1249428199">way 1249428199</a>, <a href="https://www.openstreetmap.org/way/232183449">way 232183449</a></td>
+      </tr>
+      <tr>
+        <td>Building near Old Castletown Road</td><td>Tagged as a house</td><td></td>
+        <td>No name or address. 11 m from Old Castletown Road.<br><code>building=house</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.11683&amp;lng=-4.567326&amp;z=18">8 m from the building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/232183262">way 232183262</a></td>
       </tr>
       <tr>
         <td>Building near Old Castletown Road</td><td>Tagged as a house</td><td></td>
@@ -25148,6 +25123,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1546245743">way 1546245743</a></td>
       </tr>
       <tr>
+        <td>Building near Polly Road</td><td>Tagged as a house</td><td></td>
+        <td>No name or address. 18 m from Polly Road.<br><code>building=house</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1468013615">way 1468013615</a></td>
+      </tr>
+      <tr>
         <td>Building near Port Cornaa Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 2 m from Port Cornaa Road.<br><code>building=house</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.270055&amp;lng=-4.371479&amp;z=18">5 m from the building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1206651019">way 1206651019</a></td>
@@ -25218,19 +25198,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1470396738">way 1470396738</a>, <a href="https://www.openstreetmap.org/way/1470396737">way 1470396737</a>, <a href="https://www.openstreetmap.org/way/1470396736">way 1470396736</a>, <a href="https://www.openstreetmap.org/way/1470396735">way 1470396735</a></td>
       </tr>
       <tr>
-        <td>Building near Regaby Road West</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 128 m from Regaby Road West.<br><code>building=house</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/889619356">way 889619356</a></td>
-      </tr>
-      <tr>
         <td>2 buildings near Regaby Road West</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 134 m from Regaby Road West.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/889619419">way 889619419</a>, <a href="https://www.openstreetmap.org/way/889619420">way 889619420</a></td>
-      </tr>
-      <tr>
-        <td>Building near Regaby Road West</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 182 m from Regaby Road West.<br><code>building=house</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/889619414">way 889619414</a></td>
       </tr>
       <tr>
         <td>2 buildings near Rencell Hill</td><td>Tagged as a house</td><td></td>
@@ -25303,16 +25273,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1594280260">way 1594280260</a>, <a href="https://www.openstreetmap.org/way/1594280258">way 1594280258</a>, <a href="https://www.openstreetmap.org/way/1240741140">way 1240741140</a></td>
       </tr>
       <tr>
-        <td>Building near Slieau Whallian Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 121 m from Slieau Whallian Road.<br><code>building=house</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1434001893">way 1434001893</a></td>
-      </tr>
-      <tr>
-        <td>3 buildings near Sound Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 185 m from Sound Road.<br><code>building=farm, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/827914644">way 827914644</a>, <a href="https://www.openstreetmap.org/way/827914643">way 827914643</a>, <a href="https://www.openstreetmap.org/way/827914646">way 827914646</a></td>
-      </tr>
-      <tr>
         <td>Building near Staarvey Road</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 134 m from Staarvey Road.<br><code>building=house</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1465313012">way 1465313012</a></td>
@@ -25321,11 +25281,6 @@
         <td>Building near Strawberry Fields</td><td>Tagged as a house</td><td></td>
         <td>No name or address. 100 m from Strawberry Fields.<br><code>building=house</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.091535&amp;lng=-4.718729&amp;z=18">15 m from the building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/105051129">way 105051129</a></td>
-      </tr>
-      <tr>
-        <td>Building near Sulby Main Road</td><td>Tagged as a house</td><td></td>
-        <td>No name or address. 11 m from Sulby Main Road.<br><code>building=farm</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.317695&amp;lng=-4.50214&amp;z=18">6 m from the building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1321468662">way 1321468662</a></td>
       </tr>
       <tr>
         <td>4 buildings near Sulby Main Road</td><td>Tagged as a house</td><td></td>
@@ -25366,11 +25321,6 @@
         <td>Building near Alexandra Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 8 m from Alexandra Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.07771&amp;lng=-4.651996&amp;z=18">6 m from the building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/91348022">way 91348022</a></td>
-      </tr>
-      <tr>
-        <td>4 buildings near Alexandra Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 138 m from Alexandra Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/82651912">way 82651912</a>, <a href="https://www.openstreetmap.org/way/82651913">way 82651913</a>, <a href="https://www.openstreetmap.org/way/82651915">way 82651915</a>, <a href="https://www.openstreetmap.org/way/78412993">way 78412993</a></td>
       </tr>
       <tr>
         <td>4 buildings near Andreas Main Road</td><td>Other buildings</td><td></td>
@@ -25618,11 +25568,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/554316002">way 554316002</a>, <a href="https://www.openstreetmap.org/way/554316003">way 554316003</a>, <a href="https://www.openstreetmap.org/way/554316000">way 554316000</a>, <a href="https://www.openstreetmap.org/way/554316001">way 554316001</a></td>
       </tr>
       <tr>
-        <td>4 buildings near Ballagawne Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 82 m from Ballagawne Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/478047101">way 478047101</a>, <a href="https://www.openstreetmap.org/way/478047100">way 478047100</a>, <a href="https://www.openstreetmap.org/way/478047102">way 478047102</a>, <a href="https://www.openstreetmap.org/way/478047103">way 478047103</a></td>
-      </tr>
-      <tr>
         <td>2 buildings near Ballagill Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 3 m from Ballagill Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1594279607">way 1594279607</a>, <a href="https://www.openstreetmap.org/way/1594279606">way 1594279606</a></td>
@@ -25766,11 +25711,6 @@
         <td>Building near Ballaragh Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 13 m from Ballaragh Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.231744&amp;lng=-4.393182&amp;z=18">12 m from the building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/763905645">way 763905645</a></td>
-      </tr>
-      <tr>
-        <td>Building near Ballasalla Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 125 m from Ballasalla Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1273328974">way 1273328974</a></td>
       </tr>
       <tr>
         <td>Building near Ballavagher Road</td><td>Other buildings</td><td></td>
@@ -25963,6 +25903,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1459793002">way 1459793002</a>, <a href="https://www.openstreetmap.org/way/1459793001">way 1459793001</a></td>
       </tr>
       <tr>
+        <td>3 buildings near Bayr y Trooan</td><td>Other buildings</td><td></td>
+        <td>No name or address. 14 m from Bayr y Trooan.<br><code>building=yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.078986&amp;lng=-4.751037&amp;z=18">West side, 9 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103786638">way 103786638</a>, <a href="https://www.openstreetmap.org/way/1273389032">way 1273389032</a>, <a href="https://www.openstreetmap.org/way/103786568">way 103786568</a></td>
+      </tr>
+      <tr>
         <td>Building near Bayr y Trooan</td><td>Other buildings</td><td></td>
         <td>No name or address. 53 m from Bayr y Trooan.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/825236332">way 825236332</a></td>
@@ -25983,19 +25928,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1456899477">way 1456899477</a>, <a href="https://www.openstreetmap.org/way/1456899479">way 1456899479</a>, <a href="https://www.openstreetmap.org/way/1456899478">way 1456899478</a></td>
       </tr>
       <tr>
-        <td>2 buildings near Begoade Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 95 m from Begoade Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1456899480">way 1456899480</a>, <a href="https://www.openstreetmap.org/way/1456899481">way 1456899481</a></td>
-      </tr>
-      <tr>
         <td>3 buildings near Begoade Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 144 m from Begoade Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1366977052">way 1366977052</a>, <a href="https://www.openstreetmap.org/way/1366977054">way 1366977054</a>, <a href="https://www.openstreetmap.org/way/1366977053">way 1366977053</a></td>
-      </tr>
-      <tr>
-        <td>3 buildings near Begoade Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 167 m from Begoade Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1366977045">way 1366977045</a>, <a href="https://www.openstreetmap.org/way/1366977046">way 1366977046</a>, <a href="https://www.openstreetmap.org/way/1366977048">way 1366977048</a></td>
       </tr>
       <tr>
         <td>2 buildings near Bernahara</td><td>Other buildings</td><td></td>
@@ -26011,6 +25946,11 @@
         <td>Building near Bernahara Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 82 m from Bernahara Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/474817826">way 474817826</a></td>
+      </tr>
+      <tr>
+        <td>Building near Billown Mansion</td><td>Other buildings</td><td></td>
+        <td>No name or address. 4 m from Billown Mansion.<br><code>building=yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094389&amp;lng=-4.658247&amp;z=18">9 m from the building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/828975136">way 828975136</a></td>
       </tr>
       <tr>
         <td>3 buildings near Blackberry Lane</td><td>Other buildings</td><td></td>
@@ -26066,11 +26006,6 @@
         <td>2 buildings near Brack-a-Broom-Lane</td><td>Other buildings</td><td></td>
         <td>No name or address. 48 m from Brack-a-Broom-Lane.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1057981249">way 1057981249</a>, <a href="https://www.openstreetmap.org/way/1057981250">way 1057981250</a></td>
-      </tr>
-      <tr>
-        <td>Building near Bradda Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 4 m from Bradda Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094841&amp;lng=-4.761899&amp;z=18">1 m from the building</a> <span class="muted">2026</span></td><td><a href="https://www.openstreetmap.org/way/104422680">way 104422680</a></td>
       </tr>
       <tr>
         <td>2 buildings near Braddan Road</td><td>Other buildings</td><td></td>
@@ -26148,11 +26083,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1270947228">way 1270947228</a>, <a href="https://www.openstreetmap.org/way/1270947226">way 1270947226</a>, <a href="https://www.openstreetmap.org/way/1270947227">way 1270947227</a>, <a href="https://www.openstreetmap.org/way/1270947230">way 1270947230</a></td>
       </tr>
       <tr>
-        <td>Building near Bride Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 187 m from Bride Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1554821522">way 1554821522</a></td>
-      </tr>
-      <tr>
         <td>4 buildings near Bridge Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 7 m from Bridge Road.<br><code>building=parking, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.147115&amp;lng=-4.484589&amp;z=18">North-west side, 7 m from a building</a> <span class="muted">2020</span></td><td><a href="https://www.openstreetmap.org/way/410386580">way 410386580</a>, <a href="https://www.openstreetmap.org/way/413097689">way 413097689</a>, <a href="https://www.openstreetmap.org/way/413097690">way 413097690</a>, <a href="https://www.openstreetmap.org/way/413097691">way 413097691</a></td>
@@ -26221,11 +26151,6 @@
         <td>Building near Chibbyr Pheric Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 155 m from Chibbyr Pheric Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1458150351">way 1458150351</a></td>
-      </tr>
-      <tr>
-        <td>4 buildings near Church Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 12 m from Church Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1207433065">way 1207433065</a>, <a href="https://www.openstreetmap.org/way/1207433064">way 1207433064</a>, <a href="https://www.openstreetmap.org/way/1207433066">way 1207433066</a>, <a href="https://www.openstreetmap.org/way/1207433067">way 1207433067</a></td>
       </tr>
       <tr>
         <td>Building near Church Road</td><td>Other buildings</td><td></td>
@@ -26393,11 +26318,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1435043780">way 1435043780</a>, <a href="https://www.openstreetmap.org/way/1435043779">way 1435043779</a>, <a href="https://www.openstreetmap.org/way/1435043778">way 1435043778</a>, <a href="https://www.openstreetmap.org/way/1435043777">way 1435043777</a></td>
       </tr>
       <tr>
-        <td>Building near Coast Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 126 m from Coast Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1239956464">way 1239956464</a></td>
-      </tr>
-      <tr>
         <td>3 buildings near Coast Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 127 m from Coast Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1365297095">way 1365297095</a>, <a href="https://www.openstreetmap.org/way/1365297097">way 1365297097</a>, <a href="https://www.openstreetmap.org/way/1365297096">way 1365297096</a></td>
@@ -26463,11 +26383,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1549645775">way 1549645775</a></td>
       </tr>
       <tr>
-        <td>2 buildings near Corlea Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 139 m from Corlea Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1456219888">way 1456219888</a>, <a href="https://www.openstreetmap.org/way/1456219889">way 1456219889</a></td>
-      </tr>
-      <tr>
         <td>Building near Corlea Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 182 m from Corlea Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/215508761">way 215508761</a></td>
@@ -26499,11 +26414,6 @@
       </tr>
       <tr>
         <td>Building near Cranstal Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 95 m from Cranstal Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/99582413">way 99582413</a></td>
-      </tr>
-      <tr>
-        <td>Building near Cranstal Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 134 m from Cranstal Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/688989392">way 688989392</a></td>
       </tr>
@@ -26531,11 +26441,6 @@
         <td>Building near Cregneash Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 16 m from Cregneash Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.073145&amp;lng=-4.760609&amp;z=18">15 m from the building</a> <span class="muted">2024, 360°</span></td><td><a href="https://www.openstreetmap.org/way/102227043">way 102227043</a></td>
-      </tr>
-      <tr>
-        <td>2 buildings near Cregneash Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 138 m from Cregneash Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.06848&amp;lng=-4.767918&amp;z=18">East side, 19 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/83743296">way 83743296</a>, <a href="https://www.openstreetmap.org/way/83743295">way 83743295</a></td>
       </tr>
       <tr>
         <td>Building near Croit-e-Quill Road</td><td>Other buildings</td><td></td>
@@ -26663,6 +26568,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/186072546">way 186072546</a>, <a href="https://www.openstreetmap.org/way/186072534">way 186072534</a>, <a href="https://www.openstreetmap.org/way/186072548">way 186072548</a></td>
       </tr>
       <tr>
+        <td>2 buildings near Douglas Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 3 m from Douglas Road.<br><code>building=yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094292&amp;lng=-4.657273&amp;z=18">West side, 1 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529589">way 103529589</a>, <a href="https://www.openstreetmap.org/way/103529546">way 103529546</a></td>
+      </tr>
+      <tr>
         <td>Building near Douglas Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 3 m from Douglas Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094714&amp;lng=-4.663585&amp;z=18">1 m from the building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529554">way 103529554</a></td>
@@ -26681,11 +26591,6 @@
         <td>2 buildings near Douglas Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 6 m from Douglas Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094807&amp;lng=-4.664893&amp;z=18">East side, 6 m from a building</a> <span class="muted">2025, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.09506&amp;lng=-4.665773&amp;z=18">North-west side, 7 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529555">way 103529555</a>, <a href="https://www.openstreetmap.org/way/103529533">way 103529533</a></td>
-      </tr>
-      <tr>
-        <td>Building near Douglas Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 8 m from Douglas Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.096595&amp;lng=-4.668983&amp;z=18">6 m from the building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529561">way 103529561</a></td>
       </tr>
       <tr>
         <td>Building near Douglas Road</td><td>Other buildings</td><td></td>
@@ -26726,11 +26631,6 @@
         <td>Building near Douglas Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 164 m from Douglas Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1550226553">way 1550226553</a></td>
-      </tr>
-      <tr>
-        <td>2 buildings near Douglas Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 175 m from Douglas Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/842808329">way 842808329</a>, <a href="https://www.openstreetmap.org/way/842808328">way 842808328</a></td>
       </tr>
       <tr>
         <td>2 buildings near Dreemskerry Road</td><td>Other buildings</td><td></td>
@@ -27093,11 +26993,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/890135544">way 890135544</a></td>
       </tr>
       <tr>
-        <td>3 buildings near Glen Maye Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 50 m from Glen Maye Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1280034752">way 1280034752</a>, <a href="https://www.openstreetmap.org/way/1280034751">way 1280034751</a>, <a href="https://www.openstreetmap.org/way/1280034754">way 1280034754</a></td>
-      </tr>
-      <tr>
         <td>Building near Glen Maye Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 98 m from Glen Maye Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1313772861">way 1313772861</a></td>
@@ -27193,9 +27088,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/104720076">way 104720076</a>, <a href="https://www.openstreetmap.org/way/104720115">way 104720115</a></td>
       </tr>
       <tr>
-        <td>3 buildings near Grenaby Road</td><td>Other buildings</td><td></td>
+        <td>Building near Grenaby Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 6 m from Grenaby Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/884071674">way 884071674</a>, <a href="https://www.openstreetmap.org/way/884071675">way 884071675</a>, <a href="https://www.openstreetmap.org/way/884071676">way 884071676</a></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/884071674">way 884071674</a></td>
       </tr>
       <tr>
         <td>Building near Grenaby Road</td><td>Other buildings</td><td></td>
@@ -27343,11 +27238,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/260729308">way 260729308</a></td>
       </tr>
       <tr>
-        <td>Building near Kiondroghad Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 16 m from Kiondroghad Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1530554589">way 1530554589</a></td>
-      </tr>
-      <tr>
         <td>Building near Kissacks Lane</td><td>Other buildings</td><td></td>
         <td>No name or address. 20 m from Kissacks Lane.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1149390908">way 1149390908</a></td>
@@ -27418,9 +27308,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1300307568">way 1300307568</a>, <a href="https://www.openstreetmap.org/way/1300307569">way 1300307569</a></td>
       </tr>
       <tr>
-        <td>4 buildings near Little Mill Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 156 m from Little Mill Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1366977064">way 1366977064</a>, <a href="https://www.openstreetmap.org/way/1366977063">way 1366977063</a>, <a href="https://www.openstreetmap.org/way/1366977062">way 1366977062</a>, <a href="https://www.openstreetmap.org/way/1366977066">way 1366977066</a></td>
+        <td>Building near Little Mill Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 198 m from Little Mill Road.<br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1366977066">way 1366977066</a></td>
       </tr>
       <tr>
         <td>Building near Loch Promenade</td><td>Other buildings</td><td></td>
@@ -27511,11 +27401,6 @@
         <td>Building near Marine Drive</td><td>Other buildings</td><td></td>
         <td>No name or address. 144 m from Marine Drive.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/230389115">way 230389115</a></td>
-      </tr>
-      <tr>
-        <td>3 buildings near Marine Drive</td><td>Other buildings</td><td></td>
-        <td>No name or address. 163 m from Marine Drive.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/230389113">way 230389113</a>, <a href="https://www.openstreetmap.org/way/230389108">way 230389108</a>, <a href="https://www.openstreetmap.org/way/230389110">way 230389110</a></td>
       </tr>
       <tr>
         <td>4 buildings near Marlborough Crescent</td><td>Other buildings</td><td></td>
@@ -27653,11 +27538,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/526171756">way 526171756</a>, <a href="https://www.openstreetmap.org/way/526171757">way 526171757</a></td>
       </tr>
       <tr>
-        <td>3 buildings near Mountain Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 101 m from Mountain Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1004991517">way 1004991517</a>, <a href="https://www.openstreetmap.org/way/1004991518">way 1004991518</a>, <a href="https://www.openstreetmap.org/way/1004991516">way 1004991516</a></td>
-      </tr>
-      <tr>
         <td>Building near Mountain Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 144 m from Mountain Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1453992131">way 1453992131</a></td>
@@ -27763,6 +27643,11 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.359922&amp;lng=-4.525981&amp;z=18">West side, 1 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.360178&amp;lng=-4.525219&amp;z=18">North-west side, 1 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.359687&amp;lng=-4.524294&amp;z=18">South-east side, 4 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/60681562">way 60681562</a>, <a href="https://www.openstreetmap.org/way/1126017851">way 1126017851</a>, <a href="https://www.openstreetmap.org/way/1126017850">way 1126017850</a>, <a href="https://www.openstreetmap.org/way/1126017852">way 1126017852</a></td>
       </tr>
       <tr>
+        <td>3 buildings near New Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 26 m from New Road.<br><code>building=yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.09313&amp;lng=-4.674891&amp;z=18">East side, 21 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529596">way 103529596</a>, <a href="https://www.openstreetmap.org/way/103529548">way 103529548</a>, <a href="https://www.openstreetmap.org/way/103529563">way 103529563</a></td>
+      </tr>
+      <tr>
         <td>Building near New Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 39 m from New Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/833370779">way 833370779</a></td>
@@ -27846,6 +27731,11 @@
         <td>Building near Old Castletown Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 16 m from Old Castletown Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.112355&amp;lng=-4.575355&amp;z=18">14 m from the building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/1249428200">way 1249428200</a></td>
+      </tr>
+      <tr>
+        <td>2 buildings near Old Castletown Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 26 m from Old Castletown Road.<br><code>building=yes</code></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.112171&amp;lng=-4.581603&amp;z=18">South-east side, 29 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/1249428177">way 1249428177</a>, <a href="https://www.openstreetmap.org/way/1249428176">way 1249428176</a></td>
       </tr>
       <tr>
         <td>Building near Old Castletown Road</td><td>Other buildings</td><td></td>
@@ -27963,14 +27853,14 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1240741427">way 1240741427</a></td>
       </tr>
       <tr>
+        <td>Building near Patrick Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 137 m from Patrick Road.<br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1153365851">way 1153365851</a></td>
+      </tr>
+      <tr>
         <td>3 buildings near Peel Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 6 m from Peel Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.182284&amp;lng=-4.562555&amp;z=18">West side, 4 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1154256310">way 1154256310</a>, <a href="https://www.openstreetmap.org/way/1154256309">way 1154256309</a>, <a href="https://www.openstreetmap.org/way/1154256308">way 1154256308</a></td>
-      </tr>
-      <tr>
-        <td>4 buildings near Peel Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 7 m from Peel Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.202548&amp;lng=-4.628511&amp;z=18">South-west side, 4 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1358128663">way 1358128663</a>, <a href="https://www.openstreetmap.org/way/1358128664">way 1358128664</a>, <a href="https://www.openstreetmap.org/way/1358128662">way 1358128662</a>, <a href="https://www.openstreetmap.org/way/1358128667">way 1358128667</a></td>
       </tr>
       <tr>
         <td>Building near Peel Road</td><td>Other buildings</td><td></td>
@@ -28123,6 +28013,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/229624207">way 229624207</a></td>
       </tr>
       <tr>
+        <td>Building near Port Soderick Glen Road</td><td>Other buildings</td><td></td>
+        <td>No name or address. 99 m from Port Soderick Glen Road.<br><code>building=yes</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/229830057">way 229830057</a></td>
+      </tr>
+      <tr>
         <td>Building near Port Way</td><td>Other buildings</td><td></td>
         <td>No name or address. 83 m from Port Way.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/473661670">way 473661670</a></td>
@@ -28258,9 +28153,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.110315&amp;lng=-4.696501&amp;z=18">North-east side, 14 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.110044&amp;lng=-4.697244&amp;z=18">North-west side, 25 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/554316005">way 554316005</a>, <a href="https://www.openstreetmap.org/way/554316004">way 554316004</a></td>
       </tr>
       <tr>
-        <td>4 buildings near Ronague Road</td><td>Other buildings</td><td></td>
+        <td>2 buildings near Ronague Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 49 m from Ronague Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/478047109">way 478047109</a>, <a href="https://www.openstreetmap.org/way/478047105">way 478047105</a>, <a href="https://www.openstreetmap.org/way/478047106">way 478047106</a>, <a href="https://www.openstreetmap.org/way/478047104">way 478047104</a></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/478047109">way 478047109</a>, <a href="https://www.openstreetmap.org/way/478047105">way 478047105</a></td>
       </tr>
       <tr>
         <td>2 buildings near Ronague Road</td><td>Other buildings</td><td></td>
@@ -28368,11 +28263,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/112978968">way 112978968</a></td>
       </tr>
       <tr>
-        <td>3 buildings near Shore Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 6 m from Shore Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.084591&amp;lng=-4.702401&amp;z=18">South side, 2 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.084695&amp;lng=-4.700885&amp;z=18">East side, 9 m from a building</a> <span class="muted">2023, 360°</span></td><td><a href="https://www.openstreetmap.org/way/105050968">way 105050968</a>, <a href="https://www.openstreetmap.org/way/105051031">way 105051031</a>, <a href="https://www.openstreetmap.org/way/105051083">way 105051083</a></td>
-      </tr>
-      <tr>
         <td>2 buildings near Shore Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 7 m from Shore Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.085317&amp;lng=-4.70973&amp;z=18">South-west side, 4 m from a building</a> <span class="muted">2023, 360°</span></td><td><a href="https://www.openstreetmap.org/way/105051014">way 105051014</a>, <a href="https://www.openstreetmap.org/way/105051115">way 105051115</a></td>
@@ -28448,19 +28338,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1126011082">way 1126011082</a></td>
       </tr>
       <tr>
-        <td>Building near Snaefell Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 41 m from Snaefell Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1247370029">way 1247370029</a></td>
-      </tr>
-      <tr>
         <td>3 buildings near Snaefell Road</td><td>Other buildings</td><td></td>
         <td>No name or address. 163 m from Snaefell Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1488704602">way 1488704602</a>, <a href="https://www.openstreetmap.org/way/1488704603">way 1488704603</a>, <a href="https://www.openstreetmap.org/way/1488704604">way 1488704604</a></td>
-      </tr>
-      <tr>
-        <td>Building near Sound Road</td><td>Other buildings</td><td></td>
-        <td>No name or address. 5 m from Sound Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1247366091">way 1247366091</a></td>
       </tr>
       <tr>
         <td>2 buildings near Sound Road</td><td>Other buildings</td><td></td>
@@ -28803,11 +28683,6 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.231449&amp;lng=-4.406532&amp;z=18">South-east side, 1 m from a building</a> <span class="muted">2025, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231985&amp;lng=-4.406644&amp;z=18">South-east side, 5 m from a building</a> <span class="muted">2025, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.232338&amp;lng=-4.406093&amp;z=18">East side, 8 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/184774799">way 184774799</a>, <a href="https://www.openstreetmap.org/way/1446479426">way 1446479426</a>, <a href="https://www.openstreetmap.org/way/184773635">way 184773635</a>, <a href="https://www.openstreetmap.org/way/184774704">way 184774704</a>, <a href="https://www.openstreetmap.org/way/184774685">way 184774685</a>, <a href="https://www.openstreetmap.org/way/184774688">way 184774688</a>, <a href="https://www.openstreetmap.org/way/184774699">way 184774699</a>, <a href="https://www.openstreetmap.org/way/184773629">way 184773629</a>, <a href="https://www.openstreetmap.org/way/184773839">way 184773839</a>, <a href="https://www.openstreetmap.org/way/184774788">way 184774788</a>, <a href="https://www.openstreetmap.org/way/184774692">way 184774692</a>, <a href="https://www.openstreetmap.org/way/184774042">way 184774042</a>, <a href="https://www.openstreetmap.org/way/184774694">way 184774694</a>, <a href="https://www.openstreetmap.org/way/184774678">way 184774678</a>, <a href="https://www.openstreetmap.org/way/184773868">way 184773868</a>, <a href="https://www.openstreetmap.org/way/184773841">way 184773841</a>, <a href="https://www.openstreetmap.org/way/184773840">way 184773840</a>, <a href="https://www.openstreetmap.org/way/184774677">way 184774677</a>, <a href="https://www.openstreetmap.org/way/184774689">way 184774689</a>, <a href="https://www.openstreetmap.org/way/184774041">way 184774041</a>, <a href="https://www.openstreetmap.org/way/184774796">way 184774796</a>, <a href="https://www.openstreetmap.org/way/184774702">way 184774702</a>, <a href="https://www.openstreetmap.org/way/184774693">way 184774693</a>, <a href="https://www.openstreetmap.org/way/184774787">way 184774787</a>, <a href="https://www.openstreetmap.org/way/184773630">way 184773630</a>, <a href="https://www.openstreetmap.org/way/184774798">way 184774798</a>, <a href="https://www.openstreetmap.org/way/184774680">way 184774680</a>, <a href="https://www.openstreetmap.org/way/184774044">way 184774044</a>, <a href="https://www.openstreetmap.org/way/184774691">way 184774691</a>, <a href="https://www.openstreetmap.org/way/184774700">way 184774700</a>, <a href="https://www.openstreetmap.org/way/184774681">way 184774681</a>, <a href="https://www.openstreetmap.org/way/184774793">way 184774793</a>, <a href="https://www.openstreetmap.org/way/184774703">way 184774703</a>, <a href="https://www.openstreetmap.org/way/184774786">way 184774786</a>, <a href="https://www.openstreetmap.org/way/184774684">way 184774684</a>, <a href="https://www.openstreetmap.org/way/184774687">way 184774687</a>, <a href="https://www.openstreetmap.org/way/184774040">way 184774040</a>, <a href="https://www.openstreetmap.org/way/1198631871">way 1198631871</a>, <a href="https://www.openstreetmap.org/way/184774794">way 184774794</a>, <a href="https://www.openstreetmap.org/way/184774790">way 184774790</a></td>
       </tr>
       <tr>
-        <td>11 buildings near Ballabeg Main Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 4 m from Ballabeg Main Road.<br><code>building=house, yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.098979&amp;lng=-4.677886&amp;z=18">North-east side, 3 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/899491034">way 899491034</a>, <a href="https://www.openstreetmap.org/way/881644413">way 881644413</a>, <a href="https://www.openstreetmap.org/way/881644412">way 881644412</a>, <a href="https://www.openstreetmap.org/way/881644406">way 881644406</a>, <a href="https://www.openstreetmap.org/way/881644411">way 881644411</a>, <a href="https://www.openstreetmap.org/way/899491033">way 899491033</a>, <a href="https://www.openstreetmap.org/way/881644407">way 881644407</a>, <a href="https://www.openstreetmap.org/way/881644410">way 881644410</a>, <a href="https://www.openstreetmap.org/way/881644408">way 881644408</a>, <a href="https://www.openstreetmap.org/way/881644409">way 881644409</a>, <a href="https://www.openstreetmap.org/way/1192464951">way 1192464951</a></td>
-      </tr>
-      <tr>
         <td>12 buildings near Ballacaley Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 4 m from Ballacaley Road.<br><code>building=house, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.316151&amp;lng=-4.489405&amp;z=18">North side, 2 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.315334&amp;lng=-4.488859&amp;z=18">South-east side, 4 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1185806922">way 1185806922</a>, <a href="https://www.openstreetmap.org/way/1185806923">way 1185806923</a>, <a href="https://www.openstreetmap.org/way/1185806918">way 1185806918</a>, <a href="https://www.openstreetmap.org/way/1185806924">way 1185806924</a>, <a href="https://www.openstreetmap.org/way/1155113425">way 1155113425</a>, <a href="https://www.openstreetmap.org/way/1185806919">way 1185806919</a>, <a href="https://www.openstreetmap.org/way/1185806921">way 1185806921</a>, <a href="https://www.openstreetmap.org/way/1185806925">way 1185806925</a>, <a href="https://www.openstreetmap.org/way/1185806920">way 1185806920</a>, <a href="https://www.openstreetmap.org/way/1185806926">way 1185806926</a>, <a href="https://www.openstreetmap.org/way/1185806917">way 1185806917</a>, <a href="https://www.openstreetmap.org/way/1155113426">way 1155113426</a></td>
@@ -28816,11 +28691,6 @@
         <td>8 buildings near Ballacanell</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 5 m from Ballacanell.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.216477&amp;lng=-4.405442&amp;z=18">West side, 3 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.216954&amp;lng=-4.405194&amp;z=18">North side, 9 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.216781&amp;lng=-4.403851&amp;z=18">North-east side, 10 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1094731818">way 1094731818</a>, <a href="https://www.openstreetmap.org/way/1094731821">way 1094731821</a>, <a href="https://www.openstreetmap.org/way/1094731820">way 1094731820</a>, <a href="https://www.openstreetmap.org/way/1094731822">way 1094731822</a>, <a href="https://www.openstreetmap.org/way/1094731819">way 1094731819</a>, <a href="https://www.openstreetmap.org/way/1094731824">way 1094731824</a>, <a href="https://www.openstreetmap.org/way/1094731825">way 1094731825</a>, <a href="https://www.openstreetmap.org/way/1094731823">way 1094731823</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Ballacharry Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 71 m from Ballacharry Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1257136423">way 1257136423</a>, <a href="https://www.openstreetmap.org/way/1257136420">way 1257136420</a>, <a href="https://www.openstreetmap.org/way/1257136419">way 1257136419</a>, <a href="https://www.openstreetmap.org/way/1257136421">way 1257136421</a>, <a href="https://www.openstreetmap.org/way/1257136422">way 1257136422</a></td>
       </tr>
       <tr>
         <td>5 buildings near Ballachrink Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -28893,16 +28763,6 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.180834&amp;lng=-4.641467&amp;z=18">South side, 2 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.180032&amp;lng=-4.64156&amp;z=18">South side, 4 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.179282&amp;lng=-4.641671&amp;z=18">South side, 5 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/217675514">way 217675514</a>, <a href="https://www.openstreetmap.org/way/217675489">way 217675489</a>, <a href="https://www.openstreetmap.org/way/217675546">way 217675546</a>, <a href="https://www.openstreetmap.org/way/217675556">way 217675556</a>, <a href="https://www.openstreetmap.org/way/217675535">way 217675535</a>, <a href="https://www.openstreetmap.org/way/217675491">way 217675491</a>, <a href="https://www.openstreetmap.org/way/217675549">way 217675549</a>, <a href="https://www.openstreetmap.org/way/217675547">way 217675547</a>, <a href="https://www.openstreetmap.org/way/217675555">way 217675555</a>, <a href="https://www.openstreetmap.org/way/217675539">way 217675539</a>, <a href="https://www.openstreetmap.org/way/217675554">way 217675554</a>, <a href="https://www.openstreetmap.org/way/217675548">way 217675548</a>, <a href="https://www.openstreetmap.org/way/1154995801">way 1154995801</a>, <a href="https://www.openstreetmap.org/way/217675516">way 217675516</a>, <a href="https://www.openstreetmap.org/way/217675479">way 217675479</a>, <a href="https://www.openstreetmap.org/way/1154995800">way 1154995800</a>, <a href="https://www.openstreetmap.org/way/217675523">way 217675523</a>, <a href="https://www.openstreetmap.org/way/217675475">way 217675475</a>, <a href="https://www.openstreetmap.org/way/217675543">way 217675543</a>, <a href="https://www.openstreetmap.org/way/1154995799">way 1154995799</a>, <a href="https://www.openstreetmap.org/way/217675520">way 217675520</a>, <a href="https://www.openstreetmap.org/way/217675473">way 217675473</a>, <a href="https://www.openstreetmap.org/way/217675542">way 217675542</a>, <a href="https://www.openstreetmap.org/way/217675529">way 217675529</a>, <a href="https://www.openstreetmap.org/way/217675485">way 217675485</a>, <a href="https://www.openstreetmap.org/way/217675492">way 217675492</a>, <a href="https://www.openstreetmap.org/way/217675512">way 217675512</a>, <a href="https://www.openstreetmap.org/way/1154995795">way 1154995795</a>, <a href="https://www.openstreetmap.org/way/1154995802">way 1154995802</a>, <a href="https://www.openstreetmap.org/way/217675481">way 217675481</a>, <a href="https://www.openstreetmap.org/way/217675488">way 217675488</a>, <a href="https://www.openstreetmap.org/way/217675484">way 217675484</a>, <a href="https://www.openstreetmap.org/way/217675496">way 217675496</a>, <a href="https://www.openstreetmap.org/way/217675525">way 217675525</a>, <a href="https://www.openstreetmap.org/way/217675478">way 217675478</a>, <a href="https://www.openstreetmap.org/way/217675486">way 217675486</a>, <a href="https://www.openstreetmap.org/way/217675528">way 217675528</a>, <a href="https://www.openstreetmap.org/way/217675522">way 217675522</a>, <a href="https://www.openstreetmap.org/way/217675483">way 217675483</a>, <a href="https://www.openstreetmap.org/way/1193299838">way 1193299838</a>, <a href="https://www.openstreetmap.org/way/217675553">way 217675553</a>, <a href="https://www.openstreetmap.org/way/217675482">way 217675482</a>, <a href="https://www.openstreetmap.org/way/1154995798">way 1154995798</a></td>
       </tr>
       <tr>
-        <td>6 buildings near Ballasalla Bypass</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 158 m from Ballasalla Bypass.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/653793586">way 653793586</a>, <a href="https://www.openstreetmap.org/way/653793578">way 653793578</a>, <a href="https://www.openstreetmap.org/way/653793577">way 653793577</a>, <a href="https://www.openstreetmap.org/way/653793580">way 653793580</a>, <a href="https://www.openstreetmap.org/way/653794121">way 653794121</a>, <a href="https://www.openstreetmap.org/way/653793455">way 653793455</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Ballaugh Main Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 105 m from Ballaugh Main Road.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1594173962">way 1594173962</a>, <a href="https://www.openstreetmap.org/way/1594173971">way 1594173971</a>, <a href="https://www.openstreetmap.org/way/1594173965">way 1594173965</a>, <a href="https://www.openstreetmap.org/way/1594173970">way 1594173970</a>, <a href="https://www.openstreetmap.org/way/1594173967">way 1594173967</a></td>
-      </tr>
-      <tr>
         <td>6 buildings near Ballavale Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 4 m from Ballavale Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1249428208">way 1249428208</a>, <a href="https://www.openstreetmap.org/way/1249428207">way 1249428207</a>, <a href="https://www.openstreetmap.org/way/1249428210">way 1249428210</a>, <a href="https://www.openstreetmap.org/way/1249428206">way 1249428206</a>, <a href="https://www.openstreetmap.org/way/1249428205">way 1249428205</a>, <a href="https://www.openstreetmap.org/way/1249428209">way 1249428209</a></td>
@@ -28938,19 +28798,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1086222241">way 1086222241</a>, <a href="https://www.openstreetmap.org/way/1086222240">way 1086222240</a>, <a href="https://www.openstreetmap.org/way/1086222242">way 1086222242</a>, <a href="https://www.openstreetmap.org/way/963767987">way 963767987</a>, <a href="https://www.openstreetmap.org/way/1086222237">way 1086222237</a>, <a href="https://www.openstreetmap.org/way/1086222239">way 1086222239</a>, <a href="https://www.openstreetmap.org/way/1342228627">way 1342228627</a>, <a href="https://www.openstreetmap.org/way/1086222235">way 1086222235</a>, <a href="https://www.openstreetmap.org/way/1086222236">way 1086222236</a></td>
       </tr>
       <tr>
-        <td>8 buildings near Ballavitchel Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 10 m from Ballavitchel Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1342224976">way 1342224976</a>, <a href="https://www.openstreetmap.org/way/1342224977">way 1342224977</a>, <a href="https://www.openstreetmap.org/way/1342224978">way 1342224978</a>, <a href="https://www.openstreetmap.org/way/1342224982">way 1342224982</a>, <a href="https://www.openstreetmap.org/way/1342224979">way 1342224979</a>, <a href="https://www.openstreetmap.org/way/1342224981">way 1342224981</a>, <a href="https://www.openstreetmap.org/way/1342224980">way 1342224980</a>, <a href="https://www.openstreetmap.org/way/1342224983">way 1342224983</a></td>
-      </tr>
-      <tr>
         <td>5 buildings near Bayr Balleyleigh</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 3 m from Bayr Balleyleigh.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1153600876">way 1153600876</a>, <a href="https://www.openstreetmap.org/way/1153600877">way 1153600877</a>, <a href="https://www.openstreetmap.org/way/1153600879">way 1153600879</a>, <a href="https://www.openstreetmap.org/way/1153600878">way 1153600878</a>, <a href="https://www.openstreetmap.org/way/1153600880">way 1153600880</a></td>
-      </tr>
-      <tr>
-        <td>6 buildings near Bayr y Trooan</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 3 m from Bayr y Trooan.<br><code>building=house, yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.078961&amp;lng=-4.751164&amp;z=18">North side, 4 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103786661">way 103786661</a>, <a href="https://www.openstreetmap.org/way/103786638">way 103786638</a>, <a href="https://www.openstreetmap.org/way/1273389032">way 1273389032</a>, <a href="https://www.openstreetmap.org/way/447192203">way 447192203</a>, <a href="https://www.openstreetmap.org/way/103786596">way 103786596</a>, <a href="https://www.openstreetmap.org/way/103786568">way 103786568</a></td>
       </tr>
       <tr>
         <td>5 buildings near Bayr Yude Noo</td><td>Group of 5 or more buildings</td><td></td>
@@ -29073,11 +28923,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/1465579048">way 1465579048</a>, <a href="https://www.openstreetmap.org/way/1465579050">way 1465579050</a>, <a href="https://www.openstreetmap.org/way/1465579049">way 1465579049</a>, <a href="https://www.openstreetmap.org/way/1465579047">way 1465579047</a>, <a href="https://www.openstreetmap.org/way/1465579046">way 1465579046</a></td>
       </tr>
       <tr>
-        <td>10 buildings near Coast Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 140 m from Coast Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/254847403">way 254847403</a>, <a href="https://www.openstreetmap.org/way/254847404">way 254847404</a>, <a href="https://www.openstreetmap.org/way/254847397">way 254847397</a>, <a href="https://www.openstreetmap.org/way/254847402">way 254847402</a>, <a href="https://www.openstreetmap.org/way/254847405">way 254847405</a>, <a href="https://www.openstreetmap.org/way/254847406">way 254847406</a>, <a href="https://www.openstreetmap.org/way/1007482611">way 1007482611</a>, <a href="https://www.openstreetmap.org/way/254847395">way 254847395</a>, <a href="https://www.openstreetmap.org/way/254847398">way 254847398</a>, <a href="https://www.openstreetmap.org/way/254847408">way 254847408</a></td>
-      </tr>
-      <tr>
         <td>5 buildings near Colooney&#x27;s Lane</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 140 m from Colooney&#x27;s Lane.<br><code>building=agricultural, house, yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/163139355">way 163139355</a>, <a href="https://www.openstreetmap.org/way/163139354">way 163139354</a>, <a href="https://www.openstreetmap.org/way/163139348">way 163139348</a>, <a href="https://www.openstreetmap.org/way/163139350">way 163139350</a>, <a href="https://www.openstreetmap.org/way/1010796652">way 1010796652</a></td>
@@ -29086,11 +28931,6 @@
         <td>9 buildings near Cooil Roi</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 3 m from Cooil Roi.<br><code>building=house, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.232507&amp;lng=-4.404309&amp;z=18">North side, 1 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231168&amp;lng=-4.40344&amp;z=18">South side, 1 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231596&amp;lng=-4.403816&amp;z=18">South side, 1 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/71521257">way 71521257</a>, <a href="https://www.openstreetmap.org/way/1126205390">way 1126205390</a>, <a href="https://www.openstreetmap.org/way/100274811">way 100274811</a>, <a href="https://www.openstreetmap.org/way/72439753">way 72439753</a>, <a href="https://www.openstreetmap.org/way/1126205391">way 1126205391</a>, <a href="https://www.openstreetmap.org/way/71521256">way 71521256</a>, <a href="https://www.openstreetmap.org/way/72439754">way 72439754</a>, <a href="https://www.openstreetmap.org/way/1126205389">way 1126205389</a>, <a href="https://www.openstreetmap.org/way/1126205385">way 1126205385</a></td>
-      </tr>
-      <tr>
-        <td>7 buildings near Corlea Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 75 m from Corlea Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1378023700">way 1378023700</a>, <a href="https://www.openstreetmap.org/way/1378023701">way 1378023701</a>, <a href="https://www.openstreetmap.org/way/1378023703">way 1378023703</a>, <a href="https://www.openstreetmap.org/way/1378023702">way 1378023702</a>, <a href="https://www.openstreetmap.org/way/1378023704">way 1378023704</a>, <a href="https://www.openstreetmap.org/way/1378023705">way 1378023705</a>, <a href="https://www.openstreetmap.org/way/1378023706">way 1378023706</a></td>
       </tr>
       <tr>
         <td>7 buildings near Creg ny Baa Back Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -29103,24 +28943,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/963223961">way 963223961</a>, <a href="https://www.openstreetmap.org/way/963223955">way 963223955</a>, <a href="https://www.openstreetmap.org/way/963223963">way 963223963</a>, <a href="https://www.openstreetmap.org/way/963223964">way 963223964</a>, <a href="https://www.openstreetmap.org/way/963223962">way 963223962</a>, <a href="https://www.openstreetmap.org/way/963223957">way 963223957</a>, <a href="https://www.openstreetmap.org/way/963223956">way 963223956</a>, <a href="https://www.openstreetmap.org/way/963223958">way 963223958</a></td>
       </tr>
       <tr>
-        <td>6 buildings near Dalby Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 9 m from Dalby Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.170905&amp;lng=-4.727689&amp;z=18">South-west side, 1 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1148456561">way 1148456561</a>, <a href="https://www.openstreetmap.org/way/149788140">way 149788140</a>, <a href="https://www.openstreetmap.org/way/149788077">way 149788077</a>, <a href="https://www.openstreetmap.org/way/1148456562">way 1148456562</a>, <a href="https://www.openstreetmap.org/way/149788135">way 149788135</a>, <a href="https://www.openstreetmap.org/way/149788134">way 149788134</a></td>
-      </tr>
-      <tr>
         <td>5 buildings near Dhoon Loop Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 1 m from Dhoon Loop Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.250923&amp;lng=-4.37324&amp;z=18">North-east side, 3 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.250478&amp;lng=-4.373715&amp;z=18">South-west side, 21 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1083778772">way 1083778772</a>, <a href="https://www.openstreetmap.org/way/1083778769">way 1083778769</a>, <a href="https://www.openstreetmap.org/way/1083778787">way 1083778787</a>, <a href="https://www.openstreetmap.org/way/1083778784">way 1083778784</a>, <a href="https://www.openstreetmap.org/way/1083778780">way 1083778780</a></td>
-      </tr>
-      <tr>
-        <td>7 buildings near Douglas Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 3 m from Douglas Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094565&amp;lng=-4.659345&amp;z=18">South-west side, 1 m from a building</a> <span class="muted">2025, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.094389&amp;lng=-4.658247&amp;z=18">South-east side, 9 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529552">way 103529552</a>, <a href="https://www.openstreetmap.org/way/103529541">way 103529541</a>, <a href="https://www.openstreetmap.org/way/103529556">way 103529556</a>, <a href="https://www.openstreetmap.org/way/828975136">way 828975136</a>, <a href="https://www.openstreetmap.org/way/103529527">way 103529527</a>, <a href="https://www.openstreetmap.org/way/103529544">way 103529544</a>, <a href="https://www.openstreetmap.org/way/103529569">way 103529569</a></td>
-      </tr>
-      <tr>
-        <td>9 buildings near Douglas Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 3 m from Douglas Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.094292&amp;lng=-4.657273&amp;z=18">North-west side, 1 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529589">way 103529589</a>, <a href="https://www.openstreetmap.org/way/100802731">way 100802731</a>, <a href="https://www.openstreetmap.org/way/103529546">way 103529546</a>, <a href="https://www.openstreetmap.org/way/100802728">way 100802728</a>, <a href="https://www.openstreetmap.org/way/100802727">way 100802727</a>, <a href="https://www.openstreetmap.org/way/100802763">way 100802763</a>, <a href="https://www.openstreetmap.org/way/100802732">way 100802732</a>, <a href="https://www.openstreetmap.org/way/100802766">way 100802766</a>, <a href="https://www.openstreetmap.org/way/828975132">way 828975132</a></td>
       </tr>
       <tr>
         <td>9 buildings near Drinkwater Street</td><td>Group of 5 or more buildings</td><td></td>
@@ -29153,11 +28978,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/152123188">way 152123188</a>, <a href="https://www.openstreetmap.org/way/437641881">way 437641881</a>, <a href="https://www.openstreetmap.org/way/1147011985">way 1147011985</a>, <a href="https://www.openstreetmap.org/way/1147011984">way 1147011984</a>, <a href="https://www.openstreetmap.org/way/437641878">way 437641878</a></td>
       </tr>
       <tr>
-        <td>5 buildings near Four Roads</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 48 m from Four Roads.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/101418457">way 101418457</a>, <a href="https://www.openstreetmap.org/way/101418465">way 101418465</a>, <a href="https://www.openstreetmap.org/way/101418441">way 101418441</a>, <a href="https://www.openstreetmap.org/way/101418390">way 101418390</a>, <a href="https://www.openstreetmap.org/way/101418394">way 101418394</a></td>
-      </tr>
-      <tr>
         <td>11 buildings near Foxdale Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 3 m from Foxdale Road.<br><code>building=house, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.154643&amp;lng=-4.574752&amp;z=18">South-west side, 1 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.155728&amp;lng=-4.573233&amp;z=18">North-east side, 4 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.155221&amp;lng=-4.573803&amp;z=18">North side, 9 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1521074224">way 1521074224</a>, <a href="https://www.openstreetmap.org/way/1521074230">way 1521074230</a>, <a href="https://www.openstreetmap.org/way/1521074231">way 1521074231</a>, <a href="https://www.openstreetmap.org/way/1521074228">way 1521074228</a>, <a href="https://www.openstreetmap.org/way/1521074225">way 1521074225</a>, <a href="https://www.openstreetmap.org/way/1521074229">way 1521074229</a>, <a href="https://www.openstreetmap.org/way/1521074226">way 1521074226</a>, <a href="https://www.openstreetmap.org/way/1521074227">way 1521074227</a>, <a href="https://www.openstreetmap.org/way/1521074237">way 1521074237</a>, <a href="https://www.openstreetmap.org/way/1521074239">way 1521074239</a>, <a href="https://www.openstreetmap.org/way/1521074238">way 1521074238</a></td>
@@ -29178,19 +28998,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.142834&amp;lng=-4.638288&amp;z=18">East side, 17 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/158683964">way 158683964</a>, <a href="https://www.openstreetmap.org/way/883896703">way 883896703</a>, <a href="https://www.openstreetmap.org/way/883896702">way 883896702</a>, <a href="https://www.openstreetmap.org/way/158683976">way 158683976</a>, <a href="https://www.openstreetmap.org/way/158683972">way 158683972</a>, <a href="https://www.openstreetmap.org/way/883896701">way 883896701</a>, <a href="https://www.openstreetmap.org/way/158683983">way 158683983</a></td>
       </tr>
       <tr>
-        <td>7 buildings near Garth Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 113 m from Garth Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1378023724">way 1378023724</a>, <a href="https://www.openstreetmap.org/way/1378023721">way 1378023721</a>, <a href="https://www.openstreetmap.org/way/1378023718">way 1378023718</a>, <a href="https://www.openstreetmap.org/way/1378023723">way 1378023723</a>, <a href="https://www.openstreetmap.org/way/1378023719">way 1378023719</a>, <a href="https://www.openstreetmap.org/way/1378023722">way 1378023722</a>, <a href="https://www.openstreetmap.org/way/1378023720">way 1378023720</a></td>
-      </tr>
-      <tr>
         <td>6 buildings near Glen Maye Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 4 m from Glen Maye Road.<br><code>building=house, yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.194016&amp;lng=-4.700154&amp;z=18">South side, 1 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.194465&amp;lng=-4.69975&amp;z=18">South-east side, 4 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.195028&amp;lng=-4.699687&amp;z=18">North-east side, 16 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1595759175">way 1595759175</a>, <a href="https://www.openstreetmap.org/way/1595759176">way 1595759176</a>, <a href="https://www.openstreetmap.org/way/1595759174">way 1595759174</a>, <a href="https://www.openstreetmap.org/way/1595759173">way 1595759173</a>, <a href="https://www.openstreetmap.org/way/1538457153">way 1538457153</a>, <a href="https://www.openstreetmap.org/way/1595759172">way 1595759172</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Glenfaba Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 63 m from Glenfaba Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1017843032">way 1017843032</a>, <a href="https://www.openstreetmap.org/way/1017843033">way 1017843033</a>, <a href="https://www.openstreetmap.org/way/1017843036">way 1017843036</a>, <a href="https://www.openstreetmap.org/way/1017843035">way 1017843035</a>, <a href="https://www.openstreetmap.org/way/1017843034">way 1017843034</a></td>
       </tr>
       <tr>
         <td>8 buildings near Grenaby Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -29226,16 +29036,6 @@
         <td>6 buildings near Kentraugh Back Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 5 m from Kentraugh Back Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.087528&amp;lng=-4.711939&amp;z=18">East side, 5 m from a building</a> <span class="muted">2023, 360°</span></td><td><a href="https://www.openstreetmap.org/way/105051054">way 105051054</a>, <a href="https://www.openstreetmap.org/way/105051047">way 105051047</a>, <a href="https://www.openstreetmap.org/way/105051094">way 105051094</a>, <a href="https://www.openstreetmap.org/way/105051051">way 105051051</a>, <a href="https://www.openstreetmap.org/way/105051155">way 105051155</a>, <a href="https://www.openstreetmap.org/way/105051043">way 105051043</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Kiondroghad Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 116 m from Kiondroghad Road.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1539007237">way 1539007237</a>, <a href="https://www.openstreetmap.org/way/1539007239">way 1539007239</a>, <a href="https://www.openstreetmap.org/way/1539007236">way 1539007236</a>, <a href="https://www.openstreetmap.org/way/1539007234">way 1539007234</a>, <a href="https://www.openstreetmap.org/way/1539007235">way 1539007235</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Kionslieu Hill</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 77 m from Kionslieu Hill.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/113498531">way 113498531</a>, <a href="https://www.openstreetmap.org/way/113498529">way 113498529</a>, <a href="https://www.openstreetmap.org/way/113498528">way 113498528</a>, <a href="https://www.openstreetmap.org/way/113498527">way 113498527</a>, <a href="https://www.openstreetmap.org/way/113498530">way 113498530</a></td>
       </tr>
       <tr>
         <td>5 buildings near Lake Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -29313,19 +29113,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.230793&amp;lng=-4.396629&amp;z=18">South-west side, 2 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231286&amp;lng=-4.396629&amp;z=18">West side, 3 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231424&amp;lng=-4.395744&amp;z=18">North-east side, 4 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1147636518">way 1147636518</a>, <a href="https://www.openstreetmap.org/way/931759829">way 931759829</a>, <a href="https://www.openstreetmap.org/way/931759834">way 931759834</a>, <a href="https://www.openstreetmap.org/way/931759838">way 931759838</a>, <a href="https://www.openstreetmap.org/way/931759827">way 931759827</a>, <a href="https://www.openstreetmap.org/way/931759828">way 931759828</a>, <a href="https://www.openstreetmap.org/way/931759836">way 931759836</a>, <a href="https://www.openstreetmap.org/way/1323269856">way 1323269856</a>, <a href="https://www.openstreetmap.org/way/931759826">way 931759826</a>, <a href="https://www.openstreetmap.org/way/931759837">way 931759837</a>, <a href="https://www.openstreetmap.org/way/931759843">way 931759843</a>, <a href="https://www.openstreetmap.org/way/931759840">way 931759840</a>, <a href="https://www.openstreetmap.org/way/931759845">way 931759845</a>, <a href="https://www.openstreetmap.org/way/931759835">way 931759835</a>, <a href="https://www.openstreetmap.org/way/931759844">way 931759844</a>, <a href="https://www.openstreetmap.org/way/931759839">way 931759839</a>, <a href="https://www.openstreetmap.org/way/931759846">way 931759846</a>, <a href="https://www.openstreetmap.org/way/1323269857">way 1323269857</a>, <a href="https://www.openstreetmap.org/way/931759841">way 931759841</a>, <a href="https://www.openstreetmap.org/way/931759842">way 931759842</a></td>
       </tr>
       <tr>
-        <td>13 buildings near Mount Gawne Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 4 m from Mount Gawne Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.087654&amp;lng=-4.731097&amp;z=18">North-east side, 5 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.087079&amp;lng=-4.730861&amp;z=18">South-east side, 9 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/105039185">way 105039185</a>, <a href="https://www.openstreetmap.org/way/105039297">way 105039297</a>, <a href="https://www.openstreetmap.org/way/105039285">way 105039285</a>, <a href="https://www.openstreetmap.org/way/105039300">way 105039300</a>, <a href="https://www.openstreetmap.org/way/105039316">way 105039316</a>, <a href="https://www.openstreetmap.org/way/105039307">way 105039307</a>, <a href="https://www.openstreetmap.org/way/105039313">way 105039313</a>, <a href="https://www.openstreetmap.org/way/105039198">way 105039198</a>, <a href="https://www.openstreetmap.org/way/105039180">way 105039180</a>, <a href="https://www.openstreetmap.org/way/105039194">way 105039194</a>, <a href="https://www.openstreetmap.org/way/828563699">way 828563699</a>, <a href="https://www.openstreetmap.org/way/828563700">way 828563700</a>, <a href="https://www.openstreetmap.org/way/105039186">way 105039186</a></td>
-      </tr>
-      <tr>
         <td>6 buildings near Mount Rule Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 96 m from Mount Rule Road.<br><code>building=house, industrial</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/303188618">way 303188618</a>, <a href="https://www.openstreetmap.org/way/303188617">way 303188617</a>, <a href="https://www.openstreetmap.org/way/303188616">way 303188616</a>, <a href="https://www.openstreetmap.org/way/303188613">way 303188613</a>, <a href="https://www.openstreetmap.org/way/303188615">way 303188615</a>, <a href="https://www.openstreetmap.org/way/303188614">way 303188614</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Mountain Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 35 m from Mountain Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1456898834">way 1456898834</a>, <a href="https://www.openstreetmap.org/way/1456898833">way 1456898833</a>, <a href="https://www.openstreetmap.org/way/1456898831">way 1456898831</a>, <a href="https://www.openstreetmap.org/way/1456898832">way 1456898832</a>, <a href="https://www.openstreetmap.org/way/1456898830">way 1456898830</a></td>
       </tr>
       <tr>
         <td>5 buildings near Mull Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -29358,29 +29148,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.141466&amp;lng=-4.539042&amp;z=18">South side, 3 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/233570008">way 233570008</a>, <a href="https://www.openstreetmap.org/way/233570011">way 233570011</a>, <a href="https://www.openstreetmap.org/way/233570007">way 233570007</a>, <a href="https://www.openstreetmap.org/way/233570004">way 233570004</a>, <a href="https://www.openstreetmap.org/way/970431667">way 970431667</a>, <a href="https://www.openstreetmap.org/way/233570006">way 233570006</a>, <a href="https://www.openstreetmap.org/way/233570010">way 233570010</a>, <a href="https://www.openstreetmap.org/way/970431668">way 970431668</a>, <a href="https://www.openstreetmap.org/way/233570000">way 233570000</a>, <a href="https://www.openstreetmap.org/way/233570003">way 233570003</a>, <a href="https://www.openstreetmap.org/way/233570002">way 233570002</a></td>
       </tr>
       <tr>
-        <td>7 buildings near New Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 3 m from New Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.093273&amp;lng=-4.674777&amp;z=18">West side, 2 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.093752&amp;lng=-4.673902&amp;z=18">North-east side, 12 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.092755&amp;lng=-4.675074&amp;z=18">South-west side, 22 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529532">way 103529532</a>, <a href="https://www.openstreetmap.org/way/103529531">way 103529531</a>, <a href="https://www.openstreetmap.org/way/103529593">way 103529593</a>, <a href="https://www.openstreetmap.org/way/103529596">way 103529596</a>, <a href="https://www.openstreetmap.org/way/103529548">way 103529548</a>, <a href="https://www.openstreetmap.org/way/103529530">way 103529530</a>, <a href="https://www.openstreetmap.org/way/103529563">way 103529563</a></td>
-      </tr>
-      <tr>
-        <td>10 buildings near New Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 5 m from New Road.<br><code>building=house, yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.083746&amp;lng=-4.674563&amp;z=18">North-west side, 3 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.083132&amp;lng=-4.673835&amp;z=18">South-east side, 4 m from a building</a> <span class="muted">2023, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.083285&amp;lng=-4.674704&amp;z=18">South-west side, 4 m from a building</a> <span class="muted">2023, 360°</span></td><td><a href="https://www.openstreetmap.org/way/103529566">way 103529566</a>, <a href="https://www.openstreetmap.org/way/103529587">way 103529587</a>, <a href="https://www.openstreetmap.org/way/103529521">way 103529521</a>, <a href="https://www.openstreetmap.org/way/1191660015">way 1191660015</a>, <a href="https://www.openstreetmap.org/way/103529523">way 103529523</a>, <a href="https://www.openstreetmap.org/way/103529536">way 103529536</a>, <a href="https://www.openstreetmap.org/way/103529595">way 103529595</a>, <a href="https://www.openstreetmap.org/way/103529538">way 103529538</a>, <a href="https://www.openstreetmap.org/way/103529547">way 103529547</a>, <a href="https://www.openstreetmap.org/way/103529540">way 103529540</a></td>
-      </tr>
-      <tr>
         <td>10 buildings near New Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 10 m from New Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1126017843">way 1126017843</a>, <a href="https://www.openstreetmap.org/way/60681529">way 60681529</a>, <a href="https://www.openstreetmap.org/way/1126017839">way 1126017839</a>, <a href="https://www.openstreetmap.org/way/1126017841">way 1126017841</a>, <a href="https://www.openstreetmap.org/way/1126017840">way 1126017840</a>, <a href="https://www.openstreetmap.org/way/1126017842">way 1126017842</a>, <a href="https://www.openstreetmap.org/way/60681545">way 60681545</a>, <a href="https://www.openstreetmap.org/way/60681541">way 60681541</a>, <a href="https://www.openstreetmap.org/way/60681549">way 60681549</a>, <a href="https://www.openstreetmap.org/way/60681511">way 60681511</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Niarbyl Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 95 m from Niarbyl Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/149788102">way 149788102</a>, <a href="https://www.openstreetmap.org/way/149788113">way 149788113</a>, <a href="https://www.openstreetmap.org/way/149788082">way 149788082</a>, <a href="https://www.openstreetmap.org/way/149788147">way 149788147</a>, <a href="https://www.openstreetmap.org/way/149788143">way 149788143</a></td>
-      </tr>
-      <tr>
-        <td>6 buildings near Old Castletown Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 26 m from Old Castletown Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.112171&amp;lng=-4.581603&amp;z=18">South-east side, 29 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/1249428177">way 1249428177</a>, <a href="https://www.openstreetmap.org/way/1249428181">way 1249428181</a>, <a href="https://www.openstreetmap.org/way/1249428176">way 1249428176</a>, <a href="https://www.openstreetmap.org/way/1249428180">way 1249428180</a>, <a href="https://www.openstreetmap.org/way/1249428178">way 1249428178</a>, <a href="https://www.openstreetmap.org/way/1249428179">way 1249428179</a></td>
       </tr>
       <tr>
         <td>5 buildings near Old Castletown Road</td><td>Group of 5 or more buildings</td><td></td>
@@ -29418,11 +29188,6 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.204252&amp;lng=-4.410067&amp;z=18">East side, 1 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.202848&amp;lng=-4.411088&amp;z=18">South side, 1 m from a building</a> <span class="muted">2026</span><br><a href="https://www.mapillary.com/app/?lat=54.204493&amp;lng=-4.412344&amp;z=18">North-west side, 1 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1124877785">way 1124877785</a>, <a href="https://www.openstreetmap.org/way/1296444737">way 1296444737</a>, <a href="https://www.openstreetmap.org/way/1296444736">way 1296444736</a>, <a href="https://www.openstreetmap.org/way/1238605645">way 1238605645</a>, <a href="https://www.openstreetmap.org/way/1238605617">way 1238605617</a>, <a href="https://www.openstreetmap.org/way/1296444723">way 1296444723</a>, <a href="https://www.openstreetmap.org/way/1296444725">way 1296444725</a>, <a href="https://www.openstreetmap.org/way/1296444722">way 1296444722</a>, <a href="https://www.openstreetmap.org/way/1296444726">way 1296444726</a>, <a href="https://www.openstreetmap.org/way/1296444727">way 1296444727</a>, <a href="https://www.openstreetmap.org/way/1296444741">way 1296444741</a>, <a href="https://www.openstreetmap.org/way/1124877783">way 1124877783</a>, <a href="https://www.openstreetmap.org/way/1126224389">way 1126224389</a>, <a href="https://www.openstreetmap.org/way/1238605616">way 1238605616</a>, <a href="https://www.openstreetmap.org/way/1238605647">way 1238605647</a>, <a href="https://www.openstreetmap.org/way/1124877786">way 1124877786</a>, <a href="https://www.openstreetmap.org/way/1238605643">way 1238605643</a>, <a href="https://www.openstreetmap.org/way/1238605646">way 1238605646</a>, <a href="https://www.openstreetmap.org/way/1238605601">way 1238605601</a>, <a href="https://www.openstreetmap.org/way/1238605632">way 1238605632</a>, <a href="https://www.openstreetmap.org/way/1238605644">way 1238605644</a>, <a href="https://www.openstreetmap.org/way/1238605615">way 1238605615</a>, <a href="https://www.openstreetmap.org/way/1124877784">way 1124877784</a>, <a href="https://www.openstreetmap.org/way/1238605636">way 1238605636</a>, <a href="https://www.openstreetmap.org/way/1238605635">way 1238605635</a>, <a href="https://www.openstreetmap.org/way/1238605622">way 1238605622</a>, <a href="https://www.openstreetmap.org/way/1124877787">way 1124877787</a>, <a href="https://www.openstreetmap.org/way/1238605638">way 1238605638</a>, <a href="https://www.openstreetmap.org/way/1238605606">way 1238605606</a>, <a href="https://www.openstreetmap.org/way/1238605605">way 1238605605</a>, <a href="https://www.openstreetmap.org/way/1296444740">way 1296444740</a>, <a href="https://www.openstreetmap.org/way/1238605640">way 1238605640</a>, <a href="https://www.openstreetmap.org/way/1238605642">way 1238605642</a>, <a href="https://www.openstreetmap.org/way/1296444739">way 1296444739</a>, <a href="https://www.openstreetmap.org/way/1238605611">way 1238605611</a>, <a href="https://www.openstreetmap.org/way/1094731812">way 1094731812</a>, <a href="https://www.openstreetmap.org/way/1094731808">way 1094731808</a>, <a href="https://www.openstreetmap.org/way/1238605641">way 1238605641</a>, <a href="https://www.openstreetmap.org/way/1094731810">way 1094731810</a>, <a href="https://www.openstreetmap.org/way/1296444733">way 1296444733</a>, <a href="https://www.openstreetmap.org/way/1238605619">way 1238605619</a>, <a href="https://www.openstreetmap.org/way/1238605634">way 1238605634</a>, <a href="https://www.openstreetmap.org/way/1238605631">way 1238605631</a>, <a href="https://www.openstreetmap.org/way/1238605613">way 1238605613</a>, <a href="https://www.openstreetmap.org/way/1296444738">way 1296444738</a>, <a href="https://www.openstreetmap.org/way/1238605609">way 1238605609</a>, <a href="https://www.openstreetmap.org/way/1238605610">way 1238605610</a>, <a href="https://www.openstreetmap.org/way/1238605608">way 1238605608</a>, <a href="https://www.openstreetmap.org/way/1238605614">way 1238605614</a>, <a href="https://www.openstreetmap.org/way/1238605624">way 1238605624</a>, <a href="https://www.openstreetmap.org/way/1238605630">way 1238605630</a>, <a href="https://www.openstreetmap.org/way/1238605600">way 1238605600</a>, <a href="https://www.openstreetmap.org/way/1238605623">way 1238605623</a>, <a href="https://www.openstreetmap.org/way/1238605637">way 1238605637</a>, <a href="https://www.openstreetmap.org/way/1238605628">way 1238605628</a>, <a href="https://www.openstreetmap.org/way/1238605621">way 1238605621</a>, <a href="https://www.openstreetmap.org/way/1238605612">way 1238605612</a>, <a href="https://www.openstreetmap.org/way/1296444742">way 1296444742</a>, <a href="https://www.openstreetmap.org/way/1094731811">way 1094731811</a>, <a href="https://www.openstreetmap.org/way/1238605639">way 1238605639</a>, <a href="https://www.openstreetmap.org/way/1238605625">way 1238605625</a>, <a href="https://www.openstreetmap.org/way/1125416050">way 1125416050</a>, <a href="https://www.openstreetmap.org/way/1238605650">way 1238605650</a>, <a href="https://www.openstreetmap.org/way/1296444735">way 1296444735</a>, <a href="https://www.openstreetmap.org/way/1238605620">way 1238605620</a>, <a href="https://www.openstreetmap.org/way/1238605649">way 1238605649</a>, <a href="https://www.openstreetmap.org/way/1238605629">way 1238605629</a>, <a href="https://www.openstreetmap.org/way/1238605626">way 1238605626</a>, <a href="https://www.openstreetmap.org/way/1296444732">way 1296444732</a>, <a href="https://www.openstreetmap.org/way/1238605627">way 1238605627</a>, <a href="https://www.openstreetmap.org/way/1367335683">way 1367335683</a>, <a href="https://www.openstreetmap.org/way/1238605633">way 1238605633</a>, <a href="https://www.openstreetmap.org/way/1238605602">way 1238605602</a>, <a href="https://www.openstreetmap.org/way/1238605648">way 1238605648</a>, <a href="https://www.openstreetmap.org/way/1367335682">way 1367335682</a>, <a href="https://www.openstreetmap.org/way/1296444734">way 1296444734</a>, <a href="https://www.openstreetmap.org/way/1094731809">way 1094731809</a>, <a href="https://www.openstreetmap.org/way/1367335681">way 1367335681</a></td>
       </tr>
       <tr>
-        <td>9 buildings near Patrick Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 55 m from Patrick Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1458701939">way 1458701939</a>, <a href="https://www.openstreetmap.org/way/1458701934">way 1458701934</a>, <a href="https://www.openstreetmap.org/way/1458701938">way 1458701938</a>, <a href="https://www.openstreetmap.org/way/1458701931">way 1458701931</a>, <a href="https://www.openstreetmap.org/way/1458701937">way 1458701937</a>, <a href="https://www.openstreetmap.org/way/1458701930">way 1458701930</a>, <a href="https://www.openstreetmap.org/way/1458701932">way 1458701932</a>, <a href="https://www.openstreetmap.org/way/1458701935">way 1458701935</a>, <a href="https://www.openstreetmap.org/way/1153365851">way 1153365851</a></td>
-      </tr>
-      <tr>
         <td>5 buildings near Patrick Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 104 m from Patrick Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/902082807">way 902082807</a>, <a href="https://www.openstreetmap.org/way/902082809">way 902082809</a>, <a href="https://www.openstreetmap.org/way/902082811">way 902082811</a>, <a href="https://www.openstreetmap.org/way/902082808">way 902082808</a>, <a href="https://www.openstreetmap.org/way/902082810">way 902082810</a></td>
@@ -29433,34 +29198,9 @@
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.197697&amp;lng=-4.615792&amp;z=18">West side, 1 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.197564&amp;lng=-4.614539&amp;z=18">South side, 1 m from a building</a> <span class="muted">2026, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.19749&amp;lng=-4.613625&amp;z=18">South-east side, 10 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1535772355">way 1535772355</a>, <a href="https://www.openstreetmap.org/way/1535772356">way 1535772356</a>, <a href="https://www.openstreetmap.org/way/1535789504">way 1535789504</a>, <a href="https://www.openstreetmap.org/way/1535789507">way 1535789507</a>, <a href="https://www.openstreetmap.org/way/1535789506">way 1535789506</a>, <a href="https://www.openstreetmap.org/way/1535789505">way 1535789505</a>, <a href="https://www.openstreetmap.org/way/1249429099">way 1249429099</a>, <a href="https://www.openstreetmap.org/way/1367075380">way 1367075380</a>, <a href="https://www.openstreetmap.org/way/1535789500">way 1535789500</a></td>
       </tr>
       <tr>
-        <td>8 buildings near Peel Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 15 m from Peel Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.186029&amp;lng=-4.571432&amp;z=18">North-east side, 10 m from a building</a> <span class="muted">2026, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1086222232">way 1086222232</a>, <a href="https://www.openstreetmap.org/way/868336176">way 868336176</a>, <a href="https://www.openstreetmap.org/way/868336178">way 868336178</a>, <a href="https://www.openstreetmap.org/way/868336175">way 868336175</a>, <a href="https://www.openstreetmap.org/way/868336173">way 868336173</a>, <a href="https://www.openstreetmap.org/way/868336174">way 868336174</a>, <a href="https://www.openstreetmap.org/way/868336172">way 868336172</a>, <a href="https://www.openstreetmap.org/way/868336177">way 868336177</a></td>
-      </tr>
-      <tr>
-        <td>6 buildings near Polly Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 18 m from Polly Road.<br><code>building=house, yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1468013615">way 1468013615</a>, <a href="https://www.openstreetmap.org/way/1468013609">way 1468013609</a>, <a href="https://www.openstreetmap.org/way/1468013611">way 1468013611</a>, <a href="https://www.openstreetmap.org/way/1468013610">way 1468013610</a>, <a href="https://www.openstreetmap.org/way/1468013612">way 1468013612</a>, <a href="https://www.openstreetmap.org/way/1468013613">way 1468013613</a></td>
-      </tr>
-      <tr>
         <td>6 buildings near Poortown Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 27 m from Poortown Road.<br><code>building=yes</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.216892&amp;lng=-4.666001&amp;z=18">South-west side, 23 m from a building</a> <span class="muted">2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/1057981235">way 1057981235</a>, <a href="https://www.openstreetmap.org/way/1057981232">way 1057981232</a>, <a href="https://www.openstreetmap.org/way/1057981231">way 1057981231</a>, <a href="https://www.openstreetmap.org/way/1057981234">way 1057981234</a>, <a href="https://www.openstreetmap.org/way/1057981233">way 1057981233</a>, <a href="https://www.openstreetmap.org/way/1057981230">way 1057981230</a></td>
-      </tr>
-      <tr>
-        <td>10 buildings near Pooyl Vaaish Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 3 m from Pooyl Vaaish Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.08271&amp;lng=-4.678262&amp;z=18">South-east side, 3 m from a building</a> <span class="muted">2023</span><br><a href="https://www.mapillary.com/app/?lat=54.083613&amp;lng=-4.678779&amp;z=18">North side, 4 m from a building</a> <span class="muted">2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.083145&amp;lng=-4.677998&amp;z=18">East side, 9 m from a building</a> <span class="muted">2023</span></td><td><a href="https://www.openstreetmap.org/way/91711945">way 91711945</a>, <a href="https://www.openstreetmap.org/way/1153358304">way 1153358304</a>, <a href="https://www.openstreetmap.org/way/1153358302">way 1153358302</a>, <a href="https://www.openstreetmap.org/way/91711944">way 91711944</a>, <a href="https://www.openstreetmap.org/way/91711938">way 91711938</a>, <a href="https://www.openstreetmap.org/way/91711943">way 91711943</a>, <a href="https://www.openstreetmap.org/way/91711952">way 91711952</a>, <a href="https://www.openstreetmap.org/way/91711941">way 91711941</a>, <a href="https://www.openstreetmap.org/way/1153358303">way 1153358303</a>, <a href="https://www.openstreetmap.org/way/91711942">way 91711942</a></td>
-      </tr>
-      <tr>
-        <td>11 buildings near Pooyl Vaaish Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 30 m from Pooyl Vaaish Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/392528875">way 392528875</a>, <a href="https://www.openstreetmap.org/way/392528866">way 392528866</a>, <a href="https://www.openstreetmap.org/way/392528871">way 392528871</a>, <a href="https://www.openstreetmap.org/way/392528865">way 392528865</a>, <a href="https://www.openstreetmap.org/way/392528876">way 392528876</a>, <a href="https://www.openstreetmap.org/way/392528880">way 392528880</a>, <a href="https://www.openstreetmap.org/way/392528879">way 392528879</a>, <a href="https://www.openstreetmap.org/way/392528887">way 392528887</a>, <a href="https://www.openstreetmap.org/way/392528874">way 392528874</a>, <a href="https://www.openstreetmap.org/way/392528870">way 392528870</a>, <a href="https://www.openstreetmap.org/way/392528868">way 392528868</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Port Soderick Glen Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 66 m from Port Soderick Glen Road.<br><code>building=yes</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/229830064">way 229830064</a>, <a href="https://www.openstreetmap.org/way/229830059">way 229830059</a>, <a href="https://www.openstreetmap.org/way/229830062">way 229830062</a>, <a href="https://www.openstreetmap.org/way/229830057">way 229830057</a>, <a href="https://www.openstreetmap.org/way/229830066">way 229830066</a></td>
       </tr>
       <tr>
         <td>8 buildings near Port Way</td><td>Group of 5 or more buildings</td><td></td>
@@ -29541,11 +29281,6 @@
         <td>9 buildings near Staarvey Road</td><td>Group of 5 or more buildings</td><td></td>
         <td>No name or address. 3 m from Staarvey Road.<br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1057981275">way 1057981275</a>, <a href="https://www.openstreetmap.org/way/1057981274">way 1057981274</a>, <a href="https://www.openstreetmap.org/way/1057981278">way 1057981278</a>, <a href="https://www.openstreetmap.org/way/1057981282">way 1057981282</a>, <a href="https://www.openstreetmap.org/way/1057981279">way 1057981279</a>, <a href="https://www.openstreetmap.org/way/1210046903">way 1210046903</a>, <a href="https://www.openstreetmap.org/way/1057981277">way 1057981277</a>, <a href="https://www.openstreetmap.org/way/1057981281">way 1057981281</a>, <a href="https://www.openstreetmap.org/way/1057981280">way 1057981280</a></td>
-      </tr>
-      <tr>
-        <td>5 buildings near Station Road</td><td>Group of 5 or more buildings</td><td></td>
-        <td>No name or address. 5 m from Station Road.<br><code>building=yes</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.078999&amp;lng=-4.740949&amp;z=18">East side, 4 m from a building</a> <span class="muted">2025, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.078521&amp;lng=-4.741122&amp;z=18">South-east side, 15 m from a building</a> <span class="muted">2024, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.079398&amp;lng=-4.741335&amp;z=18">North side, 15 m from a building</a> <span class="muted">2025, 360°</span></td><td><a href="https://www.openstreetmap.org/way/101418435">way 101418435</a>, <a href="https://www.openstreetmap.org/way/101418469">way 101418469</a>, <a href="https://www.openstreetmap.org/way/101418415">way 101418415</a>, <a href="https://www.openstreetmap.org/way/101418406">way 101418406</a>, <a href="https://www.openstreetmap.org/way/101418453">way 101418453</a></td>
       </tr>
       <tr>
         <td>11 buildings near Sulby Glen Road</td><td>Group of 5 or more buildings</td><td></td>

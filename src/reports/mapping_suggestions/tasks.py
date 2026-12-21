@@ -240,11 +240,13 @@ TASKS = [
         "mode": "survey",
         "colour": "#e7298a",
         "sources": ["osm", "mapillary"],
-        "datasets": ["osm:buildings", "osm:named-highways", "osm:urban-landuse", "mapillary:sequences"],
+        "datasets": ["osm:buildings", "osm:named-highways", "osm:urban-landuse", "osm:farmyards",
+                     "mapillary:sequences"],
         "summary": "Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name "
                    "or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m "
                    "of each other are one suggestion. Garages, sheds, barns and other buildings that don't "
-                   "usually have an address are left out.",
+                   "usually have an address are left out, and so are those in a farmyard, which are part of the farm "
+                   "(see <a href=\"#farm\">Improve the mapping of a farm</a>).",
         "how": "Look for a name or number on the gate, door or post box, or ask. Add it as "
                "<code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> "
                "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of "

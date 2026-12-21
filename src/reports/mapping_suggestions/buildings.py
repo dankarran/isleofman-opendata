@@ -12,11 +12,12 @@ Survey tasks about buildings, from the OpenStreetMap buildings, named highways, 
 datasets
 
   rural_unnamed   buildings outside the urban land use areas, near a road, with no name or address: a visit
-                  can find a house name on the gate or door. Buildings close together (a farm and its
-                  outbuildings) are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet
-                  or a row of houses with no land use mapped around it, so has a status of its own. Links to
-                  Mapillary photos taken near the buildings are only to those of above average quality, for
-                  a better chance of reading a name.
+                  can find a house name on the gate or door. Buildings in a farmyard are left out, as part of
+                  the farm (farms.py). Other buildings close together (such as a farm with no farmyard mapped)
+                  are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet or a row of
+                  houses with no land use mapped around it, so has a status of its own. Links to Mapillary
+                  photos taken near the buildings are only to those of above average quality, for a better
+                  chance of reading a name.
   urban_numbers   streets mostly in urban land use areas with buildings along them, but fewer than a few
                   addresses mapped (with a house number or house name, and addr:street set to the street's
                   name, or another name of it such as its alt_name): walking the street gives the numbers.
@@ -76,8 +77,8 @@ def building_photos(sequences, buildings):
     return [link(text(away, point), point, near) for away, point, near in chosen]
 
 
-class Urban:
-    """The urban land use areas, indexed so points and lines can be checked against them quickly."""
+class Areas:
+    """Land use areas, indexed so points and lines can be checked against them quickly."""
 
     def __init__(self, areas):
         self.areas = areas
@@ -87,11 +88,15 @@ class Urban:
         return len(self.tree.query(point, predicate="within")) > 0
 
     def share(self, line):
-        """How much of a line (0 to 1) is in urban areas"""
+        """How much of a line (0 to 1) is in the areas"""
         nearby = [self.areas[i] for i in self.tree.query(line)]
         if not nearby or not line.length:
             return 0
         return line.intersection(unary_union(nearby)).length / line.length
+
+
+def read_areas(dataset):
+    return Areas([g if g.is_valid else g.buffer(0) for _, g in tag_checks.read(dataset)])
 
 
 def load():
@@ -108,7 +113,7 @@ def load():
     streets = [f for f in tag_checks.read("named-highways") if f[0].get("highway") in STREET_HIGHWAYS]
     addresses = [(p, tag_checks.to_metres(float(p["lon"]), float(p["lat"])))
                  for p in (f[0] for f in tag_checks.read("addresses"))]
-    urban = Urban([g if g.is_valid else g.buffer(0) for _, g in tag_checks.read("urban-landuse")])
+    urban = read_areas("urban-landuse")
     return buildings, streets, addresses, urban
 
 
@@ -131,12 +136,13 @@ def rural_unnamed(task):
     cluster_metres = options.get("cluster_metres", 50)
     buildings, streets, addresses, urban = load()
 
+    farmyards = read_areas("farmyards")
     address_points = STRtree([point for _, point in addresses])
     street_tree = STRtree([g for _, g in streets])
 
     found = []
     for p, g in buildings:
-        if has_name_or_address(p) or urban.contains(g.centroid):
+        if has_name_or_address(p) or urban.contains(g.centroid) or farmyards.contains(g.centroid):
             continue
         # an address on a node inside the building, or on an area around it
         if any(g.contains(address_points.geometries[i]) for i in address_points.query(g)):
