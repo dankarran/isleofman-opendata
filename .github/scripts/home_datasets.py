@@ -92,7 +92,13 @@ def tile(main, provider, dataset, reports, tasks):
     lines.append('        <div class="ds-body">')
     if dataset.get("summary"):
         lines.append(f"          <p>{html.escape(dataset['summary'])}</p>")
-    lines.append(f'          <p class="files">{" · ".join(links)}</p>')
+    # the usual pair, a CSV and a GeoJSON of the same data, share a line; any other set is one file to a line
+    stems = {os.path.splitext(f["path"]) for f in dataset["files"]}
+    pair = len(stems) == 2 and {e for _, e in stems} == {".csv", ".geojson"} and len({p for p, _ in stems}) == 1
+    if pair or len(links) == 1:
+        lines.append(f'          <p class="files">{" · ".join(links)}</p>')
+    else:
+        lines.append(f'          <p class="files list">{"".join(links)}</p>')
     lines.append("        </div>")
 
     uses = []
