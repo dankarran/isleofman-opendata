@@ -13,6 +13,10 @@ datasets.json:
                (relative to the datasets.json file) and an optional label, such as "2011-2023",
                and optional reports: the slugs (from reports/reports.json) of reports built
                closely on the dataset, linked from its tile
+
+A dataset's tile also links to the mapping suggestions tasks that use it, from
+reports/mapping-suggestions/tasks.json (written with the report), where each task lists its datasets
+as <provider key>:<slug>.
 """
 
 import glob
@@ -49,7 +53,19 @@ def load_reports(main):
         return {r["slug"]: r.get("short_title") or r["title"] for r in json.load(fp)}
 
 
-def tile(main, provider, dataset, reports):
+def load_tasks(main):
+    """Mapping suggestions tasks by the datasets they use (<provider key>:<slug>)"""
+    path = os.path.join(main, "reports", "mapping-suggestions", "tasks.json")
+    by_dataset = {}
+    if os.path.isfile(path):
+        with open(path) as fp:
+            for task in json.load(fp):
+                for ref in task.get("datasets", []):
+                    by_dataset.setdefault(ref, []).append(task)
+    return by_dataset
+
+
+def tile(main, provider, dataset, reports, tasks):
     base = provider["dir"]
     readme = dataset.get("readme") or provider.get("readme")
     title = html.escape(dataset["title"])
@@ -77,11 +93,16 @@ def tile(main, provider, dataset, reports):
                for slug in dataset.get("reports", []) if slug in reports]
     if related:
         lines.append(f'        <p class="report">View the report{"s" if len(related) > 1 else ""}: {", ".join(related)}</p>')
+    used = tasks.get(f'{provider["provider"]["key"]}:{dataset.get("slug")}', [])
+    if used:
+        links = [f'<a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">{html.escape(t["title"])}</a>'
+                 f' <span class="count">{t["suggestions"]:,}</span>' for t in used]
+        lines.append(f'        <p class="report">Mapping suggestions: {", ".join(links)}</p>')
     lines.append("      </li>")
     return "\n".join(lines)
 
 
-def datasets_html(main, providers, reports):
+def datasets_html(main, providers, reports, tasks):
     parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
              f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
              'Follow a dataset\'s name for details of what\'s in it, or a format to download it.</p>']
@@ -93,7 +114,7 @@ def datasets_html(main, providers, reports):
         parts.append(f'\n    <h3 id="datasets-{html.escape(info["key"])}">'
                      f'<span class="badge badge-{html.escape(info["key"])}">{html.escape(info["name"])}</span>{more}</h3>')
         parts.append('    <ul class="cards">')
-        parts += [tile(main, p, d, reports) for d in p["datasets"]]
+        parts += [tile(main, p, d, reports, tasks) for d in p["datasets"]]
         parts.append("    </ul>")
     return "\n".join(parts)
 
@@ -125,7 +146,7 @@ def main():
     with open(home) as fp:
         page = fp.read()
 
-    page = replace(page, r'(<h2 id="datasets">[^<]*</h2>\n).*?(\n\s*<h2 )', datasets_html(main_dir, providers, load_reports(main_dir)),
+    page = replace(page, r'(<h2 id="datasets">[^<]*</h2>\n).*?(\n\s*<h2 )', datasets_html(main_dir, providers, load_reports(main_dir), load_tasks(main_dir)),
                    "Datasets section")
     page = replace(page, r'(<h2 id="sources">[^<]*</h2>\n).*?(\n\s*(?:<h2 |<footer>))', providers_html(providers),
                    "Open data providers list")

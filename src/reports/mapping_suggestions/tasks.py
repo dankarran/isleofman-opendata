@@ -15,6 +15,8 @@ To add a task, add an entry to TASKS:
   summary     a sentence on what the task finds and why it helps (HTML)
   how         how to do it, shown with each suggestion (HTML)
   sources     keys of SOURCES in src/reports/__init__.py, for the badges
+  datasets    the datasets it uses, as "<provider key>:<slug>" from data/*/datasets.json (such as osm:farmyards),
+              so the dataset tiles on the site's home page can link to it (a tag_check's own dataset is added)
   statuses    optional: labels for the suggestions' status values, in order (such as confidence)
   find        function(task) returning the suggestions, each a dict of:
                 elements   [{"type": "node" | "way", "id": 123}], the OpenStreetMap features to edit
@@ -46,6 +48,7 @@ def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", 
     """
     return {
         **task,
+        "datasets": task.get("datasets") or [f"osm:{dataset}"],
         "find": tag_checks.find,
         "options": {"dataset": dataset, "where": where, "missing": list(missing), "group_by": group_by,
                     "show_tags": list(show_tags), "note": note, "near": near},
@@ -64,6 +67,8 @@ TASKS = [
         "mode": "remote",
         "colour": "#0b5cad",
         "sources": ["govim", "osm"],
+        "datasets": ["osm:addresses", "osm:postcodes", "osm:postal_codes", "govim:land-transactions",
+                     "govim:planning-applications", "govim:companies"],
         "summary": "OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a "
                    "land transaction, a planning application or a company's registered address, near features "
                    "that already have that postcode (or, for a postcode not yet mapped, others in its sector).",
@@ -85,6 +90,7 @@ TASKS = [
         "mode": "remote",
         "colour": "#e6ab02",
         "sources": ["osm"],
+        "datasets": ["osm:addresses", "osm:named-highways"],
         "summary": "Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor "
                    "another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, "
                    "as addresses often use the English name of a street signed in Manx), and addresses with a house number "
@@ -105,6 +111,7 @@ TASKS = [
         "mode": "remote",
         "colour": "#666666",
         "sources": ["osm"],
+        "datasets": ["osm:named-highways"],
         "summary": "Streets whose ways are named in two nearly identical ways where they meet, such as a "
                    "letter missing or doubled, or a space in one but not the other.",
         "how": "Check which spelling is right (from street signs, imagery or official sources), then rename the "
@@ -119,6 +126,7 @@ TASKS = [
         "mode": "remote",
         "colour": "#17becf",
         "sources": ["osm"],
+        "datasets": ["osm:urban-landuse", "osm:buildings"],
         "summary": "Residential land use areas (<code>landuse=residential</code>) with no buildings mapped inside "
                    "them, largest first.",
         "how": "Trace the buildings from aerial imagery, tagging houses <code>building=house</code> (or "
@@ -135,6 +143,8 @@ TASKS = [
         "mode": "remote",
         "colour": "#bcbd22",
         "sources": ["osm", "govim"],
+        "datasets": ["osm:named-places", "osm:farmyards", "osm:buildings", "govim:land-transactions",
+                     "govim:planning-applications", "govim:companies"],
         "summary": "Farms mapped as a <code>place=farm</code> node (often from the 1:25,000 map, which didn't "
                    "always make clear which buildings a name was for), checked against the farmyards "
                    "(<code>landuse=farmyard</code>) and the government datasets with addresses: name a farmyard the "
@@ -162,6 +172,7 @@ TASKS = [
         "mode": "remote",
         "colour": "#1b9e77",
         "sources": ["osm"],
+        "datasets": ["osm:fixme"],
         "summary": "Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper "
                    "about something they weren't sure of or couldn't finish. The same note on features close "
                    "together is one suggestion. The oldest are listed first, as the most likely to have been "
@@ -217,6 +228,7 @@ TASKS = [
         "mode": "survey",
         "colour": "#e7298a",
         "sources": ["osm"],
+        "datasets": ["osm:buildings", "osm:named-highways", "osm:urban-landuse"],
         "summary": "Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name "
                    "or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m "
                    "of each other are one suggestion. Garages, sheds, barns and other buildings that don't "
@@ -236,6 +248,7 @@ TASKS = [
         "mode": "survey",
         "colour": "#a6761d",
         "sources": ["osm"],
+        "datasets": ["osm:buildings", "osm:named-highways", "osm:addresses", "osm:urban-landuse"],
         "summary": "Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, "
                    "but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> "
                    "or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its "
@@ -253,6 +266,7 @@ TASKS = [
         "mode": "survey",
         "colour": "#d95f02",
         "sources": ["osm"],
+        "datasets": ["osm:construction"],
         "summary": "Areas mapped as <code>landuse=construction</code>, which need updating once the work is "
                    "finished: any whose <code>opening_date</code> has passed first, then those that haven't been "
                    "edited or checked (<code>check_date</code>) for longest.",

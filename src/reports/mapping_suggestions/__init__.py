@@ -1,4 +1,5 @@
 import os
+import glob
 import json
 import html
 from src.helpers import log
@@ -21,6 +22,8 @@ Writes:
   list.html       tables of each task's suggestions
   tasks/<id>.geojson
                   each task's suggestions as GeoJSON points, for other tools (such as MapRoulette)
+  tasks.json      each task's id, title, mode, number of suggestions and the datasets it uses, which the site's
+                  home page uses to link each dataset's tile to the tasks that use it
 """
 
 # TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
@@ -34,7 +37,20 @@ MODE_TEXT = {"remote": "can be done from home (armchair mapping)",
 COORD_PRECISION = 6
 
 
+def check_datasets():
+    """Every dataset a task names is in a data/*/datasets.json, as <provider key>:<slug>."""
+    known = set()
+    for path in glob.glob("data/*/datasets.json"):
+        with open(path) as fp:
+            listing = json.load(fp)
+        known.update(f"{listing['provider']['key']}:{d['slug']}" for d in listing["datasets"] if d.get("slug"))
+    unknown = sorted({d for t in TASKS for d in t.get("datasets", []) if d not in known})
+    if unknown:
+        raise ValueError(f"Mapping suggestions: unknown datasets in tasks.py: {', '.join(unknown)}")
+
+
 def mapping_suggestions(output_dir):
+    check_datasets()
     os.makedirs(os.path.join(output_dir, "tasks"), exist_ok=True)
 
     tasks = []
@@ -43,12 +59,19 @@ def mapping_suggestions(output_dir):
         for s in suggestions:
             s["lat"], s["lon"] = round(s["lat"], COORD_PRECISION), round(s["lon"], COORD_PRECISION)
         log(f"Mapping suggestions: {task['id']}: {len(suggestions)} suggestions")
-        tasks.append({**{k: v for k, v in task.items() if k not in ("find", "options")}, "suggestions": suggestions})
+        tasks.append({**{k: v for k, v in task.items() if k not in ("find", "options", "datasets")},
+                      "suggestions": suggestions})
 
     for task in tasks:
         with open(os.path.join(output_dir, "tasks", f"{task['id']}.geojson"), "w") as fp:
             json.dump(task_geojson(task), fp, ensure_ascii=False, indent=1)
             fp.write("\n")
+
+    with open(os.path.join(output_dir, "tasks.json"), "w") as fp:
+        json.dump([{"id": task["id"], "title": task["title"], "mode": task["mode"],
+                    "suggestions": len(t["suggestions"]), "datasets": task.get("datasets", [])}
+                   for task, t in zip(TASKS, tasks)], fp, ensure_ascii=False, indent=2)
+        fp.write("\n")
 
     updated = generated()
     with open(os.path.join(output_dir, "data.js"), "w") as fp:
