@@ -199,6 +199,27 @@
     },
     {
       "type": "Feature",
+      "id": 475392843,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.526063,
+          54.172745
+        ]
+      },
+      "properties": {
+        "fixme": "check which building this applies to",
+        "name": "Groves Cottage",
+        "place": "isolated_dwelling",
+        "postal_code": "IM4 4AP",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "source:postal_code": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 475392995,
       "geometry": {
         "type": "Point",
@@ -1203,6 +1224,25 @@
         "operator": "Barclays",
         "operator:wikidata": "Q245343",
         "osm_timestamp": "2024-09-21T11:23:20Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10132078264,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.451276,
+          54.166925
+        ]
+      },
+      "properties": {
+        "amenity": "cafe",
+        "fixme": "check on the ground, add details",
+        "name": "Ocean Cafe",
+        "survey:date": "2022-10-27",
+        "osm_timestamp": "2026-12-19T23:52:26Z",
         "osm_version": 3
       }
     },
@@ -7973,6 +8013,90 @@
     },
     {
       "type": "Feature",
+      "id": 82628751,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.685298,
+            54.142922
+          ],
+          [
+            -4.685719,
+            54.14282
+          ],
+          [
+            -4.688575,
+            54.142591
+          ],
+          [
+            -4.688589,
+            54.141773
+          ],
+          [
+            -4.688532,
+            54.141514
+          ],
+          [
+            -4.688213,
+            54.141058
+          ],
+          [
+            -4.686769,
+            54.141619
+          ],
+          [
+            -4.685758,
+            54.141969
+          ],
+          [
+            -4.685405,
+            54.14215
+          ],
+          [
+            -4.684875,
+            54.142249
+          ],
+          [
+            -4.685046,
+            54.14259
+          ],
+          [
+            -4.685163,
+            54.142613
+          ],
+          [
+            -4.685236,
+            54.142685
+          ],
+          [
+            -4.685149,
+            54.142756
+          ],
+          [
+            -4.685298,
+            54.142922
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Higher Foxdale",
+        "addr:country": "IM",
+        "addr:postcode": "IM4 3EU",
+        "addr:street": "Milnes Road",
+        "description": "Plant hire and haulage. Suppliers of MOT type 1 and type 5 hardcore dust and building stone.",
+        "fixme": "split operator and quarry details - move A.V. Craine and Sons to address in Foxdale",
+        "landuse": "quarry",
+        "name": "A.V. Craine and Sons",
+        "opening_hours": "Mo-Th 08:00-16:30; Fr 08:00-15:30",
+        "phone": "+44 7624 495346;+44 1624 801252",
+        "source": "Bing;survey",
+        "osm_timestamp": "2026-12-20T13:07:35Z",
+        "osm_version": 7
+      }
+    },
+    {
+      "type": "Feature",
       "id": 83743312,
       "geometry": {
         "type": "LineString",
@@ -8025,13 +8149,15 @@
         "addr:housename:en": "Cae Cottage",
         "addr:housename:gv": "Thie Vaddrell",
         "addr:place": "Cregneash",
+        "addr:postcode": "IM9 5PT",
         "building": "house",
         "fixme": "check naming",
         "ref:GB:imher": "2901.00",
         "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "url:imher": "https://isleofmanher.im/report/ca575861-14ef-426d-8f0d-c45abef754de",
-        "osm_timestamp": "2023-10-09T16:35:19Z",
-        "osm_version": 6
+        "osm_timestamp": "2026-12-19T21:37:07Z",
+        "osm_version": 7
       }
     },
     {
@@ -8926,15 +9052,18 @@
       },
       "properties": {
         "addr:city": "Ramsey",
+        "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM8 2LQ",
         "addr:street": "Bowring Road",
         "building": "yes",
         "fixme": "may have renamed to Atla Group and moved to 77 Parliament St?",
         "name": "Harding Lewis",
         "office": "accountant",
         "source": "streetside;mapillary",
-        "osm_timestamp": "2023-04-03T01:07:57Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T12:06:59Z",
+        "osm_version": 4
       }
     },
     {
@@ -9999,6 +10128,10 @@
             54.322818
           ],
           [
+            -4.396482,
+            54.322811
+          ],
+          [
             -4.395875,
             54.322797
           ],
@@ -10007,8 +10140,8 @@
             54.322795
           ],
           [
-            -4.395701,
-            54.322793
+            -4.395569,
+            54.32279
           ],
           [
             -4.395297,
@@ -10021,6 +10154,10 @@
           [
             -4.394966,
             54.322776
+          ],
+          [
+            -4.394616,
+            54.32277
           ],
           [
             -4.394029,
@@ -10078,8 +10215,8 @@
         "name:gv": "Bayr Poyll Doo Aah",
         "source": "Bing",
         "surface": "paved",
-        "osm_timestamp": "2026-12-15T22:51:06Z",
-        "osm_version": 10
+        "osm_timestamp": "2026-12-20T00:31:31Z",
+        "osm_version": 11
       }
     },
     {
@@ -23236,13 +23373,16 @@
         ]
       },
       "properties": {
+        "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM4 4NJ",
         "addr:street": "Cronk Road",
         "building": "house",
         "fixme": "check housenumber",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-01-22T11:51:25Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-19T22:03:25Z",
+        "osm_version": 3
       }
     },
     {

@@ -2089,19 +2089,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.526182,
-          54.172769
+          -4.526063,
+          54.172745
         ]
       },
       "properties": {
+        "fixme": "check which building this applies to",
         "name": "Groves Cottage",
-        "place": "farm",
+        "place": "isolated_dwelling",
+        "postal_code": "IM4 4AP",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2010-06-03T22:28:03Z",
-        "osm_version": 3,
+        "source:postal_code": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 4,
         "osm_id": 475392843,
-        "lon": -4.526182,
-        "lat": 54.172769,
+        "lon": -4.526063,
+        "lat": 54.172745,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/475392843"
       }
@@ -4551,24 +4554,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.577194,
-          54.266368
+          -4.57688,
+          54.266591
         ]
       },
       "properties": {
+        "addr:city": "Kirk Michael",
         "addr:country": "IM",
+        "addr:postcode": "IM6 1AU",
         "addr:street": "Douglas Road",
         "name": "Cammall Farm",
         "place": "farm",
-        "postal_code": "IM6 1AW",
         "source": "Isle of Man Government 1:25000 map (2007)",
         "tourism": "chalet",
-        "website": "http://www.cammallfarm.co.uk",
-        "osm_timestamp": "2012-04-15T00:23:35Z",
-        "osm_version": 5,
+        "website": "https://www.cammallfarm.co.uk",
+        "osm_timestamp": "2026-12-20T12:53:46Z",
+        "osm_version": 6,
         "osm_id": 475393099,
-        "lon": -4.577194,
-        "lat": 54.266368,
+        "lon": -4.57688,
+        "lat": 54.266591,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/475393099"
       }
@@ -8037,10 +8041,10 @@
         "addr:street": "Corlea Road",
         "name": "Glen Cam",
         "name:gv": "Glion Cam",
-        "place": "farm",
+        "place": "isolated_dwelling",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2026-12-16T23:53:56Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-20T14:45:03Z",
+        "osm_version": 8,
         "osm_id": 475393550,
         "lon": -4.661637,
         "lat": 54.138451,
@@ -9794,10 +9798,11 @@
       },
       "properties": {
         "name": "Cammal",
-        "place": "farm",
+        "name:gv": "Cammal",
+        "place": "locality",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2010-06-03T22:28:41Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-20T14:23:37Z",
+        "osm_version": 4,
         "osm_id": 475393742,
         "lon": -4.577323,
         "lat": 54.269333,
@@ -14969,10 +14974,13 @@
       },
       "properties": {
         "name": "Clyeen",
-        "place": "farm",
+        "name:gv": "Clyeen",
+        "place": "locality",
+        "postal_code": "IM6 1AU",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2012-06-02T17:18:55Z",
-        "osm_version": 4,
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-20T14:19:37Z",
+        "osm_version": 6,
         "osm_id": 475394296,
         "lon": -4.576737,
         "lat": 54.271593,
@@ -17093,10 +17101,13 @@
       },
       "properties": {
         "name": "Camlork",
+        "name:gv": "Camlork",
         "place": "farm",
+        "postal_code": "IM4 4HT",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2010-06-03T22:28:34Z",
-        "osm_version": 3,
+        "source:postal_code": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 4,
         "osm_id": 475394520,
         "lon": -4.522493,
         "lat": 54.177476,
@@ -17475,10 +17486,11 @@
       },
       "properties": {
         "name": "Boilane",
+        "name:gv": "Boilane",
         "place": "farm",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2024-03-03T13:20:30Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-20T14:40:13Z",
+        "osm_version": 5,
         "osm_id": 475394553,
         "lon": -4.622471,
         "lat": 54.128457,
@@ -22383,10 +22395,10 @@
         "addr:street": "Corlea Road",
         "name": "Yn Rheash",
         "name:gv": "Yn Rheash",
-        "place": "farm",
+        "place": "isolated_dwelling",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2026-12-16T23:53:56Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-20T14:45:03Z",
+        "osm_version": 7,
         "osm_id": 475395140,
         "lon": -4.671915,
         "lat": 54.135666,
@@ -22449,8 +22461,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.646952,
-          54.14391
+          -4.646778,
+          54.144067
         ]
       },
       "properties": {
@@ -22460,11 +22472,11 @@
         "name": "Corlea Farm",
         "place": "farm",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2025-05-14T22:28:59Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-20T14:45:03Z",
+        "osm_version": 6,
         "osm_id": 475395145,
-        "lon": -4.646952,
-        "lat": 54.14391,
+        "lon": -4.646778,
+        "lat": 54.144067,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/475395145"
       }
@@ -23505,9 +23517,9 @@
         "addr:postcode": "IM9 3BA",
         "addr:street": "Corlea Road",
         "name": "Croit Vane",
-        "place": "farm",
-        "osm_timestamp": "2025-05-14T22:31:25Z",
-        "osm_version": 3,
+        "place": "isolated_dwelling",
+        "osm_timestamp": "2026-12-20T14:45:03Z",
+        "osm_version": 4,
         "osm_id": 961630750,
         "lon": -4.653741,
         "lat": 54.142335,
@@ -24329,6 +24341,30 @@
     },
     {
       "type": "Feature",
+      "id": 5063392621,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.668008,
+          54.135269
+        ]
+      },
+      "properties": {
+        "name": "Kerroobeg",
+        "name:gv": "Kerroobeg",
+        "place": "isolated_dwelling",
+        "tourism": "viewpoint",
+        "osm_timestamp": "2026-12-20T14:45:03Z",
+        "osm_version": 2,
+        "osm_id": 5063392621,
+        "lon": -4.668008,
+        "lat": 54.135269,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/5063392621"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 5115198725,
       "geometry": {
         "type": "Point",
@@ -24686,6 +24722,32 @@
         "lat": 54.06843,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/7776235661"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7795387147,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.521396,
+          54.355689
+        ]
+      },
+      "properties": {
+        "disused:military": "airfield",
+        "name": "Jurby Airfield",
+        "old_name": "RAF Jurby",
+        "place": "locality",
+        "wikidata": "Q7275407",
+        "wikipedia": "en:RAF Jurby",
+        "osm_timestamp": "2026-12-20T13:00:02Z",
+        "osm_version": 2,
+        "osm_id": 7795387147,
+        "lon": -4.521396,
+        "lat": 54.355689,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/7795387147"
       }
     },
     {
@@ -31045,6 +31107,50 @@
     },
     {
       "type": "Feature",
+      "id": 14504525470,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.484185,
+          54.14774
+        ]
+      },
+      "properties": {
+        "name": "Clinch's Court",
+        "place": "locality",
+        "osm_timestamp": "2026-12-19T21:53:42Z",
+        "osm_version": 1,
+        "osm_id": 14504525470,
+        "lon": -4.484185,
+        "lat": 54.14774,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14504525470"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14506105452,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.517701,
+          54.181491
+        ]
+      },
+      "properties": {
+        "name": "Mount Rule Farm",
+        "place": "farm",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 1,
+        "osm_id": 14506105452,
+        "lon": -4.517701,
+        "lat": 54.181491,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/14506105452"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25987471,
       "geometry": {
         "type": "LineString",
@@ -36621,8 +36727,12 @@
             54.146742
           ],
           [
-            -4.4822,
-            54.146643
+            -4.482198,
+            54.146646
+          ],
+          [
+            -4.482117,
+            54.146515
           ],
           [
             -4.482093,
@@ -36716,11 +36826,11 @@
         "old_name": "Douglas Gas Works",
         "place": "estate",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-10-13T21:10:04Z",
-        "osm_version": 11,
+        "osm_timestamp": "2026-12-20T00:55:20Z",
+        "osm_version": 12,
         "osm_id": 39895260,
-        "lon": -4.480711606330323,
-        "lat": 54.14626984614632,
+        "lon": -4.480711393792831,
+        "lat": 54.14626990497756,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/39895260"
       }

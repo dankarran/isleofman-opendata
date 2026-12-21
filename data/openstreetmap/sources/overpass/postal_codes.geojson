@@ -481,6 +481,27 @@
     },
     {
       "type": "Feature",
+      "id": 475392843,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.526063,
+          54.172745
+        ]
+      },
+      "properties": {
+        "fixme": "check which building this applies to",
+        "name": "Groves Cottage",
+        "place": "isolated_dwelling",
+        "postal_code": "IM4 4AP",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "source:postal_code": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 475392850,
       "geometry": {
         "type": "Point",
@@ -958,29 +979,6 @@
         "source:postal_code": "=Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-15T22:03:26Z",
         "osm_version": 4
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 475393099,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.577194,
-          54.266368
-        ]
-      },
-      "properties": {
-        "addr:country": "IM",
-        "addr:street": "Douglas Road",
-        "name": "Cammall Farm",
-        "place": "farm",
-        "postal_code": "IM6 1AW",
-        "source": "Isle of Man Government 1:25000 map (2007)",
-        "tourism": "chalet",
-        "website": "http://www.cammallfarm.co.uk",
-        "osm_timestamp": "2012-04-15T00:23:35Z",
-        "osm_version": 5
       }
     },
     {
@@ -3044,6 +3042,27 @@
     },
     {
       "type": "Feature",
+      "id": 475394296,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.576737,
+          54.271593
+        ]
+      },
+      "properties": {
+        "name": "Clyeen",
+        "name:gv": "Clyeen",
+        "place": "locality",
+        "postal_code": "IM6 1AU",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-20T14:19:37Z",
+        "osm_version": 6
+      }
+    },
+    {
+      "type": "Feature",
       "id": 475394298,
       "geometry": {
         "type": "Point",
@@ -3361,6 +3380,27 @@
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2023-03-14T11:55:00Z",
         "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 475394520,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.522493,
+          54.177476
+        ]
+      },
+      "properties": {
+        "name": "Camlork",
+        "name:gv": "Camlork",
+        "place": "farm",
+        "postal_code": "IM4 4HT",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "source:postal_code": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T14:35:45Z",
+        "osm_version": 4
       }
     },
     {
@@ -22676,24 +22716,44 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.399749,
-            54.32176
+            -4.399824,
+            54.321724
           ],
           [
-            -4.399504,
-            54.321706
+            -4.399708,
+            54.321689
           ],
           [
-            -4.39924,
-            54.321695
+            -4.399519,
+            54.321663
           ],
           [
-            -4.399036,
-            54.321718
+            -4.399274,
+            54.321643
           ],
           [
-            -4.39893,
-            54.321799
+            -4.399186,
+            54.321647
+          ],
+          [
+            -4.399113,
+            54.321665
+          ],
+          [
+            -4.399044,
+            54.321701
+          ],
+          [
+            -4.399007,
+            54.321729
+          ],
+          [
+            -4.398973,
+            54.321772
+          ],
+          [
+            -4.398828,
+            54.322002
           ],
           [
             -4.398787,
@@ -22709,8 +22769,8 @@
         "postal_code": "IM8 2PG",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-06-12T22:53:31Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-20T00:31:31Z",
+        "osm_version": 5
       }
     },
     {
@@ -54775,10 +54835,11 @@
       "properties": {
         "highway": "unclassified",
         "name": "Ballahick Way",
+        "name:gv:signed": "no",
         "postal_code": "IM9 2BH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-04-28T18:15:26Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-20T20:09:35Z",
+        "osm_version": 10
       }
     },
     {
@@ -57183,10 +57244,11 @@
       "properties": {
         "highway": "living_street",
         "name": "Cringle Close",
+        "name:gv:signed": "no",
         "postal_code": "IM9 2BZ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-04-27T19:45:59Z",
-        "osm_version": 6
+        "osm_timestamp": "2026-12-20T20:09:35Z",
+        "osm_version": 7
       }
     },
     {
