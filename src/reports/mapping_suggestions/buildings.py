@@ -4,6 +4,8 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.reports.mapping_suggestions import tag_checks
 from src.reports.mapping_suggestions.address_postcodes import tokens
+from src.reports.mapping_suggestions.photos import link, nearest_on, read_sequences
+from src.reports.mapping_suggestions.street_ends import direction
 
 """
 Survey tasks about buildings, from the OpenStreetMap buildings, named highways, addresses and urban land use
@@ -12,7 +14,9 @@ datasets
   rural_unnamed   buildings outside the urban land use areas, near a road, with no name or address: a visit
                   can find a house name on the gate or door. Buildings close together (a farm and its
                   outbuildings) are one suggestion; a group of GROUP_BUILDINGS or more is more likely a hamlet
-                  or a row of houses with no land use mapped around it, so has a status of its own.
+                  or a row of houses with no land use mapped around it, so has a status of its own. Links to
+                  Mapillary photos taken near the buildings are only to those of above average quality, for
+                  a better chance of reading a name.
   urban_numbers   streets mostly in urban land use areas with buildings along them, but fewer than a few
                   addresses mapped (with a house number or house name, and addr:street set to the street's
                   name, or another name of it such as its alt_name): walking the street gives the numbers.
@@ -41,6 +45,35 @@ OTHER_NAME_TAGS = ["alt_name", "name:en", "name:gv", "alt_name:en", "alt_name:gv
                    "loc_name:en", "short_name"]
 # Rural buildings close together in groups this big or bigger are listed as a group of buildings
 GROUP_BUILDINGS = 5
+
+
+# How close to a rural building photos were taken, for its name to be readable, and links to them for a group:
+# how far apart, and how many
+PHOTO_METRES = 30
+PHOTO_APART = 50
+MAX_PHOTOS = 3
+
+
+def building_photos(sequences, buildings):
+    """Links to where photos were taken near a group of buildings, the closest to any of them first"""
+    spots = []
+    for g in buildings:
+        near = sequences.near(g, PHOTO_METRES)
+        if near:
+            spots.append((g.distance(near[0][1]), nearest_on(near[0], g), near))
+    chosen = []
+    for spot in sorted(spots, key=lambda s: s[0]):
+        if len(chosen) < MAX_PHOTOS and all(spot[1].distance(c[1]) > PHOTO_APART for c in chosen):
+            chosen.append(spot)
+    centre = unary_union(buildings).centroid
+
+    def text(away, point):
+        metres = max(round(away), 1)
+        if len(buildings) == 1:
+            return f"{metres} m from the building"
+        return f"{direction(centre, point)} side, {metres} m from a building"
+
+    return [link(text(away, point), point, near) for away, point, near in chosen]
 
 
 class Urban:
@@ -130,6 +163,7 @@ def rural_unnamed(task):
     for i in range(len(found)):
         clusters[root(i)].append(found[i])
 
+    sequences = read_sequences().better()
     suggestions = []
     for members in clusters.values():
         members.sort(key=lambda m: m[3])
@@ -147,6 +181,7 @@ def rural_unnamed(task):
             "note": f"No name or address. {round(metres)} m from {road}.",
             "current": {"building": ", ".join(sorted({q.get("building", "yes") for q in props}))},
             "tags": {},
+            "photos": building_photos(sequences, [m[1] for m in members]),
             "sort": ((road or "").lower(), metres),
         })
     order = ["home", "other", "group"]

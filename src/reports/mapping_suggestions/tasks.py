@@ -26,8 +26,8 @@ To add a task, add an entry to TASKS:
                 tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit)
                 current    optional: relevant tags it has now, {key: value}
                 evidence   optional: [{source, text, url, address, value}], the records behind it
-                photos     optional: places with Mapillary photos nearby, [{end, at, year, pano, lat, lon}]
-                           (see photos in street_ends.py)
+                photos     optional: places with Mapillary photos nearby, [{text, when, pano, lat, lon}]
+                           (see photos.py)
                 status     optional: one of the task's statuses
               in the order they should be listed
   options     anything find needs
@@ -239,8 +239,8 @@ TASKS = [
         "title": "Find the name of a rural building",
         "mode": "survey",
         "colour": "#e7298a",
-        "sources": ["osm"],
-        "datasets": ["osm:buildings", "osm:named-highways", "osm:urban-landuse"],
+        "sources": ["osm", "mapillary"],
+        "datasets": ["osm:buildings", "osm:named-highways", "osm:urban-landuse", "mapillary:sequences"],
         "summary": "Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name "
                    "or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m "
                    "of each other are one suggestion. Garages, sheds, barns and other buildings that don't "
@@ -248,7 +248,8 @@ TASKS = [
         "how": "Look for a name or number on the gate, door or post box, or ask. Add it as "
                "<code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> "
                "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of "
-               "houses may also need <code>landuse=residential</code> drawn around it.",
+               "houses may also need <code>landuse=residential</code> drawn around it. Where there are "
+               "good quality Mapillary photos close by, the name may be readable in them.",
         "statuses": {"home": "Tagged as a house", "other": "Other buildings",
                      "group": "Group of 5 or more buildings"},
         "find": buildings.rural_unnamed,
@@ -277,15 +278,16 @@ TASKS = [
         "title": "Check how a construction site is getting on",
         "mode": "survey",
         "colour": "#d95f02",
-        "sources": ["osm"],
-        "datasets": ["osm:construction"],
+        "sources": ["osm", "mapillary"],
+        "datasets": ["osm:construction", "mapillary:sequences"],
         "summary": "Areas mapped as <code>landuse=construction</code>, which need updating once the work is "
                    "finished: any whose <code>opening_date</code> has passed first, then those that haven't been "
                    "edited or checked (<code>check_date</code>) for longest.",
         "how": "If it's finished, change the land use to what was built (such as <code>landuse=residential"
                "</code>) and map the new buildings, roads and addresses. If work is still going on, add "
                "<code>check_date</code> with the date of the visit, and anything learnt such as "
-               "<code>opening_date</code>.",
+               "<code>opening_date</code>. Where there are Mapillary photos since the site was last updated, they "
+               "may show how far it had got: use the date they were taken for <code>check_date</code>.",
         "statuses": construction.STATUSES,
         "find": construction.find,
         "options": {},

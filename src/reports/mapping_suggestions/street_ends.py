@@ -1,9 +1,9 @@
-import json
 import math
 from collections import Counter
 from shapely import STRtree
-from shapely.geometry import Point, shape
-from shapely.ops import transform, unary_union
+from shapely.geometry import Point
+from shapely.ops import unary_union
+from src.reports.mapping_suggestions.photos import link, read_sequences
 
 """
 Street ends: where a street's name signs are likely to be, with whether there are Mapillary photos there
@@ -15,12 +15,7 @@ another named street are kept. A loop has none, so its junctions with other name
 
 Only named streets are known here (the named-highways dataset), so an end that meets none may be a dead end
 or join an unnamed road.
-
-The photos are the sequences in data/mapillary/ whose line passes near an end. Where each photo was taken
-isn't in that dataset, so the links are to Mapillary's map of the place, not to a photo.
 """
-
-sequences_file = "data/mapillary/outputs/sequences/sequences.geojson"
 
 PHOTO_METRES = 20  # how close a sequence's line passes to an end: the width of a junction, and GPS error
 MERGE_METRES = 40  # ends this close that meet the same street (or none) are one, such as the two sides of a dual carriageway
@@ -29,24 +24,17 @@ TOUCHING = 0.5  # streets that share a node
 COMPASS = ["North", "North-east", "East", "South-east", "South", "South-west", "West", "North-west"]
 
 
-def read_sequences(metres):
-    with open(sequences_file) as fp:
-        features = json.load(fp)["features"]
-    return [(f["properties"], transform(metres, shape(f["geometry"]))) for f in features]
-
-
 def direction(centre, point):
     angle = math.degrees(math.atan2(point.x - centre.x, point.y - centre.y))
     return COMPASS[round(angle / 45) % 8]
 
 
 class StreetEnds:
-    def __init__(self, streets, metres):
-        """streets: every named street, as (properties, geometry in metres); metres: longitude and latitude to metres"""
+    def __init__(self, streets):
+        """streets: every named street, as (properties, geometry in metres)"""
         self.streets = streets
         self.tree = STRtree([g for _, g in streets])
-        self.sequences = read_sequences(metres)
-        self.sequence_tree = STRtree([g for _, g in self.sequences])
+        self.sequences = read_sequences()
 
     def meets(self, point, name):
         """The other named streets at a point, with their Manx names: {name: name:gv or None}"""
@@ -80,19 +68,14 @@ class StreetEnds:
         return merged
 
     def photos(self, ways):
-        """The ends of a street with Mapillary photos nearby, from north round to north-west: which end it is, the
-        streets it meets, and the year of the latest photos and whether any are 360°"""
+        """Links to the ends of a street with Mapillary photos nearby, from north round to north-west, with the
+        streets each meets"""
         centre = unary_union([g for _, g in ways]).centroid
         found = []
         for point, streets in self.ends(ways):
-            near = [self.sequences[i][0] for i in
-                    self.sequence_tree.query(point, predicate="dwithin", distance=PHOTO_METRES)]
+            near = self.sequences.near(point, PHOTO_METRES)
             if near:
-                found.append({
-                    "end": direction(centre, point),
-                    "at": [f"{n} ({gv})" if gv and gv != n else n for n, gv in streets.items()],
-                    "x": point.x, "y": point.y,
-                    "year": max(p["captured_at"] for p in near)[:4],
-                    "pano": any(p["is_pano"] for p in near),
-                })
-        return sorted(found, key=lambda f: (COMPASS.index(f["end"]), f["at"]))
+                end = direction(centre, point)
+                at = " / ".join(f"{n} ({gv})" if gv and gv != n else n for n, gv in streets.items())
+                found.append((COMPASS.index(end), at, link(f"{end} end" + (f", at {at}" if at else ""), point, near)))
+        return [f[2] for f in sorted(found, key=lambda f: f[:2])]

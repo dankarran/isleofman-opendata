@@ -1,6 +1,10 @@
 import json
 import re
 from datetime import date
+from shapely.geometry import Polygon, shape
+from shapely.ops import transform
+from src.reports.mapping_suggestions.metres import metres
+from src.reports.mapping_suggestions.photos import link, nearest_on, read_sequences
 
 """
 Construction sites to check on the ground
@@ -11,6 +15,9 @@ listed with what is known about them, those most likely to be out of date first:
 passed, then by when they were last looked at, the oldest first. That is the later of when the area was last
 edited in OpenStreetMap (osm_timestamp) and any check_date or survey:date. Editing the nodes of the area
 doesn't change its own timestamp, so moving its outline alone doesn't count as an update.
+
+A site also has a link to Mapillary if photos were taken near it since it was last updated: older ones wouldn't
+show anything new.
 
 After a visit, update the site and set check_date to the day of the visit, so it drops down the list.
 """
@@ -26,6 +33,8 @@ STATUSES = {
     "1-2-years": "Not updated for 1 to 2 years",
     "recent": "Updated in the last year",
 }
+
+PHOTO_METRES = 50  # how close to a site photos were taken: it can be seen from further than a sign can be read
 
 SHOW_TAGS = ["construction", "operator", "start_date", "opening_date", "check_date", "survey:date", "source",
              "note", "website", "ref:planning"]
@@ -54,13 +63,28 @@ def age_text(days):
     return f"{months} month{'s' if months > 1 else ''}" if months else "under a month"
 
 
+def site_photos(geometry, updated):
+    """A link to where the latest photos of a site since it was last updated were taken, if there are any"""
+    site = transform(metres, shape(geometry))
+    if site.geom_type == "LineString" and site.is_closed:
+        site = Polygon(site.coords)
+    near = read_sequences().near(site, PHOTO_METRES, since=updated.isoformat())
+    if not near:
+        return []
+    latest = max(near, key=lambda s: s[0]["captured_at"])
+    away = round(latest[1].distance(site))
+    # where the line crosses the site, the point nearest the middle of it
+    point = nearest_on(latest, site if away else site.centroid)
+    return [link(f"{away} m from the site" if away else "At the site", point, near, "%B %Y")]
+
+
 def find(task, today=None):
     today = today or date.today()
     with open(construction_file) as fp:
-        sites = [f["properties"] for f in json.load(fp)["features"]]
+        sites = [(f["properties"], f["geometry"]) for f in json.load(fp)["features"]]
 
     suggestions = []
-    for p in sites:
+    for p, geometry in sites:
         reasons = []
         edited = as_date(p.get("osm_timestamp"))
         checked_text = p.get("check_date") or p.get("survey:date")
@@ -104,6 +128,7 @@ def find(task, today=None):
             "current": {k: p[k] for k in SHOW_TAGS if p.get(k)},
             "tags": {},
             "evidence": evidence,
+            "photos": site_photos(geometry, updated),
             "updated": updated.isoformat(),
         })
 

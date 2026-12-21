@@ -1,8 +1,9 @@
 import json
 import math
 from shapely import STRtree
-from shapely.geometry import Point, shape
+from shapely.geometry import shape
 from shapely.ops import transform, unary_union
+from src.reports.mapping_suggestions.metres import LAT_METRES, LON_METRES, metres, to_metres
 from src.reports.mapping_suggestions.street_ends import StreetEnds
 
 """
@@ -26,11 +27,6 @@ outputs_dir = "data/openstreetmap/outputs/"
 # Features grouped by group_by are joined when their lines or points are this close (metres)
 GROUP_METRES = 100
 
-# Degrees to metres, near enough on the Isle of Man
-LAT_METRES = 111320
-LON_METRES = LAT_METRES * math.cos(math.radians(54.25))
-
-
 def matches(props, where):
     """where: {key: value}, where value is a string, a list of strings, True (any value) or False (absent)"""
     for key, wanted in where.items():
@@ -47,15 +43,6 @@ def matches(props, where):
         elif value != wanted:
             return False
     return True
-
-
-def metres(x, y):
-    """Longitude and latitude to metres (for distances only)"""
-    return x * LON_METRES, y * LAT_METRES
-
-
-def to_metres(lon, lat):
-    return Point(metres(lon, lat))
 
 
 def read(dataset):
@@ -101,7 +88,7 @@ def find(task):
         others = [(p, g) for p, g in features if matches(p, near["where"])]
         tree = STRtree([g for _, g in others])
 
-    street_ends = StreetEnds(features, metres) if options.get("street_photos") else None
+    street_ends = StreetEnds(features) if options.get("street_photos") else None
 
     suggestions = []
     for g in groups:
@@ -135,10 +122,7 @@ def find(task):
                 text = near["note"].format(**fields)
                 suggestion["note"] = (suggestion["note"] + " " + text).strip()
         if street_ends:
-            suggestion["photos"] = [
-                {"end": f["end"], "at": f["at"], "year": f["year"], "pano": f["pano"],
-                 "lat": round(f["y"] / LAT_METRES, 6), "lon": round(f["x"] / LON_METRES, 6)}
-                for f in street_ends.photos(g)]
+            suggestion["photos"] = street_ends.photos(g)
         suggestions.append(suggestion)
 
     order = ["near", "other"]

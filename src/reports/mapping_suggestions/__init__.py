@@ -243,10 +243,9 @@ def photos_html(s):
     e = html.escape
     items = []
     for p in s.get("photos", []):
-        at = f", at {' / '.join(p['at'])}" if p["at"] else ""
         url = f"https://www.mapillary.com/app/?lat={p['lat']}&lng={p['lon']}&z=18"
-        items.append(f'<a href="{e(url)}">{e(p["end"])} end{e(at)}</a> '
-                     f'<span class="muted">{p["year"]}{", 360°" if p["pano"] else ""}</span>')
+        items.append(f'<a href="{e(url)}">{e(p["text"])}</a> '
+                     f'<span class="muted">{p["when"]}{", 360°" if p["pano"] else ""}</span>')
     return "Mapillary photos:<br>" + "<br>".join(items) if items else ""
 
 
@@ -259,7 +258,7 @@ def task_section(task):
         rows.append(f"""      <tr>
         <td>{e(s['title'])}</td>{status}<td>{tags_html(s.get('tags', {}))}</td>
         <td>{e(s.get('note', ''))}{('<br>' + tags_html(s['current'])) if s.get('current') else ''}</td>
-        <td>{evidence_html(s)}{photos_html(s)}</td><td>{osm_links(s['elements'])}</td>
+        <td>{"<br>".join(filter(None, [evidence_html(s), photos_html(s)]))}</td><td>{osm_links(s['elements'])}</td>
       </tr>""")
     counts = ""
     if statuses:
