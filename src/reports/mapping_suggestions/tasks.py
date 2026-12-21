@@ -44,7 +44,9 @@ def tag_check(dataset, where, missing=(), group_by=None, show_tags=(), note="", 
               into several ways
     near: optional, to list first the suggestions near other features of the dataset, with statuses "near"
           and "other" (give their labels in statuses): {"where": <as above, for the other features>,
-          "metres": <how near>, "note": <added to the note of those near, with {metres}>}
+          "metres": <how near>, "note": <added to the note of those near, with {metres} or
+          {distance} ("Next to" or "<n> m from"), and the nearest one's {name}, {label} (its name with its
+          Manx name, if different, in brackets) and other tags (: as _, such as {name_gv})>}
     """
     return {
         **task,
@@ -222,7 +224,7 @@ TASKS = [
         group_by="name",
         show_tags=["highway"],
         near={"where": {"name:gv": True}, "metres": 100,
-              "note": "{metres} m from a street that has a Manx name."},
+              "note": "{distance} {label}, which has a Manx name."},
     ),
     {
         "id": "rural-building",

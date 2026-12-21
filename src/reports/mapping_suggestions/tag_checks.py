@@ -1,5 +1,6 @@
 import json
 import math
+from shapely import STRtree
 from shapely.geometry import Point, shape
 from shapely.ops import transform, unary_union
 
@@ -93,7 +94,8 @@ def find(task):
 
     near = options.get("near")
     if near:
-        others = unary_union([g for p, g in features if matches(p, near["where"])])
+        others = [(p, g) for p, g in features if matches(p, near["where"])]
+        tree = STRtree([g for _, g in others])
 
     suggestions = []
     for g in groups:
@@ -110,10 +112,22 @@ def find(task):
             "tags": {},
         }
         if near:
-            metres = unary_union([geometry for _, geometry in g]).distance(others)
+            # the nearest of the other features, named in the note (such as the street with a Manx name, a clue to
+            # which end of this one is likelier to be signed in Manx)
+            here = unary_union([geometry for _, geometry in g])
+            nearest = tree.nearest(here) if others else None
+            metres = here.distance(others[nearest][1]) if nearest is not None else math.inf
             suggestion["status"] = "near" if metres <= near["metres"] else "other"
             if suggestion["status"] == "near":
-                suggestion["note"] = (suggestion["note"] + " " + near["note"].format(metres=round(metres))).strip()
+                other = others[nearest][0]
+                name = other.get("name") or "a feature"
+                gv = other.get("name:gv")
+                fields = {k.replace(":", "_"): v for k, v in other.items() if isinstance(v, str)}
+                fields.update(metres=round(metres), name=name,
+                              label=f"{name} ({gv})" if gv and gv != name else name,
+                              distance="Next to" if metres < 1 else f"{round(metres)} m from")
+                text = near["note"].format(**fields)
+                suggestion["note"] = (suggestion["note"] + " " + text).strip()
         suggestions.append(suggestion)
 
     order = ["near", "other"]
