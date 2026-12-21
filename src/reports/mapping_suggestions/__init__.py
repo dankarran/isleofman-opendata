@@ -6,6 +6,9 @@ from src.helpers import log
 from src.reports.updated import generated, updated_html
 from src.reports.page import map_header
 from src.reports.mapping_suggestions.tasks import TASKS
+from src.reports.mapping_suggestions import tag_checks
+from shapely.geometry import shape
+from shapely.ops import nearest_points, transform, unary_union
 
 """
 Mapping suggestions report
@@ -13,7 +16,8 @@ Mapping suggestions report
 Tasks that would improve OpenStreetMap on the Isle of Man, found by comparing it with other datasets or by
 looking for features that are likely out of date. Each task is either remote (armchair mapping, from other
 data or imagery) or a survey (a visit to check something on the ground). The tasks are set up in tasks.py,
-where new ones can be added.
+where new ones can be added. A suggestion about a line (such as a street) is marked at the nearest point on
+it to its centre, so the marker sits on a street that curves.
 
 Writes:
   data.js         the tasks and their suggestions, for the map
@@ -49,6 +53,38 @@ def check_datasets():
         raise ValueError(f"Mapping suggestions: unknown datasets in tasks.py: {', '.join(unknown)}")
 
 
+def open_line(g):
+    """A line that isn't a closed way: the datasets give areas (buildings, sites) as closed LineStrings"""
+    return g.geom_type in ("LineString", "MultiLineString") and not g.is_closed
+
+
+def snap_to_lines(task, suggestions):
+    """Moves the marker of a suggestion about lines (such as a street, often split into several ways) from the
+    average of their centres, which is off the line where it curves, to the nearest point on them. The
+    geometries come from the OpenStreetMap datasets the task names; a suggestion is left where it is unless
+    all its elements are found there and are open lines (not points or areas)."""
+    wanted = {(e["type"], str(e["id"])) for s in suggestions for e in s.get("elements", [])}
+    geometries = {}
+    for ref in task.get("datasets", []):
+        provider, slug = ref.split(":", 1)
+        path = f"{tag_checks.outputs_dir}{slug}/{slug}.geojson"
+        if provider != "osm" or not wanted or not os.path.isfile(path):
+            continue
+        with open(path) as fp:
+            for feature in json.load(fp)["features"]:
+                p = feature["properties"]
+                key = (p.get("osm_type"), str(p.get("osm_id")))
+                if key in wanted and key not in geometries:
+                    geometries[key] = transform(tag_checks.metres, shape(feature["geometry"]))
+
+    for s in suggestions:
+        found = [geometries.get((e["type"], str(e["id"]))) for e in s.get("elements", [])]
+        if not found or None in found or not all(open_line(g) for g in found):
+            continue
+        at = nearest_points(unary_union(found), tag_checks.to_metres(s["lon"], s["lat"]))[0]
+        s["lat"], s["lon"] = at.y / tag_checks.LAT_METRES, at.x / tag_checks.LON_METRES
+
+
 def mapping_suggestions(output_dir):
     check_datasets()
     os.makedirs(os.path.join(output_dir, "tasks"), exist_ok=True)
@@ -56,6 +92,7 @@ def mapping_suggestions(output_dir):
     tasks = []
     for task in TASKS:
         suggestions = task["find"](task)
+        snap_to_lines(task, suggestions)
         for s in suggestions:
             s["lat"], s["lon"] = round(s["lat"], COORD_PRECISION), round(s["lon"], COORD_PRECISION)
         log(f"Mapping suggestions: {task['id']}: {len(suggestions)} suggestions")
