@@ -1,5 +1,5 @@
 // Map and list for the mapping suggestions report.
-// Expects a global DATA = {modes, tasks} (data.js), written by src/reports/mapping_suggestions
+// Expects a global DATA = {modes, places, tasks} (data.js), written by src/reports/mapping_suggestions
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
@@ -63,6 +63,16 @@ function askHtml(s) {
     `and leave out personal details such as who lives there.</p></div>`;
 }
 
+// The task's tips that apply to a suggestion: those for its status, for all of them, and for its photos
+function tipsHtml(s) {
+  const t = s.task;
+  return [(t.tips || {})[s.status], t.how, (s.photos || []).length && t.photo_tip]
+    .filter(Boolean).map((tip) => `<p>${tip}</p>`).join("");
+}
+
+// Whether the mapping tips are unfolded, kept from one popup to the next
+let tipsOpen = false;
+
 function popup(s) {
   const t = s.task;
   const first = s.elements[0];
@@ -94,7 +104,7 @@ function popup(s) {
   }
   if ((s.photos || []).length) out += photoLinks(s.photos);
   if (t.ask) out += askHtml(s) + `<h4>Or edit the map</h4>`;
-  out += `<p class="how">${t.how}</p>`;
+  out += `<details class="how"${tipsOpen ? " open" : ""}><summary>Mapping tips</summary>${tipsHtml(s)}</details>`;
   const features = s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
   out += `<p class="links">View: ${features}<br>` +
     `${ext(`${OSM}/edit?editor=id&${first.type}=${first.id}`, "Edit in iD")} · ` +
@@ -105,6 +115,16 @@ function popup(s) {
 // Copy buttons and JOSM links in popups. JOSM's remote control is called in the background, so the page stays open.
 map.on("popupopen", (e) => {
   const el = e.popup.getElement();
+  // Unfolding the tips makes the popup taller: scroll it if it's taller than the map, and keep it in view
+  const content = el.querySelector(".leaflet-popup-content");
+  content.style.maxHeight = `${popupHeight}px`;
+  content.style.overflowY = "auto";
+  el.querySelector("details.how").addEventListener("toggle", (ev) => {
+    tipsOpen = ev.target.open;
+    content.style.height = "";
+    const above = el.getBoundingClientRect().top - map.getContainer().getBoundingClientRect().top - 5;
+    if (above < 0) map.panBy([0, above]);
+  });
   el.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
     navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = "Copied"; });
   }));
@@ -128,26 +148,42 @@ items.forEach((s) => {
     radius: 6, color: PALE.has(s.status) ? s.task.colour : "#fff", weight: 1.5,
     dashArray: s.status === "conflict" ? "2 2" : null,
     fillColor: s.task.colour, fillOpacity: PALE.has(s.status) ? 0.35 : 0.9,
-  }).bindPopup(() => popup(s), {maxWidth: 340, maxHeight: popupHeight})
+  }).bindPopup(() => popup(s), {minWidth: 260, maxWidth: 340, maxHeight: popupHeight})
     .bindTooltip(esc(s.title), {direction: "top", offset: [0, -4]});
 });
 const shown = L.layerGroup().addTo(map);
 
-// State: mode tab, tasks ticked in the legend, status and text filters
-const state = {mode: "", tasks: new Set(DATA.tasks.map((t) => t.id)), status: "", q: ""};
+// State: mode tab, place, tasks ticked in the legend, status and text filters
+const state = {mode: "", place: "", tasks: new Set(DATA.tasks.map((t) => t.id)), status: "", q: ""};
+
+const inPlace = (s) => !state.place || (s.places || []).includes(state.place);
 
 const legend = document.getElementById("legend");
 function drawLegend() {
   legend.innerHTML = DATA.tasks.filter((t) => !state.mode || t.mode === state.mode).map((t) =>
     `<label title="${esc(t.summary.replace(/<[^>]+>/g, ""))}"><input type="checkbox" data-task="${t.id}"${state.tasks.has(t.id) ? " checked" : ""}>` +
     `<span class="dot" style="background:${t.colour}"></span> ${esc(t.title)}` +
-    `<span class="muted">${t.suggestions.length.toLocaleString()}</span></label>`).join("");
+    `<span class="muted">${t.suggestions.filter(inPlace).length.toLocaleString()}</span></label>`).join("");
 }
 legend.addEventListener("change", (e) => {
   const id = e.target.dataset.task;
   if (e.target.checked) state.tasks.add(id); else state.tasks.delete(id);
   drawStatuses();
   update();
+});
+
+// The city, town or village to show, linked to from its page in the gazetteer (place=laxey)
+const placeSelect = document.getElementById("place");
+DATA.places.forEach((p) => placeSelect.add(new Option(p.name, p.slug)));
+function fitPlace(options) {
+  const points = items.filter(inPlace).map((s) => [s.lat, s.lon]);
+  if (state.place && points.length) map.fitBounds(points, {padding: [20, 20], maxZoom: 17, ...options});
+}
+placeSelect.addEventListener("change", () => {
+  state.place = placeSelect.value;
+  drawLegend();
+  update();
+  fitPlace();
 });
 
 const statusSelect = document.getElementById("status");
@@ -175,7 +211,7 @@ let limit = MAX_LISTED;
 function update() {
   saveState();
   const visible = new Set(visibleTasks().map((t) => t.id));
-  current = items.filter((s) => visible.has(s.task.id) && (!state.status || s.status === state.status) &&
+  current = items.filter((s) => visible.has(s.task.id) && inPlace(s) && (!state.status || s.status === state.status) &&
     (!state.q || s.search.includes(state.q)));
   shown.clearLayers();
   current.forEach((s) => markers[s.key].addTo(shown));
@@ -197,7 +233,8 @@ list.addEventListener("click", (e) => {
   const li = e.target.closest("li[data-key]");
   if (!li) return;
   const s = items.find((x) => x.key === li.dataset.key);
-  map.setView([s.lat, s.lon], Math.max(map.getZoom(), 17));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([s.lat, s.lon], Math.max(map.getZoom(), 17), {animate: false});
   markers[s.key].openPopup();
 });
 
@@ -216,7 +253,7 @@ function setMode(mode) {
 }
 
 // The page's address keeps what is shown (see assets/hash.js): a task after # when it's the only one ticked
-// (index.html#farm), otherwise tasks=<id>,<id> for those ticked (none: tasks=none); and mode=, status=, q= and the
+// (index.html#farm), otherwise tasks=<id>,<id> for those ticked (none: tasks=none); and mode=, place=, status=, q= and the
 // map view. Any other text after # is the filter text.
 function saveState() {
   const ticked = DATA.tasks.filter((t) => state.tasks.has(t.id)).map((t) => t.id);
@@ -229,6 +266,7 @@ const linked = pageHash.search((v) => Object.hasOwn(tasks, v));
 if (linked) state.tasks = new Set([linked]);
 else if (pageHash.has("tasks")) state.tasks = new Set(pageHash.list("tasks").filter((id) => Object.hasOwn(tasks, id)));
 state.status = pageHash.get("status");
+if (pageHash.input("place", placeSelect, true)) state.place = placeSelect.value;
 if (pageHash.input("q", filter, true)) state.q = filter.value.trim().toLowerCase();
 setMode(Object.hasOwn(DATA.modes, pageHash.get("mode")) ? pageHash.get("mode") : "");
-pageHash.map(map);
+pageHash.map(map, () => fitPlace({animate: false}));

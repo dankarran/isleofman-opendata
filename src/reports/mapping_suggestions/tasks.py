@@ -13,7 +13,10 @@ To add a task, add an entry to TASKS:
   mode        "remote" or "survey"
   colour      marker colour on the map
   summary     a sentence on what the task finds and why it helps (HTML)
-  how         how to do it, shown with each suggestion (HTML)
+  how         how to do it, shown with every suggestion as its mapping tips (HTML). Optional if there are tips
+  tips        optional: {status: how to do those (HTML)}, shown before how with the suggestions of that status
+              only, for a task whose statuses are different jobs or need different care
+  photo_tip   optional: how to use the Mapillary photos (HTML), shown after how with suggestions that have some
   ask         optional: for tasks someone local may know the answer to without editing the map, {"question", "note"}:
               what to ask them, and the start of an OpenStreetMap note for them to finish (text, with {title}
               for the suggestion's title). Shown with a link to leave a note at that spot
@@ -90,10 +93,13 @@ TASKS = [
                    "land transaction, a planning application or a company's registered address, near features "
                    "that already have that postcode (or, for a postcode not yet mapped, others in its sector).",
         "how": "Check the address matches, then add <code>addr:postcode</code>, with "
-               "<code>source:addr:postcode</code> naming the dataset. Higher confidence: features with the "
-               "same postcode are close by. New postcode: the postcode isn't in OpenStreetMap yet, but others "
-               "in its sector plus alpha are close by, so adding it puts it on the map. Conflicts: the datasets disagree, so check another source before "
-               "adding one.",
+               "<code>source:addr:postcode</code> naming the dataset.",
+        "tips": {
+            "high-new": "This postcode isn't in OpenStreetMap yet, but others in its sector plus alpha are close by, "
+                        "so adding it puts it on the map.",
+            "high": "Other features with this postcode are close by, so it's likely to be right.",
+            "conflict": "The datasets disagree about this postcode, so check another source before adding one.",
+        },
         "statuses": {"high-new": "High confidence, new postcode", "high": "High confidence",
                      "medium": "Medium confidence", "low": "Low confidence",
                      "conflict": "Conflicting postcodes"},
@@ -113,10 +119,13 @@ TASKS = [
                    "as addresses often use the English name of a street signed in Manx), and addresses with a house number "
                    "but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street "
                    "close together are one suggestion.",
-        "how": "Near-misses: the street nearby is spelt nearly the same, so correct <code>addr:street</code> to "
-               "match it, once you're sure it's the same street. No street nearby: the street may be unmapped, "
-               "unnamed or named differently, or the address may be wrong; check imagery or other sources. No "
-               "street: add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.",
+        "tips": {
+            "typo": "The street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, "
+                    "once you're sure it's the same street.",
+            "unknown": "The street may be unmapped, unnamed or named differently, or the address may be wrong: check "
+                       "imagery or other sources.",
+            "missing": "Add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.",
+        },
         "statuses": {"typo": "Nearly matches a street nearby", "unknown": "No street of that name nearby",
                      "missing": "No street given"},
         "find": street_names.address_streets,
@@ -168,16 +177,20 @@ TASKS = [
                    "node is in or next to, draw a farmyard where there's none, add a postcode or a full address "
                    "found under the farm's name (with or without \"Farm\") near where the farm is, and draw the "
                    "buildings in farmyards that have none.",
-        "how": "Name the farmyard: add the farm's <code>name</code> to the farmyard, checking on imagery that it "
-               "is the farm's. Draw the farmyard: trace the yard and buildings around the farm node from aerial "
-               "imagery as <code>landuse=farmyard</code>, with the farm's name. Postcode: check the address is "
-               "this farm (farm names are used more than once on the island), then add <code>postal_code</code> "
-               "with <code>source:postal_code</code>. Full address: add the address tags to the farmyard, or to "
-               "the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard. "
-               "If it no longer looks like a working farm (the buildings converted to houses, or gone), change "
-               "<code>place=farm</code> to <code>place=locality</code> (or <code>place=isolated_dwelling</code> "
-               "where the name is now that of a single house) and map the area as what it is now, such as "
-               "<code>landuse=residential</code>, instead of a farmyard.",
+        "tips": {
+            "name-farmyard": "Add the farm's <code>name</code> to the farmyard, checking on imagery that it is the "
+                             "farm's.",
+            "draw-farmyard": "Trace the yard and buildings around the farm node from aerial imagery as "
+                             "<code>landuse=farmyard</code>, with the farm's name.",
+            "postcode": "Check the address is this farm (farm names are used more than once on the island), then add "
+                        "<code>postal_code</code> with <code>source:postal_code</code>.",
+            "address": "Check the address is this farm (farm names are used more than once on the island), then add "
+                       "the address tags to the farmyard, or to the farmhouse if it is mapped.",
+            "buildings": "Trace the farmhouse and farm buildings in the yard from aerial imagery.",
+        },
+        "how": "If it's no longer a working farm, change <code>place=farm</code> to <code>place=locality</code> (or "
+               "<code>place=isolated_dwelling</code> if it's now a single house), and map the area as what it is "
+               "now, such as <code>landuse=residential</code>, instead of a farmyard.",
         "statuses": farms.STATUSES,
         "find": farms.find,
         # datasets with addresses, in order of preference for source:postal_code where more than one agrees
@@ -231,9 +244,9 @@ TASKS = [
                 "name first, as signs are often put up across an area at once.",
         how="Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt "
             "as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, "
-            "so the street isn't checked again. A photo helps others check it. Where there are Mapillary "
-            "photos near an end of the street, they may show the sign: check when they were taken, and only "
-            "add <code>name:gv:signed=no</code> from one if you can read the whole sign.",
+            "so the street isn't checked again. A photo helps others check it.",
+        photo_tip="The Mapillary photos may show the sign: check when they were taken, and only add "
+                  "<code>name:gv:signed=no</code> from one if you can read the whole sign.",
         ask={"question": "Is there a Manx name on the sign for {title}? If so, what is it?",
              "note": "Manx name on the street sign for {title} (or none): "},
         statuses={"near": "Near streets with a Manx name", "other": "Other streets"},
@@ -264,9 +277,10 @@ TASKS = [
                    "shop, sports centre, campsite, quarry or other such site.",
         "how": "Look for a name or number on the gate, door or post box, or ask. Add it as "
                "<code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> "
-               "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of "
-               "houses may also need <code>landuse=residential</code> drawn around it. Where there are "
-               "good quality Mapillary photos close by, the name may be readable in them.",
+               "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it.",
+        "tips": {"group": "A group of houses this size may need <code>landuse=residential</code> drawn around it, as "
+                          "well as their names."},
+        "photo_tip": "The name may be readable in the Mapillary photos.",
         "ask": {"question": "Do you know the name or number shown outside?",
                 "note": "The house name or number shown outside is: "},
         "statuses": {"home": "Tagged as a house", "other": "Other buildings",
@@ -333,8 +347,9 @@ TASKS = [
         "how": "If it's finished, change the land use to what was built (such as <code>landuse=residential"
                "</code>) and map the new buildings, roads and addresses. If work is still going on, add "
                "<code>check_date</code> with the date of the visit, and anything learnt such as "
-               "<code>opening_date</code>. Where there are Mapillary photos since the site was last updated, they "
-               "may show how far it had got: use the date they were taken for <code>check_date</code>.",
+               "<code>opening_date</code>.",
+        "photo_tip": "The Mapillary photos were taken since the site was last updated, so may show how far it had "
+                     "got: use the date they were taken for <code>check_date</code>.",
         "ask": {"question": "Is work still going on here, or is it finished? What was built?",
                 "note": "This is mapped as a construction site. What's there now, and when it was seen: "},
         "statuses": construction.STATUSES,

@@ -157,7 +157,8 @@ def reports(interactive=True):
         if update_text != "y":
             return
 
-    for report in REPORTS:
+    # the gazetteer links to the mapping suggestions in each place, so those are built first
+    for report in sorted(REPORTS, key=lambda r: r["slug"] != "mapping-suggestions"):
         log(f"Building report: {report['title']}")
         report["updated"] = report["build"](os.path.join(reports_dir, report["slug"]))
 

@@ -5,9 +5,10 @@ import html
 from src.helpers import log
 from src.reports.updated import generated, updated_html
 from src.reports.page import map_header
+from src.reports.gazetteer import place_areas
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.mapping_suggestions import tag_checks
-from shapely.geometry import shape
+from shapely.geometry import Point, shape
 from shapely.ops import nearest_points, transform, unary_union
 
 """
@@ -17,7 +18,8 @@ Tasks that would improve OpenStreetMap on the Isle of Man, found by comparing it
 looking for features that are likely out of date. Each task is either remote (armchair mapping, from other
 data or imagery) or a survey (a visit to check something on the ground). The tasks are set up in tasks.py,
 where new ones can be added. A suggestion about a line (such as a street) is marked at the nearest point on
-it to its centre, so the marker sits on a street that curves.
+it to its centre, so the marker sits on a street that curves. Each suggestion has the gazetteer's places whose
+area its marker is in (none in the countryside, two where areas overlap), for the map's place filter.
 
 Writes:
   data.js         the tasks and their suggestions, for the map
@@ -28,6 +30,8 @@ Writes:
                   each task's suggestions as GeoJSON points, for other tools (such as MapRoulette)
   tasks.json      each task's id, title, mode, number of suggestions and the datasets it uses, which the site's
                   home page uses to link each dataset's tile to the tasks that use it
+  places.json     the number of each task's suggestions in each city, town and village, which the gazetteer uses
+                  to link to them
 """
 
 # TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
@@ -51,6 +55,14 @@ def check_datasets():
     unknown = sorted({d for t in TASKS for d in t.get("datasets", []) if d not in known})
     if unknown:
         raise ValueError(f"Mapping suggestions: unknown datasets in tasks.py: {', '.join(unknown)}")
+
+
+def check_tips():
+    """Every task has tips for all its suggestions, and its tips are for statuses it has."""
+    for t in TASKS:
+        tips, statuses = set(t.get("tips", {})), set(t.get("statuses", {}))
+        if tips - statuses or not (t.get("how") or (statuses and tips == statuses)):
+            raise ValueError(f"Mapping suggestions: tips in tasks.py don't match the statuses of {t['id']}")
 
 
 def open_line(g):
@@ -85,8 +97,25 @@ def snap_to_lines(task, suggestions):
         s["lat"], s["lon"] = at.y / tag_checks.LAT_METRES, at.x / tag_checks.LON_METRES
 
 
+def add_places(tasks):
+    """Sets each suggestion's places, the slugs of those whose area it is in. Returns every place, as
+    [{slug, name, suggestions: {task id: number}}]."""
+    areas = place_areas()
+    places = [{"slug": place["slug"], "name": place["name"], "suggestions": {}} for place, _ in areas]
+    for task in tasks:
+        for s in task["suggestions"]:
+            at = Point(s["lon"], s["lat"])
+            found = [p for p, (_, geometry) in zip(places, areas) if geometry.covers(at)]
+            if found:
+                s["places"] = [p["slug"] for p in found]
+            for p in found:
+                p["suggestions"][task["id"]] = p["suggestions"].get(task["id"], 0) + 1
+    return places
+
+
 def mapping_suggestions(output_dir):
     check_datasets()
+    check_tips()
     os.makedirs(os.path.join(output_dir, "tasks"), exist_ok=True)
 
     tasks = []
@@ -98,6 +127,7 @@ def mapping_suggestions(output_dir):
         log(f"Mapping suggestions: {task['id']}: {len(suggestions)} suggestions")
         tasks.append({**{k: v for k, v in task.items() if k not in ("find", "options", "datasets")},
                       "suggestions": suggestions})
+    places = add_places(tasks)
 
     for task in tasks:
         with open(os.path.join(output_dir, "tasks", f"{task['id']}.geojson"), "w") as fp:
@@ -110,10 +140,14 @@ def mapping_suggestions(output_dir):
                    for task, t in zip(TASKS, tasks)], fp, ensure_ascii=False, indent=2)
         fp.write("\n")
 
+    with open(os.path.join(output_dir, "places.json"), "w") as fp:
+        json.dump(places, fp, ensure_ascii=False, indent=2)
+        fp.write("\n")
+
     updated = generated()
     with open(os.path.join(output_dir, "data.js"), "w") as fp:
         fp.write("// Written by src/reports/mapping_suggestions; read by map.js\n")
-        fp.write(f"const DATA = {json_script({'modes': MODES, 'tasks': tasks})};\n")
+        fp.write(f"const DATA = {json_script({'modes': MODES, 'places': [{'slug': p['slug'], 'name': p['name']} for p in places], 'tasks': tasks})};\n")
     with open(os.path.join(output_dir, "index.html"), "w") as fp:
         fp.write(map_html(tasks, updated))
     with open(os.path.join(output_dir, "list.html"), "w") as fp:
@@ -200,6 +234,7 @@ def map_html(tasks, updated):
       <div class="tabs" id="modes" role="tablist" aria-label="Where the task is done">{tabs}</div>
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
+        <select id="place" aria-label="Place"><option value="">Everywhere</option></select>
         <select id="status" aria-label="Status" hidden><option value="">Any status</option></select>
         <input type="search" id="filter" placeholder="Filter by name, address or postcode">
       </div>
@@ -251,6 +286,14 @@ def photos_html(s):
     return "Mapillary photos:<br>" + "<br>".join(items) if items else ""
 
 
+def tips_html(task):
+    """All of a task's tips, those for one status labelled with it (popups on the map show only those that apply)"""
+    tips = "".join(f"<li>{html.escape(task['statuses'][status])}: {tip}</li>"
+                   for status, tip in task.get("tips", {}).items())
+    general = " ".join(filter(None, [task.get("how"), task.get("photo_tip")]))
+    return (f'<ul class="muted">{tips}</ul>' if tips else "") + (f'<p class="muted">{general}</p>' if general else "")
+
+
 def task_section(task):
     e = html.escape
     statuses = task.get("statuses", {})
@@ -269,7 +312,7 @@ def task_section(task):
     return f"""
     <h2 id="{task['id']}">{e(task['title'])} <span class="badge ms-mode-{task['mode']}">{MODES[task['mode']]}</span></h2>
     <p>{task['summary']}</p>
-    <p class="muted">{task['how']}</p>
+    {tips_html(task)}
     <p>{len(task['suggestions']):,} suggestions · <a href="index.html#{task['id']}">Map</a> ·
       <a href="tasks/{task['id']}.geojson">GeoJSON</a></p>
     {counts}

@@ -26,6 +26,9 @@ A place's area is worked out the same way as for the Manx street names report: i
 boundary (an admin_level=8 boundary tagged place=*) where it has one, else its place=* outline, else
 a circle around its point, with villages taking in nearby residential streets. Within a place, every
 OSM way with the same name is treated as one street, even where the ways don't join up.
+
+Each page also links to the mapping suggestions in the place, from the places.json written by the Mapping
+suggestions report, which is built first (see reports in __init__.py) and uses place_areas from here.
 """
 
 TITLE = "Isle of Man gazetteer"
@@ -38,6 +41,10 @@ osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
 boundaries_file = osm_dir + "outputs/admin-boundaries/admin-boundaries.geojson"
 places_file = osm_dir + "outputs/named-places/named-places.geojson"
+
+# The number of suggestions for each task in each place, and the tasks' titles
+suggestion_places_file = "reports/mapping-suggestions/places.json"
+suggestion_tasks_file = "reports/mapping-suggestions/tasks.json"
 
 PLACE_TYPES = ["city", "town", "village"]
 
@@ -71,18 +78,12 @@ IMAGE_WIDTHS = {"trunk": 7, "primary": 7, "primary_link": 5, "secondary": 6, "te
 IMAGE_WIDTH_DEFAULT = 3.5
 
 
-def gazetteer(output_dir):
-    os.makedirs(os.path.join(output_dir, "images"), exist_ok=True)
-
+def read_places():
+    """The named highways, and what places_with_roads needs: (places, highways, boundaries, osm_places)."""
     # read_file is very slow on this file (every OSM tag becomes a column), so parse it directly
     with open(highways_file) as fp:
         features = [f for f in json.load(fp)["features"] if f["properties"].get("highway") not in NOT_STREETS]
     highways = geopandas.GeoDataFrame.from_features(features, crs=4326)
-    # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
-    way_geometries = dict(zip(highways["osm_id"], highways.geometry))
-    # every road that isn't a path, for finding which road a pavement runs beside
-    road_lines = highways.loc[~highways["highway"].isin(PATHS), ["name", "geometry"]].to_crs(32630) \
-        .reset_index(drop=True)
 
     with open(boundaries_file) as fp:
         boundary_features = json.load(fp)["features"]
@@ -91,11 +92,40 @@ def gazetteer(output_dir):
         osm_places = {f"{f['properties']['osm_type']}/{f['properties']['osm_id']}": f
                       for f in json.load(fp)["features"]}
 
+    return gazetteer_places(osm_places, boundary_features), highways, boundaries, osm_places
+
+
+def place_areas():
+    """Each place in the gazetteer, sorted by name, and its area: [(place, geometry)]. A few areas overlap.
+    Used by the Mapping suggestions report."""
+    return [(place, geometry) for place, geometry, *_ in places_with_roads(*read_places())]
+
+
+def read_suggestions():
+    """The mapping suggestions in each place: {place slug: [{id, title, mode, count}]}, in the tasks' order."""
+    with open(suggestion_tasks_file) as fp:
+        tasks = json.load(fp)
+    with open(suggestion_places_file) as fp:
+        places = json.load(fp)
+    return {p["slug"]: [{"id": t["id"], "title": t["title"], "mode": t["mode"], "count": p["suggestions"][t["id"]]}
+                        for t in tasks if p["suggestions"].get(t["id"])] for p in places}
+
+
+def gazetteer(output_dir):
+    os.makedirs(os.path.join(output_dir, "images"), exist_ok=True)
+
+    places, highways, boundaries, osm_places = read_places()
+    suggestions = read_suggestions()
+    # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
+    way_geometries = dict(zip(highways["osm_id"], highways.geometry))
+    # every road that isn't a path, for finding which road a pavement runs beside
+    road_lines = highways.loc[~highways["highway"].isin(PATHS), ["name", "geometry"]].to_crs(32630) \
+        .reset_index(drop=True)
+
     # the island's land, for the static maps: the sheadings reach to the coast
-    land = unary_union([shape(f["geometry"]) for f in boundary_features
+    land = unary_union([shape(f["geometry"]) for f in boundaries.values()
                         if f["properties"].get("admin_level") == "6"])
 
-    places = gazetteer_places(osm_places, boundary_features)
     updated = osm_updated()
 
     summaries = []
@@ -103,7 +133,7 @@ def gazetteer(output_dir):
                                                                                  osm_places):
         name_gv = place["name_gv"] or name_gv
         summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways,
-                              way_geometries, road_lines, land, updated)
+                              way_geometries, road_lines, land, updated, suggestions.get(place["slug"], []))
         summaries.append(summary)
         log(f"{place['name']}: {summary['streets']} streets from {summary['ways']} ways")
 
@@ -145,7 +175,7 @@ def slugify(text):
 
 
 def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways, way_geometries,
-                road_lines, land, updated):
+                road_lines, land, updated, suggestions):
     roads = without_pavements(roads, road_lines)
     streets = group_streets(roads, way_geometries)
 
@@ -184,7 +214,7 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, 
     draw_map(os.path.join(output_dir, image), summary, roads, geometry, highways, land)
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
-        fp.write(place_html(summary, data, image, updated))
+        fp.write(place_html(summary, data, image, updated, suggestions))
 
     return summary
 
@@ -413,7 +443,35 @@ def place_title(summary):
     return name
 
 
-def place_html(summary, data, image, updated):
+def improve_html(summary, suggestions):
+    """The Improve this place panel: links to the place's mapping suggestions, those for people who know it first"""
+    if not suggestions:
+        return ""
+    name = html.escape(summary["name"])
+    report = "../mapping-suggestions/index.html"
+    total = sum(t["count"] for t in suggestions)
+
+    def task_list(mode, heading):
+        items = "".join(
+            f"""
+          <li><a href="{report}#{t['id']}&amp;place={summary['slug']}">{html.escape(t['title'])}</a>
+            <span class="muted">{t['count']:,}</span></li>""" for t in suggestions if t["mode"] == mode)
+        return f"""
+        <p>{heading}</p>
+        <ul>{items}
+        </ul>""" if items else ""
+
+    survey = task_list("survey", f"<strong>If you know {name}</strong>, or are out and about there. Choose one on the "
+                                 f"map to answer its question, with no account needed:")
+    remote = task_list("remote", "<strong>From home</strong>, by editing OpenStreetMap:")
+    return f"""
+      <details class="gz-improve">
+        <summary>Improve this place <span class="muted">{total:,} suggestion{"" if total == 1 else "s"}</span></summary>{survey}{remote}
+        <p><a href="{report}#place={summary['slug']}">See them all on a map</a></p>
+      </details>"""
+
+
+def place_html(summary, data, image, updated, suggestions):
     name = place_title(summary)
     title = html.escape(f"{name} - {TITLE}")
     count = f"{summary['streets']} street" + ("" if summary["streets"] == 1 else "s")
@@ -451,7 +509,7 @@ def place_html(summary, data, image, updated):
       <a href="{image}">Map image</a></p>
       <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
   <div class="layout">
-    <aside>
+    <aside>{improve_html(summary, suggestions)}
       <input type="search" id="filter" placeholder="Filter streets">
       <ul id="streets" class="gz-streets"></ul>
     </aside>

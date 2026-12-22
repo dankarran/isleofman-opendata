@@ -6,8 +6,9 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 
 ## What's in it
 
-  * A map of tasks that can be filtered by where, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
+  * A map of tasks that can be filtered by where, place, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
   * For the tasks done in person, a question for people who know the place, with a link to leave an OpenStreetMap note at that spot. It doesn't need an account or any editing. The note page can't be given any text, so there's an opening line to copy.
+  * A place can be linked to with `place=`, on its own or with a task, such as [`#manx-name-unknown&place=laxey`](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#manx-name-unknown&place=laxey). Places are the cities, towns and villages in the [gazetteer](../gazetteer/), with the same areas, so suggestions in the countryside aren't in any and a few are in two.
   * A table page, and a GeoJSON file for each task.
 
 ## Tasks
@@ -33,4 +34,4 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 
 ## How it's built
 
-Tasks are set up in `src/reports/mapping_suggestions/tasks.py`, where new ones can be added. Simple tasks that look for features with some tags but not others (`tag_check`) need no code of their own. A task's optional `ask` sets the question and the start of the note.
+Tasks are set up in `src/reports/mapping_suggestions/tasks.py`, where new ones can be added. Simple tasks that look for features with some tags but not others (`tag_check`) need no code of their own. A task's optional `ask` sets the question and the start of the note. Its `how` is shown as mapping tips with every suggestion, and its `tips` only with those of one status, such as the farms whose farmyard needs drawing.
