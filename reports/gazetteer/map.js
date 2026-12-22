@@ -30,7 +30,7 @@ map.fitBounds(bounds, {maxZoom: 17, padding: [20, 20]});
 
 // Markers for the other places, each a link to its page (as in the Manx street names report)
 map.createPane("places");
-map.getPane("places").style.zIndex = 650;
+map.getPane("places").style.zIndex = 640;  // above the roads, below the labels (Leaflet's tooltip pane, 650) and popups
 const canHover = window.matchMedia("(hover: hover)").matches;
 const dotSize = canHover ? 16 : 22;
 (DATA.others || []).forEach((p) => {
@@ -42,7 +42,7 @@ const dotSize = canHover ? 16 : 22;
   });
   const marker = L.marker([p.lat, p.lon], {icon, pane: "places", keyboard: false}).addTo(map);
   if (canHover) {
-    marker.bindTooltip(esc(label), {direction: "right", offset: [dotSize / 2, 0], className: "place-label", pane: "places"});
+    marker.bindTooltip(esc(label), {direction: "right", offset: [dotSize / 2, 0], className: "place-label"});
   }
 });
 

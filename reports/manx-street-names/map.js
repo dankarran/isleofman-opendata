@@ -37,7 +37,7 @@ map.fitBounds(bounds, {maxZoom: 17, padding: [20, 20]});
 // place's page, so a tap follows it natively on touch screens without relying
 // on Leaflet's click handling.
 map.createPane("places");
-map.getPane("places").style.zIndex = 650;  // above the roads, below popups
+map.getPane("places").style.zIndex = 640;  // above the roads, below the labels (Leaflet's tooltip pane, 650) and popups
 // Names show on hover only where the device can hover: on touch screens a hover
 // label can make iOS treat the first tap as a hover.
 const canHover = window.matchMedia("(hover: hover)").matches;
@@ -51,7 +51,7 @@ const dotSize = canHover ? 16 : 22;
   });
   const marker = L.marker([p.lat, p.lon], {icon, pane: "places", keyboard: false}).addTo(map);
   if (canHover) {
-    marker.bindTooltip(esc(label), {direction: "right", offset: [dotSize / 2, 0], className: "place-label", pane: "places"});
+    marker.bindTooltip(esc(label), {direction: "right", offset: [dotSize / 2, 0], className: "place-label"});
   }
 });
 
