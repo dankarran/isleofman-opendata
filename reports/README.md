@@ -30,6 +30,7 @@ The options can be in any order:
 | --- | --- |
 | `q=` | the filter text |
 | `map=<zoom>/<lat>/<lon>` | the map view |
+| `open=` | the suggestion whose popup is open, in the mapping suggestions |
 | `hide=` | legend entries unticked, separated by commas |
 | `type=`, `sort=`, `status=`, `group=` and so on | the report's own dropdowns and tabs, by name |
 

@@ -21,9 +21,12 @@ const items = [];
 const tasks = {};
 DATA.tasks.forEach((t) => {
   tasks[t.id] = t;
-  t.suggestions.forEach((s, i) => {
+  t.suggestions.forEach((s) => {
     s.task = t;
-    s.key = `${t.id}-${i}`;
+    // what it is about, which stays the same when the report is rebuilt, for links to it (open=): the note or first
+    // feature, then its status, as a farm can have several suggestions
+    s.about = `${t.id}/${s.osm_note ? `note/${s.osm_note}` : `${s.elements[0].type}/${s.elements[0].id}`}`;
+    s.key = s.status ? `${s.about}/${s.status}` : s.about;
     s.search = [s.title, s.note, ...Object.values(s.tags || {}),
       ...(s.evidence || []).flatMap((e) => [e.text, e.address || ""])].join(" ").toLowerCase();
     items.push(s);
@@ -56,11 +59,13 @@ function photoLinks(photos) {
 
 // For someone who knows the answer but doesn't edit the map: a question, the start of a note to copy (OpenStreetMap's
 // note page can't be given any text) and a link to leave the note, with its marker at the suggestion
-function askHtml(s) {
-  const fill = (text) => text.replaceAll("{title}", () => s.title);
+function askHtml(s, ask) {
+  const values = {title: s.title, fixme: (s.current || {}).fixme || (s.current || {}).FIXME || ""};
+  if (s.elements.length) values.link = `https://osm.org/${s.elements[0].type}/${s.elements[0].id}`;
+  const fill = (text) => text.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
   const url = `${OSM}/note/new?lat=${s.lat}&lon=${s.lon}#map=19/${s.lat}/${s.lon}`;
-  const start = fill(s.task.ask.note);
-  return `<div class="ms-ask"><h4>Know the answer?</h4><p>${esc(fill(s.task.ask.question))}</p>` +
+  const start = fill(ask.note);
+  return `<div class="ms-ask"><h4>Know the answer?</h4><p>${esc(fill(ask.question))}</p>` +
     `<p>${ext(url, "Leave a note on OpenStreetMap")} for a mapper to add it. You don't need an account. You could start with:</p>` +
     `<div class="ms-tag"><q>${esc(start.trim())}</q> <button type="button" data-copy="${esc(start)}">Copy</button></div>` +
     `<p class="muted">Notes are public. Share what you've seen or know yourself, not what's on another map, ` +
@@ -109,9 +114,10 @@ function popup(s) {
   if ((s.photos || []).length) out += photoLinks(s.photos);
   if (s.osm_note) {
     out += `<div class="ms-ask"><h4>Know the answer?</h4><p>${ext(`${OSM}/note/${s.osm_note}`, "Reply to the note on OpenStreetMap")}. ` +
-      `You'll need a free account.</p></div>`;
+      `You'll need a free account.</p></div><h4>Or edit the map</h4>`;
   }
-  if (t.ask) out += askHtml(s) + `<h4>Or edit the map</h4>`;
+  const ask = (t.asks || {})[s.status] || t.ask;
+  if (ask) out += askHtml(s, ask) + `<h4>Or edit the map</h4>`;
   out += `<details class="how"${tipsOpen ? " open" : ""}><summary>Mapping tips</summary>${tipsHtml(s)}</details>`;
   const features = s.osm_note ? ext(`${OSM}/note/${s.osm_note}`, `note ${s.osm_note}`)
     : s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
@@ -160,7 +166,9 @@ items.forEach((s) => {
     dashArray: s.status === "conflict" ? "2 2" : null,
     fillColor: s.task.colour, fillOpacity: PALE.has(s.status) ? 0.35 : 0.9,
   }).bindPopup(() => popup(s), {minWidth: 260, maxWidth: 340, maxHeight: popupHeight})
-    .bindTooltip(esc(s.title), {direction: "top", offset: [0, -4]});
+    .bindTooltip(esc(s.title), {direction: "top", offset: [0, -4]})
+    .on("popupopen", () => pageHash.set("open", s.key))
+    .on("popupclose", () => pageHash.set("open", ""));
 });
 const shown = L.layerGroup().addTo(map);
 
@@ -249,10 +257,13 @@ list.addEventListener("click", (e) => {
   const li = e.target.closest("li[data-key]");
   if (!li) return;
   const s = items.find((x) => x.key === li.dataset.key);
-  // not animated, as that would get in the way of the popup moving the map to fit itself in
-  map.setView([s.lat, s.lon], Math.max(map.getZoom(), 17), {animate: false});
+  goTo(s);
   markers[s.key].openPopup();
 });
+// not animated, as that would get in the way of the popup moving the map to fit itself in
+function goTo(s) {
+  map.setView([s.lat, s.lon], Math.max(map.getZoom(), 17), {animate: false});
+}
 
 // Mode tabs
 document.getElementById("modes").addEventListener("click", (e) => {
@@ -269,8 +280,8 @@ function setMode(mode) {
 }
 
 // The page's address keeps what is shown (see assets/hash.js): a task after # when it's the only one ticked
-// (index.html#farm), otherwise tasks=<id>,<id> for those ticked (none: tasks=none); and mode=, place=, status=, q= and the
-// map view. Any other text after # is the filter text.
+// (index.html#farm), otherwise tasks=<id>,<id> for those ticked (none: tasks=none); and mode=, place=, status=, q=, the
+// suggestion whose popup is open (open=<task>/<type>/<id>/<status>) and the map view. Any other text after # is the filter text.
 function saveState() {
   const ticked = DATA.tasks.filter((t) => state.tasks.has(t.id)).map((t) => t.id);
   pageHash.setMain(ticked.length === 1 ? ticked[0] : "");
@@ -288,4 +299,10 @@ state.status = pageHash.get("status") || (linked === "fixme" ? "fixme" : "");
 if (pageHash.input("place", placeSelect, true)) state.place = placeSelect.value;
 if (pageHash.input("q", filter, true)) state.q = filter.value.trim().toLowerCase();
 setMode(Object.hasOwn(DATA.modes, pageHash.get("mode")) ? pageHash.get("mode") : "");
-pageHash.map(map, () => fitPlace({animate: false}));
+// The suggestion to open, if it's among those shown. Its status may have changed since the link was copied.
+const openKey = pageHash.get("open");
+const opened = openKey && (current.find((s) => s.key === openKey) ||
+  current.find((s) => openKey === s.about || openKey.startsWith(`${s.about}/`)));
+pageHash.map(map, () => { if (opened) goTo(opened); else fitPlace({animate: false}); });
+if (opened) markers[opened.key].openPopup();
+else pageHash.set("open", "");
