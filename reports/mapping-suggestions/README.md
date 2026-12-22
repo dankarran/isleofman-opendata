@@ -8,7 +8,7 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 
   * A map of tasks that can be filtered by where, place, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
   * For the tasks done in person, and the possible Manx place names, a question for people who know the place, with a link to leave an OpenStreetMap note at that spot. It doesn't need an account or any editing. The note page can't be given any text, so there's an opening line to copy.
-  * A place can be linked to with `place=`, on its own or with a task, such as [`#manx-name-unknown&place=laxey`](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#manx-name-unknown&place=laxey). Places are those in the [gazetteer](../gazetteer/), with the same areas, so suggestions in the countryside aren't in any and a few are in two.
+  * A place can be linked to with `place=`, on its own or with a task, such as [`#manx-name-unknown&place=laxey`](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#manx-name-unknown&place=laxey). Places are those in the [gazetteer](../gazetteer/), with the same areas, so some suggestions in the countryside aren't in any, and those in a place inside a town are in both.
   * A table page, and a GeoJSON file for each task.
 
 ## Tasks

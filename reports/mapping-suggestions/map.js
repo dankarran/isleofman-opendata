@@ -1,5 +1,5 @@
 // Map and list for the mapping suggestions report.
-// Expects a global DATA = {modes, places, tasks} (data.js), written by src/reports/mapping_suggestions
+// Expects a global DATA = {modes, places, placeGroups, tasks} (data.js), written by src/reports/mapping_suggestions
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
@@ -172,9 +172,14 @@ legend.addEventListener("change", (e) => {
   update();
 });
 
-// The city, town or village to show, linked to from its page in the gazetteer (place=laxey)
+// The city, town, village or hamlet to show, linked to from its page in the gazetteer (place=laxey)
 const placeSelect = document.getElementById("place");
-DATA.places.forEach((p) => placeSelect.add(new Option(p.name, p.slug)));
+Object.entries(DATA.placeGroups).forEach(([heading, types]) => {
+  const group = document.createElement("optgroup");
+  group.label = heading;
+  DATA.places.filter((p) => types.includes(p.type)).forEach((p) => group.append(new Option(p.name, p.slug)));
+  if (group.children.length) placeSelect.add(group);
+});
 function fitPlace(options) {
   const points = items.filter(inPlace).map((s) => [s.lat, s.lon]);
   if (state.place && points.length) map.fitBounds(points, {padding: [20, 20], maxZoom: 17, ...options});

@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man gazetteer</title>
-  <link rel="stylesheet" href="../assets/style.css?v=ec0ab5401d">
+  <link rel="stylesheet" href="../assets/style.css?v=cc73788fb2">
 </head>
 <body>
   <main class="page wide">
     <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
     <h1>Isle of Man gazetteer</h1>
     <p class="updated muted">Last updated 21 December 2026 (date of the OpenStreetMap data)</p>
-    <p>The streets of each city, town and village (<code>place=city</code>, <code>town</code> or
-      <code>village</code>) in OpenStreetMap, and hamlets in the
-      <a href="../manx-street-names/index.html">Manx street names</a> report, from the
+    <p>The streets of each city, town, village and hamlet in OpenStreetMap (<code>place=*</code>), from the
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/named-highways/">named highways</a> dataset.
       A place's area is its town or village boundary where it has one, otherwise its mapped outline or the
-      area around its centre, taking in nearby residential streets. Every way with the same name in a place
+      area around its centre, taking in nearby residential streets and stopping halfway to neighbouring places.
+      Every way with the same name in a place
       is treated as one street. Pavements and footpaths named after the road they run beside or join are
       left out as part of that street; other named paths, such as terraces along a street, are listed as
       streets of their own and marked as paths.</p>
@@ -63,7 +62,7 @@
         <span class="muted">199 streets · 47.3 km</span>
       </li>
     </ul>
-    <h2>Villages and hamlets</h2>
+    <h2>Villages</h2>
     <ul class="gz-cards">
       <li>
         <a href="andreas.html">
@@ -82,20 +81,12 @@
         <span class="muted">14 streets · 7.9 km</span>
       </li>
       <li>
-        <a href="ballabeg.html">
-          <img src="images/ballabeg.png" alt="" width="1200" height="630" loading="lazy">
-          <strong>Ballabeg</strong>
-        </a>
-        <span class="gv">Balley Beg</span>
-        <span class="muted">12 streets · 6.2 km</span>
-      </li>
-      <li>
         <a href="ballasalla.html">
           <img src="images/ballasalla.png" alt="" width="1200" height="630" loading="lazy">
           <strong>Ballasalla</strong>
         </a>
         <span class="gv">Balley Sallagh</span>
-        <span class="muted">70 streets · 17.3 km</span>
+        <span class="muted">65 streets · 15.6 km</span>
       </li>
       <li>
         <a href="ballaugh.html">
@@ -103,7 +94,7 @@
           <strong>Ballaugh</strong>
         </a>
         <span class="gv">Balley ny Loughey</span>
-        <span class="muted">18 streets · 8.3 km</span>
+        <span class="muted">18 streets · 7.2 km</span>
       </li>
       <li>
         <a href="bride.html">
@@ -111,7 +102,7 @@
           <strong>Bride</strong>
         </a>
         <span class="gv">Balley Vreeshey</span>
-        <span class="muted">9 streets · 5.8 km</span>
+        <span class="muted">9 streets · 5.6 km</span>
       </li>
       <li>
         <a href="colby.html">
@@ -119,7 +110,7 @@
           <strong>Colby</strong>
         </a>
         
-        <span class="muted">17 streets · 7.3 km</span>
+        <span class="muted">16 streets · 6.7 km</span>
       </li>
       <li>
         <a href="crosby.html">
@@ -135,7 +126,7 @@
           <strong>Dreemskerry</strong>
         </a>
         
-        <span class="muted">6 streets · 4.5 km</span>
+        <span class="muted">4 streets · 2.9 km</span>
       </li>
       <li>
         <a href="foxdale.html">
@@ -143,7 +134,7 @@
           <strong>Foxdale</strong>
         </a>
         <span class="gv">Forsdal</span>
-        <span class="muted">16 streets · 4.2 km</span>
+        <span class="muted">16 streets · 3.8 km</span>
       </li>
       <li>
         <a href="glen-maye.html">
@@ -167,7 +158,7 @@
           <strong>Jurby</strong>
         </a>
         <span class="gv">Jorby</span>
-        <span class="muted">11 streets · 7.8 km</span>
+        <span class="muted">11 streets · 7.3 km</span>
       </li>
       <li>
         <a href="kirk-michael.html">
@@ -223,7 +214,7 @@
           <strong>St Johns</strong>
         </a>
         <span class="gv">Balley Keeill Eoin</span>
-        <span class="muted">19 streets · 7.9 km</span>
+        <span class="muted">19 streets · 6.9 km</span>
       </li>
       <li>
         <a href="strang.html">
@@ -231,7 +222,7 @@
           <strong>Strang</strong>
         </a>
         <span class="gv">Yn Strang</span>
-        <span class="muted">17 streets · 6.5 km</span>
+        <span class="muted">16 streets · 6.2 km</span>
       </li>
       <li>
         <a href="sulby.html">
@@ -247,7 +238,7 @@
           <strong>Tromode</strong>
         </a>
         
-        <span class="muted">43 streets · 10.0 km</span>
+        <span class="muted">18 streets · 3.7 km</span>
       </li>
       <li>
         <a href="union-mills.html">
@@ -256,6 +247,449 @@
         </a>
         <span class="gv">Mwyllin Doo Aah</span>
         <span class="muted">27 streets · 9.3 km</span>
+      </li>
+    </ul>
+    <h2>Hamlets</h2>
+    <ul class="gz-cards">
+      <li>
+        <a href="baldwin.html">
+          <img src="images/baldwin.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Baldwin</strong>
+        </a>
+        
+        <span class="muted">3 streets · 3.7 km</span>
+      </li>
+      <li>
+        <a href="ballabeg.html">
+          <img src="images/ballabeg.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballabeg</strong>
+        </a>
+        <span class="gv">Balley Beg</span>
+        <span class="muted">12 streets · 6.1 km</span>
+      </li>
+      <li>
+        <a href="ballacraine.html">
+          <img src="images/ballacraine.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballacraine</strong>
+        </a>
+        <span class="gv">Balley Craine</span>
+        <span class="muted">5 streets · 2.7 km</span>
+      </li>
+      <li>
+        <a href="balladoole.html">
+          <img src="images/balladoole.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Balladoole</strong>
+        </a>
+        
+        <span class="muted">6 streets · 4.6 km</span>
+      </li>
+      <li>
+        <a href="ballafesson.html">
+          <img src="images/ballafesson.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballafesson</strong>
+        </a>
+        
+        <span class="muted">17 streets · 2.8 km</span>
+      </li>
+      <li>
+        <a href="ballajora.html">
+          <img src="images/ballajora.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballajora</strong>
+        </a>
+        
+        <span class="muted">5 streets · 3.1 km</span>
+      </li>
+      <li>
+        <a href="ballakilpheric.html">
+          <img src="images/ballakilpheric.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballakilpheric</strong>
+        </a>
+        <span class="gv">Balley Keeill Pharick</span>
+        <span class="muted">1 streets · 1.6 km</span>
+      </li>
+      <li>
+        <a href="ballakinnish.html">
+          <img src="images/ballakinnish.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballakinnish</strong>
+        </a>
+        
+        <span class="muted">3 streets · 2.9 km</span>
+      </li>
+      <li>
+        <a href="ballamodha.html">
+          <img src="images/ballamodha.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballamodha</strong>
+        </a>
+        
+        <span class="muted">5 streets · 5.1 km</span>
+      </li>
+      <li>
+        <a href="ballanank.html">
+          <img src="images/ballanank.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballanank</strong>
+        </a>
+        
+        <span class="muted">2 streets · 2.1 km</span>
+      </li>
+      <li>
+        <a href="ballanard.html">
+          <img src="images/ballanard.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballanard</strong>
+        </a>
+        
+        <span class="muted">18 streets · 4.1 km</span>
+      </li>
+      <li>
+        <a href="ballaragh.html">
+          <img src="images/ballaragh.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballaragh</strong>
+        </a>
+        
+        <span class="muted">2 streets · 3.5 km</span>
+      </li>
+      <li>
+        <a href="ballaskella.html">
+          <img src="images/ballaskella.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ballaskella</strong>
+        </a>
+        
+        <span class="muted">1 streets · 1.7 km</span>
+      </li>
+      <li>
+        <a href="braaid.html">
+          <img src="images/braaid.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Braaid</strong>
+        </a>
+        
+        <span class="muted">5 streets · 3.6 km</span>
+      </li>
+      <li>
+        <a href="bradda-east.html">
+          <img src="images/bradda-east.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Bradda East</strong>
+        </a>
+        
+        <span class="muted">4 streets · 1.6 km</span>
+      </li>
+      <li>
+        <a href="bradda-west.html">
+          <img src="images/bradda-west.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Bradda West</strong>
+        </a>
+        
+        <span class="muted">9 streets · 2.3 km</span>
+      </li>
+      <li>
+        <a href="colby-glen.html">
+          <img src="images/colby-glen.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Colby Glen</strong>
+        </a>
+        <span class="gv">Glion Colby</span>
+        <span class="muted">3 streets · 1.5 km</span>
+      </li>
+      <li>
+        <a href="cranstal.html">
+          <img src="images/cranstal.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Cranstal</strong>
+        </a>
+        
+        <span class="muted">1 streets · 2.0 km</span>
+      </li>
+      <li>
+        <a href="creg-agneash.html">
+          <img src="images/creg-agneash.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Creg Agneash</strong>
+        </a>
+        <span class="gv">Agneash</span>
+        <span class="muted">3 streets · 2.0 km</span>
+      </li>
+      <li>
+        <a href="cregneash.html">
+          <img src="images/cregneash.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Cregneash</strong>
+        </a>
+        <span class="gv">Creneash</span>
+        <span class="muted">5 streets · 4.0 km</span>
+      </li>
+      <li>
+        <a href="crogga.html">
+          <img src="images/crogga.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Crogga</strong>
+        </a>
+        
+        <span class="muted">1 streets · 1.0 km</span>
+      </li>
+      <li>
+        <a href="crogga-bridge.html">
+          <img src="images/crogga-bridge.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Crogga Bridge</strong>
+        </a>
+        
+        <span class="muted">1 streets · 0.8 km</span>
+      </li>
+      <li>
+        <a href="cross-four-ways.html">
+          <img src="images/cross-four-ways.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Cross Four Ways</strong>
+        </a>
+        
+        <span class="muted">3 streets · 1.6 km</span>
+      </li>
+      <li>
+        <a href="dalby.html">
+          <img src="images/dalby.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Dalby</strong>
+        </a>
+        <span class="gv">Delbee</span>
+        <span class="muted">3 streets · 3.0 km</span>
+      </li>
+      <li>
+        <a href="derbyhaven.html">
+          <img src="images/derbyhaven.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Derbyhaven</strong>
+        </a>
+        <span class="gv">Camys y Ree</span>
+        <span class="muted">7 streets · 3.3 km</span>
+      </li>
+      <li>
+        <a href="dhoon.html">
+          <img src="images/dhoon.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Dhoon</strong>
+        </a>
+        
+        <span class="muted">6 streets · 4.9 km</span>
+      </li>
+      <li>
+        <a href="dollagh.html">
+          <img src="images/dollagh.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Dollagh</strong>
+        </a>
+        
+        <span class="muted">5 streets · 2.3 km</span>
+      </li>
+      <li>
+        <a href="gansey.html">
+          <img src="images/gansey.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Gansey</strong>
+        </a>
+        
+        <span class="muted">8 streets · 2.9 km</span>
+      </li>
+      <li>
+        <a href="glen-mona.html">
+          <img src="images/glen-mona.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Glen Mona</strong>
+        </a>
+        
+        <span class="muted">6 streets · 5.5 km</span>
+      </li>
+      <li>
+        <a href="great-meadow.html">
+          <img src="images/great-meadow.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Great Meadow</strong>
+        </a>
+        
+        <span class="muted">2 streets · 0.9 km</span>
+      </li>
+      <li>
+        <a href="grenaby.html">
+          <img src="images/grenaby.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Grenaby</strong>
+        </a>
+        
+        <span class="muted">3 streets · 3.1 km</span>
+      </li>
+      <li>
+        <a href="jurby-west.html">
+          <img src="images/jurby-west.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Jurby West</strong>
+        </a>
+        
+        <span class="muted">3 streets · 2.9 km</span>
+      </li>
+      <li>
+        <a href="kewaigue.html">
+          <img src="images/kewaigue.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Kewaigue</strong>
+        </a>
+        
+        <span class="muted">2 streets · 1.0 km</span>
+      </li>
+      <li>
+        <a href="knock-froy.html">
+          <img src="images/knock-froy.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Knock Froy</strong>
+        </a>
+        
+        <span class="muted">1 streets · 0.0 km</span>
+      </li>
+      <li>
+        <a href="lezayre.html">
+          <img src="images/lezayre.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Lezayre</strong>
+        </a>
+        
+        <span class="muted">3 streets · 4.3 km</span>
+      </li>
+      <li>
+        <a href="little-london.html">
+          <img src="images/little-london.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Little London</strong>
+        </a>
+        
+        <span class="muted">1 streets · 2.0 km</span>
+      </li>
+      <li>
+        <a href="lower-foxdale.html">
+          <img src="images/lower-foxdale.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Lower Foxdale</strong>
+        </a>
+        
+        <span class="muted">6 streets · 3.1 km</span>
+      </li>
+      <li>
+        <a href="mount-murray.html">
+          <img src="images/mount-murray.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Mount Murray</strong>
+        </a>
+        
+        <span class="muted">10 streets · 5.6 km</span>
+      </li>
+      <li>
+        <a href="newtown.html">
+          <img src="images/newtown.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Newtown</strong>
+        </a>
+        <span class="gv">Balley Noa</span>
+        <span class="muted">5 streets · 2.3 km</span>
+      </li>
+      <li>
+        <a href="niarbyl.html">
+          <img src="images/niarbyl.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Niarbyl</strong>
+        </a>
+        
+        <span class="muted">3 streets · 1.0 km</span>
+      </li>
+      <li>
+        <a href="orrisdale.html">
+          <img src="images/orrisdale.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Orrisdale</strong>
+        </a>
+        
+        <span class="muted">1 streets · 1.8 km</span>
+      </li>
+      <li>
+        <a href="poortown.html">
+          <img src="images/poortown.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Poortown</strong>
+        </a>
+        
+        <span class="muted">2 streets · 3.1 km</span>
+      </li>
+      <li>
+        <a href="quines-hill.html">
+          <img src="images/quines-hill.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Quine&#x27;s Hill</strong>
+        </a>
+        
+        <span class="muted">2 streets · 2.2 km</span>
+      </li>
+      <li>
+        <a href="ravensdale.html">
+          <img src="images/ravensdale.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ravensdale</strong>
+        </a>
+        
+        <span class="muted">3 streets · 3.3 km</span>
+      </li>
+      <li>
+        <a href="regaby.html">
+          <img src="images/regaby.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Regaby</strong>
+        </a>
+        
+        <span class="muted">7 streets · 6.2 km</span>
+      </li>
+      <li>
+        <a href="ronague.html">
+          <img src="images/ronague.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Ronague</strong>
+        </a>
+        <span class="gv">Ronnag</span>
+        <span class="muted">2 streets · 4.1 km</span>
+      </li>
+      <li>
+        <a href="rushen.html">
+          <img src="images/rushen.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Rushen</strong>
+        </a>
+        <span class="gv">Rosien</span>
+        <span class="muted">35 streets · 7.7 km</span>
+      </li>
+      <li>
+        <a href="saint-judes.html">
+          <img src="images/saint-judes.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Saint Jude&#x27;s</strong>
+        </a>
+        
+        <span class="muted">3 streets · 2.8 km</span>
+      </li>
+      <li>
+        <a href="saint-marks.html">
+          <img src="images/saint-marks.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Saint Marks</strong>
+        </a>
+        
+        <span class="muted">7 streets · 5.8 km</span>
+      </li>
+      <li>
+        <a href="sandygate.html">
+          <img src="images/sandygate.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Sandygate</strong>
+        </a>
+        
+        <span class="muted">3 streets · 4.0 km</span>
+      </li>
+      <li>
+        <a href="santon.html">
+          <img src="images/santon.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Santon</strong>
+        </a>
+        
+        <span class="muted">3 streets · 2.2 km</span>
+      </li>
+      <li>
+        <a href="strandhall.html">
+          <img src="images/strandhall.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Strandhall</strong>
+        </a>
+        
+        <span class="muted">2 streets · 2.3 km</span>
+      </li>
+      <li>
+        <a href="surby.html">
+          <img src="images/surby.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>Surby</strong>
+        </a>
+        
+        <span class="muted">7 streets · 3.5 km</span>
+      </li>
+      <li>
+        <a href="the-cronk.html">
+          <img src="images/the-cronk.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>The Cronk</strong>
+        </a>
+        
+        <span class="muted">6 streets · 5.2 km</span>
+      </li>
+      <li>
+        <a href="the-howe.html">
+          <img src="images/the-howe.png" alt="" width="1200" height="630" loading="lazy">
+          <strong>The Howe</strong>
+        </a>
+        
+        <span class="muted">6 streets · 2.2 km</span>
       </li>
     </ul>
   </main>
