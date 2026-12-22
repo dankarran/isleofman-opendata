@@ -6,10 +6,17 @@ body {
 }
 a { color: #0b5cad; }
 h1 { margin: 0.2em 0; font-size: 1.5rem; }
-.crumbs { margin: 0; font-size: 0.85rem; }
+.crumbs { margin: 0; font-size: 0.85rem; display: flow-root; }
+.help-link { float: right; margin-left: 1em; }
+.help-link .narrow { display: none; }
 .muted { color: #777; font-size: 0.85em; }
 
 .page { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+/* a page of text, such as contributing.html */
+.prose { max-width: 42rem; line-height: 1.55; }
+.prose h2 { margin: 1.8em 0 0.4em; font-size: 1.2rem; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin: 0.35em 0; }
 table { border-collapse: collapse; }
 th, td { text-align: left; padding: 0.3em 0.8em 0.3em 0; border-bottom: 1px solid #eee; }
 .num { text-align: right; }
@@ -73,6 +80,7 @@ tr.osm-only .dot { background: #7b3294; }
 /* Map page header: heading with an 'i' button that shows the intro on narrow screens */
 .map-page header { position: relative; z-index: 1001; background: #fff; }
 .map-page header .head { display: flex; align-items: flex-start; gap: 0.6rem; }
+.map-page header .head > div { flex: 1; min-width: 0; }
 .info-toggle { display: none; }
 .narrow-only { display: none; }
 .legend-toggle { display: none; }
@@ -84,6 +92,9 @@ tr.osm-only .dot { background: #7b3294; }
   .map-page header { padding: 0.4rem 0.75rem; }
   .map-page h1 { font-size: 1.05rem; margin: 0; }
   .map-page .crumbs { font-size: 0.75rem; }
+  /* just "Help out", to fit beside the breadcrumbs */
+  .help-link .wide { display: none; }
+  .help-link .narrow { display: inline; }
   .info-toggle { display: block; flex: none; margin-left: auto; width: 1.9rem; height: 1.9rem; padding: 0;
     border: 1.5px solid #0b5cad; border-radius: 50%; background: #fff; color: #0b5cad; cursor: pointer;
     font: italic 700 1.05rem/1 Georgia, serif; }

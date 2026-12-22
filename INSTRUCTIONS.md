@@ -83,3 +83,7 @@ python update.py --companies-latest --companies-unindexed --companies-latest-det
 ## Datasets on GitHub Pages
 
 The Datasets section of the GitHub Pages home page is built by the publish workflow (`.github/scripts/home_datasets.py`) from a `datasets.json` file in each provider's data directory (`data/gov.im`, `data/openstreetmap`, `data/microsoft`, `data/mapillary`). Each file names the provider and lists its datasets, each with a title, an optional group and summary, its README, its CSV and GeoJSON files (paths relative to the file) and, under `reports`, the slugs of any reports built closely on it (from `reports/reports.json`), which its tile links to. Add a dataset by adding it to its provider's file; a new provider needs a new `datasets.json` and, for its badge colour, a `badge-<key>` style in `reports/assets/style.css`. The OpenStreetMap file is generated from `sources.json` with `--openstreetmap-markdown`, so edit `sources.json` rather than the generated file.
+
+## The "Help improve this" page
+
+[CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every report page links to it from its breadcrumbs (`src/reports/page.py`), and so does the home page.

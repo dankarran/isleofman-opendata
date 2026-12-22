@@ -12,6 +12,8 @@ on:
       - ".github/scripts/cache_bust.py"
       - ".github/scripts/home_datasets.py"
       - "data/*/datasets.json"
+      - "CONTRIBUTING.md"
+      - ".github/scripts/contributing_page.py"
   workflow_dispatch:
 
 permissions:
@@ -125,6 +127,12 @@ jobs:
       - name: Update dataset tiles, providers and licences on the home page
         run: python3 main/.github/scripts/home_datasets.py main site/index.html
 
+      - name: Publish CONTRIBUTING.md as a page
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.4.1
+          "$RUNNER_TEMP/venv/bin/python" main/.github/scripts/contributing_page.py main site
+
       - name: Version asset links
         # map.js -> map.js?v=<hash>, so browsers fetch changed scripts and styles straight away
         run: python3 main/.github/scripts/cache_bust.py site
@@ -132,7 +140,7 @@ jobs:
       - name: Commit and push
         working-directory: site
         run: |
-          git add -A reports index.html
+          git add -A reports index.html contributing.html
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

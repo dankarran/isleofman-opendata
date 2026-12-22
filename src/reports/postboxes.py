@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
-from src.reports.page import map_header
+from src.reports.page import breadcrumbs, map_header
 
 """
 Postboxes report
@@ -314,7 +314,7 @@ def list_html(summary, boxes, gaps, updated):
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>

@@ -7,7 +7,7 @@ from urllib.parse import quote
 from shapely.geometry import shape, Point
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
-from src.reports.page import map_header
+from src.reports.page import breadcrumbs, map_header
 from src.reports import improve, manx_street_names
 from src.reports.registered_buildings import get_entities
 
@@ -431,7 +431,7 @@ def list_html(summary, places, updated):
     return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>

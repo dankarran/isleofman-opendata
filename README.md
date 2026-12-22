@@ -4,6 +4,12 @@ A repository of open data for the Isle of Man.
 
 The Isle of Man Government publishes various open datasets as part of their [Programme for Government 2016-20](https://www.gov.im/about-the-government/government/open-data), while the [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792) project is a community project to map the Island, [Mapillary](https://mapillary.com) shares community provided street imagery, and Microsoft shares building outlines which have been automatically derived from satellite imagery.
 
+## Help improve this
+
+**[How you can help](CONTRIBUTING.md)**
+
+Share what you know about a place, tell us about a mistake, or add to the map from home or on a walk.
+
 ## Datasets
 
 **[View the datasets](https://dankarran.github.io/isleofman-opendata/#datasets)**

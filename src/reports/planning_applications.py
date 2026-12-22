@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from src.helpers import log
 from src.reports.updated import generated, updated_html, format_date
-from src.reports.page import map_header
+from src.reports.page import breadcrumbs, map_header
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
     LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
@@ -409,7 +409,7 @@ def list_html(summary, updated):
     return HEAD.format(title=f"{TITLE}: all applications", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
@@ -473,7 +473,7 @@ def summary_html(summary, updated):
     return HEAD.format(title=f"{TITLE}: summary", extra="") + f"""
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a></p>
+    {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>{e(stats_text(summary))} {e(map_stats_text(summary))}</p>

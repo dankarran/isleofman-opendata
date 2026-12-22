@@ -6,6 +6,20 @@ Shared parts of the report pages
 """
 
 
+# To the page made from CONTRIBUTING.md by the publish workflow, in the breadcrumbs of every report page
+HELP_LINK = '<a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a>'
+
+
+def breadcrumbs(short_title=""):
+    """
+    Breadcrumbs of a page that isn't a map, with the link to help improve the reports.
+
+    short_title: the report's, linked to its main page, for any page other than that one.
+    """
+    report = f' / <a href="index.html">{short_title}</a>' if short_title else ""
+    return f'<p class="crumbs"><a href="../../index.html">Isle of Man open data</a>{report} {HELP_LINK}</p>'
+
+
 def map_header(crumbs, title, updated, intro):
     """
     Header of a full-screen map page.
@@ -19,7 +33,7 @@ def map_header(crumbs, title, updated, intro):
     return f"""<header>
     <div class="head">
       <div>
-        <p class="crumbs">{crumbs}</p>
+        <p class="crumbs">{crumbs} {HELP_LINK}</p>
         <h1>{title}</h1>
       </div>
       <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"

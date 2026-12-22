@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from src.helpers import log
 from src.reports import improve
 from src.reports.updated import osm_updated, updated_html
-from src.reports.page import map_header
+from src.reports.page import breadcrumbs, map_header
 
 """
 Manx street names report
@@ -435,7 +435,7 @@ def write_place_index(output_dir, summaries, updated):
 </head>
 <body>
   <main class="page">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a></p>
+    {breadcrumbs()}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>Named streets from the OpenStreetMap

@@ -13,7 +13,7 @@ from src.helpers import log
 from src.reports import improve, manx_street_names
 from src.reports.manx_street_names import places_with_roads, round_geometry
 from src.reports.updated import osm_updated, updated_html
-from src.reports.page import map_header
+from src.reports.page import breadcrumbs, map_header
 
 """
 Gazetteer report
@@ -539,7 +539,7 @@ def write_index(output_dir, summaries, updated):
 </head>
 <body>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a></p>
+    {breadcrumbs()}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>The streets of each city, town and village (<code>place=city</code>, <code>town</code> or
