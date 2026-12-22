@@ -3977,6 +3977,27 @@
     },
     {
       "type": "Feature",
+      "id": 14507202953,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.695638,
+          54.2231
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:street": "Market Street",
+        "name": "City Framing",
+        "shop": "frame",
+        "osm_timestamp": "2026-12-20T22:53:37Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
       "id": 36993018,
       "geometry": {
         "type": "LineString",
@@ -14059,14 +14080,16 @@
         "addr:city": "Peel",
         "addr:country": "IM",
         "addr:housenumber": "7-8",
+        "addr:postcode": "IM5 1AB",
         "addr:street": "Market Place",
         "building": "commercial",
         "name": "Manx Wildlife Trust",
         "office": "company",
         "opening_hours": "Mo-Sa 10:30-17:00, Su 13:00-16:30",
         "shop": "gift",
-        "osm_timestamp": "2023-07-30T20:08:15Z",
-        "osm_version": 5
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T22:56:41Z",
+        "osm_version": 6
       }
     },
     {
@@ -28277,13 +28300,15 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM3 1AD",
         "addr:street": "Avondale Court",
         "building": "retail",
         "contact:phone": "+44 7624 475416",
         "name": "Studio 16",
         "shop": "hairdresser",
-        "osm_timestamp": "2023-11-01T00:34:57Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:17:56Z",
+        "osm_version": 3
       }
     },
     {

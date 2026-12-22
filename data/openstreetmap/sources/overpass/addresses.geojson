@@ -11552,10 +11552,12 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM3 1HY",
         "addr:street": "Marion Court",
         "entrance": "main",
-        "osm_timestamp": "2023-04-27T23:04:36Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 2
       }
     },
     {
@@ -13065,13 +13067,15 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "10",
+        "addr:postcode": "IM3 4EF",
         "addr:street": "Elm Tree Road",
         "craft": "window_construction",
         "entrance": "main",
         "name": "Regal Windows",
         "opening_hours": "Mo-Sa 09:00-17:00",
-        "osm_timestamp": "2023-10-21T18:18:29Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:17:56Z",
+        "osm_version": 2
       }
     },
     {
@@ -17726,11 +17730,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "90",
+        "addr:postcode": "IM2 7EU",
         "addr:street": "Governors Hill",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2025-11-23T15:21:10Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:25:21Z",
+        "osm_version": 2
       }
     },
     {
@@ -18714,11 +18722,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "47",
+        "addr:postcode": "IM2 7BW",
         "addr:street": "Hillberry Heights",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2025-11-26T00:11:35Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:25:21Z",
+        "osm_version": 2
       }
     },
     {
@@ -20912,11 +20924,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "57",
+        "addr:postcode": "IM2 2LN",
         "addr:street": "Farmhill Meadows",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-04-01T12:57:56Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 2
       }
     },
     {
@@ -20948,11 +20964,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "53",
+        "addr:postcode": "IM2 2LN",
         "addr:street": "Farmhill Meadows",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-04-01T12:57:56Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 2
       }
     },
     {
@@ -24970,6 +24990,67 @@
         "source": "mapillary",
         "website": "https://www.utmostgroup.com",
         "osm_timestamp": "2026-12-19T23:52:26Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14507202953,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.695638,
+          54.2231
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:street": "Market Street",
+        "name": "City Framing",
+        "shop": "frame",
+        "osm_timestamp": "2026-12-20T22:53:37Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14509377502,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.475709,
+          54.18129
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "17",
+        "addr:street": "Campion Way",
+        "source:addr:housenumber": "mapillary",
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14509377503,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.476506,
+          54.180735
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "33",
+        "addr:street": "Campion Way",
+        "source:addr:country": "mapillary",
+        "osm_timestamp": "2026-12-21T19:11:05Z",
         "osm_version": 1
       }
     },
@@ -145051,14 +145132,16 @@
         "addr:city": "Peel",
         "addr:country": "IM",
         "addr:housenumber": "7-8",
+        "addr:postcode": "IM5 1AB",
         "addr:street": "Market Place",
         "building": "commercial",
         "name": "Manx Wildlife Trust",
         "office": "company",
         "opening_hours": "Mo-Sa 10:30-17:00, Su 13:00-16:30",
         "shop": "gift",
-        "osm_timestamp": "2023-07-30T20:08:15Z",
-        "osm_version": 5
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-20T22:56:41Z",
+        "osm_version": 6
       }
     },
     {
@@ -145360,10 +145443,12 @@
         "addr:city": "Peel",
         "addr:country": "IM",
         "addr:housenumber": "28",
+        "addr:postcode": "IM5 1AE",
         "addr:street": "Market Street",
         "building": "house",
-        "osm_timestamp": "2024-08-08T15:48:37Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:26:05Z",
+        "osm_version": 4
       }
     },
     {
@@ -148728,6 +148813,51 @@
     },
     {
       "type": "Feature",
+      "id": 146972073,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.695734,
+            54.223153
+          ],
+          [
+            -4.695671,
+            54.223062
+          ],
+          [
+            -4.695525,
+            54.223107
+          ],
+          [
+            -4.695579,
+            54.223182
+          ],
+          [
+            -4.695623,
+            54.22317
+          ],
+          [
+            -4.695632,
+            54.223181
+          ],
+          [
+            -4.695734,
+            54.223153
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Peel",
+        "addr:housename": "Old Market House",
+        "addr:street": "Market Street",
+        "building": "yes",
+        "osm_timestamp": "2026-12-20T22:53:37Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 146972092,
       "geometry": {
         "type": "LineString",
@@ -149221,10 +149351,12 @@
         "addr:country": "IM",
         "addr:flats": "1-4",
         "addr:housename": "Peel Castle Hotel",
+        "addr:postcode": "IM5 1AB",
         "addr:street": "Market Place",
         "building": "apartments",
-        "osm_timestamp": "2023-07-30T20:08:15Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-20T22:53:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -175044,6 +175176,76 @@
         "source:addr:housenumber": "interpolation",
         "osm_timestamp": "2023-03-18T16:16:17Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 217431812,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.639425,
+            54.170544
+          ],
+          [
+            -4.639551,
+            54.170517
+          ],
+          [
+            -4.639608,
+            54.170506
+          ],
+          [
+            -4.639625,
+            54.170534
+          ],
+          [
+            -4.639658,
+            54.170527
+          ],
+          [
+            -4.639697,
+            54.170591
+          ],
+          [
+            -4.63961,
+            54.170609
+          ],
+          [
+            -4.639628,
+            54.170639
+          ],
+          [
+            -4.639544,
+            54.170656
+          ],
+          [
+            -4.639526,
+            54.170628
+          ],
+          [
+            -4.639482,
+            54.170637
+          ],
+          [
+            -4.639425,
+            54.170544
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Foxdale",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM4 3EE",
+        "addr:street": "Foxdale Main Road",
+        "addr:substreet": "Glentramman Terrace",
+        "amenity": "pub",
+        "building": "yes",
+        "name": "The Baltic Inn",
+        "source:addr": "Isle of Man Government Planning Applications",
+        "osm_timestamp": "2026-12-20T23:35:08Z",
+        "osm_version": 2
       }
     },
     {
@@ -244320,13 +244522,15 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM3 1AD",
         "addr:street": "Avondale Court",
         "building": "retail",
         "contact:phone": "+44 1624 625200",
         "healthcare": "physiotherapist",
         "name": "Stoffberg Physiotherapy",
-        "osm_timestamp": "2023-11-01T00:34:57Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:17:56Z",
+        "osm_version": 5
       }
     },
     {
@@ -244864,12 +245068,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "3",
+        "addr:postcode": "IM3 4NY",
         "addr:street": "Ballachrink Drive",
         "building": "house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-04-16T15:48:27Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:23:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -244901,12 +245109,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "11",
+        "addr:postcode": "IM3 4NY",
         "addr:street": "Ballachrink Drive",
         "building": "house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-16T15:48:27Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:23:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -245098,12 +245310,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM3 4NX",
         "addr:street": "Ballachrink Drive",
         "building": "yes",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-06T22:51:09Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:23:52Z",
+        "osm_version": 3
       }
     },
     {
@@ -246970,9 +247186,10 @@
         "addr:country": "IM",
         "addr:housenumber": "14",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 3
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -247008,9 +247225,10 @@
         "addr:country": "IM",
         "addr:housenumber": "26",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 3
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -247045,10 +247263,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "32",
+        "addr:postcode": "IM3 4NA",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 3
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -247083,9 +247304,10 @@
         "addr:city": "Onchan",
         "addr:housenumber": "19",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 3
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -247121,9 +247343,10 @@
         "addr:country": "IM",
         "addr:housenumber": "13",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 3
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 4
       }
     },
     {
@@ -247604,6 +247827,52 @@
     },
     {
       "type": "Feature",
+      "id": 981865694,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.458877,
+            54.177272
+          ],
+          [
+            -4.458958,
+            54.177221
+          ],
+          [
+            -4.459016,
+            54.177252
+          ],
+          [
+            -4.45906,
+            54.177224
+          ],
+          [
+            -4.459117,
+            54.177255
+          ],
+          [
+            -4.458992,
+            54.177334
+          ],
+          [
+            -4.458877,
+            54.177272
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "39",
+        "addr:street": "Birch Hill Avenue",
+        "building": "house",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 981865696,
       "geometry": {
         "type": "LineString",
@@ -247637,6 +247906,228 @@
         "building": "house",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-04-17T07:22:18Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865699,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.457921,
+            54.176786
+          ],
+          [
+            -4.458113,
+            54.176652
+          ],
+          [
+            -4.458224,
+            54.176707
+          ],
+          [
+            -4.458032,
+            54.17684
+          ],
+          [
+            -4.457921,
+            54.176786
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "34",
+        "addr:street": "Birch Hill Avenue",
+        "building": "house",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865700,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.45769,
+            54.176835
+          ],
+          [
+            -4.457608,
+            54.17678
+          ],
+          [
+            -4.457672,
+            54.176747
+          ],
+          [
+            -4.457642,
+            54.176728
+          ],
+          [
+            -4.457752,
+            54.176671
+          ],
+          [
+            -4.457837,
+            54.176728
+          ],
+          [
+            -4.457791,
+            54.176752
+          ],
+          [
+            -4.457818,
+            54.176769
+          ],
+          [
+            -4.45769,
+            54.176835
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "33",
+        "addr:street": "Birch Hill Avenue",
+        "building": "yes",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865703,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.457497,
+            54.177239
+          ],
+          [
+            -4.457475,
+            54.177261
+          ],
+          [
+            -4.457508,
+            54.177273
+          ],
+          [
+            -4.45746,
+            54.177319
+          ],
+          [
+            -4.457253,
+            54.177246
+          ],
+          [
+            -4.457323,
+            54.177178
+          ],
+          [
+            -4.457497,
+            54.177239
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "30",
+        "addr:street": "Birch Hill Avenue",
+        "building": "house",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865705,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.457925,
+            54.177142
+          ],
+          [
+            -4.457836,
+            54.177098
+          ],
+          [
+            -4.457881,
+            54.177067
+          ],
+          [
+            -4.457864,
+            54.177059
+          ],
+          [
+            -4.457929,
+            54.177014
+          ],
+          [
+            -4.458035,
+            54.177066
+          ],
+          [
+            -4.457925,
+            54.177142
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "28",
+        "addr:street": "Birch Hill Avenue",
+        "building": "house",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865707,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.45826,
+            54.177341
+          ],
+          [
+            -4.458147,
+            54.177283
+          ],
+          [
+            -4.458278,
+            54.177195
+          ],
+          [
+            -4.458392,
+            54.177254
+          ],
+          [
+            -4.45826,
+            54.177341
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "26",
+        "addr:street": "Birch Hill Avenue",
+        "building": "house",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
         "osm_version": 3
       }
     },
@@ -247700,6 +248191,44 @@
         "source:addr:housenumber": "mapillary",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-03-09T23:00:26Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 981865716,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.45875,
+            54.177425
+          ],
+          [
+            -4.458692,
+            54.177496
+          ],
+          [
+            -4.458552,
+            54.177457
+          ],
+          [
+            -4.458611,
+            54.177386
+          ],
+          [
+            -4.45875,
+            54.177425
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Onchan",
+        "addr:housenumber": "17",
+        "addr:street": "Birch Hill Avenue",
+        "building": "yes",
+        "source:addr:housenumber": "interpolation",
+        "osm_timestamp": "2026-12-21T17:39:02Z",
         "osm_version": 2
       }
     },
@@ -248079,12 +248608,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "27",
+        "addr:postcode": "IM3 3JJ",
         "addr:street": "Briarfield Avenue",
         "building": "yes",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-19T10:08:38Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:22:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -275458,12 +275991,13 @@
       },
       "properties": {
         "addr:city": "Laxey",
+        "addr:housename": "The New Inn",
         "addr:street": "New Road",
         "building": "yes",
-        "name": "The New Inn",
+        "old_name": "The New Inn",
         "was:amenity": "pub",
-        "osm_timestamp": "2023-01-01T15:11:32Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T13:03:59Z",
+        "osm_version": 2
       }
     },
     {
@@ -315856,9 +316390,10 @@
         "addr:country": "IM",
         "addr:housenumber": "16",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -315894,9 +316429,10 @@
         "addr:country": "IM",
         "addr:housenumber": "12",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -315932,9 +316468,10 @@
         "addr:country": "IM",
         "addr:housenumber": "10",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -315970,9 +316507,10 @@
         "addr:country": "IM",
         "addr:housenumber": "8",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316008,9 +316546,10 @@
         "addr:country": "IM",
         "addr:housenumber": "6",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316045,10 +316584,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "4",
+        "addr:postcode": "IM3 4NA",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316084,9 +316626,10 @@
         "addr:country": "IM",
         "addr:housenumber": "2",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316121,10 +316664,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "28",
+        "addr:postcode": "IM3 4NA",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316160,9 +316706,10 @@
         "addr:country": "IM",
         "addr:housenumber": "24",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316198,9 +316745,10 @@
         "addr:country": "IM",
         "addr:housenumber": "22",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316236,9 +316784,10 @@
         "addr:country": "IM",
         "addr:housenumber": "20",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316274,9 +316823,10 @@
         "addr:country": "IM",
         "addr:housenumber": "18",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316312,9 +316862,10 @@
         "addr:country": "IM",
         "addr:housenumber": "30",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316350,9 +316901,10 @@
         "addr:country": "IM",
         "addr:housenumber": "34",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316389,11 +316941,12 @@
         "addr:housenumber": "33",
         "addr:postcode": "IM3 4LZ",
         "addr:street": "Third Avenue",
-        "building": "terrace",
+        "building": "house",
+        "house": "terraced",
         "source:addr:housenumber": "mapillary",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-12-20T01:44:52Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 3
       }
     },
     {
@@ -316429,10 +316982,11 @@
         "addr:country": "IM",
         "addr:housenumber": "31",
         "addr:street": "Third Avenue",
-        "building": "terrace",
+        "building": "house",
+        "house": "terraced",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316468,10 +317022,11 @@
         "addr:country": "IM",
         "addr:housenumber": "29",
         "addr:street": "Third Avenue",
-        "building": "terrace",
+        "building": "house",
+        "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316506,9 +317061,10 @@
         "addr:city": "Onchan",
         "addr:housenumber": "17",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316543,9 +317099,10 @@
         "addr:city": "Onchan",
         "addr:housenumber": "21",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316580,9 +317137,10 @@
         "addr:city": "Onchan",
         "addr:housenumber": "23",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316617,9 +317175,10 @@
         "addr:city": "Onchan",
         "addr:housenumber": "25",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316654,10 +317213,11 @@
         "addr:city": "Onchan",
         "addr:housenumber": "27",
         "addr:street": "Third Avenue",
-        "building": "terrace",
+        "building": "house",
+        "house": "terraced",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316693,9 +317253,10 @@
         "addr:country": "IM",
         "addr:housenumber": "15",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316731,9 +317292,10 @@
         "addr:country": "IM",
         "addr:housenumber": "11",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316769,9 +317331,10 @@
         "addr:country": "IM",
         "addr:housenumber": "9",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316807,9 +317370,10 @@
         "addr:country": "IM",
         "addr:housenumber": "7",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316845,9 +317409,10 @@
         "addr:country": "IM",
         "addr:housenumber": "5",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316883,10 +317448,11 @@
         "addr:country": "IM",
         "addr:housenumber": "3",
         "addr:street": "Third Avenue",
-        "building": "terrace",
+        "building": "house",
+        "house": "terraced",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -316922,9 +317488,10 @@
         "addr:country": "IM",
         "addr:housenumber": "1",
         "addr:street": "Third Avenue",
-        "building": "terrace",
-        "osm_timestamp": "2023-03-30T20:49:28Z",
-        "osm_version": 1
+        "building": "house",
+        "house": "terraced",
+        "osm_timestamp": "2026-12-21T13:20:52Z",
+        "osm_version": 2
       }
     },
     {
@@ -331286,13 +331853,15 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM3 1AD",
         "addr:street": "Avondale Court",
         "building": "retail",
         "contact:phone": "+44 7624 475416",
         "name": "Studio 16",
         "shop": "hairdresser",
-        "osm_timestamp": "2023-11-01T00:34:57Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:17:56Z",
+        "osm_version": 3
       }
     },
     {
@@ -331331,13 +331900,16 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "3",
+        "addr:postcode": "IM3 1AD",
         "addr:street": "Avondale Court",
+        "amenity": "dentist",
         "building": "retail",
         "contact:phone": "+44 1624 624620",
         "healthcare": "dentist",
         "name": "Avondale Dental Practice",
-        "osm_timestamp": "2023-11-01T00:34:57Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:17:56Z",
+        "osm_version": 3
       }
     },
     {
@@ -349173,13 +349745,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM3 1EN",
         "addr:street": "Greeba Drive",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-03-07T12:14:22Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 3
       }
     },
     {
@@ -349335,13 +349911,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Onchan",
+        "addr:country": "IM",
         "addr:housenumber": "9",
+        "addr:postcode": "IM3 1ES",
         "addr:street": "Central Drive",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-03-07T12:14:22Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 3
       }
     },
     {
@@ -356644,12 +357224,14 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "18",
+        "addr:postcode": "IM3 1LS",
         "addr:street": "Alberta Drive",
         "building": "semidetached_house",
         "source": "microsoft/BuildingFootprints",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-06-24T16:55:02Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 3
       }
     },
     {
@@ -362283,11 +362865,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "8",
+        "addr:postcode": "IM3 1LS",
         "addr:street": "Alberta Drive",
         "building": "semidetached_house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2024-06-24T16:55:02Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 2
       }
     },
     {
@@ -366760,12 +367344,89 @@
       "properties": {
         "addr:city": "Douglas",
         "addr:country": "IM",
+        "addr:housename": "Sandford Villa",
         "addr:housenumber": "8",
+        "addr:postcode": "IM2 5HW",
         "addr:street": "Ballanard Road",
         "building": "yes",
+        "source:addr:housename": "Isle of Man Government Land Registry Land Transactions",
         "source:addr:housenumber": "streetside",
-        "osm_timestamp": "2024-07-14T17:08:36Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1301332056,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.484523,
+            54.16608
+          ],
+          [
+            -4.484586,
+            54.166145
+          ],
+          [
+            -4.484536,
+            54.166161
+          ],
+          [
+            -4.484549,
+            54.166174
+          ],
+          [
+            -4.48443,
+            54.166214
+          ],
+          [
+            -4.484419,
+            54.166203
+          ],
+          [
+            -4.484328,
+            54.166234
+          ],
+          [
+            -4.484288,
+            54.166194
+          ],
+          [
+            -4.484383,
+            54.166162
+          ],
+          [
+            -4.484369,
+            54.166148
+          ],
+          [
+            -4.484405,
+            54.166136
+          ],
+          [
+            -4.484393,
+            54.166124
+          ],
+          [
+            -4.484523,
+            54.16608
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "Daycroft",
+        "addr:housenumber": "12",
+        "addr:postcode": "IM2 5HW",
+        "addr:street": "Ballanard Road",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 2
       }
     },
     {
@@ -386582,10 +387243,12 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housename": "Tremissary House",
+        "addr:postcode": "IM2 4PN",
         "addr:street": "Strathallan Road",
         "building": "yes",
-        "osm_timestamp": "2024-10-30T21:22:49Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:15:35Z",
+        "osm_version": 2
       }
     },
     {
@@ -390541,10 +391204,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:housenumber": "4",
+        "addr:postcode": "IM4 4TH",
         "addr:street": "River Vale",
         "building": "yes",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 2
+        "source:addr:housenumber": "mapillary",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -411079,12 +411747,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "62",
+        "addr:postcode": "IM2 2LW",
         "addr:street": "Farmhill Meadows",
         "building": "semidetached_house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-01T12:57:56Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 3
       }
     },
     {
@@ -411318,12 +411990,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "33",
+        "addr:postcode": "IM2 2ED",
         "addr:street": "Farmhill Park",
         "building": "yes",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-03-31T17:52:29Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 3
       }
     },
     {
@@ -411363,12 +412039,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "29",
+        "addr:postcode": "IM2 2ED",
         "addr:street": "Farmhill Park",
         "building": "yes",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-03-31T17:52:29Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 3
       }
     },
     {
@@ -458834,12 +459514,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "11",
+        "addr:postcode": "IM2 2LH",
         "addr:street": "Farmhill Meadows",
         "building": "semidetached_house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-04-01T12:57:56Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T13:32:08Z",
+        "osm_version": 2
       }
     },
     {
@@ -463305,6 +463989,65 @@
         "house": "terraced",
         "osm_timestamp": "2026-12-20T16:35:41Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596239025,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.48446,
+            54.166016
+          ],
+          [
+            -4.484523,
+            54.16608
+          ],
+          [
+            -4.484393,
+            54.166124
+          ],
+          [
+            -4.484385,
+            54.166116
+          ],
+          [
+            -4.484332,
+            54.166134
+          ],
+          [
+            -4.484296,
+            54.166097
+          ],
+          [
+            -4.484384,
+            54.166068
+          ],
+          [
+            -4.484364,
+            54.166048
+          ],
+          [
+            -4.48446,
+            54.166016
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "The Anchorage",
+        "addr:housenumber": "10",
+        "addr:postcode": "IM2 5HW",
+        "addr:street": "Ballanard Road",
+        "building": "semidetached_house",
+        "source:addr:housename": "Isle of Man Government Land Registry Land Transactions",
+        "source:addr:housenumber": "interpolation",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 1
       }
     }
   ]

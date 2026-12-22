@@ -9626,9 +9626,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Alder Road",
+        "name:gv:signed": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-04-10T12:45:32Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T20:00:41Z",
+        "osm_version": 7,
         "osm_id": 25986153,
         "lon": -4.5078413806077755,
         "lat": 54.14992841119558,
@@ -12612,10 +12613,11 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Albert Terrace",
+        "name:gv:signed": "no",
         "sidewalk": "both",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-04T13:07:15Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 9,
         "osm_id": 25986235,
         "lon": -4.48204186747349,
         "lat": 54.15507131306197,
@@ -12880,6 +12882,7 @@
         ]
       },
       "properties": {
+        "cycleway:both": "no",
         "highway": "secondary",
         "lanes": "2",
         "lit": "yes",
@@ -12887,9 +12890,11 @@
         "name": "The Promenade",
         "name:en": "The Promenade",
         "ref": "B49",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "no",
         "surface": "asphalt",
-        "osm_timestamp": "2025-08-26T13:20:21Z",
-        "osm_version": 11,
+        "osm_timestamp": "2026-12-21T12:48:43Z",
+        "osm_version": 13,
         "osm_id": 25986237,
         "lon": -4.391667698771976,
         "lat": 54.22474891033638,
@@ -15589,6 +15594,10 @@
             54.179404
           ],
           [
+            -4.476587,
+            54.179433
+          ],
+          [
             -4.476447,
             54.179571
           ],
@@ -15703,12 +15712,13 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Campion Way",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 5,
         "osm_id": 25986323,
-        "lon": -4.476492833835594,
-        "lat": 54.18073658650481,
+        "lon": -4.476492816068396,
+        "lat": 54.18073656436201,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986323"
       }
@@ -15941,11 +15951,12 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Ballaughton Close",
+        "name:gv:signed": "no",
         "postal_code": "IM2 1JE",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2025-11-18T10:08:25Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 9,
         "osm_id": 25986330,
         "lon": -4.508452222638292,
         "lat": 54.15397038046662,
@@ -16852,10 +16863,11 @@
         "abutters": "residential",
         "highway": "residential",
         "name": "Third Avenue",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 6AL",
         "surface": "paved",
-        "osm_timestamp": "2025-05-14T22:25:18Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:23:56Z",
+        "osm_version": 7,
         "osm_id": 25986360,
         "lon": -4.471228783319921,
         "lat": 54.17136099123178,
@@ -19594,9 +19606,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Springfield Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2023-04-24T16:02:32Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 6,
         "osm_id": 25986426,
         "lon": -4.509374390846844,
         "lat": 54.152011827628705,
@@ -25174,11 +25187,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Brecken Bank",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 4TS",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T20:05:32Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T18:08:03Z",
+        "osm_version": 7,
         "osm_id": 25986597,
         "lon": -4.497960453108416,
         "lat": 54.166901504770834,
@@ -30759,12 +30773,13 @@
         "maxspeed": "30 mph",
         "name": "Avondale Road",
         "name:en": "Avondale Road",
+        "name:gv:signed": "no",
         "postal_code": "IM3 4EY",
         "ref": "A39",
         "sidewalk:both": "separate",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-03-13T18:20:06Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 11,
         "osm_id": 25986732,
         "lon": -4.458445660572956,
         "lat": 54.17582911336084,
@@ -30989,10 +31004,11 @@
         "abutters": "residential",
         "highway": "residential",
         "name": "Stoney Road",
+        "name:gv:signed": "no",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-01-13T23:19:39Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 7,
         "osm_id": 25986735,
         "lon": -4.455474641303534,
         "lat": 54.17551478505274,
@@ -31006,10 +31022,6 @@
       "geometry": {
         "type": "LineString",
         "coordinates": [
-          [
-            -4.476617,
-            54.180859
-          ],
           [
             -4.476513,
             54.180825
@@ -31054,17 +31066,18 @@
       },
       "properties": {
         "abutters": "residential",
-        "highway": "residential",
+        "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Doves Croft",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7EJ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 5,
+        "surface": "paving_stones",
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 6,
         "osm_id": 25986736,
-        "lon": -4.476226494279656,
-        "lat": 54.18066394564121,
+        "lon": -4.476191171985078,
+        "lat": 54.180645366077755,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986736"
       }
@@ -33364,8 +33377,8 @@
             54.21644
           ],
           [
-            -4.405303,
-            54.216408
+            -4.405293,
+            54.216425
           ]
         ]
       },
@@ -33375,8 +33388,8 @@
         "osm_timestamp": "2022-09-15T09:57:48Z",
         "osm_version": 4,
         "osm_id": 25986800,
-        "lon": -4.404693579076495,
-        "lat": 54.21669437245768,
+        "lon": -4.404685034123679,
+        "lat": 54.21669836874983,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986800"
       }
@@ -33736,11 +33749,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Foxglove Close",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 7EG",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 7,
         "osm_id": 25986813,
         "lon": -4.477378512917616,
         "lat": 54.180779685183204,
@@ -38499,12 +38513,12 @@
             54.211141
           ],
           [
-            -4.451996,
-            54.210855
+            -4.451968,
+            54.210847
           ],
           [
-            -4.45237,
-            54.210678
+            -4.452286,
+            54.210703
           ],
           [
             -4.45311,
@@ -38657,8 +38671,8 @@
         "osm_timestamp": "2025-08-04T09:03:34Z",
         "osm_version": 14,
         "osm_id": 25986947,
-        "lon": -4.4482325285592506,
-        "lat": 54.21323972620342,
+        "lon": -4.448232561917688,
+        "lat": 54.213239276870205,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25986947"
       }
@@ -42684,13 +42698,14 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "River Vale",
+        "name:gv:signed": "no",
         "oneway": "no",
         "postal_code": "IM4 4TH",
         "sidewalk": "no",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 12,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 13,
         "osm_id": 25987057,
         "lon": -4.507036144352524,
         "lat": 54.16399075100795,
@@ -43303,12 +43318,13 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Saint Catherines Drive",
+        "name:gv:signed": "yes",
         "postal_code:left": "IM1 4BF",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-02-08T19:10:01Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 11,
         "osm_id": 25987081,
         "lon": -4.492269300818091,
         "lat": 54.15352244128331,
@@ -46022,9 +46038,10 @@
         "highway": "living_street",
         "maxspeed": "30 mph",
         "name": "Ballakermeen Close",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-01-11T16:09:41Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 6,
         "osm_id": 25987136,
         "lon": -4.49628366221636,
         "lat": 54.153066150959496,
@@ -46410,11 +46427,12 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "The Abbey Wood",
+        "name:gv:signed": "no",
         "postal_code": "IM2 5PL",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2023-08-11T14:45:29Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T17:17:30Z",
+        "osm_version": 6,
         "osm_id": 25987143,
         "lon": -4.489838958414553,
         "lat": 54.1715949126389,
@@ -48337,12 +48355,13 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Hollin Lane",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 4TR",
         "sidewalk:right": "yes",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T20:05:32Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T18:05:09Z",
+        "osm_version": 7,
         "osm_id": 25987190,
         "lon": -4.497880730467966,
         "lat": 54.16777113283728,
@@ -48492,9 +48511,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Second Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-04-18T21:58:32Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:44:01Z",
+        "osm_version": 7,
         "osm_id": 25987193,
         "lon": -4.455119332804693,
         "lat": 54.17814055724029,
@@ -53509,9 +53529,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Birch Hill Grove",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-03-09T23:00:26Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 5,
         "osm_id": 25987330,
         "lon": -4.460417249077804,
         "lat": 54.17747620568878,
@@ -57325,10 +57346,11 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Barrule Road",
+        "name:gv:signed": "yes",
         "sidewalk:both": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-12-15T14:19:10Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 7,
         "osm_id": 25987427,
         "lon": -4.4865635515031,
         "lat": 54.168202625458655,
@@ -59576,11 +59598,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Beechwood Rise",
+        "name:gv:signed": "no",
         "postal_code": "IM2 5NE",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-12-01T15:41:35Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T17:17:30Z",
+        "osm_version": 8,
         "osm_id": 25987477,
         "lon": -4.491992024109066,
         "lat": 54.16964742199544,
@@ -59937,11 +59960,12 @@
         "abutters": "residential",
         "highway": "residential",
         "name": "Birchleigh Close",
+        "name:gv:signed": "no",
         "postal_code": "IM3 4EX",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-03-09T23:00:26Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 7,
         "osm_id": 25987493,
         "lon": -4.458849620930149,
         "lat": 54.17638467649227,
@@ -63043,6 +63067,10 @@
             54.164502
           ],
           [
+            -4.486531,
+            54.164523
+          ],
+          [
             -4.485124,
             54.165418
           ]
@@ -63053,14 +63081,15 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Highcroft Avenue",
+        "name:gv:signed": "no",
         "postal_code": "IM2 5BP;IM2 5BW",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2023-03-13T19:55:36Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 5,
         "osm_id": 25987571,
-        "lon": -4.485844,
-        "lat": 54.16496,
+        "lon": -4.485844001887199,
+        "lat": 54.1649600029662,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987571"
       }
@@ -63220,9 +63249,10 @@
         "highway": "residential",
         "maxspeed": "10 mph",
         "name": "Saddle Mews",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2024-12-11T16:31:11Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 9,
         "osm_id": 25987573,
         "lon": -4.507226832269677,
         "lat": 54.15367433356616,
@@ -65149,12 +65179,13 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Governor's Road",
+        "name:gv:signed": "no",
         "oneway": "yes",
         "ref": "A2",
         "sidewalk:left": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2026-06-11T23:33:26Z",
-        "osm_version": 17,
+        "osm_timestamp": "2026-12-21T17:23:56Z",
+        "osm_version": 18,
         "osm_id": 25987659,
         "lon": -4.467268522475669,
         "lat": 54.17185470833495,
@@ -68335,11 +68366,12 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Norwood Drive",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 5HJ;IM2 5HN",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2023-08-11T14:45:29Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 6,
         "osm_id": 25987752,
         "lon": -4.484491620605185,
         "lat": 54.167055298152974,
@@ -69517,11 +69549,12 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Christian Road",
+        "name:gv:signed": "no",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-04T13:07:36Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 11,
         "osm_id": 25987788,
         "lon": -4.482782515552082,
         "lat": 54.15287759735156,
@@ -70305,9 +70338,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Birch Hill Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-03-09T23:00:26Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 7,
         "osm_id": 25987802,
         "lon": -4.459634109975047,
         "lat": 54.1769572433832,
@@ -72426,11 +72460,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Heather Lane",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7EF",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 6,
         "osm_id": 25987861,
         "lon": -4.474913868279438,
         "lat": 54.18130530350321,
@@ -73377,8 +73412,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.406484,
-            54.216878
+            -4.406491,
+            54.21687
           ],
           [
             -4.406192,
@@ -73400,8 +73435,8 @@
         "osm_timestamp": "2020-01-16T13:23:03Z",
         "osm_version": 3,
         "osm_id": 25987890,
-        "lon": -4.406228662553302,
-        "lat": 54.21683117624292,
+        "lon": -4.4062317655571475,
+        "lat": 54.216829001215245,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987890"
       }
@@ -74335,12 +74370,13 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "River Walk",
+        "name:gv:signed": "no",
         "oneway": "no",
         "postal_code": "IM4 4TJ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 10,
         "osm_id": 25987910,
         "lon": -4.507401872054375,
         "lat": 54.164758143226074,
@@ -77439,12 +77475,13 @@
         "highway": "primary",
         "maxspeed": "30 mph",
         "name": "Bucks Road",
+        "name:gv:signed": "yes",
         "ref": "A42",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2023-08-12T15:04:07Z",
-        "osm_version": 12,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 13,
         "osm_id": 25987987,
         "lon": -4.483260373785819,
         "lat": 54.15174313175242,
@@ -78073,10 +78110,11 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Tromode Woods",
+        "name:gv:signed": "yes",
         "sidewalk:both": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T20:05:32Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T18:05:09Z",
+        "osm_version": 8,
         "osm_id": 25987992,
         "lon": -4.4985658614982915,
         "lat": 54.168307680568745,
@@ -79207,9 +79245,10 @@
         "maxweight": "3",
         "maxweight:conditional": "none @ destination",
         "name": "Wybourn Drive",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2024-10-10T16:39:42Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 10,
         "osm_id": 25988017,
         "lon": -4.460947295740483,
         "lat": 54.17283758680924,
@@ -79547,11 +79586,12 @@
         "maxweight": "3",
         "maxweight:conditional": "none @ destination",
         "name": "Belmont Hill",
+        "name:gv:signed": "yes",
         "sidewalk:left": "no",
         "sidewalk:right": "separate",
         "surface": "paved",
-        "osm_timestamp": "2026-01-11T13:08:21Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 8,
         "osm_id": 25988027,
         "lon": -4.495011120361568,
         "lat": 54.15203178272234,
@@ -81263,9 +81303,10 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Osborne Terrace",
+        "name:gv:signed": "no",
         "sidewalk": "left",
-        "osm_timestamp": "2024-08-04T13:07:16Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 6,
         "osm_id": 25988065,
         "lon": -4.481483544130091,
         "lat": 54.15472129740069,
@@ -81688,11 +81729,13 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "The Crescent",
+        "name:en": "The Crescent",
+        "name:gv": "Yn Corran",
         "postal_code": "IM2 5ET",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T21:28:09Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 6,
         "osm_id": 25988075,
         "lon": -4.49078416634236,
         "lat": 54.164795736275195,
@@ -83073,9 +83116,10 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Dalton Street",
+        "name:gv:signed": "no",
         "oneway": "yes",
-        "osm_timestamp": "2023-08-12T15:18:02Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 8,
         "osm_id": 25988101,
         "lon": -4.483796240733634,
         "lat": 54.15533549835404,
@@ -84695,11 +84739,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Honeysuckle Lane",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7DY",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 6,
         "osm_id": 25988153,
         "lon": -4.475914482193646,
         "lat": 54.18219004381086,
@@ -88676,11 +88721,12 @@
         "abutters": "residential",
         "highway": "residential",
         "name": "Birch Hill Gardens",
+        "name:gv:signed": "no",
         "postal_code": "IM3 4ET",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "unpaved",
-        "osm_timestamp": "2026-03-09T23:00:26Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 4,
         "osm_id": 25988259,
         "lon": -4.459553,
         "lat": 54.176855,
@@ -92144,12 +92190,13 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Park Avenue",
+        "name:gv:signed": "yes",
         "oneway": "yes",
         "postal_code": "IM2 5HR",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2023-08-11T14:45:29Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 8,
         "osm_id": 25988370,
         "lon": -4.483316217962268,
         "lat": 54.16649084569333,
@@ -95706,9 +95753,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Springfield Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2016-03-30T09:54:37Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 4,
         "osm_id": 25988479,
         "lon": -4.509513500000001,
         "lat": 54.151662,
@@ -102736,6 +102784,10 @@
             54.164623
           ],
           [
+            -4.486967,
+            54.164646
+          ],
+          [
             -4.486534,
             54.165306
           ],
@@ -102764,11 +102816,11 @@
         "postal_code:right": "IM2 5BN",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2025-11-21T20:25:07Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 7,
         "osm_id": 25988619,
-        "lon": -4.486354557700354,
-        "lat": 54.165340097753486,
+        "lon": -4.486354570406431,
+        "lat": 54.165340106032424,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25988619"
       }
@@ -107163,11 +107215,15 @@
         ]
       },
       "properties": {
+        "cycleway:both": "no",
         "highway": "residential",
+        "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Clifford Drive",
-        "osm_timestamp": "2026-06-12T23:14:16Z",
-        "osm_version": 6,
+        "sidewalk:both": "no",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-21T15:01:21Z",
+        "osm_version": 10,
         "osm_id": 25988750,
         "lon": -4.377165033041411,
         "lat": 54.31716458825842,
@@ -108695,8 +108751,8 @@
             54.217017
           ],
           [
-            -4.406484,
-            54.216878
+            -4.406491,
+            54.21687
           ],
           [
             -4.406553,
@@ -108714,8 +108770,8 @@
         "osm_timestamp": "2022-09-15T09:57:48Z",
         "osm_version": 4,
         "osm_id": 25988809,
-        "lon": -4.406017053987624,
-        "lat": 54.217119542271696,
+        "lon": -4.406016995707843,
+        "lat": 54.21711947266596,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25988809"
       }
@@ -110581,67 +110637,91 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.40529,
-            54.216344
+            -4.405263,
+            54.216346
           ],
           [
-            -4.405204,
-            54.21632
+            -4.40521,
+            54.216334
           ],
           [
-            -4.40511,
-            54.216278
+            -4.405109,
+            54.216291
           ],
           [
-            -4.405083,
-            54.216239
+            -4.405073,
+            54.216251
           ],
           [
-            -4.405079,
-            54.216203
+            -4.405062,
+            54.216213
           ],
           [
-            -4.405117,
+            -4.405069,
+            54.216171
+          ],
+          [
+            -4.405101,
             54.216136
+          ],
+          [
+            -4.405139,
+            54.216115
           ],
           [
             -4.405184,
             54.216099
           ],
           [
-            -4.405289,
-            54.216084
+            -4.405233,
+            54.216093
           ],
           [
-            -4.405385,
-            54.216111
+            -4.405282,
+            54.216093
           ],
           [
-            -4.405445,
+            -4.405326,
+            54.216101
+          ],
+          [
+            -4.40536,
+            54.216113
+          ],
+          [
+            -4.405399,
+            54.216138
+          ],
+          [
+            -4.405416,
             54.216165
           ],
           [
-            -4.405427,
-            54.216245
+            -4.405421,
+            54.216205
           ],
           [
-            -4.405359,
-            54.216302
+            -4.405413,
+            54.216241
           ],
           [
-            -4.40529,
-            54.216344
+            -4.405344,
+            54.216298
+          ],
+          [
+            -4.405263,
+            54.216346
           ]
         ]
       },
       "properties": {
         "highway": "unclassified",
         "name": "Ballacanell",
-        "osm_timestamp": "2022-09-15T09:57:48Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T10:08:02Z",
+        "osm_version": 4,
         "osm_id": 25988854,
-        "lon": -4.405262354475546,
-        "lat": 54.21620721764443,
+        "lon": -4.40524227097407,
+        "lat": 54.216209862473484,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25988854"
       }
@@ -115686,11 +115766,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Ashen Bank",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 4TP",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T20:05:32Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T18:05:09Z",
+        "osm_version": 8,
         "osm_id": 25988985,
         "lon": -4.498874197880495,
         "lat": 54.16796512086312,
@@ -119027,11 +119108,12 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Stonecrop Grove",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7DX",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 6,
         "osm_id": 25989071,
         "lon": -4.475543410229142,
         "lat": 54.18176605433147,
@@ -122027,9 +122109,10 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Foxglove Close",
+        "name:gv:signed": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 6,
         "osm_id": 25989158,
         "lon": -4.477602253420762,
         "lat": 54.18066931150155,
@@ -123323,36 +123406,36 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.40529,
-            54.216344
+            -4.405263,
+            54.216346
           ],
           [
-            -4.405303,
-            54.216408
+            -4.405293,
+            54.216425
           ],
           [
-            -4.405362,
-            54.216433
+            -4.405345,
+            54.216437
           ],
           [
-            -4.405633,
-            54.216513
+            -4.405621,
+            54.216519
           ],
           [
-            -4.405667,
-            54.216546
+            -4.405644,
+            54.216531
           ],
           [
-            -4.405664,
-            54.21655
+            -4.405653,
+            54.216552
           ],
           [
-            -4.405642,
-            54.216581
+            -4.405637,
+            54.216578
           ],
           [
-            -4.405199,
-            54.216937
+            -4.405197,
+            54.216948
           ],
           [
             -4.404704,
@@ -123363,11 +123446,11 @@
       "properties": {
         "highway": "unclassified",
         "name": "Ballacanell",
-        "osm_timestamp": "2026-07-31T10:20:03Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T10:08:02Z",
+        "osm_version": 6,
         "osm_id": 25989206,
-        "lon": -4.405262156035965,
-        "lat": 54.216815151294895,
+        "lon": -4.4052566652513105,
+        "lat": 54.21681653472177,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25989206"
       }
@@ -124740,11 +124823,12 @@
         "maxweight": "3",
         "maxweight:conditional": "none @ destination",
         "name": "Belmont Hill",
+        "name:gv:signed": "yes",
         "sidewalk:left": "no",
         "sidewalk:right": "separate",
         "surface": "paved",
-        "osm_timestamp": "2026-01-11T13:08:21Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 8,
         "osm_id": 25989254,
         "lon": -4.494204482864555,
         "lat": 54.152592181844454,
@@ -127314,11 +127398,12 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Albert Street",
+        "name:gv:signed": "yes",
         "oneway": "yes",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-06-21T11:25:29Z",
-        "osm_version": 14,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 15,
         "osm_id": 25989305,
         "lon": -4.482300249239382,
         "lat": 54.151730371747966,
@@ -127875,9 +127960,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Springfield Court",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2018-07-18T16:16:42Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T17:44:01Z",
+        "osm_version": 4,
         "osm_id": 25989320,
         "lon": -4.454807000000001,
         "lat": 54.17794,
@@ -133020,9 +133106,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Springfield Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2023-04-24T17:19:23Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 6,
         "osm_id": 25989464,
         "lon": -4.508725846018465,
         "lat": 54.15189036002145,
@@ -139319,12 +139406,24 @@
             54.177102
           ],
           [
-            -4.455175,
-            54.177099
+            -4.455287,
+            54.177112
           ],
           [
-            -4.455031,
-            54.177034
+            -4.455227,
+            54.177114
+          ],
+          [
+            -4.455161,
+            54.177103
+          ],
+          [
+            -4.455078,
+            54.177074
+          ],
+          [
+            -4.454997,
+            54.177027
           ],
           [
             -4.454831,
@@ -139376,11 +139475,11 @@
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-04-18T21:58:32Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-21T09:29:57Z",
+        "osm_version": 9,
         "osm_id": 25989663,
-        "lon": -4.4548558692170666,
-        "lat": 54.17641706108603,
+        "lon": -4.454855987379542,
+        "lat": 54.176419951641755,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25989663"
       }
@@ -139915,9 +140014,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Mount View Road",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2026-01-13T23:19:39Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 8,
         "osm_id": 25989674,
         "lon": -4.459449700047627,
         "lat": 54.174466970672086,
@@ -141341,9 +141441,11 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Orchid Close",
+        "name:en": "Orchid Close",
+        "name:gv": "Close Ooylagh",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 5,
         "osm_id": 25989730,
         "lon": -4.477671908479247,
         "lat": 54.18010507017542,
@@ -143506,12 +143608,12 @@
             54.113161
           ],
           [
-            -4.595412,
-            54.114429
+            -4.595516,
+            54.114382
           ],
           [
-            -4.595362,
-            54.114459
+            -4.595384,
+            54.114471
           ]
         ]
       },
@@ -143525,8 +143627,8 @@
         "osm_timestamp": "2024-10-03T11:32:09Z",
         "osm_version": 11,
         "osm_id": 26967066,
-        "lon": -4.599545482756868,
-        "lat": 54.11132738917618,
+        "lon": -4.5995513178312715,
+        "lat": 54.111325834771975,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/26967066"
       }
@@ -144114,8 +144216,12 @@
             54.21345
           ],
           [
-            -4.418594,
-            54.213531
+            -4.418588,
+            54.213533
+          ],
+          [
+            -4.418799,
+            54.213619
           ],
           [
             -4.418986,
@@ -144134,8 +144240,8 @@
             54.214039
           ],
           [
-            -4.421137,
-            54.214242
+            -4.421146,
+            54.214243
           ],
           [
             -4.421172,
@@ -144274,11 +144380,11 @@
       "properties": {
         "highway": "unclassified",
         "name": "Ballagawne Road",
-        "osm_timestamp": "2026-07-31T10:53:03Z",
-        "osm_version": 13,
+        "osm_timestamp": "2026-12-21T10:40:59Z",
+        "osm_version": 14,
         "osm_id": 26976700,
-        "lon": -4.418387341423889,
-        "lat": 54.212641976420585,
+        "lon": -4.418387403047504,
+        "lat": 54.21264190799912,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/26976700"
       }
@@ -148138,13 +148244,14 @@
         "highway": "secondary",
         "maxspeed": "30 mph",
         "name": "Church Road Marina",
+        "name:gv:signed": "no",
         "ref": "B64",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:alt_name": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt",
-        "osm_timestamp": "2026-06-12T22:20:31Z",
-        "osm_version": 15,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 16,
         "osm_id": 28616191,
         "lon": -4.479468752641857,
         "lat": 54.15454157818498,
@@ -148187,12 +148294,13 @@
         "maxspeed": "30 mph",
         "maxweight": "2",
         "name": "Crellin's Hill",
+        "name:gv:signed": "no",
         "ref": "B75",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2025-05-30T15:09:58Z",
-        "osm_version": 12,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 13,
         "osm_id": 28616192,
         "lon": -4.481090560804401,
         "lat": 54.154539255611176,
@@ -148313,14 +148421,16 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Mona Street",
+        "name:en": "Mona Street",
+        "name:gv": "Straid Mona",
         "oneway": "yes",
         "postal_code:left": "IM1 2QD",
         "postal_code:right": "IM1 2QE",
         "sidewalk:both": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-07-03T17:03:39Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 11,
         "osm_id": 28616195,
         "lon": -4.482485167634952,
         "lat": 54.152293609481404,
@@ -155991,12 +156101,13 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "Bucks Road",
+        "name:gv:signed": "yes",
         "ref": "A42",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2024-10-03T16:41:14Z",
-        "osm_version": 12,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 13,
         "osm_id": 38499560,
         "lon": -4.482223175491417,
         "lat": 54.15090103533504,
@@ -156035,11 +156146,12 @@
         "horse": "no",
         "motor_vehicle": "no",
         "name": "Mount Pleasant",
+        "name:gv:signed": "no",
         "sidewalk": "both",
         "source": "Isle of Man Government aerial imagery (2001);Bing",
         "surface": "asphalt",
-        "osm_timestamp": "2024-06-21T11:25:29Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 7,
         "osm_id": 38499561,
         "lon": -4.480870513109602,
         "lat": 54.15084167607892,
@@ -157359,20 +157471,20 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.595163,
-            54.114592
+            -4.595198,
+            54.114596
           ],
           [
-            -4.594906,
-            54.114761
+            -4.594939,
+            54.114774
           ],
           [
-            -4.594419,
-            54.115036
+            -4.594445,
+            54.115035
           ],
           [
-            -4.594,
-            54.115275
+            -4.59402,
+            54.115267
           ]
         ]
       },
@@ -157386,8 +157498,8 @@
         "osm_timestamp": "2024-10-03T16:40:32Z",
         "osm_version": 13,
         "osm_id": 38707985,
-        "lon": -4.594585351551111,
-        "lat": 54.11493977143217,
+        "lon": -4.594615247145469,
+        "lat": 54.11494161604246,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/38707985"
       }
@@ -157399,12 +157511,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.595362,
-            54.114459
+            -4.595384,
+            54.114471
           ],
           [
-            -4.595163,
-            54.114592
+            -4.595198,
+            54.114596
           ]
         ]
       },
@@ -157423,8 +157535,8 @@
         "osm_timestamp": "2023-07-27T12:58:26Z",
         "osm_version": 9,
         "osm_id": 38707987,
-        "lon": -4.5952625000000005,
-        "lat": 54.1145255,
+        "lon": -4.595291,
+        "lat": 54.1145335,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/38707987"
       }
@@ -158765,11 +158877,12 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "Whitebridge Road",
+        "name:gv:signed": "no",
         "ref": "A2",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-10-08T12:50:51Z",
-        "osm_version": 15,
+        "osm_timestamp": "2026-12-21T17:44:01Z",
+        "osm_version": 16,
         "osm_id": 38753838,
         "lon": -4.451352497605978,
         "lat": 54.17649073827131,
@@ -189221,12 +189334,13 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "Governor's Road",
+        "name:gv:signed": "no",
         "ref": "A2",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2026-09-09T19:32:15Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-21T17:23:56Z",
+        "osm_version": 11,
         "osm_id": 136360204,
         "lon": -4.459706567240604,
         "lat": 54.17301316754492,
@@ -191551,12 +191665,20 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.59215,
-            54.115833
+            -4.592157,
+            54.115861
           ],
           [
-            -4.59191,
-            54.115922
+            -4.591931,
+            54.115956
+          ],
+          [
+            -4.591635,
+            54.116154
+          ],
+          [
+            -4.591208,
+            54.116448
           ],
           [
             -4.590683,
@@ -191594,11 +191716,11 @@
         "name:en": "Santon Main Road",
         "ref": "A5",
         "sidewalk": "no",
-        "osm_timestamp": "2024-10-03T11:32:09Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-21T20:14:31Z",
+        "osm_version": 10,
         "osm_id": 157490071,
-        "lon": -4.58959957276613,
-        "lat": 54.11724567606792,
+        "lon": -4.589599313542399,
+        "lat": 54.117255866190504,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/157490071"
       }
@@ -191610,16 +191732,16 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.592805,
-            54.115705
+            -4.592804,
+            54.115748
           ],
           [
-            -4.592484,
-            54.115758
+            -4.592432,
+            54.115804
           ],
           [
-            -4.59215,
-            54.115833
+            -4.592157,
+            54.115861
           ]
         ]
       },
@@ -191635,8 +191757,8 @@
         "osm_timestamp": "2023-07-27T12:58:26Z",
         "osm_version": 4,
         "osm_id": 157490072,
-        "lon": -4.592476587686068,
-        "lat": 54.115764313398756,
+        "lon": -4.592479722455204,
+        "lat": 54.11580015048309,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/157490072"
       }
@@ -202875,9 +202997,10 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Springfield Avenue",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2024-10-03T16:40:56Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 6,
         "osm_id": 163036524,
         "lon": -4.507822404000675,
         "lat": 54.15285884163614,
@@ -205261,11 +205384,12 @@
         "maxweight": "3",
         "maxweight:conditional": "none @ destination",
         "name": "Belmont Hill",
+        "name:gv:signed": "yes",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-01-11T13:08:21Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 6,
         "osm_id": 163463275,
         "lon": -4.493624222280026,
         "lat": 54.15290362157307,
@@ -209570,9 +209694,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Campion Way",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2025-11-24T15:55:40Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 5,
         "osm_id": 165129848,
         "lon": -4.476828987701407,
         "lat": 54.182128362947886,
@@ -210222,9 +210347,11 @@
         "highway": "living_street",
         "maxspeed": "20 mph",
         "name": "Orchid Close",
+        "name:en": "Orchid Close",
+        "name:gv": "Close Ooylagh",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 4,
         "osm_id": 165129866,
         "lon": -4.478339,
         "lat": 54.180251,
@@ -211931,12 +212058,13 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Governor's Road",
+        "name:gv:signed": "no",
         "oneway": "yes",
         "ref": "A2",
         "sidewalk:left": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2026-06-11T23:33:26Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-21T17:23:56Z",
+        "osm_version": 10,
         "osm_id": 165339594,
         "lon": -4.467286218290154,
         "lat": 54.17180534050988,
@@ -225814,9 +225942,10 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Mount View Road",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2023-08-10T16:21:54Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 4,
         "osm_id": 170515391,
         "lon": -4.456803042501688,
         "lat": 54.17520859354168,
@@ -226383,9 +226512,10 @@
         "maxweight": "3.0",
         "maxweight:conditional": "none @ destination",
         "name": "Wybourn Drive",
+        "name:gv:signed": "no",
         "surface": "paved",
-        "osm_timestamp": "2025-11-24T14:39:44Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 7,
         "osm_id": 170515404,
         "lon": -4.463139777181499,
         "lat": 54.175018135690884,
@@ -227175,9 +227305,10 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Springfield Road",
+        "name:gv:signed": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2026-04-10T12:45:32Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:51:18Z",
+        "osm_version": 6,
         "osm_id": 171787830,
         "lon": -4.510113071417296,
         "lat": 54.150971744752205,
@@ -228390,12 +228521,13 @@
         "highway": "trunk",
         "maxspeed": "30 mph",
         "name": "Hillberry Road",
+        "name:gv:signed": "no",
         "note": "Hillberry Road sign opposite footpath entrance at southern end, switching from Avondale Road",
         "ref": "A39",
         "sidewalk:both": "separate",
         "source:name": "streetside;bus stops",
-        "osm_timestamp": "2023-08-10T15:36:11Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T17:39:02Z",
+        "osm_version": 6,
         "osm_id": 183100044,
         "lon": -4.4611440509019005,
         "lat": 54.17701563013007,
@@ -228749,6 +228881,59 @@
         "lat": 54.160323729839305,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/185226156"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 186058965,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.498936,
+            54.168605
+          ],
+          [
+            -4.498769,
+            54.168678
+          ],
+          [
+            -4.498668,
+            54.168758
+          ],
+          [
+            -4.498607,
+            54.16881
+          ],
+          [
+            -4.498573,
+            54.168862
+          ],
+          [
+            -4.498545,
+            54.168917
+          ],
+          [
+            -4.498522,
+            54.168969
+          ],
+          [
+            -4.498539,
+            54.16908
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "unclassified",
+        "name": "Ballafletcher Farm Road",
+        "oneway": "yes",
+        "osm_timestamp": "2026-12-21T18:05:09Z",
+        "osm_version": 3,
+        "osm_id": 186058965,
+        "lon": -4.498672424114943,
+        "lat": 54.16880053431105,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/186058965"
       }
     },
     {
@@ -230096,9 +230281,10 @@
         "maxspeed": "30 mph",
         "name": "Tynwald Street",
         "name:en": "Tynwald Street",
+        "name:gv:signed": "yes",
         "oneway": "yes",
-        "osm_timestamp": "2024-05-30T17:08:39Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 6,
         "osm_id": 204910616,
         "lon": -4.483893499003025,
         "lat": 54.152088998667445,
@@ -246940,20 +247126,28 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.594,
-            54.115275
+            -4.59402,
+            54.115267
           ],
           [
-            -4.593447,
-            54.115539
+            -4.593505,
+            54.115552
           ],
           [
-            -4.593184,
-            54.115634
+            -4.593375,
+            54.115616
           ],
           [
-            -4.592805,
-            54.115705
+            -4.593219,
+            54.115673
+          ],
+          [
+            -4.593016,
+            54.115716
+          ],
+          [
+            -4.592804,
+            54.115748
           ]
         ]
       },
@@ -246964,11 +247158,11 @@
         "name": "New Castletown Road",
         "ref": "A5",
         "sidewalk": "no",
-        "osm_timestamp": "2024-10-03T16:40:32Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T20:14:31Z",
+        "osm_version": 4,
         "osm_id": 409619141,
-        "lon": -4.593414279196411,
-        "lat": 54.11552547493502,
+        "lon": -4.593429042789252,
+        "lat": 54.115555243294665,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/409619141"
       }
@@ -252109,12 +252303,13 @@
         "name": "Market Street",
         "name:en": "Market Street",
         "name:gv": "Straid y Vargee",
+        "name:gv:signed": "yes",
         "oneway": "yes",
         "sidewalk:both": "yes",
         "source": "Isle of Man Government aerial imagery (2001);Bing",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-06-12T22:28:51Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-21T14:56:26Z",
+        "osm_version": 8,
         "osm_id": 463711623,
         "lon": -4.4792869587623505,
         "lat": 54.1540580251168,
@@ -258892,12 +259087,13 @@
         "lanes": "2",
         "maxspeed": "30 mph",
         "name": "Governor's Road",
+        "name:gv:signed": "no",
         "ref": "A2",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2026-09-09T19:32:15Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-21T17:23:56Z",
+        "osm_version": 6,
         "osm_id": 608989915,
         "lon": -4.464456520601631,
         "lat": 54.1722461645608,
@@ -267780,6 +267976,56 @@
         "lat": 54.256721,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/921520066"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 921520081,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.380294,
+            54.315926
+          ],
+          [
+            -4.379974,
+            54.315978
+          ],
+          [
+            -4.379309,
+            54.316029
+          ],
+          [
+            -4.378712,
+            54.316043
+          ],
+          [
+            -4.378776,
+            54.316277
+          ],
+          [
+            -4.378805,
+            54.316777
+          ],
+          [
+            -4.378831,
+            54.316934
+          ]
+        ]
+      },
+      "properties": {
+        "foot": "yes",
+        "highway": "footway",
+        "name": "PROW 450",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "osm_timestamp": "2026-12-21T19:55:18Z",
+        "osm_version": 2,
+        "osm_id": 921520081,
+        "lon": -4.379243193261049,
+        "lat": 54.31617952298043,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/921520081"
       }
     },
     {
@@ -289257,8 +289503,9 @@
       "properties": {
         "highway": "service",
         "name": "Belmont Lane",
-        "osm_timestamp": "2023-04-18T15:03:30Z",
-        "osm_version": 1,
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 2,
         "osm_id": 1163655518,
         "lon": -4.4931929705481135,
         "lat": 54.15276568200187,
@@ -359009,12 +359256,13 @@
         "lane_markings": "no",
         "maxspeed": "30 mph",
         "name": "Mount Havelock",
+        "name:gv:signed": "no",
         "oneway": "yes",
         "sidewalk:left": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-04T13:07:40Z",
-        "osm_version": 3,
+        "osm_timestamp": "2026-12-21T19:25:04Z",
+        "osm_version": 4,
         "osm_id": 1294720231,
         "lon": -4.48142322158773,
         "lat": 54.15262849104883,
@@ -361647,10 +361895,11 @@
         "lane_markings": "no",
         "maxspeed": "20 mph",
         "name": "Granville Street",
+        "name:gv:signed": "no",
         "sidewalk:both": "yes",
         "surface": "asphalt",
-        "osm_timestamp": "2026-12-12T10:51:28Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-21T19:33:42Z",
+        "osm_version": 7,
         "osm_id": 1305552855,
         "lon": -4.478464508798005,
         "lat": 54.1526409026212,
@@ -371333,10 +371582,11 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Ballakermeen Close",
+        "name:gv:signed": "no",
         "sidewalk:both": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-01-11T16:09:41Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T19:43:24Z",
+        "osm_version": 2,
         "osm_id": 1466245727,
         "lon": -4.495997293710031,
         "lat": 54.152505687676005,
@@ -372602,12 +372852,13 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Brecken Bank",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 4TS",
         "sidewalk:left": "yes",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-05T20:05:32Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T18:08:03Z",
+        "osm_version": 2,
         "osm_id": 1474529549,
         "lon": -4.497917371920158,
         "lat": 54.16726523803495,
@@ -373263,13 +373514,14 @@
         "bicycle": "yes",
         "highway": "living_street",
         "maxspeed": "30 mph",
-        "name": "River Walk",
+        "name": "River Heights",
+        "name:gv:signed": "no",
         "oneway": "no",
-        "postal_code": "IM4 4TJ",
+        "postal_code": "IM4 4TG",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 2,
         "osm_id": 1475036560,
         "lon": -4.506272491923729,
         "lat": 54.16375405686841,
@@ -373322,10 +373574,6 @@
           [
             -4.506353,
             54.163947
-          ],
-          [
-            -4.506311,
-            54.16387
           ]
         ]
       },
@@ -373335,15 +373583,16 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "River Walk",
+        "name:gv:signed": "no",
         "oneway": "no",
         "postal_code": "IM4 4TJ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 2,
         "osm_id": 1475036564,
-        "lon": -4.506378990701574,
-        "lat": 54.16396645039065,
+        "lon": -4.5064063394722185,
+        "lat": 54.16400017774286,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1475036564"
       }
@@ -373370,11 +373619,12 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "River Vale",
+        "name:gv:signed": "no",
         "oneway": "no",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 2,
         "osm_id": 1475036565,
         "lon": -4.507627,
         "lat": 54.163996,
@@ -373473,12 +373723,13 @@
         "lanes": "1",
         "maxspeed": "30 mph",
         "name": "River Walk",
+        "name:gv:signed": "no",
         "oneway": "no",
         "postal_code": "IM4 4TJ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-07T15:03:45Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 2,
         "osm_id": 1475036595,
         "lon": -4.508780133222703,
         "lat": 54.16569488806166,
@@ -374160,11 +374411,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Foxglove Close",
+        "name:gv:signed": "yes",
         "postal_code": "IM2 7EG",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 2,
         "osm_id": 1476598453,
         "lon": -4.4768925,
         "lat": 54.1805645,
@@ -374230,11 +374482,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Heather Lane",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7EF",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 2,
         "osm_id": 1476598455,
         "lon": -4.475574668974225,
         "lat": 54.18125374505759,
@@ -374263,11 +374516,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Stonecrop Grove",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7DX",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 2,
         "osm_id": 1476598456,
         "lon": -4.476186,
         "lat": 54.1816225,
@@ -374296,11 +374550,12 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Honeysuckle Lane",
+        "name:gv:signed": "no",
         "postal_code": "IM2 7DY",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2026-02-11T19:27:46Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 2,
         "osm_id": 1476598457,
         "lon": -4.476333,
         "lat": 54.181920500000004,
@@ -380679,9 +380934,10 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Alder Road",
+        "name:gv:signed": "yes",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-04-10T12:45:32Z",
-        "osm_version": 1,
+        "osm_timestamp": "2026-12-21T20:00:41Z",
+        "osm_version": 2,
         "osm_id": 1498198400,
         "lon": -4.508670506911467,
         "lat": 54.149774069883534,
@@ -390692,6 +390948,117 @@
         "lat": 54.14664619663069,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1595852896"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596047171,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.639265,
+            54.170367
+          ],
+          [
+            -4.639347,
+            54.170492
+          ],
+          [
+            -4.639386,
+            54.170508
+          ],
+          [
+            -4.639472,
+            54.170658
+          ],
+          [
+            -4.639465,
+            54.170673
+          ]
+        ]
+      },
+      "properties": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "Glentramman Terrace",
+        "osm_timestamp": "2026-12-20T23:35:08Z",
+        "osm_version": 1,
+        "osm_id": 1596047171,
+        "lon": -4.639375553712264,
+        "lat": 54.170517189724606,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1596047171"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596243232,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.506353,
+            54.163947
+          ],
+          [
+            -4.506311,
+            54.16387
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "bicycle": "yes",
+        "highway": "residential",
+        "maxspeed": "30 mph",
+        "name": "River Heights",
+        "name:gv:signed": "no",
+        "oneway": "no",
+        "postal_code": "IM4 4TG",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "paved",
+        "osm_timestamp": "2026-12-21T18:18:28Z",
+        "osm_version": 1,
+        "osm_id": 1596243232,
+        "lon": -4.5063320000000004,
+        "lat": 54.1639085,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1596243232"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596267253,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.476617,
+            54.180859
+          ],
+          [
+            -4.476513,
+            54.180825
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Doves Croft",
+        "name:gv:signed": "no",
+        "postal_code": "IM2 7EJ",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "paved",
+        "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 1,
+        "osm_id": 1596267253,
+        "lon": -4.476565,
+        "lat": 54.180842,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1596267253"
       }
     }
   ]

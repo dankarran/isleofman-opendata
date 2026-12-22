@@ -56248,15 +56248,17 @@
         "addr:city": "Peel",
         "addr:country": "IM",
         "addr:housenumber": "7-8",
+        "addr:postcode": "IM5 1AB",
         "addr:street": "Market Place",
         "building": "commercial",
         "name": "Manx Wildlife Trust",
         "office": "company",
         "opening_hours": "Mo-Sa 10:30-17:00, Su 13:00-16:30",
         "shop": "gift",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
         "@id": "way/146833095",
-        "@timestamp": "2023-07-30T20:08:15Z",
-        "@version": 5
+        "@timestamp": "2026-12-20T22:56:41Z",
+        "@version": 6
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -83946,14 +83948,16 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM3 1AD",
         "addr:street": "Avondale Court",
         "building": "retail",
         "contact:phone": "+44 7624 475416",
         "name": "Studio 16",
         "shop": "hairdresser",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
         "@id": "way/1217389844",
-        "@timestamp": "2023-11-01T00:34:57Z",
-        "@version": 2
+        "@timestamp": "2026-12-21T13:17:56Z",
+        "@version": 3
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -87004,6 +87008,81 @@
               [
                 -4.4784236,
                 54.148226
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/217431812",
+      "properties": {
+        "addr:city": "Foxdale",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM4 3EE",
+        "addr:street": "Foxdale Main Road",
+        "addr:substreet": "Glentramman Terrace",
+        "amenity": "pub",
+        "building": "yes",
+        "name": "The Baltic Inn",
+        "source:addr": "Isle of Man Government Planning Applications",
+        "@id": "way/217431812",
+        "@timestamp": "2026-12-20T23:35:08Z",
+        "@version": 2
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -4.6396965,
+                54.170591
+              ],
+              [
+                -4.6396576,
+                54.1705274
+              ],
+              [
+                -4.639625,
+                54.1705342
+              ],
+              [
+                -4.6396077,
+                54.1705058
+              ],
+              [
+                -4.6395509,
+                54.1705167
+              ],
+              [
+                -4.6394249,
+                54.1705444
+              ],
+              [
+                -4.6394822,
+                54.1706372
+              ],
+              [
+                -4.6395262,
+                54.170628
+              ],
+              [
+                -4.6395436,
+                54.1706564
+              ],
+              [
+                -4.6396279,
+                54.1706387
+              ],
+              [
+                -4.6396099,
+                54.1706092
+              ],
+              [
+                -4.6396965,
+                54.170591
               ]
             ]
           ]
