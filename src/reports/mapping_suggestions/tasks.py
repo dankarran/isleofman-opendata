@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, farms, fixme, residential, street_names, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, farms, fixme, possible_manx, residential, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -261,6 +261,27 @@ TASKS = [
               "note": "{distance} {label}, which has a Manx name."},
         street_photos=True,
     ),
+    {
+        "id": "manx-name-possible",
+        "title": "Check a possible Manx place name",
+        "mode": "remote",
+        "colour": "#b2182b",
+        "sources": ["osm"],
+        "datasets": ["osm:named-places", "osm:named-natural"],
+        "summary": "Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common "
+                   "part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These "
+                   "are the possible Manx names in the <a href=\"../manx-place-names/index.html\">Manx place "
+                   "names</a> report.",
+        "how": "If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as "
+               "the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows "
+               "Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are "
+               "English names that happen to contain a Manx element: leave those as they are.",
+        "ask": {"question": "Is {title} a Manx name? If so, how is it spelt in Manx?",
+                "note": "Manx spelling of {title} (or not a Manx name), and how I know: "},
+        "statuses": possible_manx.STATUSES,
+        "find": possible_manx.find,
+        "options": {},
+    },
     {
         "id": "rural-building",
         "title": "Find the name of a rural building",

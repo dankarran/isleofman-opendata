@@ -28,10 +28,10 @@ Writes:
   list.html       tables of each task's suggestions
   tasks/<id>.geojson
                   each task's suggestions as GeoJSON points, for other tools (such as MapRoulette)
-  tasks.json      each task's id, title, mode, number of suggestions and the datasets it uses, which the site's
+  tasks.json      each task's id, title, mode, whether it asks a question, number of suggestions and the datasets it uses, which the site's
                   home page uses to link each dataset's tile to the tasks that use it
-  places.json     the number of each task's suggestions in each city, town and village, which the gazetteer uses
-                  to link to them
+  places.json     the number of each task's suggestions in each city, town and village, which the gazetteer and
+                  Manx street names reports use to link to them (improve.py)
 """
 
 # TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
@@ -135,7 +135,7 @@ def mapping_suggestions(output_dir):
             fp.write("\n")
 
     with open(os.path.join(output_dir, "tasks.json"), "w") as fp:
-        json.dump([{"id": task["id"], "title": task["title"], "mode": task["mode"],
+        json.dump([{"id": task["id"], "title": task["title"], "mode": task["mode"], "ask": bool(task.get("ask")),
                     "suggestions": len(t["suggestions"]), "datasets": task.get("datasets", [])}
                    for task, t in zip(TASKS, tasks)], fp, ensure_ascii=False, indent=2)
         fp.write("\n")
@@ -215,8 +215,8 @@ def counts_text(tasks):
 def intro_text(tasks):
     total = sum(len(t["suggestions"]) for t in tasks)
     return (f"{total:,} suggestions for improving OpenStreetMap from {len(tasks)} tasks: {counts_text(tasks)} "
-            f"Pick one to see where it is, what to change and why, with links to edit it. For those in person, "
-            f"if you know the answer you can leave a note instead, without an account.")
+            f"Pick one to see where it is, what to change and why, with links to edit it. Some ask a "
+            f"question, which you can answer with a note instead, without an account.")
 
 
 def map_html(tasks, updated):

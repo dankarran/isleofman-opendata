@@ -263,12 +263,12 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
 #streets.gz-streets li > span:first-child { flex: 1; min-width: 0; }
 #streets.gz-streets li .muted { white-space: nowrap; }
 #streets.gz-streets li.selected { background: #fdecea; }
-.gz-improve { flex: none; max-height: 60%; overflow-y: auto; padding: 0.6rem 1rem; background: #f3f7fa; border-bottom: 1px solid #ddd; font-size: 0.85rem; }
-.gz-improve summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #0b5cad; }
-.gz-improve summary .muted { font-size: 0.85rem; font-weight: normal; }
-.gz-improve p { margin: 0.7em 0 0; }
-.gz-improve ul { list-style: none; margin: 0.2em 0 0; padding: 0; overflow: visible; }
-.gz-improve li { display: flex; justify-content: space-between; gap: 0.6em; padding: 0.2em 0; }
+.improve { flex: none; max-height: 60%; overflow-y: auto; padding: 0.6rem 1rem; background: #f3f7fa; border-bottom: 1px solid #ddd; font-size: 0.85rem; }
+.improve summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #0b5cad; }
+.improve summary .muted { font-size: 0.85rem; font-weight: normal; }
+.improve p { margin: 0.7em 0 0; }
+.improve ul { list-style: none; margin: 0.2em 0 0; padding: 0; overflow: visible; }
+.improve li { display: flex; justify-content: space-between; gap: 0.6em; padding: 0.2em 0; }
 .gz-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .gz-cards li { display: flex; flex-direction: column; gap: 0.1em; font-size: 0.9rem; }
 .gz-cards a { display: flex; flex-direction: column; gap: 0.3em; text-decoration: none; }

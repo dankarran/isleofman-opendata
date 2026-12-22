@@ -6,11 +6,11 @@ A page for each city, town and village in OpenStreetMap, with an interactive map
 
 ## What's in it
 
-  * A page for every `place=city`, `town` or `village`, with a map and a list of its streets.
+  * A page for every `place=city`, `town` or `village`, and any hamlet in the [Manx street names](../manx-street-names/) report (Ballabeg), with a map and a list of its streets.
   * Every way with the same name in a place is treated as one street. Streets whose ways don't join up are noted.
   * Pavements and footpaths named after the road they run beside or join are left out as part of that street. Other named paths are listed as streets of their own, such as streets mapped as footways, and terraces along a street.
   * A street can be linked to after `#` in the page address, such as [`ramsey.html#poyll-dooey-road`](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/ramsey.html#poyll-dooey-road).
-  * An "Improve this place" panel, with the number of [mapping suggestions](../mapping-suggestions/) there for each task, those for people who know the place first, linking to them on the map.
+  * An "Improve this place" panel, with the number of [mapping suggestions](../mapping-suggestions/) there for each task, those with a question for people who know the place first, linking to them on the map.
   * Each page has a static map image, used as its link preview and on the index page.
 
 ## Data sources

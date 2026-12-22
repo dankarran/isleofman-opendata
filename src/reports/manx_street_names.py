@@ -6,6 +6,7 @@ import pandas
 from shapely.geometry import shape, Point, Polygon
 from shapely.ops import unary_union
 from src.helpers import log
+from src.reports import improve
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import map_header
 
@@ -13,7 +14,7 @@ from src.reports.page import map_header
 Manx street names report
 
 For each town/village, shows named streets (not footways, cycleways or paths), coloured by whether
-they have a Manx name (name:gv) in OpenStreetMap.
+they have a Manx name (name:gv) in OpenStreetMap, with links to the mapping suggestions for its street signs.
 
 """
 
@@ -80,6 +81,9 @@ PLACES = [
     {"slug": "jurby", "name": "Jurby", "node": "node/4498568404"},
 ]
 
+# The mapping suggestions tasks for street signs: those known to have a Manx name, and those to check for one
+SIGN_TASKS = ["manx-name-signed", "manx-name-unknown"]
+
 # Tags copied onto each road for the map popups
 TAGS = ["name", "name:en", "name:gv", "name:gv:signed", "alt_name", "ref", "highway"]
 
@@ -113,10 +117,13 @@ def manx_street_names(output_dir):
     # the streets and places are OpenStreetMap data; the boundaries only limit each place's area
     updated = osm_updated()
 
+    suggestions = improve.read_places()
+
     summaries = []
     for place, geometry, name_gv, area_note, roads, others in places_with_roads(PLACES, highways, boundaries,
                                                                                  osm_places):
-        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others)
+        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others,
+                              sign_suggestions(place, suggestions))
         summaries.append(summary)
         log(f"{place['name']}: {summary['ways']} ways, {summary['names']} street names, "
             f"{summary['manx_pct']}% of road length has name:gv")
@@ -289,7 +296,32 @@ def linemerge_parts(geometry):
     return unary_union(lines)
 
 
-def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others):
+def sign_suggestions(place, suggestions):
+    """The street sign tasks with suggestions in a place, as {slug, tasks, count}, with the slug the mapping
+    suggestions use for it, which can differ (port-saint-mary)."""
+    match = next((p for p in suggestions if improve.same_name(p["name"], place["name"])), None)
+    if not match:
+        log(f"Manx street names: no mapping suggestions place for {place['name']}")
+        return {"slug": "", "tasks": [], "count": 0}
+    tasks = [t for t in match["tasks"] if t["id"] in SIGN_TASKS]
+    return {"slug": match["slug"], "tasks": tasks, "count": sum(t["count"] for t in tasks)}
+
+
+def signs_url(signs):
+    """Both tasks' suggestions in the place, on the mapping suggestions map"""
+    return f"{improve.REPORT_URL}#tasks={','.join(SIGN_TASKS)}&amp;place={signs['slug']}"
+
+
+def improve_html(summary, signs):
+    if not signs["count"]:
+        return ""
+    return improve.panel("Help add Manx names", signs["count"], f"""
+        <p><strong>If you know {html.escape(summary["name"])}</strong>, or are out and about there, you can say what's
+          on its street signs, with no account needed:</p>{improve.task_list(signs["tasks"], signs["slug"])}
+        <p><a href="{signs_url(signs)}">See them all on a map</a></p>""")
+
+
+def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated, others, signs):
     features = []
     for _, row in roads.iterrows():
         props = {tag: row[tag] for tag in TAGS if tag in row and isinstance(row[tag], str) and row[tag]}
@@ -327,9 +359,9 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, updated,
     }
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
-        fp.write(place_html(summary, data, updated))
+        fp.write(place_html(summary, data, updated, signs))
 
-    return summary
+    return {**summary, "signs": signs}
 
 
 def round_geometry(geometry, places=6):
@@ -341,7 +373,7 @@ def round_geometry(geometry, places=6):
     return {"type": geometry["type"], "coordinates": rnd(geometry["coordinates"])}
 
 
-def place_html(summary, data, updated):
+def place_html(summary, data, updated, signs):
     place = summary["name"]
     if summary["name_gv"] and summary["name_gv"] != summary["name"]:
         place += f" / {summary['name_gv']}"
@@ -365,7 +397,7 @@ def place_html(summary, data, updated):
       <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
   <div class="layout">
     <aside>
-      <div class="legend" id="legend"></div>
+      <div class="legend" id="legend"></div>{improve_html(summary, signs)}
       <input type="search" id="filter" placeholder="Filter streets">
       <ul id="streets"></ul>
     </aside>
@@ -389,6 +421,7 @@ def write_place_index(output_dir, summaries, updated):
         <td class="num">{s['manx_names']}</td>
         <td class="num">{s['length_km']}</td>
         <td class="num">{s['manx_pct']}%</td>
+        <td class="num">{f'<a href="{signs_url(s["signs"])}">{s["signs"]["count"]:,}</a>' if s["signs"]["count"] else 0}</td>
       </tr>"""
         for s in summaries
     )
@@ -409,10 +442,14 @@ def write_place_index(output_dir, summaries, updated):
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset,
       coloured by whether they have a Manx name (<code>name:gv</code>).
       Footways, cycleways and paths are only included if they already have a Manx name.</p>
+    <p>If you know a place, you can help by saying what's on its street signs. The signs to check are streets with
+      nothing recorded about a Manx name on their signs, or with one that hasn't been read yet, in the
+      <a href="../mapping-suggestions/index.html#tasks={','.join(SIGN_TASKS)}">mapping suggestions</a>.</p>
     <table>
       <thead>
         <tr><th>Place</th><th>Manx</th><th class="num">Street names</th>
-        <th class="num">With Manx name</th><th class="num">Road km</th><th class="num">Length with Manx name</th></tr>
+        <th class="num">With Manx name</th><th class="num">Road km</th><th class="num">Length with Manx name</th>
+        <th class="num">Signs to check</th></tr>
       </thead>
       <tbody>
 {rows}

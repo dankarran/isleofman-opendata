@@ -8,7 +8,7 @@ from shapely.geometry import shape, Point
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import map_header
-from src.reports import manx_street_names
+from src.reports import improve, manx_street_names
 from src.reports.registered_buildings import get_entities
 
 """
@@ -18,7 +18,7 @@ Every named place=* and natural=* point in OpenStreetMap (towns, villages, hamle
 bays, headlands ...), labelled
 with its Manx name (name:gv), or its default name where it has no Manx name, and coloured by whether it
 has a Manx name. Places without name:gv whose name contains a common Manx element (bal, cronk, beg ...)
-are flagged as possibly already having a Manx name. Places and features mapped as areas or lines are left
+are flagged as possibly already having a Manx name, each linked to the mapping suggestions task to check it. Places and features mapped as areas or lines are left
 out: the main places also have a point. Natural features count with the other places, not the settlements.
 
 Writes:
@@ -45,6 +45,9 @@ GROUPS = {
     "settlement": "Cities, towns and villages",
     "other": "Other places (hamlets, localities, farms, natural features ...)",
 }
+
+# The mapping suggestions task to check the possible Manx names
+POSSIBLE_TASK = "manx-name-possible"
 
 STATUSES = {
     "manx": "Manx name (name:gv)",
@@ -106,7 +109,9 @@ Source
 """
 
 
-def read_places():
+def read_points():
+    """Every place and natural feature mapped as a point. Also used by the mapping suggestions task for the
+    possible Manx names."""
     places = []
     seen = set()
     # a node tagged both place=* and natural=* (such as Douglas Head) is listed once, as a place
@@ -120,7 +125,11 @@ def read_places():
                 continue
             seen.add(int(p["osm_id"]))
             places.append(read_place(p, key))
+    return places
 
+
+def read_places():
+    places = read_points()
     link_street_pages(places)
     add_wikipedia(places)
     areas = add_areas(places)
@@ -219,20 +228,13 @@ def load_wikipedia(qids):
     return pages
 
 
-def same_name(a, b):
-    """Names match ignoring case and Saint/St (OSM has Port Saint Mary, the street names report Port St Mary)."""
-    def norm(n):
-        return " ".join("st" if w in ("saint", "st.") else w for w in n.lower().split())
-    return norm(a) == norm(b)
-
-
 def link_street_pages(places):
     """Add the slug and name of each place's Manx street names page ("streets", "streets_name"): the place point the street names
     report names, otherwise the city, town or village point with the same name."""
     for page in manx_street_names.PLACES:
         node = page.get("node", "")
         match = next((p for p in places if f"node/{p['id']}" == node), None) or next(
-            (p for p in places if p["group"] == "settlement" and same_name(p["name"], page["name"])), None)
+            (p for p in places if p["group"] == "settlement" and improve.same_name(p["name"], page["name"])), None)
         if match:
             match["streets"] = page["slug"]
             match["streets_name"] = page["name"]
@@ -309,7 +311,8 @@ SOURCES = ("""<p class="muted">Source: the OpenStreetMap
       A possible Manx name is a place without <code>name:gv</code> whose name contains one of """
            + ", ".join(f"<code>{m}</code>" if m.strip() == m else f"<code>&quot;{m}&quot;</code>"
                        for m in MANX_ELEMENTS) + """. Some will be English names that
-      happen to contain one, so check before copying a name to <code>name:gv</code>. Wikipedia links (English
+      happen to contain one, so check before copying a name to <code>name:gv</code>: there is a
+      <a href="../mapping-suggestions/index.html#manx-name-possible">mapping suggestions task</a> to help. Wikipedia links (English
       and Manx) come from the <a href="https://www.wikidata.org/">Wikidata</a> item in the place's
       <code>wikidata</code> tag.</p>""")
 
@@ -320,6 +323,17 @@ def stats_text(s):
     return (f"{s['total']} places in OpenStreetMap ({natural} of them natural features), {s['manx']} of them ({s['manx_pct']}%) with a Manx name "
             f"and {s['by_status']['possible']} more with a possible Manx name. "
             f"Cities, towns and villages: {settlements['manx']} of {settlements['total']}.")
+
+
+def improve_html(summary):
+    """The panel linking to the mapping suggestions task for the possible Manx names"""
+    count = summary["by_status"]["possible"]
+    if not count:
+        return ""
+    return improve.panel("Help add Manx names", count, f"""
+        <p>These places have a name that looks Manx, but no Manx name in OpenStreetMap. If you know the language or
+          the place, you can say whether it is one and how it's spelt, with no account needed.</p>
+        <p><a href="{improve.REPORT_URL}#{POSSIBLE_TASK}">Check the possible Manx names</a></p>""")
 
 
 def map_html(summary, data, updated):
@@ -333,7 +347,7 @@ def map_html(summary, data, updated):
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of places</a></p>')}
   <div class="layout">
     <aside>
-      <div class="legend" id="legend"></div>
+      <div class="legend" id="legend"></div>{improve_html(summary)}
       <div class="tabs" id="groups">
         <button data-group="all" class="active">All</button>
         <button data-group="settlement">Towns &amp; villages</button>

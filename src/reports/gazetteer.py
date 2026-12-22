@@ -10,7 +10,7 @@ from shapely.geometry import shape, box
 from shapely.ops import unary_union
 from PIL import Image, ImageDraw, ImageFont
 from src.helpers import log
-from src.reports import manx_street_names
+from src.reports import improve, manx_street_names
 from src.reports.manx_street_names import places_with_roads, round_geometry
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import map_header
@@ -18,7 +18,8 @@ from src.reports.page import map_header
 """
 Gazetteer report
 
-A page for each city, town and village in OpenStreetMap (place=city/town/village points), with an
+A page for each city, town and village in OpenStreetMap (place=city/town/village points), and any hamlet that
+has a page in the Manx street names report (Ballabeg), with an
 interactive map and a list of its streets, and a static map image used as the page's preview image
 (og:image) and on the index page.
 
@@ -41,10 +42,6 @@ osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
 boundaries_file = osm_dir + "outputs/admin-boundaries/admin-boundaries.geojson"
 places_file = osm_dir + "outputs/named-places/named-places.geojson"
-
-# The number of suggestions for each task in each place, and the tasks' titles
-suggestion_places_file = "reports/mapping-suggestions/places.json"
-suggestion_tasks_file = "reports/mapping-suggestions/tasks.json"
 
 PLACE_TYPES = ["city", "town", "village"]
 
@@ -101,21 +98,11 @@ def place_areas():
     return [(place, geometry) for place, geometry, *_ in places_with_roads(*read_places())]
 
 
-def read_suggestions():
-    """The mapping suggestions in each place: {place slug: [{id, title, mode, count}]}, in the tasks' order."""
-    with open(suggestion_tasks_file) as fp:
-        tasks = json.load(fp)
-    with open(suggestion_places_file) as fp:
-        places = json.load(fp)
-    return {p["slug"]: [{"id": t["id"], "title": t["title"], "mode": t["mode"], "count": p["suggestions"][t["id"]]}
-                        for t in tasks if p["suggestions"].get(t["id"])] for p in places}
-
-
 def gazetteer(output_dir):
     os.makedirs(os.path.join(output_dir, "images"), exist_ok=True)
 
     places, highways, boundaries, osm_places = read_places()
-    suggestions = read_suggestions()
+    suggestions = {p["slug"]: p["tasks"] for p in improve.read_places()}
     # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
     way_geometries = dict(zip(highways["osm_id"], highways.geometry))
     # every road that isn't a path, for finding which road a pavement runs beside
@@ -142,7 +129,7 @@ def gazetteer(output_dir):
 
 
 def gazetteer_places(osm_places, boundary_features):
-    """Every place=city/town/village point, with where its area comes from (in the form the Manx
+    """Every place=city/town/village point, and those with a Manx street names page, with where its area comes from (in the form the Manx
     street names report uses): its boundary, else its outline, else a circle around the point."""
     town_boundaries = {f["properties"]["name"]: f["properties"]["@id"] for f in boundary_features
                        if f["properties"].get("admin_level") == "8" and f["properties"].get("place") in PLACE_TYPES}
@@ -151,10 +138,13 @@ def gazetteer_places(osm_places, boundary_features):
     # sizes already worked out for villages without an outline in the Manx street names report
     radii = {p["node"]: p["radius_m"] for p in manx_street_names.PLACES if "node" in p and "radius_m" in p}
 
+    street_name_places = {p["node"] for p in manx_street_names.PLACES if "node" in p}
+
     places = []
     for key, feature in osm_places.items():
         props = feature["properties"]
-        if props["osm_type"] != "node" or props.get("place") not in PLACE_TYPES:
+        if props["osm_type"] != "node" or (props.get("place") not in PLACE_TYPES
+                                             and key not in street_name_places):
             continue
         name = props["name"]
         place = {"slug": slugify(name), "name": name, "name_gv": props.get("name:gv") or "",
@@ -447,28 +437,18 @@ def improve_html(summary, suggestions):
     """The Improve this place panel: links to the place's mapping suggestions, those for people who know it first"""
     if not suggestions:
         return ""
-    name = html.escape(summary["name"])
-    report = "../mapping-suggestions/index.html"
-    total = sum(t["count"] for t in suggestions)
-
-    def task_list(mode, heading):
-        items = "".join(
-            f"""
-          <li><a href="{report}#{t['id']}&amp;place={summary['slug']}">{html.escape(t['title'])}</a>
-            <span class="muted">{t['count']:,}</span></li>""" for t in suggestions if t["mode"] == mode)
-        return f"""
-        <p>{heading}</p>
-        <ul>{items}
-        </ul>""" if items else ""
-
-    survey = task_list("survey", f"<strong>If you know {name}</strong>, or are out and about there. Choose one on the "
-                                 f"map to answer its question, with no account needed:")
-    remote = task_list("remote", "<strong>From home</strong>, by editing OpenStreetMap:")
-    return f"""
-      <details class="gz-improve">
-        <summary>Improve this place <span class="muted">{total:,} suggestion{"" if total == 1 else "s"}</span></summary>{survey}{remote}
-        <p><a href="{report}#place={summary['slug']}">See them all on a map</a></p>
-      </details>"""
+    ask = [t for t in suggestions if t["ask"]]
+    edit = [t for t in suggestions if not t["ask"]]
+    body = ""
+    if ask:
+        body += f"""
+        <p><strong>If you know {html.escape(summary["name"])}</strong>, or are out and about there. Choose one on the map to answer its question, with no account needed:</p>{improve.task_list(ask, summary["slug"])}"""
+    if edit:
+        body += f"""
+        <p><strong>From home</strong>, by editing OpenStreetMap:</p>{improve.task_list(edit, summary["slug"])}"""
+    body += f"""
+        <p><a href="{improve.REPORT_URL}#place={summary['slug']}">See them all on a map</a></p>"""
+    return improve.panel("Improve this place", sum(t["count"] for t in suggestions), body)
 
 
 def place_html(summary, data, image, updated, suggestions):
@@ -539,7 +519,7 @@ def write_index(output_dir, summaries, updated):
 
     groups = [
         ("Cities and towns", [s for s in summaries if s["type"] in ("city", "town")]),
-        ("Villages", [s for s in summaries if s["type"] == "village"]),
+        ("Villages and hamlets", [s for s in summaries if s["type"] not in ("city", "town")]),
     ]
     sections = "\n".join(
         f"""    <h2>{heading}</h2>
@@ -563,7 +543,8 @@ def write_index(output_dir, summaries, updated):
     <h1>{TITLE}</h1>
     {updated_html(updated)}
     <p>The streets of each city, town and village (<code>place=city</code>, <code>town</code> or
-      <code>village</code>) in OpenStreetMap, from the
+      <code>village</code>) in OpenStreetMap, and hamlets in the
+      <a href="../manx-street-names/index.html">Manx street names</a> report, from the
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset.
       A place's area is its town or village boundary where it has one, otherwise its mapped outline or the
       area around its centre, taking in nearby residential streets. Every way with the same name in a place

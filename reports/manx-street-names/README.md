@@ -9,6 +9,7 @@ For each town and village on the Island, a map of its named streets, coloured by
   * A page per town and village, with a map of its named streets.
   * Streets are coloured by whether they have a Manx name (the `name:gv` tag).
   * Footways, cycleways and paths are shown only if they already have a Manx name.
+  * A "Help add Manx names" panel on each page, linking to the [mapping suggestions](../mapping-suggestions/) for the place's street signs, and the number of signs to check in each place on the index page.
 
 ## Data sources
 
@@ -16,4 +17,4 @@ For each town and village on the Island, a map of its named streets, coloured by
 
 ## How it's built
 
-Built by `src/reports/manx_street_names.py`, where the list of places is set up.
+Built by `src/reports/manx_street_names.py`, where the list of places is set up. The mapping suggestions report is built first, as the number of signs comes from its `places.json`.
