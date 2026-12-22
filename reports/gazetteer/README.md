@@ -21,7 +21,7 @@ A page for each city, town, village and hamlet in OpenStreetMap, with an interac
 
 Built by `src/reports/gazetteer.py`.
 
-  * The places and their areas come from OpenStreetMap through `src/reports/places.py`, shared by all the reports that use them. A place's area is its town or village boundary, else its mapped outline or a 600 m circle around its centre, taking in residential streets up to 1 km away. Areas stop at a line halfway to neighbouring places, so they don't overlap, except for places inside a town, such as Gansey in Port Saint Mary, which are in both.
+  * The places and their areas come from OpenStreetMap through `src/reports/places.py`, shared by all the reports that use them. A place's area is its town or village boundary, else its mapped outline or a 600 m circle around its centre, taking in residential streets up to 1 km away. Areas stop at a line halfway to neighbouring places, so they don't overlap, except for places inside a town, such as Gansey in Port Saint Mary, which are in both. The map shows a dashed line only for a boundary or outline mapped in OpenStreetMap.
   * A path named after a road is kept where it mostly runs beside a road with a different name, as at Drury Terrace on Ballaquayle Road, which has a side street with the same name.
   * The suggestions in each place come from `reports/mapping-suggestions/places.json`, so the mapping suggestions report is built before this one.
   * The static map images (`images/<place>.png`) are drawn with Pillow from the OpenStreetMap data and used as the page's `og:image`.

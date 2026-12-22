@@ -9,8 +9,7 @@ from shapely.ops import unary_union
 from PIL import Image, ImageDraw, ImageFont
 from src.helpers import log
 from src.reports import improve, places
-from src.reports.manx_street_names import round_geometry
-from src.reports.places import slugify
+from src.reports.places import round_geometry, slugify
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
 
@@ -130,7 +129,7 @@ def build_place(output_dir, place, roads, others, highways, way_geometries, road
 
     data = {
         "place": summary,
-        "boundary": round_geometry(place["geometry"].__geo_interface__),
+        "boundary": places.outline_geojson(place),
         "others": others,
         "streets": [{k: v for k, v in s.items() if k != "rows"} for s in streets],
         "roads": {"type": "FeatureCollection", "features": features},
@@ -423,7 +422,7 @@ def place_html(summary, data, image, updated, suggestions):
                html.escape(name), updated,
                f'''<p>{summary["type"].capitalize()} · {count} · {summary["length_km"]} km of road ·
       <a href="{image}">Map image</a></p>
-      <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
+      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''')}
   <div class="layout">
     <aside>{improve_html(summary, suggestions)}
       <input type="search" id="filter" placeholder="Filter streets">

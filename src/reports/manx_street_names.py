@@ -4,6 +4,7 @@ import html
 import geopandas
 from src.helpers import log
 from src.reports import improve, places
+from src.reports.places import round_geometry
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
 
@@ -152,7 +153,7 @@ def build_place(output_dir, place, roads, updated, others, signs):
 
     data = {
         "place": summary,
-        "boundary": round_geometry(place["geometry"].__geo_interface__),
+        "boundary": places.outline_geojson(place),
         "others": others,
         "roads": {"type": "FeatureCollection", "features": features},
     }
@@ -161,15 +162,6 @@ def build_place(output_dir, place, roads, updated, others, signs):
         fp.write(place_html(summary, data, updated, signs))
 
     return {**summary, "signs": signs}
-
-
-def round_geometry(geometry, places=6):
-    def rnd(coords):
-        if isinstance(coords[0], (int, float)):
-            return [round(c, places) for c in coords]
-        return [rnd(c) for c in coords]
-
-    return {"type": geometry["type"], "coordinates": rnd(geometry["coordinates"])}
 
 
 def place_html(summary, data, updated, signs):
@@ -193,7 +185,7 @@ def place_html(summary, data, updated, signs):
 <body class="map-page">
   {map_header(f'<a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a>', title, updated,
                f'''<p id="stats"></p>
-      <p class="muted">Area: {html.escape(summary["area_note"])} (dashed line)</p>''')}
+      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''')}
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>{improve_html(summary, signs)}

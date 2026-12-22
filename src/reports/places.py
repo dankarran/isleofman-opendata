@@ -62,6 +62,7 @@ def read_places():
     Every city, town, village and hamlet, sorted by name, as dicts with:
       slug, name, name_gv, type (the place=* value), node (its OSM id, node/...), lat, lon
       boundary   the OSM id of its boundary, if it has one
+      outline    its boundary or outline exactly as mapped in OSM, if it has one
       core       its boundary, outline or circle
       geometry   the core with its reach (the same as the core for a place with a boundary)
       area_note  a description of the area
@@ -95,14 +96,18 @@ def read_places():
             boundary = boundaries[name]
             place["boundary"] = boundary["properties"]["@id"]
             place["name_gv"] = place["name_gv"] or boundary["properties"].get("name:gv") or ""
-            place["mapped"] = to_utm(shape(boundary["geometry"]))
+            place["outline"] = shape(boundary["geometry"])
+            place["mapped"] = to_utm(place["outline"])
         elif name in outlines:
+            place["outline"] = outlines[name]
             place["mapped"] = to_utm(outlines[name]).buffer(OUTLINE_BUFFER_M)
         places.append(place)
 
     for place in places:
         add_area(place, [p for p in places if p is not place])
     for place in places:
+        if "outline" in place:
+            place["area_note"] += ". Dashed line: as mapped in OpenStreetMap"
         del place["point"]
         place.pop("mapped", None)
     return places
@@ -166,6 +171,21 @@ def grouped(items, place_type):
 def markers(places, place):
     """The other places, to mark on a place's map."""
     return [{k: p[k] for k in ("slug", "name", "name_gv", "lat", "lon")} for p in places if p is not place]
+
+
+def outline_geojson(place):
+    """A place's boundary or outline as mapped in OpenStreetMap, to draw on its map, or None if its area is only
+    based on distance."""
+    return round_geometry(place["outline"].__geo_interface__) if "outline" in place else None
+
+
+def round_geometry(geometry, places=6):
+    def rnd(coords):
+        if isinstance(coords[0], (int, float)):
+            return [round(c, places) for c in coords]
+        return [rnd(c) for c in coords]
+
+    return {"type": geometry["type"], "coordinates": rnd(geometry["coordinates"])}
 
 
 def roads_in_place(highways, place):
