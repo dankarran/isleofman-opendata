@@ -11,7 +11,7 @@ A page for each city, town, village and hamlet in OpenStreetMap, with an interac
   * Pavements and footpaths named after the road they run beside or join are left out as part of that street. Other named paths are listed as streets of their own, such as streets mapped as footways, and terraces along a street.
   * A street can be linked to after `#` in the page address, such as [`ramsey.html#poyll-dooey-road`](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/ramsey.html#poyll-dooey-road).
   * An "Improve this place" panel, with the number of [mapping suggestions](../mapping-suggestions/) there for each task, those with a question for people who know the place first, linking to them on the map.
-  * Each page has a static map image, used as its link preview and on the index page.
+  * Each page has a static map image, with an inset showing where the place is on the island, used as its link preview and on the index page.
 
 ## Data sources
 
