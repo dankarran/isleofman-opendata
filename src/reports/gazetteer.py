@@ -3,6 +3,7 @@ import json
 import html
 from collections import Counter
 import geopandas
+import pandas
 from pyproj import Transformer
 from shapely.geometry import shape, box
 from shapely.ops import unary_union
@@ -34,6 +35,8 @@ SITE_URL = "https://dankarran.github.io/isleofman-opendata/reports/gazetteer/"
 
 osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
+# trunk, primary and secondary roads with or without a name, so main roads don't have gaps on the static maps
+main_roads_file = osm_dir + "outputs/main-roads/main-roads.geojson"
 
 # Named highways that aren't streets or paths
 NOT_STREETS = {"corridor", "bus_stop", "platform", "raceway", "elevator", "proposed"}
@@ -60,8 +63,8 @@ IMAGE_LAND = (242, 239, 233)
 IMAGE_CONTEXT = (205, 202, 196)
 IMAGE_STREET = (11, 92, 173)
 # line widths in pixels (before scaling) by kind of road
-IMAGE_WIDTHS = {"trunk": 7, "primary": 7, "primary_link": 5, "secondary": 6, "tertiary": 5,
-                **{path: 2 for path in PATHS}}
+IMAGE_WIDTHS = {"trunk": 7, "primary": 7, "secondary": 6, "tertiary": 5,
+                "trunk_link": 5, "primary_link": 5, "secondary_link": 5, **{path: 2 for path in PATHS}}
 IMAGE_WIDTH_DEFAULT = 3.5
 # The inset down the right of the map, showing where on the island the place is
 INSET_WIDTH = 300
@@ -77,6 +80,9 @@ def gazetteer(output_dir):
     with open(highways_file) as fp:
         features = [f for f in json.load(fp)["features"] if f["properties"].get("highway") not in NOT_STREETS]
     highways = geopandas.GeoDataFrame.from_features(features, crs=4326)
+
+    with open(main_roads_file) as fp:
+        main_roads = geopandas.GeoDataFrame.from_features(json.load(fp)["features"], crs=4326)
 
     suggestions = {p["slug"]: p["tasks"] for p in improve.read_places()}
     # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
@@ -95,8 +101,8 @@ def gazetteer(output_dir):
     summaries = []
     for place in place_list:
         summary = build_place(output_dir, place, places.roads_in_place(highways, place),
-                              places.markers(place_list, place), highways, way_geometries, road_lines, land, updated,
-                              suggestions.get(place["slug"], []))
+                              places.markers(place_list, place), highways, main_roads, way_geometries, road_lines, land,
+                              updated, suggestions.get(place["slug"], []))
         summaries.append(summary)
         log(f"{place['name']}: {summary['streets']} streets from {summary['ways']} ways")
 
@@ -105,7 +111,8 @@ def gazetteer(output_dir):
     return updated
 
 
-def build_place(output_dir, place, roads, others, highways, way_geometries, road_lines, land, updated, suggestions):
+def build_place(output_dir, place, roads, others, highways, main_roads, way_geometries, road_lines, land, updated,
+                suggestions):
     roads = without_pavements(roads, road_lines)
     streets = group_streets(roads, way_geometries)
 
@@ -141,7 +148,7 @@ def build_place(output_dir, place, roads, others, highways, way_geometries, road
     }
 
     image = os.path.join("images", place["slug"] + ".png")
-    draw_map(os.path.join(output_dir, image), summary, roads, place, highways, land)
+    draw_map(os.path.join(output_dir, image), summary, roads, place, highways, main_roads, land)
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
         fp.write(place_html(summary, data, image, updated, suggestions))
@@ -255,9 +262,25 @@ def sort_key(name):
     return key[4:] if key.startswith("the ") else key
 
 
-def draw_map(path, summary, roads, place, highways, land):
-    """A static map of the place's streets over the other named roads, with an inset of where it is on the
-    island and its name, saved as a PNG."""
+def unnamed_main_roads(main_roads, place):
+    """The main roads in a place that have no name, cut to its area. In the wider area around a village's core,
+    only those with the road number of a main road in the core, as only streets carrying on from the core are
+    taken in there (see places.roads_in_place)."""
+    unnamed = main_roads[main_roads["name"].isna()]
+    core = places.roads_in(unnamed, place["core"])
+    ring = place["geometry"].difference(place["core"])
+    if "boundary" in place or ring.is_empty:
+        return core
+    refs = set(places.roads_in(main_roads, place["core"])["ref"].dropna())
+    return pandas.concat([core, places.roads_in(unnamed[unnamed["ref"].isin(refs)], ring)])
+
+
+def draw_map(path, summary, roads, place, highways, main_roads, land):
+    """A static map of the place's streets over the other main and named roads, with an inset of where it is on
+    the island and its name, saved as a PNG. Main roads are drawn whether or not they have a name, so they
+    link up; smaller roads only if they are named."""
+    columns = ["highway", "geometry"]
+    roads = pandas.concat([roads[columns], unnamed_main_roads(main_roads, place)[columns]])
     width, height = IMAGE_SIZE
     scale = IMAGE_SCALE
     to_utm = Transformer.from_crs(4326, 32630, always_xy=True)
@@ -304,13 +327,18 @@ def draw_map(path, summary, roads, place, highways, land):
     def draw_lines(geometry, colour, line_width):
         for line in getattr(geometry, "geoms", [geometry]):
             if line.geom_type == "LineString" and len(line.coords) > 1:
-                draw.line(project(line.coords), fill=colour, width=max(2, round(line_width * thinning * scale)),
-                          joint="curve")
+                points = project(line.coords)
+                pixels = max(2, round(line_width * thinning * scale))
+                draw.line(points, fill=colour, width=pixels, joint="curve")
+                # rounded ends, so the pieces of a road join without a nick between them
+                r = pixels / 2
+                for x, y in (points[0], points[-1]):
+                    draw.ellipse([x - r, y - r, x + r, y + r], fill=colour)
 
-    # every other named road in view, for context
-    nearby = highways.iloc[sorted(highways.sindex.query(view, predicate="intersects"))]
-    for geometry in nearby.geometry:
-        draw_lines(geometry, IMAGE_CONTEXT, 2)
+    # every other named road and main road in view, for context
+    for layer in (highways, main_roads):
+        for geometry in layer.geometry.iloc[sorted(layer.sindex.query(view, predicate="intersects"))]:
+            draw_lines(geometry, IMAGE_CONTEXT, 2)
 
     # the place's streets, minor roads first so main roads are drawn on top
     ordered = sorted(zip(roads["highway"], roads.geometry), key=lambda r: IMAGE_WIDTHS.get(r[0], 0))

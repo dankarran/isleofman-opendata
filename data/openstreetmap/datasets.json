@@ -209,6 +209,22 @@
       ]
     },
     {
+      "slug": "main-roads",
+      "title": "Main roads",
+      "summary": "Trunk, primary and secondary roads and their link roads, whether or not they have a name, with their road numbers. A road is split into many pieces.",
+      "reports": [
+        "gazetteer"
+      ],
+      "files": [
+        {
+          "path": "outputs/main-roads/main-roads.csv"
+        },
+        {
+          "path": "outputs/main-roads/main-roads.geojson"
+        }
+      ]
+    },
+    {
       "slug": "manx-names",
       "title": "Manx names",
       "summary": "Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.",

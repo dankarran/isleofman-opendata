@@ -110,6 +110,16 @@
       "sort_columns": ["name", "osm_id"]
     },
     {
+      "label": "main-roads",
+      "title": "Main roads",
+      "summary": "Trunk, primary and secondary roads and their link roads, whether or not they have a name, with their road numbers. A road is split into many pieces.",
+      "reports": ["gazetteer"],
+      "query": "way['highway'~'^(trunk|primary|secondary)(_link)?$'](54,-5,54.5,-4);",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["ref", "name", "name:en", "name:gv", "highway"],
+      "sort_columns": ["ref", "name", "osm_id"]
+    },
+    {
       "label": "manx-names",
       "title": "Manx names",
       "summary": "Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.",
