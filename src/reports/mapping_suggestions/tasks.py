@@ -19,7 +19,10 @@ To add a task, add an entry to TASKS:
   photo_tip   optional: how to use the Mapillary photos (HTML), shown after how with suggestions that have some
   ask         optional: for tasks someone local may know the answer to without editing the map, {"question", "note"}:
               what to ask them, and the start of an OpenStreetMap note for them to finish (text, with {title}
-              for the suggestion's title). Shown with a link to leave a note at that spot
+              for the suggestion's title, {link} for its first feature's address and {fixme} for its fixme tag).
+              Shown with a link to leave a note at that spot
+  asks        optional: {status: an ask}, for a task where only the suggestions of some statuses have a question,
+              or each status has its own
   sources     keys of SOURCES in src/reports/__init__.py, for the badges
   datasets    the datasets it uses, as "<provider key>:<slug>" from data/*/datasets.json (such as osm:farmyards),
               so the dataset tiles on the site's home page can link to it (a tag_check's own dataset is added)
@@ -219,6 +222,11 @@ TASKS = [
                     "with what you found and leave it open.",
             "fixme": "Fix what the note asks, then remove the <code>fixme</code> tag. If it can't be resolved yet, "
                      "leave it, adding to the note what you found.",
+        },
+        # an open note is replied to instead (see popup in map.js)
+        "asks": {
+            "fixme": {"question": "A mapper wasn't sure about this. Do you know, or could you have a look?",
+                      "note": "{link} has the fixme \u201c{fixme}\u201d. What I know: "},
         },
         "statuses": notes.STATUSES,
         "find": notes.find,

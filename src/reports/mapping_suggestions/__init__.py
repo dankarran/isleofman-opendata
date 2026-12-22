@@ -59,11 +59,13 @@ def check_datasets():
 
 
 def check_tips():
-    """Every task has tips for all its suggestions, and its tips are for statuses it has."""
+    """Every task has tips for all its suggestions, and its tips and asks are for statuses it has."""
     for t in TASKS:
         tips, statuses = set(t.get("tips", {})), set(t.get("statuses", {}))
         if tips - statuses or not (t.get("how") or (statuses and tips == statuses)):
             raise ValueError(f"Mapping suggestions: tips in tasks.py don't match the statuses of {t['id']}")
+        if set(t.get("asks", {})) - statuses:
+            raise ValueError(f"Mapping suggestions: asks in tasks.py don't match the statuses of {t['id']}")
 
 
 def open_line(g):
