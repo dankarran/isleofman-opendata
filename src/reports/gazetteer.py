@@ -63,6 +63,11 @@ IMAGE_STREET = (11, 92, 173)
 IMAGE_WIDTHS = {"trunk": 7, "primary": 7, "primary_link": 5, "secondary": 6, "tertiary": 5,
                 **{path: 2 for path in PATHS}}
 IMAGE_WIDTH_DEFAULT = 3.5
+# The inset down the right of the map, showing where on the island the place is
+INSET_WIDTH = 300
+INSET_MARGIN = 26
+# width of the white line between the map and the inset, which share their colours
+INSET_DIVIDER = 12
 
 
 def gazetteer(output_dir):
@@ -136,7 +141,7 @@ def build_place(output_dir, place, roads, others, highways, way_geometries, road
     }
 
     image = os.path.join("images", place["slug"] + ".png")
-    draw_map(os.path.join(output_dir, image), summary, roads, place["geometry"], highways, land)
+    draw_map(os.path.join(output_dir, image), summary, roads, place, highways, land)
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
         fp.write(place_html(summary, data, image, updated, suggestions))
@@ -250,23 +255,25 @@ def sort_key(name):
     return key[4:] if key.startswith("the ") else key
 
 
-def draw_map(path, summary, roads, area, highways, land):
-    """A static map of the place's streets over the other named roads, with its name, saved as a PNG."""
+def draw_map(path, summary, roads, place, highways, land):
+    """A static map of the place's streets over the other named roads, with an inset of where it is on the
+    island and its name, saved as a PNG."""
     width, height = IMAGE_SIZE
     scale = IMAGE_SCALE
     to_utm = Transformer.from_crs(4326, 32630, always_xy=True)
 
     # fit the place's streets (or its area, if it has none) into the image, with a margin
-    extent = roads.total_bounds if len(roads) else area.bounds
+    extent = roads.total_bounds if len(roads) else place["geometry"].bounds
     minx, miny = to_utm.transform(extent[0], extent[1])
     maxx, maxy = to_utm.transform(extent[2], extent[3])
     margin = 0.08
     span_x = max(maxx - minx, 300) * (1 + 2 * margin)
     span_y = max(maxy - miny, 300) * (1 + 2 * margin)
-    # fit the streets into the space above the label
-    panel_h = label_height(summary)
-    metres_per_px = max(span_x / width, span_y / (height - panel_h))
+    # fit the streets into the space above the label and left of the inset
+    panel_h = label_height()
+    metres_per_px = max(span_x / (width - INSET_WIDTH - INSET_DIVIDER), span_y / (height - panel_h))
     cx, cy = (minx + maxx) / 2, (miny + maxy) / 2
+    cx += (INSET_WIDTH + INSET_DIVIDER) / 2 * metres_per_px
     cy -= panel_h / 2 * metres_per_px
     left, top = cx - width / 2 * metres_per_px, cy + height / 2 * metres_per_px
 
@@ -310,11 +317,37 @@ def draw_map(path, summary, roads, area, highways, land):
     for highway, geometry in ordered:
         draw_lines(geometry, IMAGE_STREET, IMAGE_WIDTHS.get(highway, IMAGE_WIDTH_DEFAULT))
 
+    draw_inset(draw, land, to_utm.transform(place["lon"], place["lat"]), width, height - panel_h, scale)
     draw_label(draw, summary, width, height, scale)
 
     img = img.resize(IMAGE_SIZE, Image.LANCZOS)
-    # a palette image is a fraction of the size and looks the same for a map like this
-    img.quantize(colors=128, method=Image.Quantize.MEDIANCUT).save(path, optimize=True)
+    # a palette image is a fraction of the size and looks the same for a map like this (the default way of
+    # choosing the palette, median cut, can lose the colours of small details)
+    img.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(path, optimize=True)
+
+
+def draw_inset(draw, land, point, width, height, scale):
+    """The whole island in grey with a dot at the place (point, in UTM), in a panel down the right of the
+    map, which is height pixels tall (before scaling)."""
+    s = scale
+    left = width - INSET_WIDTH
+    draw.rectangle([left * s, 0, width * s, height * s], fill=IMAGE_SEA)
+    draw.rectangle([(left - INSET_DIVIDER) * s, 0, left * s, height * s], fill=(255, 255, 255))
+
+    island = geopandas.GeoSeries([land], crs=4326).to_crs(32630).iloc[0]
+    minx, miny, maxx, maxy = island.bounds
+    metres_per_px = max((maxx - minx) / (INSET_WIDTH - 2 * INSET_MARGIN), (maxy - miny) / (height - 2 * INSET_MARGIN))
+    cx, cy = left + INSET_WIDTH / 2, height / 2
+
+    def project(x, y):
+        return ((cx + (x - (minx + maxx) / 2) / metres_per_px) * s, (cy - (y - (miny + maxy) / 2) / metres_per_px) * s)
+
+    for polygon in getattr(island, "geoms", [island]):
+        draw.polygon([project(x, y) for x, y in polygon.exterior.coords], fill=IMAGE_LAND)
+
+    x, y = project(*point)
+    for radius, colour in ((13, (255, 255, 255)), (9.5, IMAGE_STREET)):
+        draw.ellipse([x - radius * s, y - radius * s, x + radius * s, y + radius * s], fill=colour)
 
 
 LABEL_PAD = 24
@@ -324,23 +357,24 @@ LABEL_GAP = 8
 def label_fonts():
     s = IMAGE_SCALE
     return (ImageFont.load_default(size=56 * s), ImageFont.load_default(size=40 * s),
-            ImageFont.load_default(size=26 * s), ImageFont.load_default(size=18 * s))
+            ImageFont.load_default(size=26 * s), ImageFont.load_default(size=15 * s))
 
 
-def label_height(summary):
-    """Height of the label panel along the bottom of the image, in pixels before scaling."""
+def label_height():
+    """Height of the label panel along the bottom of the image, in pixels before scaling: the same for every
+    place, whatever letters are in its name, so the thumbnails on the index page can crop it off."""
     title_font, _, sub_font, _ = label_fonts()
-    title_h = title_font.getbbox(summary["name"])[3]
+    title_h = title_font.getbbox("Ag")[3]
     sub_h = sub_font.getbbox("Ag")[3]
     return (title_h + LABEL_GAP + sub_h) / IMAGE_SCALE + 2 * LABEL_PAD
 
 
 def draw_label(draw, summary, width, height, scale):
     """The place's name, with its Manx name beside it, and a line about the report below, in a white
-    panel along the bottom of the image, with the OpenStreetMap credit above it."""
+    panel along the bottom of the image, with the OpenStreetMap credit above it, in the corner of the inset."""
     s = scale
     title_font, gv_font, sub_font, small_font = label_fonts()
-    panel_top = (height - label_height(summary)) * s
+    panel_top = (height - label_height()) * s
     draw.rectangle([0, panel_top, width * s, height * s], fill=(255, 255, 255))
 
     x, y = (LABEL_PAD + 8) * s, panel_top + LABEL_PAD * s
@@ -351,14 +385,13 @@ def draw_label(draw, summary, width, height, scale):
         gv_x = x + draw.textlength(summary["name"], font=title_font) + 24 * s
         draw.text((gv_x, baseline), summary["name_gv"], font=gv_font, fill=(90, 90, 90), anchor="ls")
 
-    count = f"{summary['streets']} street" + ("" if summary["streets"] == 1 else "s")
-    sub = f"{TITLE} · {summary['type'].capitalize()} · {count}"
-    sub_y = y + title_font.getbbox(summary["name"])[3] + LABEL_GAP * s
+    sub = f"{TITLE} · {summary['type'].capitalize()}"
+    sub_y = y + title_font.getbbox("Ag")[3] + LABEL_GAP * s
     draw.text((x, sub_y), sub, font=sub_font, fill=IMAGE_STREET)
 
     credit = "© OpenStreetMap contributors"
     credit_w = draw.textlength(credit, font=small_font)
-    draw.text((width * s - credit_w - 12 * s, panel_top - 28 * s), credit, font=small_font, fill=(90, 90, 90))
+    draw.text(((width - 10) * s - credit_w, panel_top - 24 * s), credit, font=small_font, fill=(90, 90, 90))
 
 
 def place_title(summary):
@@ -390,8 +423,8 @@ def place_html(summary, data, image, updated, suggestions):
     name = place_title(summary)
     title = html.escape(f"{name} - {TITLE}")
     count = f"{summary['streets']} street" + ("" if summary["streets"] == 1 else "s")
-    description = html.escape(f"{summary['name']}, Isle of Man: a map and list of its {count} "
-                              f"({summary['length_km']} km of road), from OpenStreetMap.")
+    description = html.escape(f"{summary['name']}, Isle of Man: a map and list of its streets, "
+                              "from OpenStreetMap.")
     page_url = SITE_URL + summary["slug"] + ".html"
     image_url = SITE_URL + image
     # Embed the data inline so the page also works when opened from disk
@@ -449,7 +482,6 @@ def write_index(output_dir, summaries, updated):
           <strong>{html.escape(s['name'])}</strong>
         </a>
         {gv}
-        <span class="muted">{s['streets']} streets · {s['length_km']} km</span>
       </li>"""
 
     sections = "\n".join(
