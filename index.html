@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man open data</title>
   <meta name="description" content="New data products built from open data for the Isle of Man.">
-  <link rel="stylesheet" href="reports/assets/style.css?v=cc73788fb2">
+  <link rel="stylesheet" href="reports/assets/style.css?v=20614c8e9b">
   <style>
     .page h2 { font-size: 1.15rem; margin: 1.8em 0 0.5em; }
     .lede { font-size: 1.05rem; color: #444; max-width: 44rem; }
@@ -35,7 +35,7 @@
           <a href="reports/manx-street-names/index.html">Manx street names</a>
         </div>
         <div class="tile-body">
-          <p>For each town and village, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.</p>
+          <p>For each town, village and hamlet, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.</p>
         </div>
         <div class="tile-foot">
           <div>
@@ -161,7 +161,7 @@
           <a href="reports/gazetteer/index.html">Gazetteer</a>
         </div>
         <div class="tile-body">
-          <p>A page for each city, town and village with a map and list of its streets from OpenStreetMap.</p>
+          <p>A page for each city, town, village and hamlet with a map and list of its streets from OpenStreetMap.</p>
         </div>
         <div class="tile-foot">
           <div>
@@ -175,7 +175,7 @@
           <a href="reports/urban-landuse/index.html">Urban land use</a>
         </div>
         <div class="tile-body">
-          <p>A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their names and the city, town or village (or parish) each falls within.</p>
+          <p>A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their names and the city, town, village or hamlet (or parish) each falls within.</p>
         </div>
         <div class="tile-foot">
           <div>
@@ -195,6 +195,20 @@
           <div>
             <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 22 Dec 2026</span></div>
             <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span> <span class="badge badge-mapillary">Mapillary</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="reports/openstreetmap-notes/index.html">OpenStreetMap notes</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and sortable table of the open notes left on OpenStreetMap, such as places to check or mistakes to fix, with their replies, coloured by age.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
           </div>
         </div>
       </li>
@@ -541,6 +555,18 @@
         <div class="tile-body">
           <p>Offices of companies, lawyers, government, estate agents and other organisations, with addresses and contact details.</p>
           <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.csv">CSV</a> <span class="size">56.6 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.geojson">GeoJSON</a> <span class="size">266 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-notes">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">Open notes</a>
+        </div>
+        <div class="tile-body">
+          <p>Messages left on the map that are still open, such as places to check or mistakes to fix, with any replies and when each was left.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/notes/notes.csv">CSV</a> <span class="size">35.4 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/notes/notes.geojson">GeoJSON</a> <span class="size">70.2 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="reports/openstreetmap-notes/index.html">OpenStreetMap notes</a></div></div>
         </div>
       </li>
       <li class="tile" id="datasets-osm-fuel">
