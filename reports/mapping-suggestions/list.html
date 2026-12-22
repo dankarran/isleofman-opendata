@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man OpenStreetMap Mapping Suggestions: tables</title>
-  <link rel="stylesheet" href="../assets/style.css?v=484e209321">
+  <link rel="stylesheet" href="../assets/style.css?v=2ec4c1ed0a">
 </head>
 <body>
   <main class="page wide">
@@ -63,7 +63,7 @@
 
     <h2 id="address-postcode">Add the postcode to an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</p>
-    <p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset. Higher confidence: features with the same postcode are close by. New postcode: the postcode isn't in OpenStreetMap yet, but others in its sector plus alpha are close by, so adding it puts it on the map. Conflicts: the datasets disagree, so check another source before adding one.</p>
+    <ul class="muted"><li>High confidence, new postcode: This postcode isn't in OpenStreetMap yet, but others in its sector plus alpha are close by, so adding it puts it on the map.</li><li>High confidence: Other features with this postcode are close by, so it's likely to be right.</li><li>Conflicting postcodes: The datasets disagree about this postcode, so check another source before adding one.</li></ul><p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset.</p>
     <p>2,003 suggestions · <a href="index.html#address-postcode">Map</a> ·
       <a href="tasks/address-postcode.geojson">GeoJSON</a></p>
     <p>High confidence, new postcode: 119 · High confidence: 1,694 · Medium confidence: 81 · Low confidence: 61 · Conflicting postcodes: 48</p>
@@ -10090,7 +10090,7 @@
     </table>
     <h2 id="address-street">Fix the street name of an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</p>
-    <p class="muted">Near-misses: the street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, once you're sure it's the same street. No street nearby: the street may be unmapped, unnamed or named differently, or the address may be wrong; check imagery or other sources. No street: add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.</p>
+    <ul class="muted"><li>Nearly matches a street nearby: The street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, once you're sure it's the same street.</li><li>No street of that name nearby: The street may be unmapped, unnamed or named differently, or the address may be wrong: check imagery or other sources.</li><li>No street given: Add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.</li></ul>
     <p>23 suggestions · <a href="index.html#address-street">Map</a> ·
       <a href="tasks/address-street.geojson">GeoJSON</a></p>
     <p>Nearly matches a street nearby: 0 · No street of that name nearby: 9 · No street given: 14</p>
@@ -10391,7 +10391,7 @@
     </table>
     <h2 id="farm">Improve the mapping of a farm <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Farms mapped as a <code>place=farm</code> node (often from the 1:25,000 map, which didn't always make clear which buildings a name was for), checked against the farmyards (<code>landuse=farmyard</code>) and the government datasets with addresses: name a farmyard the node is in or next to, draw a farmyard where there's none, add a postcode or a full address found under the farm's name (with or without "Farm") near where the farm is, and draw the buildings in farmyards that have none.</p>
-    <p class="muted">Name the farmyard: add the farm's <code>name</code> to the farmyard, checking on imagery that it is the farm's. Draw the farmyard: trace the yard and buildings around the farm node from aerial imagery as <code>landuse=farmyard</code>, with the farm's name. Postcode: check the address is this farm (farm names are used more than once on the island), then add <code>postal_code</code> with <code>source:postal_code</code>. Full address: add the address tags to the farmyard, or to the farmhouse if it is mapped. Buildings: trace the farmhouse and farm buildings in the yard. If it no longer looks like a working farm (the buildings converted to houses, or gone), change <code>place=farm</code> to <code>place=locality</code> (or <code>place=isolated_dwelling</code> where the name is now that of a single house) and map the area as what it is now, such as <code>landuse=residential</code>, instead of a farmyard.</p>
+    <ul class="muted"><li>Name the farmyard: Add the farm's <code>name</code> to the farmyard, checking on imagery that it is the farm's.</li><li>Draw the farmyard: Trace the yard and buildings around the farm node from aerial imagery as <code>landuse=farmyard</code>, with the farm's name.</li><li>Add the postcode: Check the address is this farm (farm names are used more than once on the island), then add <code>postal_code</code> with <code>source:postal_code</code>.</li><li>Add the full address: Check the address is this farm (farm names are used more than once on the island), then add the address tags to the farmyard, or to the farmhouse if it is mapped.</li><li>Draw the farm buildings: Trace the farmhouse and farm buildings in the yard from aerial imagery.</li></ul><p class="muted">If it's no longer a working farm, change <code>place=farm</code> to <code>place=locality</code> (or <code>place=isolated_dwelling</code> if it's now a single house), and map the area as what it is now, such as <code>landuse=residential</code>, instead of a farmyard.</p>
     <p>1,037 suggestions · <a href="index.html#farm">Map</a> ·
       <a href="tasks/farm.geojson">GeoJSON</a></p>
     <p>Name the farmyard: 75 · Draw the farmyard: 653 · Add the postcode: 223 · Add the full address: 28 · Draw the farm buildings: 58</p>
@@ -17667,7 +17667,7 @@
     </table>
     <h2 id="manx-name-unknown">Check a street sign for a Manx name <span class="badge ms-mode-survey">In person</span></h2>
     <p>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</p>
-    <p class="muted">Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, so the street isn't checked again. A photo helps others check it. Where there are Mapillary photos near an end of the street, they may show the sign: check when they were taken, and only add <code>name:gv:signed=no</code> from one if you can read the whole sign.</p>
+    <p class="muted">Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, so the street isn't checked again. A photo helps others check it. The Mapillary photos may show the sign: check when they were taken, and only add <code>name:gv:signed=no</code> from one if you can read the whole sign.</p>
     <p>1,239 suggestions · <a href="index.html#manx-name-unknown">Map</a> ·
       <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></p>
     <p>Near streets with a Manx name: 763 · Other streets: 476</p>
@@ -23874,7 +23874,7 @@
     </table>
     <h2 id="rural-building">Find the name of a rural building <span class="badge ms-mode-survey">In person</span></h2>
     <p>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>), or in the grounds of a school, shop, sports centre, campsite, quarry or other such site.</p>
-    <p class="muted">Look for a name or number on the gate, door or post box, or ask. Add it as <code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of houses may also need <code>landuse=residential</code> drawn around it. Where there are good quality Mapillary photos close by, the name may be readable in them.</p>
+    <ul class="muted"><li>Group of 5 or more buildings: A group of houses this size may need <code>landuse=residential</code> drawn around it, as well as their names.</li></ul><p class="muted">Look for a name or number on the gate, door or post box, or ask. Add it as <code>addr:housename</code> (or <code>addr:housenumber</code>) with <code>addr:street</code> or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. The name may be readable in the Mapillary photos.</p>
     <p>958 suggestions · <a href="index.html#rural-building">Map</a> ·
       <a href="tasks/rural-building.geojson">GeoJSON</a></p>
     <p>Tagged as a house: 227 · Other buildings: 612 · Group of 5 or more buildings: 119</p>
@@ -33038,7 +33038,7 @@
     </table>
     <h2 id="construction-site">Check how a construction site is getting on <span class="badge ms-mode-survey">In person</span></h2>
     <p>Areas mapped as <code>landuse=construction</code>, which need updating once the work is finished: any whose <code>opening_date</code> has passed first, then those that haven't been edited or checked (<code>check_date</code>) for longest.</p>
-    <p class="muted">If it's finished, change the land use to what was built (such as <code>landuse=residential</code>) and map the new buildings, roads and addresses. If work is still going on, add <code>check_date</code> with the date of the visit, and anything learnt such as <code>opening_date</code>. Where there are Mapillary photos since the site was last updated, they may show how far it had got: use the date they were taken for <code>check_date</code>.</p>
+    <p class="muted">If it's finished, change the land use to what was built (such as <code>landuse=residential</code>) and map the new buildings, roads and addresses. If work is still going on, add <code>check_date</code> with the date of the visit, and anything learnt such as <code>opening_date</code>. The Mapillary photos were taken since the site was last updated, so may show how far it had got: use the date they were taken for <code>check_date</code>.</p>
     <p>48 suggestions · <a href="index.html#construction-site">Map</a> ·
       <a href="tasks/construction-site.geojson">GeoJSON</a></p>
     <p>Opening date passed: 0 · Not updated for over 2 years: 22 · Not updated for 1 to 2 years: 3 · Updated in the last year: 23</p>
