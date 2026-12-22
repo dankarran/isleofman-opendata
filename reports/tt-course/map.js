@@ -76,7 +76,7 @@ function popup(i) {
 
 // One marker per feature, coloured by kind, which the legend can hide
 map.createPane("features");
-map.getPane("features").style.zIndex = 650;  // above the course and mile markers, below popups
+map.getPane("features").style.zIndex = 640;  // above the course and mile markers, below the labels (Leaflet's tooltip pane, 650) and popups
 const layers = {};
 Object.keys(DATA.kinds).forEach((k) => { layers[k] = L.layerGroup().addTo(map); });
 const markers = {};
