@@ -35,6 +35,10 @@ const statusLabel = (s) => (s.task.statuses || {})[s.status] || "";
 
 // Links to edit: iD for the first feature, JOSM (with its remote control) for all of them, adding the tags
 function josmUrl(s) {
+  if (s.osm_note) {  // not on a feature, so the area around it
+    return `${JOSM}/load_and_zoom?left=${(s.lon - 0.001).toFixed(6)}&right=${(s.lon + 0.001).toFixed(6)}` +
+      `&bottom=${(s.lat - 0.0006).toFixed(6)}&top=${(s.lat + 0.0006).toFixed(6)}`;
+  }
   const objects = s.elements.map((e) => e.type[0] + e.id).join(",");
   let url = `${JOSM}/load_object?new_layer=false&relation_members=true&objects=${objects}`;
   const tags = tagText(s.tags || {});
@@ -103,11 +107,18 @@ function popup(s) {
     if (more > 0) out += `<div class="muted">and ${more.toLocaleString()} more</div>`;
   }
   if ((s.photos || []).length) out += photoLinks(s.photos);
+  if (s.osm_note) {
+    out += `<div class="ms-ask"><h4>Know the answer?</h4><p>${ext(`${OSM}/note/${s.osm_note}`, "Reply to the note on OpenStreetMap")}. ` +
+      `You'll need a free account.</p></div>`;
+  }
   if (t.ask) out += askHtml(s) + `<h4>Or edit the map</h4>`;
   out += `<details class="how"${tipsOpen ? " open" : ""}><summary>Mapping tips</summary>${tipsHtml(s)}</details>`;
-  const features = s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
+  const features = s.osm_note ? ext(`${OSM}/note/${s.osm_note}`, `note ${s.osm_note}`)
+    : s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
+  const editUrl = s.osm_note ? `${OSM}/edit?editor=id#map=19/${s.lat}/${s.lon}`
+    : `${OSM}/edit?editor=id&${first.type}=${first.id}`;
   out += `<p class="links">View: ${features}<br>` +
-    `${ext(`${OSM}/edit?editor=id&${first.type}=${first.id}`, "Edit in iD")} · ` +
+    `${ext(editUrl, "Edit in iD")} · ` +
     `<a href="${esc(josmUrl(s))}" class="josm">${tags.length ? "Add in JOSM" : "Open in JOSM"}</a></p></div>`;
   return out;
 }
@@ -267,10 +278,13 @@ function saveState() {
   pageHash.set("mode", state.mode);
   pageHash.set("status", state.status);
 }
-const linked = pageHash.search((v) => Object.hasOwn(tasks, v));
-if (linked) state.tasks = new Set([linked]);
-else if (pageHash.has("tasks")) state.tasks = new Set(pageHash.list("tasks").filter((id) => Object.hasOwn(tasks, id)));
-state.status = pageHash.get("status");
+const RENAMED = {fixme: "resolve-note"};  // tasks in older links, by the task they are now part of
+const taskId = (id) => Object.hasOwn(RENAMED, id) ? RENAMED[id] : id;
+const linked = pageHash.search((v) => Object.hasOwn(tasks, taskId(v)));
+if (linked) state.tasks = new Set([taskId(linked)]);
+else if (pageHash.has("tasks")) state.tasks = new Set(pageHash.list("tasks").map(taskId).filter((id) => Object.hasOwn(tasks, id)));
+// a link to the old fixme task shows only the fixmes
+state.status = pageHash.get("status") || (linked === "fixme" ? "fixme" : "");
 if (pageHash.input("place", placeSelect, true)) state.place = placeSelect.value;
 if (pageHash.input("q", filter, true)) state.q = filter.value.trim().toLowerCase();
 setMode(Object.hasOwn(DATA.modes, pageHash.get("mode")) ? pageHash.get("mode") : "");

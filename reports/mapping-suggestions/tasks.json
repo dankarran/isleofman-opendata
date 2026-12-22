@@ -62,12 +62,13 @@
     ]
   },
   {
-    "id": "fixme",
-    "title": "Resolve a fixme note",
+    "id": "resolve-note",
+    "title": "Resolve a note",
     "mode": "remote",
     "ask": false,
-    "suggestions": 374,
+    "suggestions": 470,
     "datasets": [
+      "osm:notes",
       "osm:fixme"
     ]
   },
