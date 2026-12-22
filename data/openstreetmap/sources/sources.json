@@ -319,5 +319,15 @@
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:gv", "alt_name", "old_name", "highway", "tourism", "place", "historic", "building", "ref", "description", "wikidata", "wikipedia", "fixme"]
     }
+  ],
+  "notes": [
+    {
+      "label": "notes",
+      "title": "Open notes",
+      "summary": "Messages left on the map that are still open, such as places to check or mistakes to fix, with any replies and when each was left.",
+      "reports": ["openstreetmap-notes"],
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"]
+    }
   ]
 }

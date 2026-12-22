@@ -64,6 +64,7 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
 **Improving OpenStreetMap**
 
   * [Mapping suggestions](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/): tasks that would improve the map, from home or out and about, such as adding postcodes or reading Manx names off street signs. ([more](reports/mapping-suggestions/))
+  * [OpenStreetMap notes](https://dankarran.github.io/isleofman-opendata/reports/openstreetmap-notes/): the open notes people have left on the map, such as places to check or mistakes to fix, by age and place. ([more](reports/openstreetmap-notes/))
 
 ## Open data providers
 

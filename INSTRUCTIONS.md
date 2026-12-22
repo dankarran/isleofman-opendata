@@ -62,6 +62,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 * OpenStreetMap
   * `--openstreetmap-overpass`: Run the OpenStreetMap update by querying the Overpass API instead of using the Geofabrik extract (slower, but up to the minute rather than daily).
   * `--generate-postcode-boundaries`: Run only the postcode boundary generation from OpenStreetMap data.
+  * `--openstreetmap-notes`: Download the open [notes](https://wiki.openstreetmap.org/wiki/Notes) on the Island from the OpenStreetMap API. Not part of `--openstreetmap`, as notes aren't in the Geofabrik extract. No account or token is needed. Follow it with `--reports` to update the notes report.
   * `--openstreetmap-markdown`: Run only the OpenStreetMap markdown generation, which also rewrites `data/openstreetmap/datasets.json` from `sources.json`.
 
 **Configuration:**
@@ -77,7 +78,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 You can combine multiple arguments. For example, to run a weekly/monthly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --generate-postcode-boundaries --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
 ```
 
 ## Datasets on GitHub Pages

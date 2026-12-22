@@ -313,6 +313,22 @@
       ]
     },
     {
+      "slug": "notes",
+      "title": "Open notes",
+      "summary": "Messages left on the map that are still open, such as places to check or mistakes to fix, with any replies and when each was left.",
+      "reports": [
+        "openstreetmap-notes"
+      ],
+      "files": [
+        {
+          "path": "outputs/notes/notes.csv"
+        },
+        {
+          "path": "outputs/notes/notes.geojson"
+        }
+      ]
+    },
+    {
       "slug": "fuel",
       "title": "Petrol stations",
       "summary": "Petrol stations, with their brand and who runs them.",

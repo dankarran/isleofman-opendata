@@ -36,8 +36,8 @@ def format_date(iso_date):
 
 
 def updated_text(updated):
-    note = "date of the OpenStreetMap data" if updated["basis"] == "OpenStreetMap data" \
-        else "date the page was generated"
+    note = {"OpenStreetMap data": "date of the OpenStreetMap data",
+            "OpenStreetMap notes": "date the notes were downloaded"}.get(updated["basis"], "date the page was generated")
     return f"Last updated {format_date(updated['date'])} ({note})"
 
 

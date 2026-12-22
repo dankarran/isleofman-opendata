@@ -39,6 +39,7 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
   * Facilities and sites :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.geojson)
   * Farmyards :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson)
   * Urban land use areas :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson)
+  * Open notes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.geojson)
   * Boundaries
     * Administrative boundaries :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson)
 
@@ -49,6 +50,12 @@ The `admin-boundaries` dataset is built from the boundary relations (`boundary=a
 ## Urban land use areas
 
 The `urban-landuse` dataset has the built-up kinds of `landuse=*` area: `residential`, `commercial`, `retail`, `industrial`, `construction`, `brownfield`, `garages`, `depot`, `railway`, `religious`, `education`, `institutional` and `healthcare`. Rural and natural kinds (such as meadow, farmland, grass and forest) are left out. Each area is a polygon rather than a line: closed ways and multipolygon relations (with their inner rings cut out), each a `MultiPolygon` with the area's tags and `@id` (such as `way/25987625` or `relation/123`). Area datasets like this are listed under `areas` in `sources/sources.json`, where the `landuse` values are listed, and built in the same way as the boundaries (`src/osm_boundaries.py`). The CSV has a point inside each area for `lat` and `lon`, sorted by `landuse` then `name`.
+
+## Open notes
+
+The `notes` dataset has the [notes](https://wiki.openstreetmap.org/wiki/Notes) left on the map that were open when it was last downloaded (`timestamp` in the GeoJSON). They come from the OpenStreetMap API rather than the map data (`src/osm_notes.py`, run with `--openstreetmap-notes`), for the box under `notes` in `sources/sources.json`. Each run replaces the last, so notes closed since then drop out.
+
+Each note has its `id`, `url`, text, when it was `opened` and its `last_activity`. In the GeoJSON, `replies` lists what has happened since, each with a `date`, `action` (`commented`, `closed` or `reopened`) and `text`; in the CSV, `replies` is the number with any text and `reply_text` has them all. Usernames are left out, but are shown on each note's own page.
 
 ## TT Mountain Course
 

@@ -3,7 +3,7 @@
     "slug": "manx-street-names",
     "title": "Manx street names",
     "short_title": "Manx street names",
-    "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.",
+    "summary": "For each town, village and hamlet, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.",
     "sources": [
       {
         "key": "osm",
@@ -140,7 +140,7 @@
     "slug": "gazetteer",
     "title": "Isle of Man gazetteer",
     "short_title": "Gazetteer",
-    "summary": "A page for each city, town and village with a map and list of its streets from OpenStreetMap.",
+    "summary": "A page for each city, town, village and hamlet with a map and list of its streets from OpenStreetMap.",
     "sources": [
       {
         "key": "osm",
@@ -153,7 +153,7 @@
     "slug": "urban-landuse",
     "title": "Isle of Man Urban Land Use",
     "short_title": "Urban land use",
-    "summary": "A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their names and the city, town or village (or parish) each falls within.",
+    "summary": "A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their names and the city, town, village or hamlet (or parish) each falls within.",
     "sources": [
       {
         "key": "osm",
@@ -179,6 +179,19 @@
       {
         "key": "mapillary",
         "label": "Mapillary"
+      }
+    ],
+    "updated": "2026-12-22"
+  },
+  {
+    "slug": "openstreetmap-notes",
+    "title": "Isle of Man OpenStreetMap Notes",
+    "short_title": "OpenStreetMap notes",
+    "summary": "A map and sortable table of the open notes left on OpenStreetMap, such as places to check or mistakes to fix, with their replies, coloured by age.",
+    "sources": [
+      {
+        "key": "osm",
+        "label": "OpenStreetMap"
       }
     ],
     "updated": "2026-12-22"

@@ -594,10 +594,10 @@ def print_datasets_markdown(interactive=True):
     ]
 
     combined_sources = (sources["overpass"] + additional_sources + sources.get("relations", [])
-                        + area_sources(sources))
+                        + area_sources(sources) + sources.get("notes", []))
 
     write_datasets_json(sources["overpass"], additional_sources,
-                        sources.get("relations", []) + area_sources(sources))
+                        sources.get("relations", []) + area_sources(sources) + sources.get("notes", []))
 
     groups = {}
 

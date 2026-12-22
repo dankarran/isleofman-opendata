@@ -2,7 +2,8 @@ import os
 import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
-    company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions, urban_landuse
+    company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions, urban_landuse, \
+    openstreetmap_notes
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -145,6 +146,16 @@ REPORTS = [
                    "land transaction, planning application and company addresses) or in person (such as reading "
                    "Manx names off street signs and checking construction sites).",
         "build": mapping_suggestions.mapping_suggestions,
+    },
+    {
+        "slug": "openstreetmap-notes",
+        "title": openstreetmap_notes.TITLE,
+        "short_title": openstreetmap_notes.SHORT_TITLE,
+        "sources": ["osm"],
+        "description": "Open notes left on OpenStreetMap, such as places to check or mistakes to fix, by age and place.",
+        "summary": "A map and sortable table of the open notes left on OpenStreetMap, such as places to check or "
+                   "mistakes to fix, with their replies, coloured by age.",
+        "build": openstreetmap_notes.openstreetmap_notes,
     },
 ]
 

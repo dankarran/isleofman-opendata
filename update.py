@@ -4,6 +4,7 @@ from src.companies import companies, companies_unindexed, update_company_details
 from src.land_transactions import land_transactions
 from src.planning_applications import planning_applications
 from src.openstreetmap import openstreetmap, generate_postcode_boundaries, print_datasets_markdown
+from src.osm_notes import openstreetmap_notes
 from src.global_ml_building_footprints import global_ml_building_footprints
 from src.mapillary import mapillary
 from src.reports import reports
@@ -55,6 +56,8 @@ if __name__ == '__main__':
                         help='Download OpenStreetMap data by querying the Overpass API instead of the Geofabrik extract')
     parser.add_argument('--generate-postcode-boundaries', action='store_true',
                         help='Run only the postcode boundaries generation from OpenStreetMap data')
+    parser.add_argument('--openstreetmap-notes', action='store_true',
+                        help='Download the open OpenStreetMap notes from the OpenStreetMap API')
     parser.add_argument('--openstreetmap-markdown', action='store_true',
                         help='Run only the OpenStreetMap markdown generation (and datasets.json)')
 
@@ -137,6 +140,10 @@ if __name__ == '__main__':
     if args.generate_postcode_boundaries or run_all:
         log('Generating postcode boundaries...')
         generate_postcode_boundaries(interactive=interactive)
+
+    if args.openstreetmap_notes or run_all:
+        log('Updating OpenStreetMap notes...')
+        openstreetmap_notes(interactive=interactive)
 
     if args.openstreetmap_markdown or run_all:
         log('Generating OpenStreetMap markdown...')
