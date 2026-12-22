@@ -1,4 +1,4 @@
-from src.reports.mapping_suggestions import address_postcodes, buildings, construction, farms, fixme, possible_manx, residential, street_names, tag_checks
+from src.reports.mapping_suggestions import address_postcodes, buildings, construction, farms, notes, possible_manx, residential, street_names, tag_checks
 
 """
 The tasks in the Mapping suggestions report
@@ -26,6 +26,8 @@ To add a task, add an entry to TASKS:
   statuses    optional: labels for the suggestions' status values, in order (such as confidence)
   find        function(task) returning the suggestions, each a dict of:
                 elements   [{"type": "node" | "way", "id": 123}], the OpenStreetMap features to edit
+                           (empty for an open note, which isn't on one)
+                osm_note   optional: the id of an open OpenStreetMap note to resolve
                 lat, lon   where to show it on the map
                 title      what it is: an address, a street name
                 note       why it is suggested (text)
@@ -197,21 +199,29 @@ TASKS = [
         "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
     },
     {
-        "id": "fixme",
-        "title": "Resolve a fixme note",
+        "id": "resolve-note",
+        "title": "Resolve a note",
         "mode": "remote",
         "colour": "#1b9e77",
         "sources": ["osm"],
-        "datasets": ["osm:fixme"],
-        "summary": "Nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag: a note left by a mapper "
-                   "about something they weren't sure of or couldn't finish. The same note on features close "
-                   "together is one suggestion. The oldest are listed first, as the most likely to have been "
-                   "dealt with but not removed.",
-        "how": "Read the note and fix what it asks, using imagery or other open data, or a visit when it needs "
-               "one (a name, a sign, whether something is still there). Then remove the <code>fixme</code> tag. "
-               "If it can't be resolved yet, leave it, adding to the note what you found.",
-        "statuses": fixme.STATUSES,
-        "find": fixme.find,
+        "datasets": ["osm:notes", "osm:fixme"],
+        "summary": "Open notes left on OpenStreetMap by anyone who spotted something to check or fix (also in the "
+                   "<a href=\"../openstreetmap-notes/index.html\">OpenStreetMap notes</a> report, with all their "
+                   "replies), and nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag, left by a "
+                   "mapper about something they weren't sure of or couldn't finish. The same fixme on features close "
+                   "together is one suggestion. The oldest of each are listed first, as the most likely to have been "
+                   "dealt with but not closed or removed.",
+        "how": "Use imagery or other open data, or a visit when it needs one (a name, a sign, whether something is "
+               "still there).",
+        "tips": {
+            "note": "Read the whole note on OpenStreetMap, as it may have been answered or closed since. Make any "
+                    "change to the map, then close the note, saying what you did. If it can't be resolved yet, reply "
+                    "with what you found and leave it open.",
+            "fixme": "Fix what the note asks, then remove the <code>fixme</code> tag. If it can't be resolved yet, "
+                     "leave it, adding to the note what you found.",
+        },
+        "statuses": notes.STATUSES,
+        "find": notes.find,
         "options": {},
     },
     tag_check(

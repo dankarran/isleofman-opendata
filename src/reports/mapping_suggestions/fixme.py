@@ -3,7 +3,7 @@ from src.reports.mapping_suggestions import tag_checks
 from src.reports.mapping_suggestions.construction import age_text, as_date
 
 """
-Fixme notes to resolve
+Fixme notes to resolve, one of the kinds of note in the "Resolve a note" task (notes.py)
 
 Every node and way in OpenStreetMap with a fixme (or FIXME) tag: a note left by a mapper about something they
 weren't sure of, or couldn't finish. Some can be resolved from home (with imagery or other open data), others
@@ -12,12 +12,6 @@ need a visit. The same note on features close together (five walls marked "what 
 Listed with the oldest first, by when the feature was last edited in OpenStreetMap (osm_timestamp): the older a
 note, the more likely it has been dealt with but not removed, or been forgotten.
 """
-
-STATUSES = {
-    "over-5-years": "Not edited for over 5 years",
-    "2-5-years": "Not edited for 2 to 5 years",
-    "recent": "Edited in the last 2 years",
-}
 
 FIXME_KEYS = ["fixme", "FIXME"]
 # Tags that say what a feature is, the first one found naming it when it has no name
@@ -59,12 +53,6 @@ def find(task, today=None):
         text = next(first[k].strip() for k in FIXME_KEYS if first.get(k))
         edited = max((d for d in (as_date(p.get("osm_timestamp")) for p in props) if d), default=None)
         days = (today - edited).days if edited else None
-        if days is None or days > 5 * 365:
-            status = "over-5-years"
-        elif days > 2 * 365:
-            status = "2-5-years"
-        else:
-            status = "recent"
 
         names = sorted({p["name"] for p in props if p.get("name")})
         title = names[0] if len(names) == 1 else kind(first)
@@ -81,15 +69,14 @@ def find(task, today=None):
             "lat": sum(float(p["lat"]) for p in props) / len(props),
             "lon": sum(float(p["lon"]) for p in props) / len(props),
             "title": title,
-            "status": status,
+            "status": "fixme",
             "note": note,
             "current": {k: first[k] for k in FIXME_KEYS + SHOW_TAGS if first.get(k)},
             "tags": {},
             "edited": edited.isoformat() if edited else "",
         })
 
-    order = list(STATUSES)
-    suggestions.sort(key=lambda s: (order.index(s["status"]), s["edited"], s["title"].lower()))
+    suggestions.sort(key=lambda s: (s["edited"], s["title"].lower()))
     for s in suggestions:
         del s["edited"]
     return suggestions

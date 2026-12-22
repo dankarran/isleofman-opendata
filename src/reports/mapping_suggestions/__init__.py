@@ -167,6 +167,10 @@ def element_ref(e):
     return f"{e['type']}/{e['id']}"
 
 
+def note_url(s):
+    return f"https://www.openstreetmap.org/note/{s['osm_note']}"
+
+
 def task_geojson(task):
     """One point per suggestion, with the OpenStreetMap features to edit and the tags to add."""
     features = []
@@ -177,6 +181,8 @@ def task_geojson(task):
             "note": s.get("note", ""),
             "osm": ";".join(element_ref(e) for e in s["elements"]),
         }
+        if s.get("osm_note"):
+            props["note_url"] = note_url(s)
         if s.get("status"):
             props["status"] = s["status"]
         props.update({f"tag:{k}": v for k, v in s.get("tags", {}).items()})
@@ -256,9 +262,11 @@ def map_html(tasks, updated):
 """
 
 
-def osm_links(elements):
+def osm_links(s):
+    if s.get("osm_note"):
+        return f'<a href="{note_url(s)}">note {s["osm_note"]}</a>'
     return ", ".join(
-        f'<a href="https://www.openstreetmap.org/{element_ref(e)}">{e["type"]} {e["id"]}</a>' for e in elements)
+        f'<a href="https://www.openstreetmap.org/{element_ref(e)}">{e["type"]} {e["id"]}</a>' for e in s["elements"])
 
 
 def tags_html(tags):
@@ -307,7 +315,7 @@ def task_section(task):
         rows.append(f"""      <tr>
         <td>{e(s['title'])}</td>{status}<td>{tags_html(s.get('tags', {}))}</td>
         <td>{e(s.get('note', ''))}{('<br>' + tags_html(s['current'])) if s.get('current') else ''}</td>
-        <td>{"<br>".join(filter(None, [evidence_html(s), photos_html(s)]))}</td><td>{osm_links(s['elements'])}</td>
+        <td>{"<br>".join(filter(None, [evidence_html(s), photos_html(s)]))}</td><td>{osm_links(s)}</td>
       </tr>""")
     counts = ""
     if statuses:
