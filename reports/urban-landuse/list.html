@@ -11,17 +11,17 @@
     <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">Urban land use</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
     <h1>Isle of Man Urban Land Use</h1>
     <p class="updated muted">Last updated 21 December 2026 (date of the OpenStreetMap data)</p>
-    <p>505 urban land use areas mapped in OpenStreetMap, covering 2,477 hectares. 119 have a name, and 356 are in 29 cities, towns and villages.</p>
+    <p>505 urban land use areas mapped in OpenStreetMap, covering 2,477 hectares. 119 have a name, and 438 are in 57 cities, towns, villages and hamlets.</p>
     <p class="muted">Source: the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> dataset (<code>landuse=*</code>
       areas for residential, commercial, retail, industrial, construction, brownfield and other urban uses), with
-      towns and villages from the <a href="../gazetteer/index.html">gazetteer</a>: a place's boundary where it has
-      one, else its mapped outline or a circle around its centre, with villages taking in the land nearer them than
-      any other place within 1 km of their centre. An area is counted in the place it overlaps most.</p>
+      places from the <a href="../gazetteer/index.html">gazetteer</a>: a town or village's boundary where it has
+      one, else the land within 1 km of a place's centre that is nearer it than any other place, along with
+      its outline if it's mapped. An area is counted in the place it overlaps most.</p>
 
     <h2>Land use by place</h2>
-    <p>Hectares of each land use mapped in each city, town and village, then in each parish outside them.
-      Other urban land use: <code>railway</code> (17), <code>religious</code> (6), <code>garages</code> (6), <code>healthcare</code> (2), <code>depot</code> (2).</p>
+    <p>Hectares of each land use mapped in each city, town, village and hamlet, then in each parish outside them.
+      Other urban land use: <code>railway</code> (17), <code>religious</code> (6), <code>garages</code> (6), <code>depot</code> (2), <code>healthcare</code> (2).</p>
     <table class="cr-summary ul-table sortable">
       <thead><tr><th>Place</th><th>Type</th><th class="num" data-type="num">Areas</th>
         <th class="num" data-type="num">Named</th><th class="num" data-type="num"><span class="dot lu-residential"></span>Residential</th><th class="num" data-type="num"><span class="dot lu-commercial"></span>Commercial</th><th class="num" data-type="num"><span class="dot lu-retail"></span>Retail</th><th class="num" data-type="num"><span class="dot lu-industrial"></span>Industrial</th><th class="num" data-type="num"><span class="dot lu-construction"></span>Construction</th><th class="num" data-type="num"><span class="dot lu-brownfield"></span>Brownfield</th><th class="num" data-type="num"><span class="dot lu-other"></span>Other urban land use</th><th class="num" data-type="num">Total</th></tr></thead>
@@ -39,8 +39,32 @@
         <td class="num">0</td><td class="num">14.0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">14.0</td>
       </tr>
       <tr>
-        <td data-sort="Ballasalla">Ballasalla <span class="muted">Balley Sallagh</span></td><td>village</td><td class="num">17</td>
-        <td class="num">7</td><td class="num">91.8</td><td class="num">0.3</td><td class="num">0.8</td><td class="num">29.4</td><td class="num">5.8</td><td class="num">0.2</td><td class="num"></td><td class="num">128.3</td>
+        <td data-sort="Ballacraine">Ballacraine <span class="muted">Balley Craine</span></td><td>hamlet</td><td class="num">2</td>
+        <td class="num">0</td><td class="num">7.8</td><td class="num"></td><td class="num"></td><td class="num">0.6</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">8.4</td>
+      </tr>
+      <tr>
+        <td data-sort="Balladoole">Balladoole</td><td>hamlet</td><td class="num">8</td>
+        <td class="num">0</td><td class="num">7.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">7.3</td>
+      </tr>
+      <tr>
+        <td data-sort="Ballajora">Ballajora</td><td>hamlet</td><td class="num">4</td>
+        <td class="num">0</td><td class="num">4.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">4.3</td>
+      </tr>
+      <tr>
+        <td data-sort="Ballakinnish">Ballakinnish</td><td>hamlet</td><td class="num">15</td>
+        <td class="num">9</td><td class="num"></td><td class="num">23.4</td><td class="num">6.2</td><td class="num">26.2</td><td class="num"></td><td class="num">0.3</td><td class="num">0.9</td><td class="num">57.0</td>
+      </tr>
+      <tr>
+        <td data-sort="Ballamodha">Ballamodha</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">1</td><td class="num">0.9</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.9</td>
+      </tr>
+      <tr>
+        <td data-sort="Ballanank">Ballanank</td><td>hamlet</td><td class="num">3</td>
+        <td class="num">0</td><td class="num">17.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">17.1</td>
+      </tr>
+      <tr>
+        <td data-sort="Ballasalla">Ballasalla <span class="muted">Balley Sallagh</span></td><td>village</td><td class="num">14</td>
+        <td class="num">7</td><td class="num">75.7</td><td class="num">0.3</td><td class="num">0.8</td><td class="num">29.4</td><td class="num">5.8</td><td class="num">0.2</td><td class="num"></td><td class="num">112.2</td>
       </tr>
       <tr>
         <td data-sort="Ballaugh">Ballaugh <span class="muted">Balley ny Loughey</span></td><td>village</td><td class="num">1</td>
@@ -55,36 +79,76 @@
         <td class="num">4</td><td class="num">70.3</td><td class="num">2.6</td><td class="num">1.0</td><td class="num">1.2</td><td class="num">0.3</td><td class="num"></td><td class="num">0.5</td><td class="num">75.9</td>
       </tr>
       <tr>
-        <td data-sort="Colby">Colby <span class="muted">Colby</span></td><td>village</td><td class="num">4</td>
-        <td class="num">1</td><td class="num">73.7</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">73.7</td>
+        <td data-sort="Colby">Colby <span class="muted">Colby</span></td><td>village</td><td class="num">2</td>
+        <td class="num">1</td><td class="num">35.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">35.1</td>
+      </tr>
+      <tr>
+        <td data-sort="Colby Glen">Colby Glen <span class="muted">Glion Colby</span></td><td>hamlet</td><td class="num">1</td>
+        <td class="num">0</td><td class="num">7.6</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">7.6</td>
+      </tr>
+      <tr>
+        <td data-sort="Cregneash">Cregneash <span class="muted">Creneash</span></td><td>hamlet</td><td class="num">3</td>
+        <td class="num">0</td><td class="num">2.5</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">2.5</td>
       </tr>
       <tr>
         <td data-sort="Crosby">Crosby <span class="muted">Balley ny Croshey</span></td><td>village</td><td class="num">5</td>
         <td class="num">2</td><td class="num">16.4</td><td class="num"></td><td class="num"></td><td class="num">2.4</td><td class="num">1.5</td><td class="num"></td><td class="num"></td><td class="num">20.3</td>
       </tr>
       <tr>
-        <td data-sort="Douglas">Douglas <span class="muted">Doolish</span></td><td>city</td><td class="num">105</td>
-        <td class="num">28</td><td class="num">629.0</td><td class="num">17.8</td><td class="num">12.4</td><td class="num">36.6</td><td class="num">2.9</td><td class="num">2.5</td><td class="num">4.2</td><td class="num">705.3</td>
+        <td data-sort="Cross Four Ways">Cross Four Ways</td><td>hamlet</td><td class="num">3</td>
+        <td class="num">0</td><td class="num">0.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td>
       </tr>
       <tr>
-        <td data-sort="Dreemskerry">Dreemskerry <span class="muted">Dreemskerry</span></td><td>village</td><td class="num">7</td>
-        <td class="num">0</td><td class="num">17.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">17.3</td>
+        <td data-sort="Dalby">Dalby <span class="muted">Delbee</span></td><td>hamlet</td><td class="num">1</td>
+        <td class="num">1</td><td class="num">3.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.1</td>
+      </tr>
+      <tr>
+        <td data-sort="Derbyhaven">Derbyhaven <span class="muted">Camys y Ree</span></td><td>hamlet</td><td class="num">2</td>
+        <td class="num">1</td><td class="num">4.3</td><td class="num">0.5</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">4.8</td>
+      </tr>
+      <tr>
+        <td data-sort="Douglas">Douglas <span class="muted">Doolish</span></td><td>city</td><td class="num">104</td>
+        <td class="num">27</td><td class="num">629.0</td><td class="num">17.8</td><td class="num">12.4</td><td class="num">26.6</td><td class="num">2.9</td><td class="num">2.5</td><td class="num">4.2</td><td class="num">695.3</td>
+      </tr>
+      <tr>
+        <td data-sort="Dreemskerry">Dreemskerry <span class="muted">Dreemskerry</span></td><td>village</td><td class="num">4</td>
+        <td class="num">0</td><td class="num">13.5</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">13.5</td>
       </tr>
       <tr>
         <td data-sort="Foxdale">Foxdale <span class="muted">Forsdal</span></td><td>village</td><td class="num">3</td>
         <td class="num">2</td><td class="num">15.3</td><td class="num"></td><td class="num"></td><td class="num">2.8</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">18.1</td>
       </tr>
       <tr>
+        <td data-sort="Gansey">Gansey</td><td>hamlet</td><td class="num">2</td>
+        <td class="num">1</td><td class="num"></td><td class="num">0.4</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.4</td>
+      </tr>
+      <tr>
         <td data-sort="Glen Maye">Glen Maye <span class="muted">Glion Muigh</span></td><td>village</td><td class="num">2</td>
         <td class="num">1</td><td class="num">13.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">13.3</td>
+      </tr>
+      <tr>
+        <td data-sort="Glen Mona">Glen Mona</td><td>hamlet</td><td class="num">6</td>
+        <td class="num">0</td><td class="num">9.8</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">9.8</td>
       </tr>
       <tr>
         <td data-sort="Glen Vine">Glen Vine <span class="muted">Glion Vian</span></td><td>village</td><td class="num">4</td>
         <td class="num">2</td><td class="num">59.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1.0</td><td class="num"></td><td class="num"></td><td class="num">60.1</td>
       </tr>
       <tr>
+        <td data-sort="Great Meadow">Great Meadow</td><td>hamlet</td><td class="num">2</td>
+        <td class="num">2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">15.2</td><td class="num">1.1</td><td class="num"></td><td class="num"></td><td class="num">16.2</td>
+      </tr>
+      <tr>
         <td data-sort="Jurby">Jurby <span class="muted">Jorby</span></td><td>village</td><td class="num">9</td>
         <td class="num">3</td><td class="num">8.2</td><td class="num">0.2</td><td class="num"></td><td class="num">0.1</td><td class="num">5.4</td><td class="num"></td><td class="num"></td><td class="num">13.9</td>
+      </tr>
+      <tr>
+        <td data-sort="Jurby West">Jurby West</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">0</td><td class="num"></td><td class="num">0.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td>
+      </tr>
+      <tr>
+        <td data-sort="Kewaigue">Kewaigue</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">1</td><td class="num"></td><td class="num">0.8</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.8</td>
       </tr>
       <tr>
         <td data-sort="Kirk Michael">Kirk Michael <span class="muted">Balley Keeill Vaayl</span></td><td>village</td><td class="num">2</td>
@@ -95,12 +159,28 @@
         <td class="num">3</td><td class="num">7.3</td><td class="num"></td><td class="num"></td><td class="num">0.5</td><td class="num"></td><td class="num"></td><td class="num">1.4</td><td class="num">9.2</td>
       </tr>
       <tr>
+        <td data-sort="Lezayre">Lezayre</td><td>hamlet</td><td class="num">2</td>
+        <td class="num">0</td><td class="num">3.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.1</td>
+      </tr>
+      <tr>
         <td data-sort="Maughold">Maughold <span class="muted">Maghal</span></td><td>village</td><td class="num">1</td>
         <td class="num">0</td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.1</td>
       </tr>
       <tr>
-        <td data-sort="Onchan">Onchan <span class="muted">Kione Droghad</span></td><td>town</td><td class="num">11</td>
-        <td class="num">4</td><td class="num">255.8</td><td class="num"></td><td class="num">0.8</td><td class="num">1.6</td><td class="num"></td><td class="num">0.3</td><td class="num">0.6</td><td class="num">259.0</td>
+        <td data-sort="Mount Murray">Mount Murray</td><td>hamlet</td><td class="num">3</td>
+        <td class="num">0</td><td class="num">12.4</td><td class="num"></td><td class="num"></td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">12.5</td>
+      </tr>
+      <tr>
+        <td data-sort="Newtown">Newtown <span class="muted">Balley Noa</span></td><td>hamlet</td><td class="num">4</td>
+        <td class="num">1</td><td class="num">2.2</td><td class="num"></td><td class="num"></td><td class="num">0.2</td><td class="num"></td><td class="num">0.7</td><td class="num"></td><td class="num">3.1</td>
+      </tr>
+      <tr>
+        <td data-sort="Onchan">Onchan <span class="muted">Kione Droghad</span></td><td>town</td><td class="num">12</td>
+        <td class="num">5</td><td class="num">255.8</td><td class="num"></td><td class="num">0.8</td><td class="num">5.4</td><td class="num"></td><td class="num">0.3</td><td class="num">0.6</td><td class="num">262.9</td>
+      </tr>
+      <tr>
+        <td data-sort="Orrisdale">Orrisdale</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">0</td><td class="num">0.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td>
       </tr>
       <tr>
         <td data-sort="Patrick">Patrick <span class="muted">Pherick</span></td><td>village</td><td class="num">3</td>
@@ -111,20 +191,44 @@
         <td class="num">5</td><td class="num">140.0</td><td class="num">0.1</td><td class="num">1.4</td><td class="num">8.4</td><td class="num">8.1</td><td class="num"></td><td class="num">0.1</td><td class="num">158.0</td>
       </tr>
       <tr>
-        <td data-sort="Port Erin">Port Erin <span class="muted">Purt Çhiarn</span></td><td>village</td><td class="num">17</td>
-        <td class="num">7</td><td class="num">112.2</td><td class="num">0.4</td><td class="num">0.8</td><td class="num"></td><td class="num">0.8</td><td class="num">3.8</td><td class="num">0.5</td><td class="num">118.5</td>
+        <td data-sort="Poortown">Poortown</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>
       </tr>
       <tr>
-        <td data-sort="Port Saint Mary">Port Saint Mary <span class="muted">Purt le Moirrey</span></td><td>village</td><td class="num">11</td>
-        <td class="num">1</td><td class="num">49.9</td><td class="num">1.8</td><td class="num"></td><td class="num">0.7</td><td class="num"></td><td class="num">0.6</td><td class="num"></td><td class="num">52.9</td>
+        <td data-sort="Port Erin">Port Erin <span class="muted">Purt Çhiarn</span></td><td>village</td><td class="num">16</td>
+        <td class="num">6</td><td class="num">105.4</td><td class="num">0.4</td><td class="num">0.8</td><td class="num"></td><td class="num">0.8</td><td class="num">3.8</td><td class="num">0.5</td><td class="num">111.7</td>
+      </tr>
+      <tr>
+        <td data-sort="Port Saint Mary">Port Saint Mary <span class="muted">Purt le Moirrey</span></td><td>village</td><td class="num">10</td>
+        <td class="num">1</td><td class="num">49.9</td><td class="num"></td><td class="num"></td><td class="num">0.7</td><td class="num"></td><td class="num">0.6</td><td class="num"></td><td class="num">51.2</td>
+      </tr>
+      <tr>
+        <td data-sort="Quine&#x27;s Hill">Quine&#x27;s Hill</td><td>hamlet</td><td class="num">2</td>
+        <td class="num">2</td><td class="num">2.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td><td class="num"></td><td class="num"></td><td class="num">2.5</td>
       </tr>
       <tr>
         <td data-sort="Ramsey">Ramsey <span class="muted">Rhumsaa</span></td><td>town</td><td class="num">51</td>
         <td class="num">6</td><td class="num">209.7</td><td class="num"></td><td class="num">4.5</td><td class="num">6.8</td><td class="num">13.4</td><td class="num">0.6</td><td class="num">0.9</td><td class="num">235.9</td>
       </tr>
       <tr>
-        <td data-sort="St Johns">St Johns <span class="muted">Balley Keeill Eoin</span></td><td>village</td><td class="num">7</td>
-        <td class="num">0</td><td class="num">20.2</td><td class="num"></td><td class="num"></td><td class="num">3.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">23.2</td>
+        <td data-sort="Ronague">Ronague <span class="muted">Ronnag</span></td><td>hamlet</td><td class="num">2</td>
+        <td class="num">0</td><td class="num">0.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td>
+      </tr>
+      <tr>
+        <td data-sort="Rushen">Rushen <span class="muted">Rosien</span></td><td>hamlet</td><td class="num">6</td>
+        <td class="num">1</td><td class="num">39.0</td><td class="num">1.8</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">40.8</td>
+      </tr>
+      <tr>
+        <td data-sort="Saint Jude&#x27;s">Saint Jude&#x27;s</td><td>hamlet</td><td class="num">2</td>
+        <td class="num">0</td><td class="num">0.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td><td class="num">0.4</td>
+      </tr>
+      <tr>
+        <td data-sort="Santon">Santon</td><td>hamlet</td><td class="num">11</td>
+        <td class="num">0</td><td class="num">3.5</td><td class="num">0.5</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.9</td>
+      </tr>
+      <tr>
+        <td data-sort="St Johns">St Johns <span class="muted">Balley Keeill Eoin</span></td><td>village</td><td class="num">5</td>
+        <td class="num">0</td><td class="num">12.4</td><td class="num"></td><td class="num"></td><td class="num">2.5</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">14.8</td>
       </tr>
       <tr>
         <td data-sort="Strang">Strang <span class="muted">Yn Strang</span></td><td>village</td><td class="num">7</td>
@@ -135,72 +239,76 @@
         <td class="num">1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td>
       </tr>
       <tr>
-        <td data-sort="Tromode">Tromode</td><td>village</td><td class="num">8</td>
-        <td class="num">4</td><td class="num"></td><td class="num">6.5</td><td class="num">0.1</td><td class="num">10.3</td><td class="num">14.2</td><td class="num"></td><td class="num"></td><td class="num">31.1</td>
+        <td data-sort="Surby">Surby</td><td>hamlet</td><td class="num">1</td>
+        <td class="num">0</td><td class="num">31.0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">31.0</td>
+      </tr>
+      <tr>
+        <td data-sort="The Howe">The Howe</td><td>hamlet</td><td class="num">5</td>
+        <td class="num">1</td><td class="num">7.6</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">7.6</td>
+      </tr>
+      <tr>
+        <td data-sort="Tromode">Tromode</td><td>village</td><td class="num">7</td>
+        <td class="num">3</td><td class="num"></td><td class="num">6.5</td><td class="num">0.1</td><td class="num">6.5</td><td class="num">14.2</td><td class="num"></td><td class="num"></td><td class="num">27.3</td>
       </tr>
       <tr>
         <td data-sort="Union Mills">Union Mills <span class="muted">Mwyllin Doo Aah</span></td><td>village</td><td class="num">7</td>
         <td class="num">2</td><td class="num">34.0</td><td class="num"></td><td class="num"></td><td class="num">1.7</td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num">35.8</td>
       </tr>
       <tr>
-        <td data-sort="~Andreas parish"><span class="muted">Andreas parish</span></td><td></td><td class="num">10</td>
-        <td class="num">0</td><td class="num">3.9</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td><td class="num">4.1</td>
+        <td data-sort="~Andreas parish"><span class="muted">Andreas parish</span></td><td></td><td class="num">8</td>
+        <td class="num">0</td><td class="num">3.6</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.6</td>
       </tr>
       <tr>
-        <td data-sort="~Arbory parish"><span class="muted">Arbory parish</span></td><td></td><td class="num">11</td>
-        <td class="num">0</td><td class="num">8.0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">8.0</td>
+        <td data-sort="~Arbory parish"><span class="muted">Arbory parish</span></td><td></td><td class="num">1</td>
+        <td class="num">0</td><td class="num">0.4</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.4</td>
       </tr>
       <tr>
-        <td data-sort="~Braddan parish"><span class="muted">Braddan parish</span></td><td></td><td class="num">24</td>
-        <td class="num">12</td><td class="num">20.5</td><td class="num">24.2</td><td class="num">6.2</td><td class="num">20.0</td><td class="num">0.3</td><td class="num">0.3</td><td class="num">0.9</td><td class="num">72.5</td>
+        <td data-sort="~Braddan parish"><span class="muted">Braddan parish</span></td><td></td><td class="num">5</td>
+        <td class="num">1</td><td class="num">5.9</td><td class="num"></td><td class="num"></td><td class="num">3.8</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">9.7</td>
       </tr>
       <tr>
         <td data-sort="~Bride parish"><span class="muted">Bride parish</span></td><td></td><td class="num">2</td>
         <td class="num">1</td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num">0.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td>
       </tr>
       <tr>
-        <td data-sort="~German parish"><span class="muted">German parish</span></td><td></td><td class="num">5</td>
+        <td data-sort="~German parish"><span class="muted">German parish</span></td><td></td><td class="num">4</td>
         <td class="num">0</td><td class="num">5.4</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">5.4</td>
       </tr>
       <tr>
-        <td data-sort="~Jurby parish"><span class="muted">Jurby parish</span></td><td></td><td class="num">2</td>
-        <td class="num">0</td><td class="num"></td><td class="num">0.2</td><td class="num"></td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.3</td>
+        <td data-sort="~Jurby parish"><span class="muted">Jurby parish</span></td><td></td><td class="num">1</td>
+        <td class="num">0</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.1</td>
       </tr>
       <tr>
-        <td data-sort="~Lezayre parish"><span class="muted">Lezayre parish</span></td><td></td><td class="num">19</td>
-        <td class="num">4</td><td class="num">19.1</td><td class="num">2.9</td><td class="num"></td><td class="num">1.3</td><td class="num">1.3</td><td class="num"></td><td class="num">0.3</td><td class="num">24.9</td>
+        <td data-sort="~Lezayre parish"><span class="muted">Lezayre parish</span></td><td></td><td class="num">17</td>
+        <td class="num">4</td><td class="num">16.0</td><td class="num">2.9</td><td class="num"></td><td class="num">1.3</td><td class="num">1.3</td><td class="num"></td><td class="num">0.3</td><td class="num">21.8</td>
       </tr>
       <tr>
         <td data-sort="~Lonan parish"><span class="muted">Lonan parish</span></td><td></td><td class="num">5</td>
         <td class="num">0</td><td class="num">3.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.2</td>
       </tr>
       <tr>
-        <td data-sort="~Malew parish"><span class="muted">Malew parish</span></td><td></td><td class="num">18</td>
-        <td class="num">4</td><td class="num">18.9</td><td class="num">0.5</td><td class="num"></td><td class="num">20.3</td><td class="num">1.1</td><td class="num"></td><td class="num"></td><td class="num">40.7</td>
+        <td data-sort="~Malew parish"><span class="muted">Malew parish</span></td><td></td><td class="num">10</td>
+        <td class="num">0</td><td class="num">12.5</td><td class="num"></td><td class="num"></td><td class="num">5.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">17.6</td>
       </tr>
       <tr>
         <td data-sort="~Marown parish"><span class="muted">Marown parish</span></td><td></td><td class="num">2</td>
         <td class="num">1</td><td class="num">1.2</td><td class="num"></td><td class="num"></td><td class="num">0.1</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1.3</td>
       </tr>
       <tr>
-        <td data-sort="~Maughold parish"><span class="muted">Maughold parish</span></td><td></td><td class="num">9</td>
-        <td class="num">0</td><td class="num">20.7</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">20.7</td>
+        <td data-sort="~Maughold parish"><span class="muted">Maughold parish</span></td><td></td><td class="num">2</td>
+        <td class="num">0</td><td class="num">10.3</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">10.3</td>
       </tr>
       <tr>
-        <td data-sort="~Michael parish"><span class="muted">Michael parish</span></td><td></td><td class="num">5</td>
-        <td class="num">1</td><td class="num">1.0</td><td class="num"></td><td class="num"></td><td class="num">0.7</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1.6</td>
+        <td data-sort="~Michael parish"><span class="muted">Michael parish</span></td><td></td><td class="num">4</td>
+        <td class="num">1</td><td class="num">0.7</td><td class="num"></td><td class="num"></td><td class="num">0.7</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">1.3</td>
       </tr>
       <tr>
-        <td data-sort="~Patrick parish"><span class="muted">Patrick parish</span></td><td></td><td class="num">2</td>
-        <td class="num">1</td><td class="num">3.1</td><td class="num">0.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">3.3</td>
+        <td data-sort="~Patrick parish"><span class="muted">Patrick parish</span></td><td></td><td class="num">1</td>
+        <td class="num">0</td><td class="num"></td><td class="num">0.2</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td>
       </tr>
       <tr>
-        <td data-sort="~Rushen parish"><span class="muted">Rushen parish</span></td><td></td><td class="num">14</td>
-        <td class="num">2</td><td class="num">42.2</td><td class="num">0.4</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">42.6</td>
-      </tr>
-      <tr>
-        <td data-sort="~Santon parish"><span class="muted">Santon parish</span></td><td></td><td class="num">21</td>
-        <td class="num">1</td><td class="num">7.1</td><td class="num">0.5</td><td class="num"></td><td class="num">0.3</td><td class="num"></td><td class="num">0.7</td><td class="num">0.2</td><td class="num">8.9</td>
+        <td data-sort="~Santon parish"><span class="muted">Santon parish</span></td><td></td><td class="num">5</td>
+        <td class="num">0</td><td class="num">1.4</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.2</td><td class="num">1.7</td>
       </tr>
       </tbody>
       <tfoot><tr><th>Total</th><td></td><td class="num">505</td><td class="num">119</td>
@@ -331,18 +439,242 @@
         <td class="num" data-sort="0.1">0.10</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/789659288">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballacraine">Ballacraine</td>
+        <td>German</td>
+        <td class="num" data-sort="7.79">7.79</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1147742324">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Ballacraine">Ballacraine</td>
+        <td>German</td>
+        <td class="num" data-sort="0.6">0.60</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528900">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="2.87">2.87</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528907">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="2.26">2.26</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528906">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.86">0.86</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528898">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.44">0.44</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528901">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.37">0.37</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528902">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.31">0.31</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528903">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.13">0.13</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/392528904">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Balladoole">Balladoole</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.07">0.07</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/765896667">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballajora">Ballajora</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="2.27">2.27</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/765896660">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballajora">Ballajora</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.87">0.87</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/765896664">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballajora">Ballajora</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.6">0.60</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/765896670">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballajora">Ballajora</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.55">0.55</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/39707183">Isle of Man Business Park</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="17.97">17.97</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1010796633">–</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="2.62">2.62</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1205089445">Eden Business Park</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="1.41">1.41</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/186074059">Manx Telecom</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="1.4">1.40</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/77864021">–</a></td>
+        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="4.04">4.04</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/186074541">–</a></td>
+        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="1.55">1.55</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/59522622">B&amp;Q</a></td>
+        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.37">0.37</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/80343248">B&amp;Q</a></td>
+        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.14">0.14</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/80343258">B&amp;Q</a></td>
+        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.12">0.12</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/894021389">Middle Park Industrial Estate</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="12.81">12.81</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/relation/2502256">Spring Valley Trading Estate</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="10.02">10.02</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/995329122">Isle of Man Incinerator</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="1.83">1.83</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1471482817">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="1.56">1.56</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/891558738">–</a></td>
+        <td data-sort="brownfield"><span class="dot lu-brownfield"></span>Brownfield</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.32">0.32</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1296459982">–</a></td>
+        <td data-sort="other"><span class="dot lu-other"></span>Depot</td>
+        <td data-sort="Ballakinnish">Ballakinnish</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.89">0.89</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/495667285">Howth Barn</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballamodha">Ballamodha</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.92">0.92</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009291903">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballanank">Ballanank</td>
+        <td>Malew</td>
+        <td class="num" data-sort="15.95">15.95</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009291920">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballanank">Ballanank</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.55">0.55</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009291923">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ballanank">Ballanank</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.55">0.55</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/1493985843">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Ballasalla">Ballasalla</td>
         <td>Malew</td>
         <td class="num" data-sort="67.07">67.07</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009291903">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Ballasalla">Ballasalla</td>
-        <td>Malew</td>
-        <td class="num" data-sort="15.95">15.95</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/833216577">Reayrt Mie</a></td>
@@ -357,20 +689,6 @@
         <td data-sort="Ballasalla">Ballasalla</td>
         <td>Malew</td>
         <td class="num" data-sort="0.17">0.17</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009294947">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Ballasalla">Ballasalla</td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.11">0.11</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009294943">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Ballasalla">Ballasalla</td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.08">0.08</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1595745539">–</a></td>
@@ -632,24 +950,38 @@
         <td class="num" data-sort="35.1">35.10</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/104425106">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Colby">Colby</td>
-        <td>Rushen</td>
-        <td class="num" data-sort="30.99">30.99</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/389593458">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Colby">Colby</td>
-        <td>Arbory</td>
-        <td class="num" data-sort="7.6">7.60</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1271981396">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Colby">Colby</td>
         <td>Arbory</td>
+        <td class="num" data-sort="0.03">0.03</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/389593458">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Colby Glen">Colby Glen</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="7.6">7.60</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/83743354">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cregneash">Cregneash</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="2.4">2.40</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/830664982">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cregneash">Cregneash</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.05">0.05</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/830664981">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cregneash">Cregneash</td>
+        <td>Rushen</td>
         <td class="num" data-sort="0.03">0.03</td>
       </tr>
       <tr>
@@ -686,6 +1018,48 @@
         <td data-sort="Crosby">Crosby</td>
         <td>Marown</td>
         <td class="num" data-sort="1.54">1.54</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009294947">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cross Four Ways">Cross Four Ways</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.11">0.11</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009294943">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cross Four Ways">Cross Four Ways</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.08">0.08</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009294946">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Cross Four Ways">Cross Four Ways</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.07">0.07</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/831979532">Dalby</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Dalby">Dalby</td>
+        <td>Patrick</td>
+        <td class="num" data-sort="3.12">3.12</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/105079886">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Derbyhaven">Derbyhaven</td>
+        <td>Malew</td>
+        <td class="num" data-sort="4.26">4.26</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/473673976">Ronaldsway Farm</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Derbyhaven">Derbyhaven</td>
+        <td>Malew</td>
+        <td class="num" data-sort="0.52">0.52</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/79289788">–</a></td>
@@ -1115,13 +1489,6 @@
         <td class="num" data-sort="0.0">0.00</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/relation/2502256">Spring Valley Trading Estate</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="Douglas">Douglas</td>
-        <td>Braddan</td>
-        <td class="num" data-sort="10.02">10.02</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/186222431">Middle River Industrial Estate</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
         <td data-sort="Douglas">Douglas</td>
@@ -1437,27 +1804,6 @@
         <td class="num" data-sort="2.93">2.93</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/765896667">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Dreemskerry">Dreemskerry</td>
-        <td>Maughold</td>
-        <td class="num" data-sort="2.27">2.27</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/765896660">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Dreemskerry">Dreemskerry</td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.87">0.87</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/765896664">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Dreemskerry">Dreemskerry</td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.6">0.60</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/765896665">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Dreemskerry">Dreemskerry</td>
@@ -1493,6 +1839,20 @@
         <td class="num" data-sort="0.64">0.64</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/828563691">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Gansey">Gansey</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.04">0.04</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/825209071">Southern Civic Amenity Site</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Gansey">Gansey</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.39">0.39</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/832386639">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Glen Maye">Glen Maye</td>
@@ -1505,6 +1865,48 @@
         <td data-sort="Glen Maye">Glen Maye</td>
         <td>Patrick</td>
         <td class="num" data-sort="0.32">0.32</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807562749">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="6.04">6.04</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/526695509">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="1.92">1.92</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807562752">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.97">0.97</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807562747">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.42">0.42</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807562750">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.34">0.34</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807562751">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Glen Mona">Glen Mona</td>
+        <td>Maughold</td>
+        <td class="num" data-sort="0.11">0.11</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/38336588">Glen Vine</a></td>
@@ -1533,6 +1935,20 @@
         <td data-sort="Glen Vine">Glen Vine</td>
         <td>Marown</td>
         <td class="num" data-sort="0.08">0.08</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/39987791">Ronaldsway Industrial Estate</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Great Meadow">Great Meadow</td>
+        <td>Malew</td>
+        <td class="num" data-sort="15.19">15.19</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1312239572">Netherby</a></td>
+        <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
+        <td data-sort="Great Meadow">Great Meadow</td>
+        <td>Malew</td>
+        <td class="num" data-sort="1.06">1.06</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/833611730">–</a></td>
@@ -1596,6 +2012,20 @@
         <td data-sort="Jurby">Jurby</td>
         <td>Jurby</td>
         <td class="num" data-sort="1.17">1.17</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/834036116">–</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Jurby West">Jurby West</td>
+        <td>Jurby</td>
+        <td class="num" data-sort="0.16">0.16</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1011493564">Satellite relay station</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Kewaigue">Kewaigue</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.82">0.82</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/114185354">Kirk Michael</a></td>
@@ -1682,11 +2112,74 @@
         <td class="num" data-sort="0.08">0.08</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/807553388">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Lezayre">Lezayre</td>
+        <td>Lezayre</td>
+        <td class="num" data-sort="2.4">2.40</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/807553389">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Lezayre">Lezayre</td>
+        <td>Lezayre</td>
+        <td class="num" data-sort="0.75">0.75</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/1003178581">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Maughold">Maughold</td>
         <td>Maughold</td>
         <td class="num" data-sort="0.13">0.13</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/68216256">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Mount Murray">Mount Murray</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="9.54">9.54</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/60777341">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Mount Murray">Mount Murray</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="2.87">2.87</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/895991856">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Mount Murray">Mount Murray</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.13">0.13</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/231869791">Ballanoa</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Newtown">Newtown</td>
+        <td>Santon</td>
+        <td class="num" data-sort="2.21">2.21</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1494296608">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Newtown">Newtown</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.19">0.19</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1494296607">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Newtown">Newtown</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.02">0.02</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1549648281">–</a></td>
+        <td data-sort="brownfield"><span class="dot lu-brownfield"></span>Brownfield</td>
+        <td data-sort="Newtown">Newtown</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.67">0.67</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/79289789">–</a></td>
@@ -1731,6 +2224,13 @@
         <td class="num" data-sort="0.2">0.20</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/186058967">Tromode Estate</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Onchan">Onchan</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="3.86">3.86</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/78201268">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
         <td data-sort="Onchan">Onchan</td>
@@ -1764,6 +2264,13 @@
         <td data-sort="Onchan">Onchan</td>
         <td></td>
         <td class="num" data-sort="0.12">0.12</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1200662209">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Orrisdale">Orrisdale</td>
+        <td>Michael</td>
+        <td class="num" data-sort="0.31">0.31</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/830817149">–</a></td>
@@ -1941,6 +2448,13 @@
         <td class="num" data-sort="0.01">0.01</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/1443667632">–</a></td>
+        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
+        <td data-sort="Poortown">Poortown</td>
+        <td>German</td>
+        <td class="num" data-sort="0.02">0.02</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/104036607">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
         <td data-sort="Port Erin">Port Erin</td>
@@ -1953,13 +2467,6 @@
         <td data-sort="Port Erin">Port Erin</td>
         <td>Rushen</td>
         <td class="num" data-sort="14.98">14.98</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/749003816">Ballakilley</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="Port Erin">Port Erin</td>
-        <td>Rushen</td>
-        <td class="num" data-sort="6.83">6.83</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/104199099">–</a></td>
@@ -2088,13 +2595,6 @@
         <td class="num" data-sort="3.11">3.11</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/104036618">–</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="Port Saint Mary">Port Saint Mary</td>
-        <td>Rushen</td>
-        <td class="num" data-sort="1.76">1.76</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/826614497">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
         <td data-sort="Port Saint Mary">Port Saint Mary</td>
@@ -2135,6 +2635,20 @@
         <td data-sort="Port Saint Mary">Port Saint Mary</td>
         <td></td>
         <td class="num" data-sort="0.11">0.11</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/230061459">Sunnymeade Estate</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Quine&#x27;s Hill">Quine&#x27;s Hill</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="2.2">2.20</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/240512013">Proposed stable yard and equestrian arena</a></td>
+        <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
+        <td data-sort="Quine&#x27;s Hill">Quine&#x27;s Hill</td>
+        <td>Braddan</td>
+        <td class="num" data-sort="0.27">0.27</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/807561577">–</a></td>
@@ -2494,11 +3008,151 @@
         <td class="num" data-sort="0.12">0.12</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/789659288">–</a></td>
+        <td><a href="https://www.openstreetmap.org/way/1432760409">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="St Johns">St Johns</td>
-        <td>German</td>
-        <td class="num" data-sort="7.79">7.79</td>
+        <td data-sort="Ronague">Ronague</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.16">0.16</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1163028392">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Ronague">Ronague</td>
+        <td>Arbory</td>
+        <td class="num" data-sort="0.09">0.09</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/104425106">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="30.99">30.99</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/749003816">Ballakilley</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="6.83">6.83</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/104425107">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.65">0.65</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/843662731">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.49">0.49</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/843662727">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.04">0.04</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/104036618">–</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Rushen">Rushen</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="1.76">1.76</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1203162557">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Saint Jude&#x27;s">Saint Jude&#x27;s</td>
+        <td>Andreas</td>
+        <td class="num" data-sort="0.29">0.29</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1203162556">–</a></td>
+        <td data-sort="other"><span class="dot lu-other"></span>Religious</td>
+        <td data-sort="Saint Jude&#x27;s">Saint Jude&#x27;s</td>
+        <td>Andreas</td>
+        <td class="num" data-sort="0.16">0.16</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009335319">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.88">0.88</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908223">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.84">0.84</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908243">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.45">0.45</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908225">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.33">0.33</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908233">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.3">0.30</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009335340">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.17">0.17</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009335338">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.14">0.14</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009335320">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.13">0.13</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908240">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.12">0.12</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/183908236">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.1">0.10</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/1009335321">–</a></td>
+        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
+        <td data-sort="Santon">Santon</td>
+        <td>Santon</td>
+        <td class="num" data-sort="0.48">0.48</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/789659289">–</a></td>
@@ -2527,13 +3181,6 @@
         <td data-sort="St Johns">St Johns</td>
         <td>German</td>
         <td class="num" data-sort="2.45">2.45</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1147742324">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="St Johns">St Johns</td>
-        <td>German</td>
-        <td class="num" data-sort="0.6">0.60</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1494748285">–</a></td>
@@ -2599,6 +3246,48 @@
         <td class="num" data-sort="0.32">0.32</td>
       </tr>
       <tr>
+        <td><a href="https://www.openstreetmap.org/way/104424182">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="Surby">Surby</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="30.97">30.97</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/826585851">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="The Howe">The Howe</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="4.34">4.34</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/826585845">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="The Howe">The Howe</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="1.85">1.85</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/825530493">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="The Howe">The Howe</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.83">0.83</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/829241375">–</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="The Howe">The Howe</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.3">0.30</td>
+      </tr>
+      <tr>
+        <td><a href="https://www.openstreetmap.org/way/829241376">Ballahane Upper</a></td>
+        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
+        <td data-sort="The Howe">The Howe</td>
+        <td>Rushen</td>
+        <td class="num" data-sort="0.26">0.26</td>
+      </tr>
+      <tr>
         <td><a href="https://www.openstreetmap.org/way/186058961">–</a></td>
         <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
         <td data-sort="Tromode">Tromode</td>
@@ -2632,13 +3321,6 @@
         <td data-sort="Tromode">Tromode</td>
         <td>Braddan</td>
         <td class="num" data-sort="6.49">6.49</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/186058967">Tromode Estate</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="Tromode">Tromode</td>
-        <td>Braddan</td>
-        <td class="num" data-sort="3.86">3.86</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1499441192">Braddan Road (Phase 1/1a)</a></td>
@@ -2706,1043 +3388,469 @@
       <tr>
         <td><a href="https://www.openstreetmap.org/way/889619387">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="2.33">2.33</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1435048807">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.44">0.44</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1203162557">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Andreas</td>
-        <td class="num" data-sort="0.29">0.29</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/895078374">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.27">0.27</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/889619373">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.2">0.20</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/889619372">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.16">0.16</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/889619385">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.12">0.12</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/889619374">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.07">0.07</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1530554596">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Andreas</td>
         <td class="num" data-sort="0.03">0.03</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1203162556">–</a></td>
-        <td data-sort="other"><span class="dot lu-other"></span>Religious</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Andreas</td>
-        <td class="num" data-sort="0.16">0.16</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528900">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="2.87">2.87</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528907">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="2.26">2.26</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528906">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.86">0.86</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528898">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.44">0.44</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/527753171">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Arbory</td>
         <td class="num" data-sort="0.41">0.41</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528901">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.37">0.37</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528902">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.31">0.31</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1432760409">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.16">0.16</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528903">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.13">0.13</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1163028392">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.09">0.09</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/392528904">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Arbory</td>
-        <td class="num" data-sort="0.07">0.07</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/68216256">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="9.54">9.54</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1595951026">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Braddan</td>
         <td class="num" data-sort="5.92">5.92</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/60777341">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="2.87">2.87</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/230061459">Sunnymeade Estate</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="2.2">2.20</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/39707183">Isle of Man Business Park</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="17.97">17.97</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1010796633">–</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="2.62">2.62</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1205089445">Eden Business Park</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="1.41">1.41</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/186074059">Manx Telecom</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="1.4">1.40</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1011493564">Satellite relay station</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.82">0.82</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/77864021">–</a></td>
-        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="4.04">4.04</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/186074541">–</a></td>
-        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="1.55">1.55</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/59522622">B&amp;Q</a></td>
-        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.37">0.37</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/80343248">B&amp;Q</a></td>
-        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.14">0.14</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/80343258">B&amp;Q</a></td>
-        <td data-sort="retail"><span class="dot lu-retail"></span>Retail</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.12">0.12</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/894021389">Middle Park Industrial Estate</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="12.81">12.81</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/60473176">Kirby Farm Industrial Estate</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Braddan</td>
         <td class="num" data-sort="3.38">3.38</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/995329122">Isle of Man Incinerator</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="1.83">1.83</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1471482817">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="1.56">1.56</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1011493561">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Braddan</td>
         <td class="num" data-sort="0.23">0.23</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1011493562">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Braddan</td>
         <td class="num" data-sort="0.12">0.12</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1011493563">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Braddan</td>
         <td class="num" data-sort="0.09">0.09</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/240512013">Proposed stable yard and equestrian arena</a></td>
-        <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.27">0.27</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/891558738">–</a></td>
-        <td data-sort="brownfield"><span class="dot lu-brownfield"></span>Brownfield</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.32">0.32</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1296459982">–</a></td>
-        <td data-sort="other"><span class="dot lu-other"></span>Depot</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Braddan</td>
-        <td class="num" data-sort="0.89">0.89</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1594674137">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Bride</td>
         <td class="num" data-sort="0.05">0.05</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1146742433">Point of Ayre Lighthouse</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Bride</td>
         <td class="num" data-sort="0.25">0.25</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1367075379">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>German</td>
         <td class="num" data-sort="2.67">2.67</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1367075378">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>German</td>
         <td class="num" data-sort="2.28">2.28</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1455010483">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>German</td>
         <td class="num" data-sort="0.38">0.38</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1367075376">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>German</td>
         <td class="num" data-sort="0.1">0.10</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1443667632">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>German</td>
-        <td class="num" data-sort="0.02">0.02</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/834036116">–</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Jurby</td>
-        <td class="num" data-sort="0.16">0.16</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1448161585">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Jurby</td>
         <td class="num" data-sort="0.14">0.14</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/807561576">Glen Auldyn</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="10.37">10.37</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/807553388">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Lezayre</td>
-        <td class="num" data-sort="2.4">2.40</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1318890765">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="1.81">1.81</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/773781475">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="1.07">1.07</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1141728868">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.77">0.77</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/807553389">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Lezayre</td>
-        <td class="num" data-sort="0.75">0.75</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1155111782">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.72">0.72</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/773781479">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.59">0.59</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/773781472">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.33">0.33</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1426649897">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.31">0.31</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1160687644">Mountain View Innovation Centre</a></td>
         <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="2.38">2.38</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/907366524">Northern Civic Amenity Site</a></td>
         <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.48">0.48</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/412956693">Department of Infrastructure Operations Division depot</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="1.27">1.27</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1470393603">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.03">0.03</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/996958423">–</a></td>
         <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.99">0.99</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1216484882">–</a></td>
         <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.31">0.31</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1216484883">–</a></td>
         <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.03">0.03</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1168526996">–</a></td>
         <td data-sort="other"><span class="dot lu-other"></span>Railway</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.2">0.20</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1168517955">–</a></td>
         <td data-sort="other"><span class="dot lu-other"></span>Railway</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lezayre</td>
         <td class="num" data-sort="0.1">0.10</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1366977032">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lonan</td>
         <td class="num" data-sort="1.46">1.46</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/227140562">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lonan</td>
         <td class="num" data-sort="1.1">1.10</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/227140555">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lonan</td>
         <td class="num" data-sort="0.25">0.25</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1201886734">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lonan</td>
         <td class="num" data-sort="0.23">0.23</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1201886735">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Lonan</td>
         <td class="num" data-sort="0.19">0.19</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/160338998">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="8.43">8.43</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/105079886">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="4.26">4.26</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163253">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="1.9">1.90</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/495667285">Howth Barn</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.92">0.92</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163274">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.62">0.62</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009291920">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.55">0.55</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009291923">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.55">0.55</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163255">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.44">0.44</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163261">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.43">0.43</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163254">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.31">0.31</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/673359238">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.27">0.27</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/673359239">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.08">0.08</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009294946">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.07">0.07</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009163262">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="0.04">0.04</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/473673976">Ronaldsway Farm</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="0.52">0.52</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/39987791">Ronaldsway Industrial Estate</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="15.19">15.19</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/526816850">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Malew</td>
         <td class="num" data-sort="5.08">5.08</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1312239572">Netherby</a></td>
-        <td data-sort="construction"><span class="dot lu-construction"></span>Construction</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Malew</td>
-        <td class="num" data-sort="1.06">1.06</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/902489571">Ballingan Farm</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Marown</td>
         <td class="num" data-sort="1.17">1.17</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/547767527">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Marown</td>
         <td class="num" data-sort="0.14">0.14</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/526693735">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Maughold</td>
         <td class="num" data-sort="7.53">7.53</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/807562749">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="6.04">6.04</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/526693734">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Maughold</td>
         <td class="num" data-sort="2.79">2.79</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/526695509">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="1.92">1.92</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/807562752">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.97">0.97</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/765896670">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.55">0.55</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/807562747">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.42">0.42</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/807562750">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.34">0.34</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/807562751">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Maughold</td>
-        <td class="num" data-sort="0.11">0.11</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1595947234">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Michael</td>
         <td class="num" data-sort="0.59">0.59</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1200662209">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Michael</td>
-        <td class="num" data-sort="0.31">0.31</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1595948428">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Michael</td>
         <td class="num" data-sort="0.07">0.07</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/165794968">Glen Mooar Above Ground Installation</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Michael</td>
         <td class="num" data-sort="0.5">0.50</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1595948430">–</a></td>
         <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Michael</td>
         <td class="num" data-sort="0.17">0.17</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/831979532">Dalby</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Patrick</td>
-        <td class="num" data-sort="3.12">3.12</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/884422071">–</a></td>
         <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Patrick</td>
         <td class="num" data-sort="0.16">0.16</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/104424182">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="30.97">30.97</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/826585851">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="4.34">4.34</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/83743354">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="2.4">2.40</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/826585845">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="1.85">1.85</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/825530493">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.83">0.83</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/104425107">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.65">0.65</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/843662731">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.49">0.49</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/829241375">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.3">0.30</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/829241376">Ballahane Upper</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.26">0.26</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/830664982">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.05">0.05</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/828563691">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.04">0.04</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/843662727">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.04">0.04</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/830664981">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.03">0.03</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/825209071">Southern Civic Amenity Site</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Rushen</td>
-        <td class="num" data-sort="0.39">0.39</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/231869791">Ballanoa</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="2.21">2.21</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009335319">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.88">0.88</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908223">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.84">0.84</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009335315">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Santon</td>
         <td class="num" data-sort="0.81">0.81</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908243">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.45">0.45</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009335317">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Santon</td>
         <td class="num" data-sort="0.38">0.38</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908225">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.33">0.33</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908233">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.3">0.30</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/1009335318">–</a></td>
         <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Santon</td>
         <td class="num" data-sort="0.26">0.26</td>
       </tr>
       <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009335340">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.17">0.17</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009335338">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.14">0.14</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009335320">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.13">0.13</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908240">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.12">0.12</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/183908236">–</a></td>
-        <td data-sort="residential"><span class="dot lu-residential"></span>Residential</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.1">0.10</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1009335321">–</a></td>
-        <td data-sort="commercial"><span class="dot lu-commercial"></span>Commercial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.48">0.48</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1494296608">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.19">0.19</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/895991856">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.13">0.13</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1494296607">–</a></td>
-        <td data-sort="industrial"><span class="dot lu-industrial"></span>Industrial</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.02">0.02</td>
-      </tr>
-      <tr>
-        <td><a href="https://www.openstreetmap.org/way/1549648281">–</a></td>
-        <td data-sort="brownfield"><span class="dot lu-brownfield"></span>Brownfield</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
-        <td>Santon</td>
-        <td class="num" data-sort="0.67">0.67</td>
-      </tr>
-      <tr>
         <td><a href="https://www.openstreetmap.org/way/156416801">–</a></td>
         <td data-sort="other"><span class="dot lu-other"></span>Railway</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Santon</td>
         <td class="num" data-sort="0.22">0.22</td>
       </tr>
       <tr>
         <td><a href="https://www.openstreetmap.org/way/1172772628">–</a></td>
         <td data-sort="other"><span class="dot lu-other"></span>Railway</td>
-        <td data-sort="~"><span class="muted">Outside towns and villages</span></td>
+        <td data-sort="~"><span class="muted">Outside towns, villages and hamlets</span></td>
         <td>Santon</td>
         <td class="num" data-sort="0.03">0.03</td>
       </tr>

@@ -87,3 +87,9 @@ The Datasets section of the GitHub Pages home page is built by the publish workf
 ## The "Help improve this" page
 
 [CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every report page links to it from its breadcrumbs (`src/reports/page.py`), and so does the home page.
+
+## Places in the reports
+
+The cities, towns, villages and hamlets in the reports, and the area each covers, come from OpenStreetMap through `src/reports/places.py`. There's no list to maintain here: to add, rename or reclassify a place, edit its `place=*` point in OpenStreetMap, then run the updates. A place without a town or village boundary gets a more accurate area if its outline is mapped as a closed `place=*` way with the same name.
+
+If a place is renamed, its pages change address. To send visitors on from an old Manx street names page, add it to `MOVED` in `src/reports/manx_street_names.py`.

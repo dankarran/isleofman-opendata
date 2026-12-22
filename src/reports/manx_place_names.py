@@ -8,7 +8,8 @@ from shapely.geometry import shape, Point
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
-from src.reports import improve, manx_street_names
+from src.reports import improve
+from src.reports import places as settlements
 from src.reports.registered_buildings import get_entities
 
 """
@@ -32,7 +33,6 @@ SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
 natural_file = "data/openstreetmap/outputs/named-natural/named-natural.geojson"
-boundaries_file = "data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson"
 # Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
 wikidata_cache_file = "data/wikidata/manx-place-names.json"
 
@@ -59,16 +59,6 @@ STATUSES = {
 # towns and the villages that have their own commissioners as separate areas cut out of them. Places just
 # offshore (rocks, gullets, bays ...) go to the nearest area within this distance.
 NEAREST_AREA_M = 3000
-# Areas that aren't parishes, by the OSM boundary name
-AREA_KINDS = {
-    "Douglas": "city",
-    "Castletown": "town",
-    "Peel": "town",
-    "Ramsey": "town",
-    "Laxey": "village",
-    "Port Erin": "village",
-    "Port Saint Mary": "village",
-}
 # Places for the whole island rather than somewhere on it
 WHOLE_ISLAND = "Whole island"
 WHOLE_ISLAND_PLACES = {"country", "archipelago"}
@@ -165,11 +155,11 @@ def read_place(p, key):
 
 def read_areas():
     """Local authority areas: [(name, Manx name, kind, geometry in metres)]."""
-    with open(boundaries_file) as fp:
-        features = json.load(fp)["features"]
+    # those that aren't parishes: the boundaries of cities, towns and villages
+    kinds = {p["boundary"]: p["type"] for p in settlements.read_places() if "boundary" in p}
     return [(f["properties"]["name"], f["properties"].get("name:gv", ""),
-             AREA_KINDS.get(f["properties"]["name"], "parish"), manx_street_names.to_utm(shape(f["geometry"])))
-            for f in features
+             kinds.get(f["properties"]["@id"], "parish"), settlements.to_utm(shape(f["geometry"])))
+            for f in settlements.read_boundaries()
             if f["properties"].get("admin_level") == "8" and f["geometry"]["type"] in ("Polygon", "MultiPolygon")]
 
 
@@ -180,7 +170,7 @@ def add_areas(places):
         if p["key"] == "place" and p["place"] in WHOLE_ISLAND_PLACES:
             p["area"] = WHOLE_ISLAND
             continue
-        point = manx_street_names.to_utm(Point(p["lon"], p["lat"]))
+        point = settlements.to_utm(Point(p["lon"], p["lat"]))
         inside = next((name for name, _, _, geometry in areas if geometry.contains(point)), None)
         if inside:
             p["area"] = inside
@@ -228,18 +218,14 @@ def load_wikipedia(qids):
     return pages
 
 
-def link_street_pages(places):
-    """Add the slug and name of each place's Manx street names page ("streets", "streets_name"): the place point the street names
-    report names, otherwise the city, town or village point with the same name."""
-    for page in manx_street_names.PLACES:
-        node = page.get("node", "")
-        match = next((p for p in places if f"node/{p['id']}" == node), None) or next(
-            (p for p in places if p["group"] == "settlement" and improve.same_name(p["name"], page["name"])), None)
-        if match:
-            match["streets"] = page["slug"]
-            match["streets_name"] = page["name"]
-        else:
-            log(f"Manx place names: no place point for the street names page {page['slug']}")
+def link_street_pages(points):
+    """Add the slug and name of each place's Manx street names page ("streets", "streets_name")."""
+    pages = {p["node"]: p for p in settlements.read_places()}
+    for point in points:
+        page = pages.get(f"node/{point['id']}")
+        if page:
+            point["streets"] = page["slug"]
+            point["streets_name"] = page["name"]
 
 
 def place_sort_key(p):

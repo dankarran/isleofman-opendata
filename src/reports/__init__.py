@@ -28,9 +28,9 @@ REPORTS = [
         "title": manx_street_names.TITLE,
         "short_title": manx_street_names.SHORT_TITLE,
         "sources": ["osm"],
-        "description": "Which roads in each town and village have a Manx name (name:gv) in OpenStreetMap.",
+        "description": "Which roads in each town, village and hamlet have a Manx name (name:gv) in OpenStreetMap.",
         # summary: longer HTML text for the card on the site's home page
-        "summary": "For each town and village, a map of named streets coloured by whether they have a Manx name "
+        "summary": "For each town, village and hamlet, a map of named streets coloured by whether they have a Manx name "
                    "(<code>name:gv</code>) in OpenStreetMap.",
         "build": manx_street_names.manx_street_names,
     },
@@ -121,8 +121,8 @@ REPORTS = [
         "title": gazetteer.TITLE,
         "short_title": gazetteer.SHORT_TITLE,
         "sources": ["osm"],
-        "description": "A page for each city, town and village in OpenStreetMap, with a map and list of its streets.",
-        "summary": "A page for each city, town and village with a map and list of its streets from OpenStreetMap.",
+        "description": "A page for each city, town, village and hamlet in OpenStreetMap, with a map and list of its streets.",
+        "summary": "A page for each city, town, village and hamlet with a map and list of its streets from OpenStreetMap.",
         "build": gazetteer.gazetteer,
     },
     {
@@ -130,9 +130,9 @@ REPORTS = [
         "title": urban_landuse.TITLE,
         "short_title": urban_landuse.SHORT_TITLE,
         "sources": ["osm"],
-        "description": "Urban land use areas (residential, commercial, retail, industrial ...) mapped in OpenStreetMap, with their names and the town or village each is in.",
+        "description": "Urban land use areas (residential, commercial, retail, industrial ...) mapped in OpenStreetMap, with their names and the place each is in.",
         "summary": "A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their "
-                   "names and the city, town or village (or parish) each falls within.",
+                   "names and the city, town, village or hamlet (or parish) each falls within.",
         "build": urban_landuse.urban_landuse,
     },
     {

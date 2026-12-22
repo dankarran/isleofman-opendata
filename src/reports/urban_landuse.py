@@ -3,12 +3,11 @@ import json
 import html
 from collections import Counter, defaultdict
 from shapely.geometry import shape, mapping
-from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.helpers import log
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
-from src.reports import manx_street_names, gazetteer
+from src.reports import places as settlements
 from src.reports.company_registrations import LANDUSE
 
 """
@@ -16,12 +15,10 @@ Urban land use report
 
 The urban land use areas mapped in OpenStreetMap (landuse=residential, commercial, retail, industrial,
 construction, brownfield and the other urban kinds in the urban-landuse dataset), on a map coloured as in
-the other reports, with their names where they have one and the city, town or village each falls within.
+the other reports, with their names where they have one and the city, town, village or hamlet each falls within.
 
-A place's area is worked out as in the gazetteer (its town or village boundary, else its mapped outline or
-a circle around its centre, with villages reaching out up to VILLAGE_REACH_M from their centre where no
-nearer place or town is closer). An area goes to the place it overlaps most; one that overlaps none is
-outside the towns and villages, and is grouped by the parish it overlaps most instead (the admin_level=8
+The places and their areas come from places.py, as in the other reports. An area goes to the place it overlaps most; one that overlaps none is
+outside the towns, villages and hamlets, and is grouped by the parish it overlaps most instead (the admin_level=8
 boundaries that aren't towns or villages).
 
 Writes:
@@ -38,9 +35,9 @@ landuse_file = "data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson"
 
 # Land use keys in legend order, as in the other reports (no "none": every area here has a land use)
 KEYS = {k: label for k, label in LANDUSE.items() if k != "none"}
-# Shown for areas outside every town and village
-OUTSIDE = "Outside towns and villages"
-OUTSIDE_TYPE = "outside towns and villages"
+# Shown for areas outside every place
+OUTSIDE = "Outside towns, villages and hamlets"
+OUTSIDE_TYPE = "outside"
 
 # Tags shown for each area, in this order
 DETAIL_TAGS = [
@@ -74,7 +71,7 @@ def urban_landuse(output_dir):
     areas = read_areas(places, parishes)
     summary = summarise(areas, places, parishes)
     log(f"Urban land use: {summary['total']} areas, {summary['named']} named, "
-        f"{summary['in_places']} in {summary['places_with_areas']} towns and villages")
+        f"{summary['in_places']} in {summary['places_with_areas']} places")
 
     updated = osm_updated()
     data = {"landuse": KEYS, "tags": dict(DETAIL_TAGS), "summary": summary, "areas": areas}
@@ -91,47 +88,21 @@ Places
 
 
 def read_place_areas():
-    """Each city, town and village with its area, as in the gazetteer, and each parish, in UTM metres."""
-    with open(manx_street_names.boundaries_file) as fp:
-        boundary_features = json.load(fp)["features"]
-    boundaries = {f["properties"].get("@id"): f for f in boundary_features}
-    with open(manx_street_names.places_file) as fp:
-        osm_places = {f"{f['properties']['osm_type']}/{f['properties']['osm_id']}": f
-                      for f in json.load(fp)["features"]}
+    """Each city, town, village and hamlet, and each parish, with its area ("utm") in UTM metres."""
+    place_list = [{**p, "utm": settlements.to_utm(p["geometry"])} for p in settlements.read_places()]
 
-    cores = []
-    for place in sorted(gazetteer.gazetteer_places(osm_places, boundary_features), key=lambda p: p["name"]):
-        area = manx_street_names.place_area(place, boundaries, osm_places)
-        if area is None:
-            log(f"No area found for {place['name']}, skipping")
-            continue
-        geometry, name_gv, _ = area
-        cores.append((place, geometry, place["name_gv"] or name_gv))
-
-    markers = [manx_street_names.place_marker(place, geometry, name_gv, osm_places)
-               for place, geometry, name_gv in cores]
-    town_areas = unary_union([geometry for place, geometry, _ in cores if "boundary" in place])
-
-    places = []
-    for (place, geometry, name_gv), marker in zip(cores, markers):
-        if "boundary" not in place:
-            # villages reach out as in the gazetteer, short of nearer places and the towns
-            others = [m for m in markers if m["slug"] != place["slug"]]
-            geometry = manx_street_names.village_reach(geometry, marker, others, town_areas)
-        places.append({"name": place["name"], "name_gv": name_gv, "type": place["type"],
-                       "slug": place["slug"], "utm": manx_street_names.to_utm(geometry)})
-
-    parishes = [{"name": f["properties"]["name"], "utm": manx_street_names.to_utm(shape(f["geometry"]))}
-                for f in boundary_features
+    parishes = [{"name": f["properties"]["name"], "utm": settlements.to_utm(shape(f["geometry"]))}
+                for f in settlements.read_boundaries()
                 if f["properties"].get("admin_level") == "8" and not f["properties"].get("place")]
-    return places, sorted(parishes, key=lambda p: p["name"])
+    return place_list, sorted(parishes, key=lambda p: p["name"])
 
 
 def most_overlap(utm, areas, tree):
-    """The one of areas that utm overlaps most, or None."""
+    """The one of areas that utm overlaps most, or None. Land in both a town and a place within it (such as
+    Gansey in Port Saint Mary) is the town's."""
     overlaps = [(utm.intersection(areas[i]["utm"]).area, areas[i]) for i in tree.query(utm, predicate="intersects")]
     overlaps = [o for o in overlaps if o[0] > 0]
-    return max(overlaps, key=lambda o: o[0])[1] if overlaps else None
+    return max(overlaps, key=lambda o: (round(o[0]), "boundary" in o[1]))[1] if overlaps else None
 
 
 """
@@ -149,7 +120,7 @@ def read_areas(places, parishes):
     for f in features:
         p = f["properties"]
         geometry = shape(f["geometry"])
-        utm = manx_street_names.to_utm(geometry)
+        utm = settlements.to_utm(geometry)
         landuse = p.get("landuse") or ""
         key = landuse if landuse in KEYS else "other"
         osm_type, osm_id = p["@id"].split("/")
@@ -187,7 +158,7 @@ def group_key(parish):
 
 
 def groups_in_order(places, parishes):
-    """The towns and villages, then the parishes for areas outside them, then anywhere else (offshore)."""
+    """The cities, towns, villages and hamlets, then the parishes for areas outside them, then anywhere else (offshore)."""
     return ([{"key": p["name"], "label": p["name"], "name_gv": p["name_gv"], "type": p["type"]} for p in places]
             + [{"key": group_key(p), "label": f"{p['name']} parish", "name_gv": "", "type": OUTSIDE_TYPE}
                for p in parishes]
@@ -261,19 +232,19 @@ HEAD = """<!DOCTYPE html>
 SOURCES = """<p class="muted">Source: the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> dataset (<code>landuse=*</code>
       areas for residential, commercial, retail, industrial, construction, brownfield and other urban uses), with
-      towns and villages from the <a href="../gazetteer/index.html">gazetteer</a>: a place's boundary where it has
-      one, else its mapped outline or a circle around its centre, with villages taking in the land nearer them than
-      any other place within {reach:g} km of their centre. An area is counted in the place it overlaps most.</p>"""
+      places from the <a href="../gazetteer/index.html">gazetteer</a>: a town or village's boundary where it has
+      one, else the land within {reach:g} km of a place's centre that is nearer it than any other place, along with
+      its outline if it's mapped. An area is counted in the place it overlaps most.</p>"""
 
 
 def sources_html():
-    return SOURCES.format(reach=manx_street_names.VILLAGE_REACH_M / 1000)
+    return SOURCES.format(reach=settlements.REACH_M / 1000)
 
 
 def stats_text(s):
     return (f"{s['total']:,} urban land use areas mapped in OpenStreetMap, covering {s['total_ha']:,.0f} hectares. "
-            f"{s['named']} have a name, and {s['in_places']} are in {s['places_with_areas']} cities, towns and "
-            f"villages.")
+            f"{s['named']} have a name, and {s['in_places']} are in {s['places_with_areas']} cities, towns, "
+            f"villages and hamlets.")
 
 
 def map_html(summary, data, updated):
@@ -283,7 +254,8 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     def options(rows):
         return "".join(f'<option value="{html.escape(r["key"])}">{html.escape(r["label"])}</option>' for r in rows)
-    place_options = (f'<optgroup label="Cities, towns and villages">{options(r for r in summary["by_place"] if r["in_place"])}</optgroup>'
+    place_options = ("".join(f'<optgroup label="{heading}">{options(rows)}</optgroup>'
+                             for heading, rows in settlements.grouped(summary["by_place"], lambda r: r["type"])) +
                      f'<optgroup label="{OUTSIDE}">{options(r for r in summary["by_place"] if not r["in_place"])}</optgroup>')
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
@@ -293,7 +265,7 @@ def map_html(summary, data, updated):
     <aside class="cr-aside">
       <div class="legend" id="legend"></div>
       <div class="cr-controls">
-        <select id="place" aria-label="Town or village"><option value="">Everywhere</option>{place_options}</select>
+        <select id="place" aria-label="Place"><option value="">Everywhere</option>{place_options}</select>
         <select id="sort" aria-label="Sort">
           <option value="place">By place</option>
           <option value="largest">Largest first</option>
@@ -363,7 +335,7 @@ def list_html(summary, areas, updated):
     {sources_html()}
 
     <h2>Land use by place</h2>
-    <p>Hectares of each land use mapped in each city, town and village, then in each parish outside them.
+    <p>Hectares of each land use mapped in each city, town, village and hamlet, then in each parish outside them.
       {KEYS['other']}: {others}.</p>
     <table class="cr-summary ul-table sortable">
       <thead><tr><th>Place</th><th>Type</th><th class="num" data-type="num">Areas</th>

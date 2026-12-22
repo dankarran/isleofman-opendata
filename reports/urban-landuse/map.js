@@ -34,7 +34,7 @@ function popup(a) {
   let out = `<strong>${esc(title(a))}</strong>`;
   out += `<div class="status" style="color:${LANDUSE_COLOURS[a.key]}">${esc(a.label)}` +
     (a.key === "other" ? ` <span class="muted">landuse=${esc(a.landuse)}</span>` : "") + `</div><table>`;
-  out += `<tr><th>Place</th><td>${esc(a.place || "Outside towns and villages")}</td></tr>`;
+  out += `<tr><th>Place</th><td>${esc(a.place || "Outside towns, villages and hamlets")}</td></tr>`;
   if (a.parish) out += `<tr><th>Parish</th><td>${esc(a.parish)}</td></tr>`;
   out += `<tr><th>Area</th><td>${esc(ha(a.ha))}</td></tr>`;
   Object.entries(DATA.tags).forEach(([k, label]) => {
@@ -130,7 +130,7 @@ function update(fit) {
     let heading = "";
     if (!sort && a.group !== group) {
       group = a.group;
-      heading = `<li class="ul-group">${esc(groupLabels[group] || "Outside towns and villages")}</li>`;
+      heading = `<li class="ul-group">${esc(groupLabels[group] || "Outside towns, villages and hamlets")}</li>`;
     }
     const id = `${a.type}/${a.id}`;
     const sub = [a.name ? a.label : "", sort || !a.place ? where(a) : ""].filter(Boolean).join(" · ");

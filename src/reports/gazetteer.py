@@ -1,8 +1,6 @@
 import os
-import re
 import json
 import html
-import unicodedata
 from collections import Counter
 import geopandas
 from pyproj import Transformer
@@ -10,26 +8,23 @@ from shapely.geometry import shape, box
 from shapely.ops import unary_union
 from PIL import Image, ImageDraw, ImageFont
 from src.helpers import log
-from src.reports import improve, manx_street_names
-from src.reports.manx_street_names import places_with_roads, round_geometry
+from src.reports import improve, places
+from src.reports.manx_street_names import round_geometry
+from src.reports.places import slugify
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
 
 """
 Gazetteer report
 
-A page for each city, town and village in OpenStreetMap (place=city/town/village points), and any hamlet that
-has a page in the Manx street names report (Ballabeg), with an
-interactive map and a list of its streets, and a static map image used as the page's preview image
-(og:image) and on the index page.
+A page for each city, town, village and hamlet in OpenStreetMap, with an interactive map and a list of its
+streets, and a static map image used as the page's preview image (og:image) and on the index page.
 
-A place's area is worked out the same way as for the Manx street names report: its town or village
-boundary (an admin_level=8 boundary tagged place=*) where it has one, else its place=* outline, else
-a circle around its point, with villages taking in nearby residential streets. Within a place, every
+The places and their areas come from places.py, as in the other reports. Within a place, every
 OSM way with the same name is treated as one street, even where the ways don't join up.
 
 Each page also links to the mapping suggestions in the place, from the places.json written by the Mapping
-suggestions report, which is built first (see reports in __init__.py) and uses place_areas from here.
+suggestions report, which is built first (see reports in __init__.py).
 """
 
 TITLE = "Isle of Man gazetteer"
@@ -40,10 +35,6 @@ SITE_URL = "https://dankarran.github.io/isleofman-opendata/reports/gazetteer/"
 
 osm_dir = "data/openstreetmap/"
 highways_file = osm_dir + "outputs/named-highways/named-highways.geojson"
-boundaries_file = osm_dir + "outputs/admin-boundaries/admin-boundaries.geojson"
-places_file = osm_dir + "outputs/named-places/named-places.geojson"
-
-PLACE_TYPES = ["city", "town", "village"]
 
 # Named highways that aren't streets or paths
 NOT_STREETS = {"corridor", "bus_stop", "platform", "raceway", "elevator", "proposed"}
@@ -56,7 +47,7 @@ PAVEMENT_DISTANCE_M = 25
 # Spacing of the points along a path used to find the road it runs beside
 PAVEMENT_SAMPLE_M = 5
 # A street's ways closer than this are counted as joined up (more than the shortest piece of road kept)
-JOIN_GAP_M = 2 * manx_street_names.MIN_LENGTH_M
+JOIN_GAP_M = 2 * places.MIN_LENGTH_M
 
 # Tags copied onto each way for the map popups
 TAGS = ["name", "name:gv", "alt_name", "ref", "highway"]
@@ -75,33 +66,14 @@ IMAGE_WIDTHS = {"trunk": 7, "primary": 7, "primary_link": 5, "secondary": 6, "te
 IMAGE_WIDTH_DEFAULT = 3.5
 
 
-def read_places():
-    """The named highways, and what places_with_roads needs: (places, highways, boundaries, osm_places)."""
+def gazetteer(output_dir):
+    os.makedirs(os.path.join(output_dir, "images"), exist_ok=True)
+
     # read_file is very slow on this file (every OSM tag becomes a column), so parse it directly
     with open(highways_file) as fp:
         features = [f for f in json.load(fp)["features"] if f["properties"].get("highway") not in NOT_STREETS]
     highways = geopandas.GeoDataFrame.from_features(features, crs=4326)
 
-    with open(boundaries_file) as fp:
-        boundary_features = json.load(fp)["features"]
-    boundaries = {f["properties"].get("@id"): f for f in boundary_features}
-    with open(places_file) as fp:
-        osm_places = {f"{f['properties']['osm_type']}/{f['properties']['osm_id']}": f
-                      for f in json.load(fp)["features"]}
-
-    return gazetteer_places(osm_places, boundary_features), highways, boundaries, osm_places
-
-
-def place_areas():
-    """Each place in the gazetteer, sorted by name, and its area: [(place, geometry)]. A few areas overlap.
-    Used by the Mapping suggestions report."""
-    return [(place, geometry) for place, geometry, *_ in places_with_roads(*read_places())]
-
-
-def gazetteer(output_dir):
-    os.makedirs(os.path.join(output_dir, "images"), exist_ok=True)
-
-    places, highways, boundaries, osm_places = read_places()
     suggestions = {p["slug"]: p["tasks"] for p in improve.read_places()}
     # whole ways, before they are cut to a place's area, for telling whether a street's ways join up
     way_geometries = dict(zip(highways["osm_id"], highways.geometry))
@@ -110,62 +82,26 @@ def gazetteer(output_dir):
         .reset_index(drop=True)
 
     # the island's land, for the static maps: the sheadings reach to the coast
-    land = unary_union([shape(f["geometry"]) for f in boundaries.values()
+    land = unary_union([shape(f["geometry"]) for f in places.read_boundaries()
                         if f["properties"].get("admin_level") == "6"])
 
     updated = osm_updated()
 
+    place_list = places.read_places()
     summaries = []
-    for place, geometry, name_gv, area_note, roads, others in places_with_roads(places, highways, boundaries,
-                                                                                 osm_places):
-        name_gv = place["name_gv"] or name_gv
-        summary = build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways,
-                              way_geometries, road_lines, land, updated, suggestions.get(place["slug"], []))
+    for place in place_list:
+        summary = build_place(output_dir, place, places.roads_in_place(highways, place),
+                              places.markers(place_list, place), highways, way_geometries, road_lines, land, updated,
+                              suggestions.get(place["slug"], []))
         summaries.append(summary)
         log(f"{place['name']}: {summary['streets']} streets from {summary['ways']} ways")
 
     write_index(output_dir, summaries, updated)
+    places.remove_old_pages(output_dir, place_list)
     return updated
 
 
-def gazetteer_places(osm_places, boundary_features):
-    """Every place=city/town/village point, and those with a Manx street names page, with where its area comes from (in the form the Manx
-    street names report uses): its boundary, else its outline, else a circle around the point."""
-    town_boundaries = {f["properties"]["name"]: f["properties"]["@id"] for f in boundary_features
-                       if f["properties"].get("admin_level") == "8" and f["properties"].get("place") in PLACE_TYPES}
-    outlines = {f["properties"]["name"]: key for key, f in osm_places.items()
-                if f["properties"]["osm_type"] == "way" and f["properties"].get("place") in PLACE_TYPES}
-    # sizes already worked out for villages without an outline in the Manx street names report
-    radii = {p["node"]: p["radius_m"] for p in manx_street_names.PLACES if "node" in p and "radius_m" in p}
-
-    street_name_places = {p["node"] for p in manx_street_names.PLACES if "node" in p}
-
-    places = []
-    for key, feature in osm_places.items():
-        props = feature["properties"]
-        if props["osm_type"] != "node" or (props.get("place") not in PLACE_TYPES
-                                             and key not in street_name_places):
-            continue
-        name = props["name"]
-        place = {"slug": slugify(name), "name": name, "name_gv": props.get("name:gv") or "",
-                 "type": props["place"], "node": key}
-        if name in town_boundaries:
-            place["boundary"] = town_boundaries[name]
-        elif name in outlines:
-            place["area"] = outlines[name]
-        elif key in radii:
-            place["radius_m"] = radii[key]
-        places.append(place)
-    return places
-
-
-def slugify(text):
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, highways, way_geometries,
-                road_lines, land, updated, suggestions):
+def build_place(output_dir, place, roads, others, highways, way_geometries, road_lines, land, updated, suggestions):
     roads = without_pavements(roads, road_lines)
     streets = group_streets(roads, way_geometries)
 
@@ -184,9 +120,9 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, 
     summary = {
         "slug": place["slug"],
         "name": place["name"],
-        "name_gv": name_gv,
+        "name_gv": place["name_gv"],
         "type": place["type"],
-        "area_note": area_note,
+        "area_note": place["area_note"],
         "streets": len(streets),
         "ways": sum(s["ways"] for s in streets),
         "length_km": round(sum(s["length_m"] for s in streets) / 1000, 1),
@@ -194,14 +130,14 @@ def build_place(output_dir, place, geometry, name_gv, area_note, roads, others, 
 
     data = {
         "place": summary,
-        "boundary": round_geometry(geometry.__geo_interface__),
+        "boundary": round_geometry(place["geometry"].__geo_interface__),
         "others": others,
         "streets": [{k: v for k, v in s.items() if k != "rows"} for s in streets],
         "roads": {"type": "FeatureCollection", "features": features},
     }
 
     image = os.path.join("images", place["slug"] + ".png")
-    draw_map(os.path.join(output_dir, image), summary, roads, geometry, highways, land)
+    draw_map(os.path.join(output_dir, image), summary, roads, place["geometry"], highways, land)
 
     with open(os.path.join(output_dir, place["slug"] + ".html"), "w") as fp:
         fp.write(place_html(summary, data, image, updated, suggestions))
@@ -517,16 +453,12 @@ def write_index(output_dir, summaries, updated):
         <span class="muted">{s['streets']} streets · {s['length_km']} km</span>
       </li>"""
 
-    groups = [
-        ("Cities and towns", [s for s in summaries if s["type"] in ("city", "town")]),
-        ("Villages and hamlets", [s for s in summaries if s["type"] not in ("city", "town")]),
-    ]
     sections = "\n".join(
         f"""    <h2>{heading}</h2>
     <ul class="gz-cards">
 {chr(10).join(card(s) for s in items)}
     </ul>"""
-        for heading, items in groups if items
+        for heading, items in places.grouped(summaries, lambda s: s["type"])
     )
 
     page = f"""<!DOCTYPE html>
@@ -542,12 +474,11 @@ def write_index(output_dir, summaries, updated):
     {breadcrumbs()}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
-    <p>The streets of each city, town and village (<code>place=city</code>, <code>town</code> or
-      <code>village</code>) in OpenStreetMap, and hamlets in the
-      <a href="../manx-street-names/index.html">Manx street names</a> report, from the
+    <p>The streets of each city, town, village and hamlet in OpenStreetMap (<code>place=*</code>), from the
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset.
       A place's area is its town or village boundary where it has one, otherwise its mapped outline or the
-      area around its centre, taking in nearby residential streets. Every way with the same name in a place
+      area around its centre, taking in nearby residential streets and stopping halfway to neighbouring places.
+      Every way with the same name in a place
       is treated as one street. Pavements and footpaths named after the road they run beside or join are
       left out as part of that street; other named paths, such as terraces along a street, are listed as
       streets of their own and marked as paths.</p>

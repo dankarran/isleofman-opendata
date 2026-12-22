@@ -43,11 +43,11 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
 
 **Places and names**
 
-  * [Gazetteer](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/): a page for each city, town and village, with a map, a list of its streets and ways to improve what is mapped there. ([more](reports/gazetteer/))
-  * [Manx street names](https://dankarran.github.io/isleofman-opendata/reports/manx-street-names/): for each town and village, a map of its streets showing which have a Manx name. ([more](reports/manx-street-names/))
+  * [Gazetteer](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/): a page for each city, town, village and hamlet, with a map, a list of its streets and ways to improve what is mapped there. ([more](reports/gazetteer/))
+  * [Manx street names](https://dankarran.github.io/isleofman-opendata/reports/manx-street-names/): for each town, village and hamlet, a map of its streets showing which have a Manx name. ([more](reports/manx-street-names/))
   * [Manx place names](https://dankarran.github.io/isleofman-opendata/reports/manx-place-names/): a map of places and natural features labelled with their Manx names, with links to Wikipedia. ([more](reports/manx-place-names/))
   * [Postcodes](https://dankarran.github.io/isleofman-opendata/reports/postcodes/): a map of postcode districts, sectors and postcodes, with a summary of each district. ([more](reports/postcodes/))
-  * [Urban land use](https://dankarran.github.io/isleofman-opendata/reports/urban-landuse/): residential, commercial, industrial and other urban areas, with the hectares of each in every town and village. ([more](reports/urban-landuse/))
+  * [Urban land use](https://dankarran.github.io/isleofman-opendata/reports/urban-landuse/): residential, commercial, industrial and other urban areas, with the hectares of each in every place. ([more](reports/urban-landuse/))
 
 **Heritage and landmarks**
 

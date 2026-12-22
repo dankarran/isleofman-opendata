@@ -14,14 +14,6 @@ places_file = "reports/mapping-suggestions/places.json"
 REPORT_URL = "../mapping-suggestions/index.html"
 
 
-def same_name(a, b):
-    """Names match ignoring case, apostrophes and Saint/St (OSM has Port Saint Mary and St Johns, the street
-    names report Port St Mary and St John's)."""
-    def norm(n):
-        return " ".join("st" if w in ("saint", "st.") else w for w in n.lower().replace("'", "").split())
-    return norm(a) == norm(b)
-
-
 def read_places():
     """Each place with its tasks that have suggestions there, in the tasks' order:
     [{slug, name, tasks: [{id, title, mode, ask, count}]}]"""

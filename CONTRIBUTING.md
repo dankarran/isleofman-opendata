@@ -18,7 +18,7 @@ You don't need an account, or to know anything about mapping. Pick a question yo
   * [What is this house called?](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#rural-building) Many buildings in the countryside have no name or number on the map.
   * [Is it finished yet?](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#construction-site) Say what has been built on a construction site.
 
-To see what's needed near you, find your town or village in the [gazetteer](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/) and open "Improve this place".
+To see what's needed near you, find your town, village or hamlet in the [gazetteer](https://dankarran.github.io/isleofman-opendata/reports/gazetteer/) and open "Improve this place".
 
 When you leave a note:
 
@@ -56,7 +56,7 @@ Suggestions are worked out automatically, so some will be wrong. If you're not s
 
 ## I'm going for a walk
 
-Look at [what needs checking in person](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#mode=survey) before you go, and choose your town or village from the list of places. You could:
+Look at [what needs checking in person](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#mode=survey) before you go, and choose where you're going from the list of places. You could:
 
   * **Read the street signs.** Note the Manx name exactly as it's spelt, or that there isn't one. Both are useful.
   * **Note the house numbers** along a street. The first and last on each side are a good start.

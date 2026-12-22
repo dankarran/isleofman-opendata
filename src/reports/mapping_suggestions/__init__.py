@@ -5,9 +5,10 @@ import html
 from src.helpers import log
 from src.reports.updated import generated, updated_html
 from src.reports.page import breadcrumbs, map_header
-from src.reports.gazetteer import place_areas
+from src.reports.places import GROUPS, read_places
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.mapping_suggestions import tag_checks
+from shapely import prepare
 from shapely.geometry import Point, shape
 from shapely.ops import nearest_points, transform, unary_union
 
@@ -99,13 +100,16 @@ def snap_to_lines(task, suggestions):
 
 def add_places(tasks):
     """Sets each suggestion's places, the slugs of those whose area it is in. Returns every place, as
-    [{slug, name, suggestions: {task id: number}}]."""
-    areas = place_areas()
-    places = [{"slug": place["slug"], "name": place["name"], "suggestions": {}} for place, _ in areas]
+    [{slug, name, type, suggestions: {task id: number}}]."""
+    areas = read_places()
+    for area in areas:
+        prepare(area["geometry"])
+    places = [{"slug": place["slug"], "name": place["name"], "type": place["type"], "suggestions": {}}
+              for place in areas]
     for task in tasks:
         for s in task["suggestions"]:
             at = Point(s["lon"], s["lat"])
-            found = [p for p, (_, geometry) in zip(places, areas) if geometry.covers(at)]
+            found = [p for p, area in zip(places, areas) if area["geometry"].covers(at)]
             if found:
                 s["places"] = [p["slug"] for p in found]
             for p in found:
@@ -147,7 +151,7 @@ def mapping_suggestions(output_dir):
     updated = generated()
     with open(os.path.join(output_dir, "data.js"), "w") as fp:
         fp.write("// Written by src/reports/mapping_suggestions; read by map.js\n")
-        fp.write(f"const DATA = {json_script({'modes': MODES, 'places': [{'slug': p['slug'], 'name': p['name']} for p in places], 'tasks': tasks})};\n")
+        fp.write(f"const DATA = {json_script({'modes': MODES, 'places': [{'slug': p['slug'], 'name': p['name'], 'type': p['type']} for p in places], 'placeGroups': GROUPS, 'tasks': tasks})};\n")
     with open(os.path.join(output_dir, "index.html"), "w") as fp:
         fp.write(map_html(tasks, updated))
     with open(os.path.join(output_dir, "list.html"), "w") as fp:
