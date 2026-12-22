@@ -3,6 +3,7 @@
     "id": "address-postcode",
     "title": "Add the postcode to an address",
     "mode": "remote",
+    "ask": false,
     "suggestions": 2003,
     "datasets": [
       "osm:addresses",
@@ -17,6 +18,7 @@
     "id": "address-street",
     "title": "Fix the street name of an address",
     "mode": "remote",
+    "ask": false,
     "suggestions": 23,
     "datasets": [
       "osm:addresses",
@@ -27,6 +29,7 @@
     "id": "street-name-variant",
     "title": "Check a street name spelt two ways",
     "mode": "remote",
+    "ask": false,
     "suggestions": 1,
     "datasets": [
       "osm:named-highways"
@@ -36,6 +39,7 @@
     "id": "residential-buildings",
     "title": "Draw the buildings in a residential area",
     "mode": "remote",
+    "ask": false,
     "suggestions": 29,
     "datasets": [
       "osm:urban-landuse",
@@ -46,6 +50,7 @@
     "id": "farm",
     "title": "Improve the mapping of a farm",
     "mode": "remote",
+    "ask": false,
     "suggestions": 1037,
     "datasets": [
       "osm:named-places",
@@ -60,6 +65,7 @@
     "id": "fixme",
     "title": "Resolve a fixme note",
     "mode": "remote",
+    "ask": false,
     "suggestions": 374,
     "datasets": [
       "osm:fixme"
@@ -69,6 +75,7 @@
     "id": "manx-name-signed",
     "title": "Read the Manx name on the street sign",
     "mode": "survey",
+    "ask": true,
     "suggestions": 37,
     "datasets": [
       "osm:manx-names-signed"
@@ -78,6 +85,7 @@
     "id": "manx-name-unknown",
     "title": "Check a street sign for a Manx name",
     "mode": "survey",
+    "ask": true,
     "suggestions": 1239,
     "datasets": [
       "osm:named-highways",
@@ -86,9 +94,21 @@
     ]
   },
   {
+    "id": "manx-name-possible",
+    "title": "Check a possible Manx place name",
+    "mode": "remote",
+    "ask": true,
+    "suggestions": 678,
+    "datasets": [
+      "osm:named-places",
+      "osm:named-natural"
+    ]
+  },
+  {
     "id": "rural-building",
     "title": "Find the name of a rural building",
     "mode": "survey",
+    "ask": true,
     "suggestions": 958,
     "datasets": [
       "osm:buildings",
@@ -103,6 +123,7 @@
     "id": "urban-house-numbers",
     "title": "Add house numbers along a street",
     "mode": "survey",
+    "ask": true,
     "suggestions": 870,
     "datasets": [
       "osm:buildings",
@@ -115,6 +136,7 @@
     "id": "construction-site",
     "title": "Check how a construction site is getting on",
     "mode": "survey",
+    "ask": true,
     "suggestions": 48,
     "datasets": [
       "osm:construction",

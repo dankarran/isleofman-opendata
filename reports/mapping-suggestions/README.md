@@ -7,8 +7,8 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 ## What's in it
 
   * A map of tasks that can be filtered by where, place, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
-  * For the tasks done in person, a question for people who know the place, with a link to leave an OpenStreetMap note at that spot. It doesn't need an account or any editing. The note page can't be given any text, so there's an opening line to copy.
-  * A place can be linked to with `place=`, on its own or with a task, such as [`#manx-name-unknown&place=laxey`](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#manx-name-unknown&place=laxey). Places are the cities, towns and villages in the [gazetteer](../gazetteer/), with the same areas, so suggestions in the countryside aren't in any and a few are in two.
+  * For the tasks done in person, and the possible Manx place names, a question for people who know the place, with a link to leave an OpenStreetMap note at that spot. It doesn't need an account or any editing. The note page can't be given any text, so there's an opening line to copy.
+  * A place can be linked to with `place=`, on its own or with a task, such as [`#manx-name-unknown&place=laxey`](https://dankarran.github.io/isleofman-opendata/reports/mapping-suggestions/index.html#manx-name-unknown&place=laxey). Places are those in the [gazetteer](../gazetteer/), with the same areas, so suggestions in the countryside aren't in any and a few are in two.
   * A table page, and a GeoJSON file for each task.
 
 ## Tasks
@@ -23,6 +23,7 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
   * **Fixme notes**: resolving `fixme` notes, the oldest first, with the same note on features close together taken together.
   * **Manx names on signs**: reading the Manx name off signs where a feature has `name:gv:signed=yes` but no `name:gv`.
   * **Street signs to check**: checking the signs of named streets with neither `name:gv` nor `name:gv:signed` for a Manx name, those within 100 m of a street that has one first. The ways of a street are taken together, so a street with either tag on any of its ways is left out.
+  * **Possible Manx place names**: checking whether the possible Manx names in the [Manx place names](../manx-place-names/) report are Manx, and how they're spelt, those where another place of the same name has a Manx name first. The name isn't offered as a tag to add, as many are anglicised spellings.
   * **Rural building names**: finding the names of rural buildings (outside the urban land use areas, within 200 m of a named road, with no name or address), with buildings within 50 m of each other taken together. Buildings of types that don't usually have a name (such as barns and shelters) are left out, and so are those in farmyards and in the grounds of schools, shops, sports centres, quarries and other sites: the types and areas are set in the task's `ignore_buildings` and `ignore_areas` options in `tasks.py`. An area with a tag that isn't in the `farmyards` or `facilities` dataset needs adding to one of them in `data/openstreetmap/sources/sources.json` first.
   * **House numbers**: adding house numbers along streets that are mostly in urban areas, with at least 3 buildings within 50 m but fewer than 3 addresses mapped (with a house number or name, and an `addr:street` that is one of the street's names).
   * **Construction sites**: checking construction sites (`landuse=construction`), those with a passed `opening_date` first, then those not edited in OpenStreetMap or checked (`check_date`) for longest.
