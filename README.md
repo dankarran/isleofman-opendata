@@ -8,26 +8,26 @@ The Isle of Man Government publishes various open datasets as part of their [Pro
 
 **[View the datasets](https://dankarran.github.io/isleofman-opendata/#datasets)**
 
-CSV and GeoJSON files, with a summary of each dataset and download links. The folders below have further details of each provider's datasets.
+CSV and GeoJSON files, with a summary of each dataset, download links and further details.
 
-**[Isle of Man Government](https://dankarran.github.io/isleofman-opendata/#datasets-govim)**
+**Isle of Man Government**
 
-  * :file_folder: [Companies](data/gov.im/companies/)
-  * :file_folder: [Land transactions](data/gov.im/land-transactions/)
-  * :file_folder: [Planning applications](data/gov.im/planning-applications/)
-  * :file_folder: [Registered buildings](data/gov.im/registered-buildings/)
+  * [Companies](https://dankarran.github.io/isleofman-opendata/#datasets-govim-companies)
+  * [Land transactions](https://dankarran.github.io/isleofman-opendata/#datasets-govim-land-transactions)
+  * [Planning applications](https://dankarran.github.io/isleofman-opendata/#datasets-govim-planning-applications)
+  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/#datasets-govim-registered-buildings)
 
-**[OpenStreetMap](https://dankarran.github.io/isleofman-opendata/#datasets-osm)**
+**OpenStreetMap**
 
-  * :file_folder: [OpenStreetMap datasets](data/openstreetmap/): addresses, buildings, places, Manx names, shops, boundaries and more
+  * [OpenStreetMap datasets](https://dankarran.github.io/isleofman-opendata/#datasets-osm): addresses, buildings, places, Manx names, shops, boundaries and more
 
-**[Microsoft](https://dankarran.github.io/isleofman-opendata/#datasets-microsoft)**
+**Microsoft**
 
-  * :file_folder: [Global ML Building Footprints](data/microsoft/global-ml-building-footprints/)
+  * [Building footprints](https://dankarran.github.io/isleofman-opendata/#datasets-microsoft-global-ml-building-footprints)
 
-**[Mapillary](https://dankarran.github.io/isleofman-opendata/#datasets-mapillary)**
+**Mapillary**
 
-  * :file_folder: [Image sequences](data/mapillary/)
+  * [Street-level image sequences](https://dankarran.github.io/isleofman-opendata/#datasets-mapillary-sequences)
 
 ## Reports
 

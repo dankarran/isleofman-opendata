@@ -9,7 +9,8 @@ datasets.json:
   provider     key (badge-<key> in reports/assets/style.css), name, url and attribution (HTML for the footer)
   order        where the provider comes on the page
   readme       optional: the provider's README, relative to the file, for datasets without their own
-  datasets     each with a title, optional group and summary, an optional readme, files: a path
+  datasets     each with a slug (its address on the page is #datasets-<provider key>-<slug>),
+               a title, optional group and summary, an optional readme, files: a path
                (relative to the datasets.json file) and an optional label, such as "2011-2023",
                and optional reports: the slugs (from reports/reports.json) of reports built
                closely on the dataset, linked from its tile
@@ -85,7 +86,9 @@ def tile(main, provider, dataset, reports, tasks):
 
     # a header with the name and group, the summary and files, then what uses the dataset: its reports and the
     # mapping suggestions tasks, at the foot of the tile
-    lines = ['      <li class="dataset">', '        <div class="ds-head">', f"          {title}"]
+    # the id gives each tile an address, such as #datasets-govim-companies, used by the main README
+    anchor = html.escape(f'datasets-{provider["provider"]["key"]}-{dataset["slug"]}')
+    lines = [f'      <li class="dataset" id="{anchor}">', '        <div class="ds-head">', f"          {title}"]
     if dataset.get("group"):
         lines.append(f'          <p class="group">{html.escape(dataset["group"])}</p>')
     lines.append("        </div>")
