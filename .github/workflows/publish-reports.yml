@@ -74,24 +74,38 @@ jobs:
               if not r.get("updated"):
                   return ""
               d = date.fromisoformat(r["updated"])
-              return f'        <p class="updated">Updated {d.day} {d:%B %Y}</p>\n'
+              return f'<span class="updated">Updated {d.day} {d:%b %Y}</span>'
 
-          def badges(r):
-              # where the report's data comes from, coloured by badge-<key> in reports/assets/style.css
-              if not r.get("sources"):
+          def foot(r):
+              # where the report's data comes from, coloured by badge-<key> in reports/assets/style.css,
+              # and when it was updated
+              sources = r.get("sources") or []
+              if not sources and not r.get("updated"):
                   return ""
-              spans = " ".join(
+              label = f'<span class="tile-label">Provider{"s" if len(sources) > 1 else ""}</span>' if sources else ""
+              badges = " ".join(
                   f'<span class="badge badge-{html.escape(s["key"])}">{html.escape(s["label"])}</span>'
-                  for s in r["sources"]
+                  for s in sources
               )
-              return f'        <p class="badges">{spans}</p>\n'
+              return (
+                  f'        <div class="tile-foot">\n'
+                  f'          <div>\n'
+                  f'            <div class="tile-meta">{label}{updated(r)}</div>\n'
+                  + (f'            <div class="badges">{badges}</div>\n' if badges else "")
+                  + f'          </div>\n'
+                  f'        </div>\n'
+              )
 
+          # laid out like the dataset tiles from home_datasets.py
           cards = "\n".join(
-              f'      <li>\n'
-              f'        <a href="reports/{r["slug"]}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>\n'
-              f'{badges(r)}'
-              f'        <p>{r["summary"]}</p>\n'
-              f'{updated(r)}'
+              f'      <li class="tile">\n'
+              f'        <div class="tile-head">\n'
+              f'          <a href="reports/{r["slug"]}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>\n'
+              f'        </div>\n'
+              f'        <div class="tile-body">\n'
+              f'          <p>{r["summary"]}</p>\n'
+              f'        </div>\n'
+              f'{foot(r)}'
               f'      </li>'
               for r in reports
           )

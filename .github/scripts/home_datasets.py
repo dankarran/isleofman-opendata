@@ -88,11 +88,11 @@ def tile(main, provider, dataset, reports, tasks):
     # mapping suggestions tasks, at the foot of the tile
     # the id gives each tile an address, such as #datasets-govim-companies, used by the main README
     anchor = html.escape(f'datasets-{provider["provider"]["key"]}-{dataset["slug"]}')
-    lines = [f'      <li class="dataset" id="{anchor}">', '        <div class="ds-head">', f"          {title}"]
+    lines = [f'      <li class="tile" id="{anchor}">', '        <div class="tile-head">', f"          {title}"]
     if dataset.get("group"):
         lines.append(f'          <p class="group">{html.escape(dataset["group"])}</p>')
     lines.append("        </div>")
-    lines.append('        <div class="ds-body">')
+    lines.append('        <div class="tile-body">')
     if dataset.get("summary"):
         lines.append(f"          <p>{html.escape(dataset['summary'])}</p>")
     # the usual pair, a CSV and a GeoJSON of the same data, share a line; any other set is one file to a line
@@ -107,18 +107,18 @@ def tile(main, provider, dataset, reports, tasks):
     uses = []
     related = [slug for slug in dataset.get("reports", []) if slug in reports]
     if related:
-        items = [f'<div class="ds-link"><a href="reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a></div>'
+        items = [f'<div class="tile-link"><a href="reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a></div>'
                  for slug in related]
-        uses.append(f'<div class="ds-label">Report{"s" if len(related) > 1 else ""}</div>' + "".join(items))
+        uses.append(f'<div class="tile-label">Report{"s" if len(related) > 1 else ""}</div>' + "".join(items))
     used = tasks.get(f'{provider["provider"]["key"]}:{dataset.get("slug")}', [])
     if used:
-        items = [f'<div class="ds-link"><a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">'
+        items = [f'<div class="tile-link"><a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">'
                  f'{html.escape(t["title"])}</a> <span class="count" title="Suggestions">{t["suggestions"]:,}</span></div>'
                  for t in used]
-        uses.append('<div class="ds-label">Mapping suggestions</div>' + "".join(items))
+        uses.append('<div class="tile-label">Mapping suggestions</div>' + "".join(items))
     if uses:
-        lines.append('        <div class="ds-uses">')
-        lines += [f'          <div class="ds-group">{u}</div>' for u in uses]
+        lines.append('        <div class="tile-foot">')
+        lines += [f'          <div class="tile-group">{u}</div>' for u in uses]
         lines.append("        </div>")
     lines.append("      </li>")
     return "\n".join(lines)

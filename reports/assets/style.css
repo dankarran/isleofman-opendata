@@ -137,8 +137,6 @@ tr.osm-only .dot { background: #7b3294; }
 
 /* Last updated line under each report's heading */
 p.updated { margin: 0 0 0.3em; }
-/* Report cards on the site's home page (built by the publish workflow) */
-.cards li p.updated { font-size: 0.8rem; color: #777; }
 
 /* Postboxes */
 .tabs { display: flex; border-bottom: 1px solid #eee; }
@@ -172,7 +170,7 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .tt-building .dot { background: #7b3294; }
 .tt-untagged .dot { background: #8c8c8c; }
 
-/* Data source badges on the home page cards and the reports index */
+/* Data source badges on the home page */
 .badge { display: inline-block; padding: 0.05em 0.5em; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
   line-height: 1.5; white-space: nowrap; vertical-align: 0.1em; background: #eee; color: #444; }
 .badge-osm { background: #e3f1da; color: #2d6a1c; }
@@ -180,7 +178,6 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .badge-govim { background: #f8dfe2; color: #9b1b2a; }
 .badge-microsoft { background: #e6e6f5; color: #3b3b8f; }
 .badge-mapillary { background: #d9f2ec; color: #0b6b55; }
-.cards li p.badges { margin: 0.35em 0 0; display: flex; flex-wrap: wrap; gap: 0.3em; }
 
 /* Manx place names */
 #groups button { flex: auto; white-space: nowrap; }
@@ -304,26 +301,30 @@ h2 .badge { vertical-align: middle; }
 .ms-other { background: #fde0dd; padding: 0 0.3em; border-radius: 2px; font-size: 0.8rem; }
 .ms-table td { font-size: 0.85rem; }
 
-/* Dataset tiles on the home page */
+/* Report and dataset tiles on the home page (built by the publish workflow) */
 h3 .badge { font-size: 0.85rem; vertical-align: middle; }
 h3 .more { font-size: 0.85rem; font-weight: normal; margin-left: 0.5em; }
-/* Each tile: a header band with the name and group, the summary and files, and at the foot (lined up across a
-   row) what uses the dataset: its reports and the mapping suggestions tasks, under small labels */
-.cards li.dataset { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-.cards li.dataset .ds-head { padding: 0.65rem 1rem 0.55rem; background: #f5f6f8; border-bottom: 1px solid #e6e8eb; }
-.cards li.dataset .ds-head > a, .cards li.dataset .ds-head > strong { font-size: 1rem; }
-.cards li.dataset p.group { margin: 0.15em 0 0; font-size: 0.8rem; color: #777; }
-.cards li.dataset .ds-body { padding: 0.6rem 1rem 0.8rem; }
-.cards li.dataset .ds-body p { margin: 0; }
-.cards li.dataset p.files { margin-top: 0.6em; line-height: 1.6; }
-.cards li.dataset p.files a { font-weight: normal; }
-.cards li.dataset p.files .file { white-space: nowrap; }
-.cards li.dataset p.files.list .file { display: block; }
-.cards li.dataset p.files .size { color: #888; font-size: 0.8rem; }
-.cards li.dataset .ds-uses { margin-top: auto; padding: 0.6rem 1rem 0.75rem; border-top: 1px solid #eee;
+/* Each tile: a header band with the name (and a dataset's group), the summary (and a dataset's files), and a foot
+   lined up across a row, under small labels: a report's providers and when it was updated, or what uses a
+   dataset (its reports and the mapping suggestions tasks) */
+.cards li.tile { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.cards li.tile .tile-head { padding: 0.65rem 1rem 0.55rem; background: #f5f6f8; border-bottom: 1px solid #e6e8eb; }
+.cards li.tile .tile-head > a, .cards li.tile .tile-head > strong { font-size: 1rem; }
+.cards li.tile p.group { margin: 0.15em 0 0; font-size: 0.8rem; color: #777; }
+.cards li.tile .tile-body { padding: 0.6rem 1rem 0.8rem; }
+.cards li.tile .tile-body p { margin: 0; }
+.cards li.tile p.files { margin-top: 0.6em; line-height: 1.6; }
+.cards li.tile p.files a { font-weight: normal; }
+.cards li.tile p.files .file { white-space: nowrap; }
+.cards li.tile p.files.list .file { display: block; }
+.cards li.tile p.files .size { color: #888; font-size: 0.8rem; }
+.cards li.tile .tile-foot { margin-top: auto; padding: 0.6rem 1rem 0.75rem; border-top: 1px solid #eee;
   display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; }
-.cards li.dataset .ds-label { margin-bottom: 0.2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+.cards li.tile .tile-label { margin-bottom: 0.2rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
   text-transform: uppercase; color: #888; }
-.cards li.dataset .ds-link { display: flex; align-items: baseline; gap: 0.6em; padding: 0.1rem 0; }
-.cards li.dataset .ds-link a { font-weight: normal; }
-.cards li.dataset .ds-link .count { margin-left: auto; color: #888; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.cards li.tile .tile-link { display: flex; align-items: baseline; gap: 0.6em; padding: 0.1rem 0; }
+.cards li.tile .tile-link a { font-weight: normal; }
+.cards li.tile .tile-link .count { margin-left: auto; color: #888; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.cards li.tile .tile-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.6em; }
+.cards li.tile .tile-meta .updated { margin-left: auto; color: #777; font-size: 0.8rem; white-space: nowrap; }
+.cards li.tile .badges { display: flex; flex-wrap: wrap; gap: 0.3em; }
