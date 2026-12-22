@@ -7,6 +7,7 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 ## What's in it
 
   * A map of tasks that can be filtered by where, task and status, with links to edit each one in iD or JOSM (JOSM through its remote control, adding the suggested tags).
+  * For the tasks done in person, a question for people who know the place, with a link to leave an OpenStreetMap note at that spot. It doesn't need an account or any editing. The note page can't be given any text, so there's an opening line to copy.
   * A table page, and a GeoJSON file for each task.
 
 ## Tasks
@@ -32,4 +33,4 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 
 ## How it's built
 
-Tasks are set up in `src/reports/mapping_suggestions/tasks.py`, where new ones can be added. Simple tasks that look for features with some tags but not others (`tag_check`) need no code of their own.
+Tasks are set up in `src/reports/mapping_suggestions/tasks.py`, where new ones can be added. Simple tasks that look for features with some tags but not others (`tag_check`) need no code of their own. A task's optional `ask` sets the question and the start of the note.

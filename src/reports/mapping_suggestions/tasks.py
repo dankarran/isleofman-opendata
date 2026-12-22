@@ -14,6 +14,9 @@ To add a task, add an entry to TASKS:
   colour      marker colour on the map
   summary     a sentence on what the task finds and why it helps (HTML)
   how         how to do it, shown with each suggestion (HTML)
+  ask         optional: for tasks someone local may know the answer to without editing the map, {"question", "note"}:
+              what to ask them, and the start of an OpenStreetMap note for them to finish (text, with {title}
+              for the suggestion's title). Shown with a link to leave a note at that spot
   sources     keys of SOURCES in src/reports/__init__.py, for the badges
   datasets    the datasets it uses, as "<provider key>:<slug>" from data/*/datasets.json (such as osm:farmyards),
               so the dataset tiles on the site's home page can link to it (a tag_check's own dataset is added)
@@ -208,6 +211,8 @@ TASKS = [
                 "name, but with no <code>name:gv</code> yet.",
         how="Read the Manx name on the sign and add it as <code>name:gv</code>, spelt as signed. A photo "
             "helps others check it. If the sign has no Manx name, set <code>name:gv:signed=no</code>.",
+        ask={"question": "What Manx name is on the sign for {title}?",
+             "note": "The Manx name on the street sign for {title} is: "},
         dataset="manx-names-signed",
         where={"name:gv:signed": "yes"},
         missing=["name:gv"],
@@ -229,6 +234,8 @@ TASKS = [
             "so the street isn't checked again. A photo helps others check it. Where there are Mapillary "
             "photos near an end of the street, they may show the sign: check when they were taken, and only "
             "add <code>name:gv:signed=no</code> from one if you can read the whole sign.",
+        ask={"question": "Is there a Manx name on the sign for {title}? If so, what is it?",
+             "note": "Manx name on the street sign for {title} (or none): "},
         statuses={"near": "Near streets with a Manx name", "other": "Other streets"},
         dataset="named-highways",
         # also linked from the Manx names on signs dataset, where its answers are recorded
@@ -260,6 +267,8 @@ TASKS = [
                "or <code>addr:place</code>, and <code>addr:postcode</code> if you know it. A big group of "
                "houses may also need <code>landuse=residential</code> drawn around it. Where there are "
                "good quality Mapillary photos close by, the name may be readable in them.",
+        "ask": {"question": "Do you know the name or number shown outside?",
+                "note": "The house name or number shown outside is: "},
         "statuses": {"home": "Tagged as a house", "other": "Other buildings",
                      "group": "Group of 5 or more buildings"},
         "find": buildings.rural_unnamed,
@@ -304,6 +313,8 @@ TASKS = [
         "how": "Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and "
                "<code>addr:street</code> to each building (or an address point for each flat or unit). Numbers "
                "usually run odd on one side and even on the other, so a few readings can fill in the rest.",
+        "ask": {"question": "Do you know how the houses on {title} are numbered?",
+                "note": "House numbers on {title} (where they start and end, and which side is odd or even): "},
         "statuses": {"none": "No addresses", "few": "1 or 2 addresses"},
         "find": buildings.urban_numbers,
         "options": {"building_metres": 50, "min_buildings": 3, "max_addresses": 2, "urban_share": 0.5,
@@ -324,6 +335,8 @@ TASKS = [
                "<code>check_date</code> with the date of the visit, and anything learnt such as "
                "<code>opening_date</code>. Where there are Mapillary photos since the site was last updated, they "
                "may show how far it had got: use the date they were taken for <code>check_date</code>.",
+        "ask": {"question": "Is work still going on here, or is it finished? What was built?",
+                "note": "This is mapped as a construction site. What's there now, and when it was seen: "},
         "statuses": construction.STATUSES,
         "find": construction.find,
         "options": {},

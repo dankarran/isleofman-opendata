@@ -50,6 +50,19 @@ function photoLinks(photos) {
     ` <span class="muted">${esc(p.when)}${p.pano ? ", 360°" : ""}</span></span></li>`).join("") + `</ul>`;
 }
 
+// For someone who knows the answer but doesn't edit the map: a question, the start of a note to copy (OpenStreetMap's
+// note page can't be given any text) and a link to leave the note, with its marker at the suggestion
+function askHtml(s) {
+  const fill = (text) => text.replaceAll("{title}", () => s.title);
+  const url = `${OSM}/note/new?lat=${s.lat}&lon=${s.lon}#map=19/${s.lat}/${s.lon}`;
+  const start = fill(s.task.ask.note);
+  return `<div class="ms-ask"><h4>Know the answer?</h4><p>${esc(fill(s.task.ask.question))}</p>` +
+    `<p>${ext(url, "Leave a note on OpenStreetMap")} for a mapper to add it. You don't need an account. You could start with:</p>` +
+    `<div class="ms-tag"><q>${esc(start.trim())}</q> <button type="button" data-copy="${esc(start)}">Copy</button></div>` +
+    `<p class="muted">Notes are public. Share what you've seen or know yourself, not what's on another map, ` +
+    `and leave out personal details such as who lives there.</p></div>`;
+}
+
 function popup(s) {
   const t = s.task;
   const first = s.elements[0];
@@ -80,6 +93,7 @@ function popup(s) {
     if (more > 0) out += `<div class="muted">and ${more.toLocaleString()} more</div>`;
   }
   if ((s.photos || []).length) out += photoLinks(s.photos);
+  if (t.ask) out += askHtml(s) + `<h4>Or edit the map</h4>`;
   out += `<p class="how">${t.how}</p>`;
   const features = s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
   out += `<p class="links">View: ${features}<br>` +
@@ -102,6 +116,9 @@ map.on("popupopen", (e) => {
   }));
 });
 
+// A popup taller than the map scrolls, such as on a phone, rather than being cut off
+const popupHeight = Math.max(180, map.getSize().y - 70);
+
 // One marker per suggestion, coloured by task. Lower confidence, conflicts (dashed) and recently updated
 // construction sites are paler.
 const markers = {};
@@ -111,7 +128,7 @@ items.forEach((s) => {
     radius: 6, color: PALE.has(s.status) ? s.task.colour : "#fff", weight: 1.5,
     dashArray: s.status === "conflict" ? "2 2" : null,
     fillColor: s.task.colour, fillOpacity: PALE.has(s.status) ? 0.35 : 0.9,
-  }).bindPopup(() => popup(s), {maxWidth: 340})
+  }).bindPopup(() => popup(s), {maxWidth: 340, maxHeight: popupHeight})
     .bindTooltip(esc(s.title), {direction: "top", offset: [0, -4]});
 });
 const shown = L.layerGroup().addTo(map);

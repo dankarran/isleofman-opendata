@@ -181,7 +181,8 @@ def counts_text(tasks):
 def intro_text(tasks):
     total = sum(len(t["suggestions"]) for t in tasks)
     return (f"{total:,} suggestions for improving OpenStreetMap from {len(tasks)} tasks: {counts_text(tasks)} "
-            f"Pick one to see where it is, what to change and why, with links to edit it.")
+            f"Pick one to see where it is, what to change and why, with links to edit it. For those in person, "
+            f"if you know the answer you can leave a note instead, without an account.")
 
 
 def map_html(tasks, updated):
