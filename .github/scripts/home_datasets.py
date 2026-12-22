@@ -8,9 +8,9 @@ Usage: python3 home_datasets.py <main checkout> <home page>
 datasets.json:
   provider     key (badge-<key> in reports/assets/style.css), name, url and attribution (HTML for the footer)
   order        where the provider comes on the page
-  readme       optional: the provider's README, relative to the file, for datasets without their own
+  readme       optional: the provider's README, relative to the file, linked above its tiles
   datasets     each with a slug (its address on the page is #datasets-<provider key>-<slug>),
-               a title, optional group and summary, an optional readme, files: a path
+               a title, optional group and summary, an optional readme of its own (linked from its name), files: a path
                (relative to the datasets.json file) and an optional label, such as "2011-2023",
                and optional reports: the slugs (from reports/reports.json) of reports built
                closely on the dataset, linked from its tile
@@ -68,7 +68,7 @@ def load_tasks(main):
 
 def tile(main, provider, dataset, reports, tasks):
     base = provider["dir"]
-    readme = dataset.get("readme") or provider.get("readme")
+    readme = dataset.get("readme")
     title = html.escape(dataset["title"])
     if readme:
         title = f'<a href="https://github.com/{REPO}/blob/main/{base}/{readme}">{title}</a>'
@@ -127,7 +127,7 @@ def tile(main, provider, dataset, reports, tasks):
 def datasets_html(main, providers, reports, tasks):
     parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
              f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
-             'Follow a dataset\'s name for details of what\'s in it, or a format to download it.</p>']
+             'Follow a format to download it. Where a dataset\'s name is a link, it leads to details of what\'s in it.</p>']
     for p in providers:
         info = p["provider"]
         more = ""

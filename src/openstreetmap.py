@@ -504,6 +504,8 @@ def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
             entry["group"] = source["group"]
         if source.get("summary"):
             entry["summary"] = source["summary"]
+        if source.get("readme"):
+            entry["readme"] = source["readme"]
         if source.get("reports"):
             entry["reports"] = source["reports"]
         entry["files"] = [{"path": "outputs/" + dataset_dir + "/" + source["label"] + "." + fmt}
