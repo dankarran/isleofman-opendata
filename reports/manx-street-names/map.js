@@ -22,11 +22,16 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
-const boundary = L.geoJSON(DATA.boundary, {
-  style: {color: "#333", weight: 2, dashArray: "6 4", fill: false},
-  interactive: false,
-}).addTo(map);
-map.fitBounds(boundary.getBounds());
+// The place's boundary or outline, if it has one in OpenStreetMap (null if its area is based on distance)
+const bounds = L.geoJSON(DATA.roads).getBounds();
+if (DATA.boundary) {
+  const boundary = L.geoJSON(DATA.boundary, {
+    style: {color: "#333", weight: 2, dashArray: "6 4", fill: false},
+    interactive: false,
+  }).addTo(map);
+  bounds.extend(boundary.getBounds());
+}
+map.fitBounds(bounds, {maxZoom: 17, padding: [20, 20]});
 
 // Markers for the other places in the report. Each dot is a plain link to the
 // place's page, so a tap follows it natively on touch screens without relying

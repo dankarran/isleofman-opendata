@@ -17,4 +17,4 @@ For each town, village and hamlet on the Island, a map of its named streets, col
 
 ## How it's built
 
-Built by `src/reports/manx_street_names.py`. The places and their areas are those in the [Gazetteer](../gazetteer/). The mapping suggestions report is built first, as the number of signs comes from its `places.json`.
+Built by `src/reports/manx_street_names.py`. The places and their areas are those in the [Gazetteer](../gazetteer/), with a dashed line only for a boundary or outline mapped in OpenStreetMap. The mapping suggestions report is built first, as the number of signs comes from its `places.json`.
