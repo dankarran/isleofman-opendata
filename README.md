@@ -6,7 +6,9 @@ The Isle of Man Government publishes various open datasets as part of their [Pro
 
 ## Datasets
 
-CSV and GeoJSON files, with a summary of each dataset and download links, listed at [dankarran.github.io/isleofman-opendata](https://dankarran.github.io/isleofman-opendata/#datasets). The folders below have further details of each provider's datasets.
+**[View the datasets](https://dankarran.github.io/isleofman-opendata/#datasets)**
+
+CSV and GeoJSON files, with a summary of each dataset and download links. The folders below have further details of each provider's datasets.
 
 **[Isle of Man Government](https://dankarran.github.io/isleofman-opendata/#datasets-govim)**
 
@@ -29,7 +31,9 @@ CSV and GeoJSON files, with a summary of each dataset and download links, listed
 
 ## Reports
 
-Maps and tables built from the datasets, published at [dankarran.github.io/isleofman-opendata](https://dankarran.github.io/isleofman-opendata/). Follow the "more" link beside a report for further details. To share what you're looking at in a report, copy the page's address; the [reports README](reports/README.md) has more on this.
+**[View the reports](https://dankarran.github.io/isleofman-opendata/#reports)**
+
+Maps and tables built from the datasets. Follow the "more" link beside a report for further details. To share what you're looking at in a report, copy the page's address; the [reports README](reports/README.md) has more on this.
 
 **Places and names**
 
