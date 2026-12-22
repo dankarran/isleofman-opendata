@@ -243,7 +243,8 @@ def photos_html(s):
     e = html.escape
     items = []
     for p in s.get("photos", []):
-        url = f"https://www.mapillary.com/app/?lat={p['lat']}&lng={p['lon']}&z=18"
+        url = (f"https://www.mapillary.com/app/?lat={p['lat']}&lng={p['lon']}&z=18"
+               f"&dateFrom={p['date']}&dateTo={p['date']}")
         items.append(f'<a href="{e(url)}">{e(p["text"])}</a> '
                      f'<span class="muted">{p["when"]}{", 360°" if p["pano"] else ""}</span>')
     return "Mapillary photos:<br>" + "<br>".join(items) if items else ""

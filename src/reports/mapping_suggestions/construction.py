@@ -75,7 +75,7 @@ def site_photos(geometry, updated):
     away = round(latest[1].distance(site))
     # where the line crosses the site, the point nearest the middle of it
     point = nearest_on(latest, site if away else site.centroid)
-    return [link(f"{away} m from the site" if away else "At the site", point, near, "%B %Y")]
+    return [link(f"{away} m from the site" if away else "At the site", point, near)]
 
 
 def find(task, today=None):

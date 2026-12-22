@@ -11,12 +11,15 @@ Mapillary photos near a place, from the image sequences in data/mapillary/
 
 Where each photo was taken isn't in that dataset, only the line of each sequence (a run of photos taken one
 after another), so a place has photos if a sequence passes near it, and the links are to Mapillary's map of
-the place, not to a photo.
+the place, not to a photo. The map is filtered to the day of the latest sequence near the place (dateFrom and
+dateTo, which include the day itself), so it shows the photos the link describes; the filter can be cleared
+there to see any others.
 
 A suggestion's photos are a list of links, each made by link():
   text       what is there: "North end, at Albany Road"
-  when       when the latest of the photos were taken: "2023", "August 2026"
-  pano       whether any of the photos are 360°
+  date       the day of the latest photos, for the map's filter: "2026-08-26"
+  when       the same day to show: "26 August 2026"
+  pano       whether any of that day's photos are 360°
   lat, lon   where to open Mapillary's map
 """
 
@@ -56,9 +59,10 @@ def nearest_on(sequence, geometry):
     return nearest_points(sequence[1], geometry)[0]
 
 
-def link(text, point, near, when="%Y"):
-    """A link for the sequences near a point (in metres); when: the format of the date of the latest"""
-    latest = max(p["captured_at"] for p, _ in near)
-    return {"text": text, "when": date.fromisoformat(latest[:10]).strftime(when),
-            "pano": any(p["is_pano"] for p, _ in near),
+def link(text, point, near):
+    """A link to the latest day's photos from the sequences near a point (in metres)"""
+    day = max(p["captured_at"][:10] for p, _ in near)
+    taken = date.fromisoformat(day)
+    return {"text": text, "date": day, "when": f"{taken.day} {taken:%B %Y}",
+            "pano": any(p["is_pano"] for p, _ in near if p["captured_at"][:10] == day),
             "lat": round(point.y / LAT_METRES, 6), "lon": round(point.x / LON_METRES, 6)}

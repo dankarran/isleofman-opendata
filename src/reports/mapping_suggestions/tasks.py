@@ -26,7 +26,7 @@ To add a task, add an entry to TASKS:
                 tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit)
                 current    optional: relevant tags it has now, {key: value}
                 evidence   optional: [{source, text, url, address, value}], the records behind it
-                photos     optional: places with Mapillary photos nearby, [{text, when, pano, lat, lon}]
+                photos     optional: places with Mapillary photos nearby, [{text, date, when, pano, lat, lon}]
                            (see photos.py)
                 status     optional: one of the task's statuses
               in the order they should be listed
