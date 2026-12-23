@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man OpenStreetMap Mapping Suggestions: tables</title>
-  <link rel="stylesheet" href="../assets/style.css?v=2058713d3b">
+  <link rel="stylesheet" href="../assets/style.css?v=161f66cabc">
 </head>
 <body>
   <main class="page wide">
@@ -66,10 +66,10 @@
 
     <h2 id="address-postcode">Add the postcode to an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</p>
-    <ul class="muted"><li>High confidence, new postcode: This postcode isn't in OpenStreetMap yet, but others in its sector plus alpha are close by, so adding it puts it on the map.</li><li>High confidence: Other features with this postcode are close by, so it's likely to be right.</li><li>Conflicting postcodes: The datasets disagree about this postcode, so check another source before adding one.</li></ul><p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset.</p>
+    <ul class="muted"><li>New postcode: This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The confidence is from how close others in the same sector are.</li><li>High confidence: Other features with this postcode are close by, so it's likely to be right.</li><li>Conflicting postcodes: The datasets disagree about this postcode, so check another source before adding one.</li></ul><p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset.</p>
     <p>1,967 suggestions · <a href="index.html#address-postcode">Map</a> ·
       <a href="tasks/address-postcode.geojson">GeoJSON</a></p>
-    <p>High confidence, new postcode: 61 · High confidence: 1,719 · Medium confidence: 78 · Low confidence: 61 · Conflicting postcodes: 48</p>
+    <p>High confidence: 1,780 (61 new postcode) · Medium confidence: 78 (51 new postcode) · Low confidence: 61 (56 new postcode) · Conflicting postcodes: 48</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -8975,14 +8975,259 @@
         <td>Land transaction: Completed 24 May 2019 <span class="muted">The Old Crown, 7 Castle Street, Peel, IM5 1AN</span></td><td><a href="https://www.openstreetmap.org/way/146907394">way 146907394</a></td>
       </tr>
       <tr>
-        <td>1, Derby Square</td><td>Medium confidence</td><td><code>addr:postcode=IM1 3LS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>1, Derby Square</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM1 3LS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3LS isn&#x27;t in OpenStreetMap yet; 170 m from one in IM1 3L.</td>
         <td>Land transaction: Completed 10 Nov 2022 <span class="muted">1 Derby Square, Douglas, IM1 3LS</span><br>Land transaction: Completed 14 Jul 2022 <span class="muted">Land To Rear Of 1 Derby Square, Douglas, IM1 3LS</span></td><td><a href="https://www.openstreetmap.org/way/1443946366">way 1443946366</a></td>
       </tr>
       <tr>
-        <td>1, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>1, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 257 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 12 Apr 2018 <span class="muted">The Falstaff, 1 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/112976486">way 112976486</a></td>
+      </tr>
+      <tr>
+        <td>13, Somerset Road, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 5AD</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM2 5AD isn&#x27;t in OpenStreetMap yet; 183 m from one in IM2 5A.</td>
+        <td>Land transaction: Completed 26 Jun 2023 <span class="muted">13 Somerset Road, Douglas, IM2 5AD</span></td><td><a href="https://www.openstreetmap.org/node/14183045204">node 14183045204</a></td>
+      </tr>
+      <tr>
+        <td>16, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 215 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 28 Nov 2022 <span class="muted">16 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=faiIUo4N48foUJVaNxHklg%3d%3d">BE ILLUSTRATED</a> <span class="muted">16 FUCHSIA CLOSE, REAYRT NY KEYLLEY, PEEL, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218117">way 1231218117</a></td>
+      </tr>
+      <tr>
+        <td>17, Victoria Street, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM1 2LW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM1 2LW isn&#x27;t in OpenStreetMap yet; 21 m from one in IM1 2L. Also given: IM1 1LW (1), against 2 for IM1 2LW.</td>
+        <td>Land transaction: Completed 05 Oct 2019 <span class="muted">17 Victoria Street, Douglas, IM1 2LW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=eDSknT7Z9opZzGre9Mg9Pg%3d%3d">CHALIS LIMITED</a> <span class="muted">17 VICTORIA STREET, DOUGLAS, IM1 2LW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=jYAoxK4Vx90UaSli6FEUog%3d%3d">THE BLIND PIG</a> <span class="muted">17 VICTORIA STREET, DOUGLAS, IM1 1LW</span></td><td><a href="https://www.openstreetmap.org/way/419775951">way 419775951</a></td>
+      </tr>
+      <tr>
+        <td>18, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 220 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 30 Jan 2026 <span class="muted">18 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218116">way 1231218116</a></td>
+      </tr>
+      <tr>
+        <td>2 Margueritte Cottages, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 277 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 31 May 2023 <span class="muted">2 Margueritte Cottages, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533724">way 1199533724</a></td>
+      </tr>
+      <tr>
+        <td>20, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 225 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 31 May 2022 <span class="muted">20 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/840594526">way 840594526</a></td>
+      </tr>
+      <tr>
+        <td>22, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 229 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 03 Dec 2021 <span class="muted">22 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218115">way 1231218115</a></td>
+      </tr>
+      <tr>
+        <td>24, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 234 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 12 Apr 2022 <span class="muted">24 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218118">way 1231218118</a></td>
+      </tr>
+      <tr>
+        <td>26, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 245 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 31 Jul 2015 <span class="muted">26 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218119">way 1231218119</a></td>
+      </tr>
+      <tr>
+        <td>26, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 298 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 31 Mar 2023 <span class="muted">26 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/118021796">way 118021796</a></td>
+      </tr>
+      <tr>
+        <td>27, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 282 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 07 Sep 2016 <span class="muted">27 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/118021794">way 118021794</a></td>
+      </tr>
+      <tr>
+        <td>28, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 251 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 12 Jan 2017 <span class="muted">28 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/840594532">way 840594532</a></td>
+      </tr>
+      <tr>
+        <td>29, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 278 m from one in IM6 1E.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=yVCL2UnGmaawX6eVBvjDBQ%3d%3d">K J Horisk Plastering Limited</a> <span class="muted">29 THE MEADOWS, KIRK MICHAEL, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796059">way 162796059</a></td>
+      </tr>
+      <tr>
+        <td>3, Derby Square</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM1 3LS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM1 3LS isn&#x27;t in OpenStreetMap yet; 164 m from one in IM1 3L.</td>
+        <td>Land transaction: Completed 31 Mar 2017 <span class="muted">3 Derby Square, Douglas, IM1 3LS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=qjhB%2fnYAse0MCic1RuqAnw%3d%3d">Bagheera Soul Limited</a> <span class="muted">3 Derby Square, Douglas, IM1 3LS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=TgykMSzARhbKhw5TxZaXXg%3d%3d">White Polaris Limited</a> <span class="muted">3 Derby Square, Douglas, IM1 3LS</span></td><td><a href="https://www.openstreetmap.org/way/1443946371">way 1443946371</a></td>
+      </tr>
+      <tr>
+        <td>3, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 281 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 09 Sep 2026 <span class="muted">3 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=RgFEy52MO%2fe%2furt5b3MGvQ%3d%3d">Phase Connections Electrical Services Ltd</a> <span class="muted">3 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976497">way 112976497</a></td>
+      </tr>
+      <tr>
+        <td>30, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 255 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 20 Sep 2011 <span class="muted">30 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218120">way 1231218120</a></td>
+      </tr>
+      <tr>
+        <td>32, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 260 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 16 Sep 2026 <span class="muted">32 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218121">way 1231218121</a></td>
+      </tr>
+      <tr>
+        <td>34, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 265 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 26 Apr 2024 <span class="muted">34 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218122">way 1231218122</a></td>
+      </tr>
+      <tr>
+        <td>36, Fuchsia Close, Peel</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 279 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 30 May 2011 <span class="muted">36 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218123">way 1231218123</a></td>
+      </tr>
+      <tr>
+        <td>4, Demesne Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM1 3ED</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house number. IM1 3ED isn&#x27;t in OpenStreetMap yet; 10 m from one in IM1 3E. Also given: IM1 3EF (1), against 2 for IM1 3ED.</td>
+        <td>Land transaction: Completed 15 Jan 2018 <span class="muted">Avondale, 61 Bucks Road And, 4 Demesne Road, Douglas, IM1 3EF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=irD7Pa4kx23FYVm8Rr9RvA%3d%3d">The Clean Solution IOM</a> <span class="muted">THE MASSIONATE, AVON COURT, 4 DEMESNE ROAD, DOUGLAS, IM1 3ED</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=w0yBRi6QrMDLbXkufOdc%2fA%3d%3d">The Clean Solution IOM</a> <span class="muted">4 DEMESNE ROAD, DOUGLAS, IM1 3ED</span></td><td><a href="https://www.openstreetmap.org/way/1467655391">way 1467655391</a></td>
+      </tr>
+      <tr>
+        <td>4-5, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 299 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 11 May 2023 <span class="muted">Thie Vaynrys, 4/5 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2bkyyyd3A%2fdVBEepe%2fe%2bkkQ%3d%3d">Kaprock Limited</a> <span class="muted">4-5 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976484">way 112976484</a></td>
+      </tr>
+      <tr>
+        <td>42, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 223 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 05 Mar 2013 <span class="muted">42 The Meadows, Kirk Michael, IM6 1EU</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SROI5MIP0GJ00">25/90170/B</a> <span class="muted">Keirn Corneil 42 The Meadows Kirk Michael IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976487">way 112976487</a></td>
+      </tr>
+      <tr>
+        <td>44, Keppel Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 6NR</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house number. IM2 6NR isn&#x27;t in OpenStreetMap yet; 189 m from one in IM2 6N.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2fp83yQDDvghNnmd6GyOsdg%3d%3d">Ian Gregson Plumbing &amp; Heating Services Limited</a> <span class="muted">44 KEPPEL ROAD, DOUGLAS, IM2 6NR</span></td><td><a href="https://www.openstreetmap.org/node/13328177090">node 13328177090</a></td>
+      </tr>
+      <tr>
+        <td>5, Fuchsia Lane</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM5 1GJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM5 1GJ isn&#x27;t in OpenStreetMap yet; 192 m from one in IM5 1G.</td>
+        <td>Land transaction: Completed 09 Jan 2023 <span class="muted">5 Fuchsia Lane, Reayrt Ny Keylley, Peel, IM5 1GJ</span></td><td><a href="https://www.openstreetmap.org/way/1183516182">way 1183516182</a></td>
+      </tr>
+      <tr>
+        <td>6, Cronk Elfin</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM8 2EX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house number. IM8 2EX isn&#x27;t in OpenStreetMap yet; 223 m from one in IM8 2E.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=ObO%2fUU7Bdax9ogI%2bLM3Plw%3d%3d">BRICKTECH BUILDERS LIMITED</a> <span class="muted">6 CRONK ELFIN, RAMSEY, IM8 2EX</span></td><td><a href="https://www.openstreetmap.org/way/1443939961">way 1443939961</a></td>
+      </tr>
+      <tr>
+        <td>8, Keppel Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 6NX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house number. IM2 6NX isn&#x27;t in OpenStreetMap yet; 297 m from one in IM2 6N.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=OIkck16r5zCoTMlCKs4F7Q%3d%3d">LB Window Cleaning And Maintenance Services</a> <span class="muted">8 KEPPEL ROAD, DOUGLAS, IM2 6NX</span></td><td><a href="https://www.openstreetmap.org/node/13328174667">node 13328174667</a></td>
+      </tr>
+      <tr>
+        <td>Ballaveen, Croit E Caley</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 4AR</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 4AR isn&#x27;t in OpenStreetMap yet; 196 m from one in IM9 4A.</td>
+        <td>Land transaction: Completed 30 Jul 2008 <span class="muted">Ballaveen, Croit E Caley, Colby, IM9 4AR</span></td><td><a href="https://www.openstreetmap.org/way/105051029">way 105051029</a></td>
+      </tr>
+      <tr>
+        <td>Barnston Cottage, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 284 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 08 Jun 2026 <span class="muted">Barnston Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rL6Zg2aFdAH0IhxXbeuI6w%3d%3d">STUDIO MIKLA</a> <span class="muted">BARNSTON COTTAGE, GLEN ROAD, LAXEY, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533719">way 1199533719</a></td>
+      </tr>
+      <tr>
+        <td>Barnston House, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 284 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 31 Aug 2016 <span class="muted">Barnston House, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533720">way 1199533720</a></td>
+      </tr>
+      <tr>
+        <td>Carnanes, Station Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 5BF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 5BF isn&#x27;t in OpenStreetMap yet; 166 m from one in IM9 5B.</td>
+        <td>Land transaction: Completed 27 Jan 2021 <span class="muted">Carnanes, Station Road, Port St Mary, IM9 5BF</span></td><td><a href="https://www.openstreetmap.org/way/101799783">way 101799783</a></td>
+      </tr>
+      <tr>
+        <td>Crogga Mill, Old Castletown Road, Crogga Bridge</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 1EA</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM4 1EA isn&#x27;t in OpenStreetMap yet; 194 m from one in IM4 1E.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=853YfhAVt5RJPN8c7GRbOg%3d%3d">C B PROPERTY LIMITED</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=kdbv%2fkUVmkb1G0wQ3lxlyg%3d%3d">CBG Limited</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=tku5KiZ%2fDIdN8AurCPyVag%3d%3d">RIVERSIDE VALLEY LIMITED</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span></td><td><a href="https://www.openstreetmap.org/way/1150647430">way 1150647430</a></td>
+      </tr>
+      <tr>
+        <td>Fuchsia Cottage, Castletown Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 5LT</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 5LT isn&#x27;t in OpenStreetMap yet; 174 m from one in IM9 5L.</td>
+        <td>Land transaction: Completed 29 Jul 2010 <span class="muted">Fuchsia Cottage, Castletown Road, Port St Mary, IM9 5LT</span></td><td><a href="https://www.openstreetmap.org/way/101423801">way 101423801</a></td>
+      </tr>
+      <tr>
+        <td>High View, Ballakillowey Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 4BN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 4BN isn&#x27;t in OpenStreetMap yet; 263 m from one in IM9 4B.</td>
+        <td>Land transaction: Completed 16 Feb 2024 <span class="muted">High View, Ballakillowey Road, Colby, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Qjo%2fIxTrS%2fAgKcjA2GTxoA%3d%3d">AK GARDENS &amp; MAINTENANCE LIMITED</a> <span class="muted">HIGH VIEW, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span></td><td><a href="https://www.openstreetmap.org/way/104864113">way 104864113</a></td>
+      </tr>
+      <tr>
+        <td>Lhiondaig, Croit E Caley</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 4AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 4AP isn&#x27;t in OpenStreetMap yet; 210 m from one in IM9 4A.</td>
+        <td>Land transaction: Completed 11 May 2020 <span class="muted">Lhiondaig Cottage, Croit-E-Caley, Rushen, Colby, IM9 4AP</span><br>Land transaction: Completed 20 Mar 2006 <span class="muted">Lhiondaig Cottage, Croit-E-Caley, Colby, IM9 4AP</span></td><td><a href="https://www.openstreetmap.org/way/105050993">way 105050993</a></td>
+      </tr>
+      <tr>
+        <td>Maycroft, Honna Road, Ballafesson</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 6TF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 6TF isn&#x27;t in OpenStreetMap yet; 273 m from one in IM9 6T.</td>
+        <td>Land transaction: Completed 05 Mar 2019 <span class="muted">Maycroft, Honna Road, Ballafesson, Port Erin, IM9 6TF</span></td><td><a href="https://www.openstreetmap.org/way/1193129194">way 1193129194</a></td>
+      </tr>
+      <tr>
+        <td>Riverbank House, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 239 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 02 Mar 2023 <span class="muted">Riverbank House, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533716">way 1199533716</a></td>
+      </tr>
+      <tr>
+        <td>St Ninian&#x27;s Lodge, Laureston View, Ballaquayle Road, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 5BT</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM2 5BT isn&#x27;t in OpenStreetMap yet; 153 m from one in IM2 5B.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=24WWXnKk8AnElaCbK9cFaw%3d%3d">SILVA CONSULTING LIMITED</a> <span class="muted">ST NINIANS LODGE, BALLAQUAYLE ROAD, DOUGLAS, IM2 5BT</span></td><td><a href="https://www.openstreetmap.org/way/1449654614">way 1449654614</a></td>
+      </tr>
+      <tr>
+        <td>Stream Cottage, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 209 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 28 Nov 2012 <span class="muted">Stream Cottage, Glen Road, Laxey, IM4 7AN</span><br>Land transaction: Completed 28 Nov 2012 <span class="muted">Land Adjacent To Stream Cottage, Glen Road, Laxey, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=9SRFBHHram525MYJ7%2fxqcw%3d%3d">Pigsinblankets Limited</a> <span class="muted">Stream Cottage, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205360">way 1126205360</a></td>
+      </tr>
+      <tr>
+        <td>Sycamore Cottage, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 266 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 13 Feb 2007 <span class="muted">Sycamore Cottage, Glen Road, Laxey, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=mfPFFr%2b7uqib7aYykkSP%2bQ%3d%3d">Castletown Parks Charity</a> <span class="muted">SYCAMORE COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=2bpJLFOWIh5LR%2fmKZLJw8A%3d%3d">SYCAMORE INVESTMENTS LIMITED</a> <span class="muted">SYCAMORE COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533718">way 1199533718</a></td>
+      </tr>
+      <tr>
+        <td>The Braes, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 210 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 07 Apr 2025 <span class="muted">The Braes, Glen Road, Laxey, IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TKSOERIPG3700">26/00841/B</a> <span class="muted">The Braes Glen Road Laxey IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205380">way 1126205380</a></td>
+      </tr>
+      <tr>
+        <td>Thorny Cottage, Thorny Road, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 5EA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM2 5EA isn&#x27;t in OpenStreetMap yet; 159 m from one in IM2 5E.</td>
+        <td>Land transaction: Completed 09 Nov 2016 <span class="muted">Portion Of Thorny Cottage, Thorny Road, Douglas, IM2 5EA</span><br>Land transaction: Completed 29 Aug 2018 <span class="muted">Thorny Cottage, Thorny Road, Douglas, IM2 5EA</span></td><td><a href="https://www.openstreetmap.org/way/1450902733">way 1450902733</a></td>
+      </tr>
+      <tr>
+        <td>Tower House, Castle Street, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM1 2EZ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM1 2EZ isn&#x27;t in OpenStreetMap yet; 25 m from one in IM1 2E. Also given: IM1 2EU (1), against 29 for IM1 2EZ.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AQoQlN%2bkyHtUt58MjykT4Q%3d%3d">ATLAS FAIRWEATHER (IOM) LIMITED</a> <span class="muted">UNIT 6 FIRST FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=U84XxUrm8cV7DbJaaw%2f%2b8w%3d%3d">Arthur Holdings Limited</a> <span class="muted">UNIT 9, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Njqd8A63AhJHFlXg7o0O1g%3d%3d">By Katerina Limited</a> <span class="muted">UNIT 9, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=sSJV2o%2bacWfzeTDMummEMA%3d%3d">CP GROUP</a> <span class="muted">UNIT 15 SECOND FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XtmcUbfHk9ysZl2ZDDxiug%3d%3d">DIGITAL GROUP LTD</a> <span class="muted">TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=5gEkK%2bigrcpVmZXOKFYijQ%3d%3d">East Asia Travel Limited</a> <span class="muted">UNIT 3A GROUND FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br><span class="muted">and 24 more</span></td><td><a href="https://www.openstreetmap.org/way/58730910">way 58730910</a></td>
+      </tr>
+      <tr>
+        <td>Tyn-Rhoss, Croit E Caley</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 4AR</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 4AR isn&#x27;t in OpenStreetMap yet; 207 m from one in IM9 4A.</td>
+        <td>Land transaction: Completed 15 Apr 2009 <span class="muted">Tyn Rhoss, Croit-E-Caley, Colby, IM9 4AR</span></td><td><a href="https://www.openstreetmap.org/way/105051136">way 105051136</a></td>
+      </tr>
+      <tr>
+        <td>Unit 2, Albert Cottage, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AW isn&#x27;t in OpenStreetMap yet; 184 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 12 Feb 2019 <span class="muted">Albert Cottage, 2 Victoria Terrace, Glen Road, Laxey, IM4 7AW</span></td><td><a href="https://www.openstreetmap.org/way/1126205359">way 1126205359</a></td>
+      </tr>
+      <tr>
+        <td>Utopia, The Meadows, Kirk Michael</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM6 1EX isn&#x27;t in OpenStreetMap yet; 294 m from one in IM6 1E.</td>
+        <td>Land transaction: Completed 30 Sep 2026 <span class="muted">Utopia, The Meadows, Kirk Michael, IM6 1EX</span></td><td><a href="https://www.openstreetmap.org/way/162796045">way 162796045</a></td>
+      </tr>
+      <tr>
+        <td>Veg Veen Cottage, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 200 m from one in IM4 7A.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=zn3lJA1Hw5hCAiDJZBwlQg%3d%3d">ALL PAWS</a> <span class="muted">VEG VEEN COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205379">way 1126205379</a></td>
+      </tr>
+      <tr>
+        <td>Verndale, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 191 m from one in IM4 7A.</td>
+        <td>Land transaction: Completed 17 Feb 2026 <span class="muted">Verndale, Glen Road, Laxey, IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=STUFA0IPK8K00">25/90342/B</a> <span class="muted">Verndale Glen Road Laxey IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TA74CAIPI7700">26/00103/B</a> <span class="muted">Holly Cottage (Formerly Verndale) Glen Road Laxey IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205378">way 1126205378</a></td>
+      </tr>
+      <tr>
+        <td>Victoria Buildings, Parliament Street, Ramsey</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM8 1AX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM8 1AX isn&#x27;t in OpenStreetMap yet; 13 m from one in IM8 1A. Also given: IM8 1AY (2), against 8 for IM8 1AX.</td>
+        <td>Land transaction: Completed 09 Nov 2023 <span class="muted">4 Victoria Buildings, Parliament Street, Ramsey, IM8 1AY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=j1n%2baRxY8Lw7X4xX%2fkCdsg%3d%3d">H Q HAIR DESIGN</a> <span class="muted">8 Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=KVmXVgNOF%2bjF%2f9RdQmQ8vg%3d%3d">J D Therapies Limited</a> <span class="muted">FLAT 5, VICTORIA BUILDINGS, PARLIAMENT STREET, RAMSEY, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=E3JNRPS9EY40w93xPu0rxw%3d%3d">JULIE DROPINSKI DC DOCTOR OF CHIROPRACTIC</a> <span class="muted">Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Iqpl9oHPl5MYUiRfjETNqw%3d%3d">ROSS &amp; GEORGE MOTORS</a> <span class="muted">2 VICTORIA BUILDINGS, PARLIAMENT STREET, RAMSEY, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Qv8%2flgws5ewFgjWX13oCNg%3d%3d">THE GYM LIMITED</a> <span class="muted">Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br><span class="muted">and 4 more</span></td><td><a href="https://www.openstreetmap.org/way/102856210">way 102856210</a></td>
+      </tr>
+      <tr>
+        <td>West House, Auckland Terrace, West Street, Ramsey</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM8 1AE</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM8 1AE isn&#x27;t in OpenStreetMap yet; 7 m from one in IM8 1A. Also given: IM8 1DB (1), against 5 for IM8 1AE.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=7o7S8Xwm%2fVexVvS3ELe8Cg%3d%3d">BALLAFAYLE LIMITED</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=LQWnpMJcHiJPujyKEnIe5g%3d%3d">BALLAFAYLE MANAGEMENT LIMITED</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=pzm6Hrw486kz7Jj5QhsZ%2bQ%3d%3d">Congary Limited</a> <span class="muted">Unit 5, West House, West Street, Ramsey, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=tvp1ZSuPh8RNhq4AKgwbzA%3d%3d">Ellipse Limited</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=0JZmIcQHs4ryhR4lOlXUyQ%3d%3d">J. J.  BYRNE BARBER</a> <span class="muted">BASEMENT, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=y0JoFIAubiZmahLILjOa5A%3d%3d">COVENTRY CHARTER LIMITED</a> <span class="muted">6 WEST HOUSE, WEST STREET, RAMSEY, IM8 1DB</span></td><td><a href="https://www.openstreetmap.org/way/102856185">way 102856185</a></td>
       </tr>
       <tr>
         <td>10, Westmoreland Road, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM1 4EH</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -8990,99 +9235,9 @@
         <td>Land transaction: Completed 05 Aug 2021 <span class="muted">Ar Tigh, 10 Westmoreland Road, Douglas, IM1 4EH</span></td><td><a href="https://www.openstreetmap.org/way/79141586">way 79141586</a></td>
       </tr>
       <tr>
-        <td>13, Somerset Road, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM2 5AD</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM2 5AD isn&#x27;t in OpenStreetMap yet; 183 m from one in IM2 5A.</td>
-        <td>Land transaction: Completed 26 Jun 2023 <span class="muted">13 Somerset Road, Douglas, IM2 5AD</span></td><td><a href="https://www.openstreetmap.org/node/14183045204">node 14183045204</a></td>
-      </tr>
-      <tr>
-        <td>16, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 215 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 28 Nov 2022 <span class="muted">16 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=faiIUo4N48foUJVaNxHklg%3d%3d">BE ILLUSTRATED</a> <span class="muted">16 FUCHSIA CLOSE, REAYRT NY KEYLLEY, PEEL, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218117">way 1231218117</a></td>
-      </tr>
-      <tr>
-        <td>17, Victoria Street, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM1 2LW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM1 2LW isn&#x27;t in OpenStreetMap yet; 21 m from one in IM1 2L. Also given: IM1 1LW (1), against 2 for IM1 2LW.</td>
-        <td>Land transaction: Completed 05 Oct 2019 <span class="muted">17 Victoria Street, Douglas, IM1 2LW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=eDSknT7Z9opZzGre9Mg9Pg%3d%3d">CHALIS LIMITED</a> <span class="muted">17 VICTORIA STREET, DOUGLAS, IM1 2LW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=jYAoxK4Vx90UaSli6FEUog%3d%3d">THE BLIND PIG</a> <span class="muted">17 VICTORIA STREET, DOUGLAS, IM1 1LW</span></td><td><a href="https://www.openstreetmap.org/way/419775951">way 419775951</a></td>
-      </tr>
-      <tr>
-        <td>18, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 220 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 30 Jan 2026 <span class="muted">18 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218116">way 1231218116</a></td>
-      </tr>
-      <tr>
-        <td>2 Margueritte Cottages, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 277 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 31 May 2023 <span class="muted">2 Margueritte Cottages, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533724">way 1199533724</a></td>
-      </tr>
-      <tr>
-        <td>20, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 225 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 31 May 2022 <span class="muted">20 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/840594526">way 840594526</a></td>
-      </tr>
-      <tr>
-        <td>22, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 229 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 03 Dec 2021 <span class="muted">22 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218115">way 1231218115</a></td>
-      </tr>
-      <tr>
-        <td>24, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 234 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 12 Apr 2022 <span class="muted">24 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218118">way 1231218118</a></td>
-      </tr>
-      <tr>
-        <td>26, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 245 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 31 Jul 2015 <span class="muted">26 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218119">way 1231218119</a></td>
-      </tr>
-      <tr>
-        <td>26, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 298 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 31 Mar 2023 <span class="muted">26 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/118021796">way 118021796</a></td>
-      </tr>
-      <tr>
         <td>27, Governor&#x27;s Road, Onchan</td><td>Medium confidence</td><td><code>addr:postcode=IM3 1AJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. 414 m from a feature with IM3 1AJ.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=eInyhHkgU7I8m8yeVtdn0w%3d%3d">ABSOLUTE CARE LIMITED</a> <span class="muted">27 GOVERNORS ROAD, ONCHAN, IM3 1AJ</span></td><td><a href="https://www.openstreetmap.org/way/1151992897">way 1151992897</a></td>
-      </tr>
-      <tr>
-        <td>27, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 282 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 07 Sep 2016 <span class="muted">27 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/118021794">way 118021794</a></td>
-      </tr>
-      <tr>
-        <td>28, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 251 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 12 Jan 2017 <span class="muted">28 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/840594532">way 840594532</a></td>
-      </tr>
-      <tr>
-        <td>29, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 278 m from one in IM6 1E.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=yVCL2UnGmaawX6eVBvjDBQ%3d%3d">K J Horisk Plastering Limited</a> <span class="muted">29 THE MEADOWS, KIRK MICHAEL, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796059">way 162796059</a></td>
-      </tr>
-      <tr>
-        <td>3, Derby Square</td><td>Medium confidence</td><td><code>addr:postcode=IM1 3LS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM1 3LS isn&#x27;t in OpenStreetMap yet; 164 m from one in IM1 3L.</td>
-        <td>Land transaction: Completed 31 Mar 2017 <span class="muted">3 Derby Square, Douglas, IM1 3LS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=qjhB%2fnYAse0MCic1RuqAnw%3d%3d">Bagheera Soul Limited</a> <span class="muted">3 Derby Square, Douglas, IM1 3LS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=TgykMSzARhbKhw5TxZaXXg%3d%3d">White Polaris Limited</a> <span class="muted">3 Derby Square, Douglas, IM1 3LS</span></td><td><a href="https://www.openstreetmap.org/way/1443946371">way 1443946371</a></td>
-      </tr>
-      <tr>
-        <td>3, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 281 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 09 Sep 2026 <span class="muted">3 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=RgFEy52MO%2fe%2furt5b3MGvQ%3d%3d">Phase Connections Electrical Services Ltd</a> <span class="muted">3 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976497">way 112976497</a></td>
-      </tr>
-      <tr>
-        <td>30, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 255 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 20 Sep 2011 <span class="muted">30 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218120">way 1231218120</a></td>
-      </tr>
-      <tr>
-        <td>32, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 260 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 16 Sep 2026 <span class="muted">32 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218121">way 1231218121</a></td>
-      </tr>
-      <tr>
-        <td>34, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 265 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 26 Apr 2024 <span class="muted">34 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218122">way 1231218122</a></td>
       </tr>
       <tr>
         <td>35, Christian Street</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1NW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9095,39 +9250,14 @@
         <td>Land transaction: Completed 29 Aug 2008 <span class="muted">36 Droghadfayle Road, Port Erin, IM9 6EN</span></td><td><a href="https://www.openstreetmap.org/way/104032208">way 104032208</a></td>
       </tr>
       <tr>
-        <td>36, Fuchsia Close, Peel</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GL isn&#x27;t in OpenStreetMap yet; 279 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 30 May 2011 <span class="muted">36 Fuchsia Close, Reayrt Ny Keylley, Peel, IM5 1GL</span></td><td><a href="https://www.openstreetmap.org/way/1231218123">way 1231218123</a></td>
-      </tr>
-      <tr>
         <td>37, Droghadfayle Road, Port Erin</td><td>Medium confidence</td><td><code>addr:postcode=IM9 6EN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. 258 m from a feature with IM9 6EN.</td>
         <td>Land transaction: Completed 23 Nov 2026 <span class="muted">37 Droghadfayle Road, Athol Park, Port Erin, IM9 6EN</span></td><td><a href="https://www.openstreetmap.org/way/104032030">way 104032030</a></td>
       </tr>
       <tr>
-        <td>4, Demesne Road</td><td>Medium confidence</td><td><code>addr:postcode=IM1 3ED</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. IM1 3ED isn&#x27;t in OpenStreetMap yet; 10 m from one in IM1 3E. Also given: IM1 3EF (1), against 2 for IM1 3ED.</td>
-        <td>Land transaction: Completed 15 Jan 2018 <span class="muted">Avondale, 61 Bucks Road And, 4 Demesne Road, Douglas, IM1 3EF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=irD7Pa4kx23FYVm8Rr9RvA%3d%3d">The Clean Solution IOM</a> <span class="muted">THE MASSIONATE, AVON COURT, 4 DEMESNE ROAD, DOUGLAS, IM1 3ED</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=w0yBRi6QrMDLbXkufOdc%2fA%3d%3d">The Clean Solution IOM</a> <span class="muted">4 DEMESNE ROAD, DOUGLAS, IM1 3ED</span></td><td><a href="https://www.openstreetmap.org/way/1467655391">way 1467655391</a></td>
-      </tr>
-      <tr>
-        <td>4-5, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 299 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 11 May 2023 <span class="muted">Thie Vaynrys, 4/5 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2bkyyyd3A%2fdVBEepe%2fe%2bkkQ%3d%3d">Kaprock Limited</a> <span class="muted">4-5 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976484">way 112976484</a></td>
-      </tr>
-      <tr>
         <td>40, Droghadfayle Road, Port Erin</td><td>Medium confidence</td><td><code>addr:postcode=IM9 6EN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. 358 m from a feature with IM9 6EN.</td>
         <td>Land transaction: Completed 23 Oct 2017 <span class="muted">40 Droghadfayle Road, Port Erin, IM9 6EN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=BqAf1xA7LLcSQVzf7Q3OsQ%3d%3d">TAYMANX SERVICES LIMITED</a> <span class="muted">40 DROGHADFAYLE ROAD, PORT ERIN, IM9 6EN</span></td><td><a href="https://www.openstreetmap.org/way/104009589">way 104009589</a></td>
-      </tr>
-      <tr>
-        <td>42, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 223 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 05 Mar 2013 <span class="muted">42 The Meadows, Kirk Michael, IM6 1EU</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SROI5MIP0GJ00">25/90170/B</a> <span class="muted">Keirn Corneil 42 The Meadows Kirk Michael IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976487">way 112976487</a></td>
-      </tr>
-      <tr>
-        <td>44, Keppel Road</td><td>Medium confidence</td><td><code>addr:postcode=IM2 6NR</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. IM2 6NR isn&#x27;t in OpenStreetMap yet; 189 m from one in IM2 6N.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2fp83yQDDvghNnmd6GyOsdg%3d%3d">Ian Gregson Plumbing &amp; Heating Services Limited</a> <span class="muted">44 KEPPEL ROAD, DOUGLAS, IM2 6NR</span></td><td><a href="https://www.openstreetmap.org/node/13328177090">node 13328177090</a></td>
       </tr>
       <tr>
         <td>47, Droghadfayle Road</td><td>Medium confidence</td><td><code>addr:postcode=IM9 6EN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9140,64 +9270,29 @@
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=dlI5aOCp73j8OVckhW4Rgg%3d%3d">Happy Explorer</a> <span class="muted">5 ELLERSLIE LANE, GLEN VINE, IM4 2AU</span></td><td><a href="https://www.openstreetmap.org/way/547767530">way 547767530</a></td>
       </tr>
       <tr>
-        <td>5, Fuchsia Lane</td><td>Medium confidence</td><td><code>addr:postcode=IM5 1GJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM5 1GJ isn&#x27;t in OpenStreetMap yet; 192 m from one in IM5 1G.</td>
-        <td>Land transaction: Completed 09 Jan 2023 <span class="muted">5 Fuchsia Lane, Reayrt Ny Keylley, Peel, IM5 1GJ</span></td><td><a href="https://www.openstreetmap.org/way/1183516182">way 1183516182</a></td>
-      </tr>
-      <tr>
-        <td>6, Cronk Elfin</td><td>Medium confidence</td><td><code>addr:postcode=IM8 2EX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. IM8 2EX isn&#x27;t in OpenStreetMap yet; 223 m from one in IM8 2E.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=ObO%2fUU7Bdax9ogI%2bLM3Plw%3d%3d">BRICKTECH BUILDERS LIMITED</a> <span class="muted">6 CRONK ELFIN, RAMSEY, IM8 2EX</span></td><td><a href="https://www.openstreetmap.org/way/1443939961">way 1443939961</a></td>
-      </tr>
-      <tr>
         <td>72, King Edward Road, Onchan</td><td>Medium confidence</td><td><code>addr:postcode=IM3 2AU</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
         <td>Matched on house number. 257 m from a feature with IM3 2AU.</td>
         <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TH1ATYIPLQU00">26/00601/B</a> <span class="muted">72 King Edward Road Onchan IM3 2AU</span></td><td><a href="https://www.openstreetmap.org/way/1249706810">way 1249706810</a></td>
       </tr>
       <tr>
-        <td>8, Keppel Road</td><td>Medium confidence</td><td><code>addr:postcode=IM2 6NX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. IM2 6NX isn&#x27;t in OpenStreetMap yet; 297 m from one in IM2 6N.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=OIkck16r5zCoTMlCKs4F7Q%3d%3d">LB Window Cleaning And Maintenance Services</a> <span class="muted">8 KEPPEL ROAD, DOUGLAS, IM2 6NX</span></td><td><a href="https://www.openstreetmap.org/node/13328174667">node 13328174667</a></td>
-      </tr>
-      <tr>
         <td>Acacia Villa, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 155 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 155 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 02 Jul 2024 <span class="muted">Acacia Villa, Glen Road, Laxey, IM4 7AP</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AVFXLenSAIc6VBOP41GMBA%3d%3d">Cartris Limited</a> <span class="muted">ACACIA VILLA, GLEN ROAD, LAXEY, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205362">way 1126205362</a></td>
       </tr>
       <tr>
         <td>Ballabeg, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 45 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 45 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 11 Feb 2021 <span class="muted">Ballabeg, 1 Glen Road, Laxey, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205373">way 1126205373</a></td>
       </tr>
       <tr>
         <td>Ballacowin, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 123 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 123 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 24 Aug 2007 <span class="muted">Ballacowin Cottage, Glen Road, Laxey, IM4 7AP</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=KIaxHFy5mdYCeRZfD8cIog%3d%3d">Gone Guys</a> <span class="muted">BALLACOWIN COTTAGE, GLEN ROAD, LAXEY, IM4 7AP</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=vpwJUvSeGx9B%2fcjeRrF6cw%3d%3d">LINEAR TRADINGS (IOM)</a> <span class="muted">BALLACOWIN, GLEN ROAD, LAXEY, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205366">way 1126205366</a></td>
-      </tr>
-      <tr>
-        <td>Ballaveen, Croit E Caley</td><td>Medium confidence</td><td><code>addr:postcode=IM9 4AR</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 4AR isn&#x27;t in OpenStreetMap yet; 196 m from one in IM9 4A.</td>
-        <td>Land transaction: Completed 30 Jul 2008 <span class="muted">Ballaveen, Croit E Caley, Colby, IM9 4AR</span></td><td><a href="https://www.openstreetmap.org/way/105051029">way 105051029</a></td>
-      </tr>
-      <tr>
-        <td>Barnston Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 284 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 08 Jun 2026 <span class="muted">Barnston Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rL6Zg2aFdAH0IhxXbeuI6w%3d%3d">STUDIO MIKLA</a> <span class="muted">BARNSTON COTTAGE, GLEN ROAD, LAXEY, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533719">way 1199533719</a></td>
-      </tr>
-      <tr>
-        <td>Barnston House, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 284 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 31 Aug 2016 <span class="muted">Barnston House, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533720">way 1199533720</a></td>
       </tr>
       <tr>
         <td>Calf View, Sound Road, Cregneash</td><td>Medium confidence</td><td><code>addr:postcode=IM9 5PY</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. 358 m from a feature with IM9 5PY.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=8pmi4j9hV7nz%2bmv6tcGzmg%3d%3d">Aldrick Investments (Holdings) Limited</a> <span class="muted">CALF VIEW COTTAGE, SOUND ROAD, CREGNEASH, IM9 5PY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Dyj%2f3%2bEg4X7Q2KY7LphZVg%3d%3d">Aldrick Renovations Limited</a> <span class="muted">CALF VIEW COTTAGE, SOUND ROAD, CREGNEASH, IM9 5PY</span></td><td><a href="https://www.openstreetmap.org/way/83743286">way 83743286</a></td>
-      </tr>
-      <tr>
-        <td>Carnanes, Station Road</td><td>Medium confidence</td><td><code>addr:postcode=IM9 5BF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 5BF isn&#x27;t in OpenStreetMap yet; 166 m from one in IM9 5B.</td>
-        <td>Land transaction: Completed 27 Jan 2021 <span class="muted">Carnanes, Station Road, Port St Mary, IM9 5BF</span></td><td><a href="https://www.openstreetmap.org/way/101799783">way 101799783</a></td>
       </tr>
       <tr>
         <td>Carrick Bay House, Clifton Road</td><td>Medium confidence</td><td><code>addr:postcode=IM9 5EL</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
@@ -9206,13 +9301,8 @@
       </tr>
       <tr>
         <td>Corvette, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 51 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 51 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 30 Sep 2024 <span class="muted">Corvette, Glen Road, Laxey, IM4 7AP</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rymrxCyLPTzT7UO5OvpnzA%3d%3d">Isle of Box Limited</a> <span class="muted">CORVETTE, 2 GLEN ROAD, LAXEY, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205374">way 1126205374</a></td>
-      </tr>
-      <tr>
-        <td>Crogga Mill, Old Castletown Road, Crogga Bridge</td><td>Medium confidence</td><td><code>addr:postcode=IM4 1EA</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM4 1EA isn&#x27;t in OpenStreetMap yet; 194 m from one in IM4 1E.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=853YfhAVt5RJPN8c7GRbOg%3d%3d">C B PROPERTY LIMITED</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=kdbv%2fkUVmkb1G0wQ3lxlyg%3d%3d">CBG Limited</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=tku5KiZ%2fDIdN8AurCPyVag%3d%3d">RIVERSIDE VALLEY LIMITED</a> <span class="muted">CROGGA MILL &amp; COTTAGE, OLD CASTLETOWN ROAD, PORT SODERICK, IM4 1EA</span></td><td><a href="https://www.openstreetmap.org/way/1150647430">way 1150647430</a></td>
       </tr>
       <tr>
         <td>Crossack House, Phildraw Road, Ballasalla</td><td>Medium confidence</td><td><code>addr:postcode=IM9 3DX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9220,23 +9310,18 @@
         <td>Land transaction: Completed 22 May 2019 <span class="muted">Crossack House, Phildraw Road, Ballasalla, IM9 3DX</span></td><td><a href="https://www.openstreetmap.org/way/1107400654">way 1107400654</a></td>
       </tr>
       <tr>
-        <td>Fuchsia Cottage, Castletown Road</td><td>Medium confidence</td><td><code>addr:postcode=IM9 5LT</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 5LT isn&#x27;t in OpenStreetMap yet; 174 m from one in IM9 5L.</td>
-        <td>Land transaction: Completed 29 Jul 2010 <span class="muted">Fuchsia Cottage, Castletown Road, Port St Mary, IM9 5LT</span></td><td><a href="https://www.openstreetmap.org/way/101423801">way 101423801</a></td>
-      </tr>
-      <tr>
         <td>Glen Royal, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 77 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 77 m from one in IM4 7A.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=yfRBv28sj%2foCF0b2JmkeZA%3d%3d">MHPF LIMITED</a> <span class="muted">GLEN ROYAL, GLEN ROAD, LAXEY, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205370">way 1126205370</a></td>
       </tr>
       <tr>
         <td>Glenedge, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 101 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 101 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 09 Oct 2026 <span class="muted">Glenedge, Glen Road, Laxey, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205368">way 1126205368</a></td>
       </tr>
       <tr>
         <td>Glenside, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 179 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 179 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 07 Oct 2010 <span class="muted">Glenside, Glen Road, Laxey, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205363">way 1126205363</a></td>
       </tr>
       <tr>
@@ -9250,34 +9335,14 @@
         <td>Land transaction: Completed 07 Jan 2008 <span class="muted">Gull Cottage, Clifton Road, Port St Mary, IM9 5EL</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xZ5UJZmOhwJX%2fC%2b6VsCvqg%3d%3d">NADIA TOO LIMITED</a> <span class="muted">GULL COTTAGE, CLIFTON ROAD, PORT ST. MARY, IM9 5EL</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=IrOYdnB4nsr2%2bJxdWuNqgQ%3d%3d">Nadia Limited</a> <span class="muted">Gull Cottage, Clifton Road, Port St Mary, IM9 5EL</span></td><td><a href="https://www.openstreetmap.org/way/101959650">way 101959650</a></td>
       </tr>
       <tr>
-        <td>High View, Ballakillowey Road</td><td>Medium confidence</td><td><code>addr:postcode=IM9 4BN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 4BN isn&#x27;t in OpenStreetMap yet; 263 m from one in IM9 4B.</td>
-        <td>Land transaction: Completed 16 Feb 2024 <span class="muted">High View, Ballakillowey Road, Colby, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Qjo%2fIxTrS%2fAgKcjA2GTxoA%3d%3d">AK GARDENS &amp; MAINTENANCE LIMITED</a> <span class="muted">HIGH VIEW, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span></td><td><a href="https://www.openstreetmap.org/way/104864113">way 104864113</a></td>
-      </tr>
-      <tr>
         <td>Hollywood Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 145 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 145 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 22 Oct 2021 <span class="muted">Hollywood Cottage, Glen Road, Laxey, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205364">way 1126205364</a></td>
       </tr>
       <tr>
-        <td>Lhiondaig, Croit E Caley</td><td>Medium confidence</td><td><code>addr:postcode=IM9 4AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 4AP isn&#x27;t in OpenStreetMap yet; 210 m from one in IM9 4A.</td>
-        <td>Land transaction: Completed 11 May 2020 <span class="muted">Lhiondaig Cottage, Croit-E-Caley, Rushen, Colby, IM9 4AP</span><br>Land transaction: Completed 20 Mar 2006 <span class="muted">Lhiondaig Cottage, Croit-E-Caley, Colby, IM9 4AP</span></td><td><a href="https://www.openstreetmap.org/way/105050993">way 105050993</a></td>
-      </tr>
-      <tr>
-        <td>Maycroft, Honna Road, Ballafesson</td><td>Medium confidence</td><td><code>addr:postcode=IM9 6TF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 6TF isn&#x27;t in OpenStreetMap yet; 273 m from one in IM9 6T.</td>
-        <td>Land transaction: Completed 05 Mar 2019 <span class="muted">Maycroft, Honna Road, Ballafesson, Port Erin, IM9 6TF</span></td><td><a href="https://www.openstreetmap.org/way/1193129194">way 1193129194</a></td>
-      </tr>
-      <tr>
         <td>Mona Villa, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AP isn&#x27;t in OpenStreetMap yet; 31 m from one in IM4 7A.</td>
+        <td>Matched on house name. IM4 7AP is only in OpenStreetMap further away; 31 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 19 Dec 2022 <span class="muted">Mona Villa, Glen Road, Laxey, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205377">way 1126205377</a></td>
-      </tr>
-      <tr>
-        <td>Riverbank House, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 239 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 02 Mar 2023 <span class="muted">Riverbank House, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533716">way 1199533716</a></td>
       </tr>
       <tr>
         <td>Rowan Cottage, 3, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9290,74 +9355,9 @@
         <td>Land transaction: Completed 15 Jun 2022 <span class="muted">Seascape, Mount Gawne Road, Rushen, IM9 5LX</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SXXYONIP0EE00">25/10076/AIR</a> <span class="muted">Seascape Mount Gawne Road Port St Mary IM9 5LX</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SRZG59IPJMK00">25/90190/B</a> <span class="muted">Seascape Mount Gawne Road Port St Mary IM9 5LX</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=T4N9V1IPFPA00">25/91008/MCH</a> <span class="muted">Seascape Mount Gawne Road Port St Mary IM9 5LX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=KZ3BH7aVNkBAf1I1fZaNWQ%3d%3d">Seascape Capital Holdings Limited</a> <span class="muted">Seascape, Mount Gawne Road, Rushen, IM9 5LX</span></td><td><a href="https://www.openstreetmap.org/way/105039214">way 105039214</a></td>
       </tr>
       <tr>
-        <td>St Ninian&#x27;s Lodge, Laureston View, Ballaquayle Road, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM2 5BT</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM2 5BT isn&#x27;t in OpenStreetMap yet; 153 m from one in IM2 5B.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=24WWXnKk8AnElaCbK9cFaw%3d%3d">SILVA CONSULTING LIMITED</a> <span class="muted">ST NINIANS LODGE, BALLAQUAYLE ROAD, DOUGLAS, IM2 5BT</span></td><td><a href="https://www.openstreetmap.org/way/1449654614">way 1449654614</a></td>
-      </tr>
-      <tr>
-        <td>Stream Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 209 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 28 Nov 2012 <span class="muted">Stream Cottage, Glen Road, Laxey, IM4 7AN</span><br>Land transaction: Completed 28 Nov 2012 <span class="muted">Land Adjacent To Stream Cottage, Glen Road, Laxey, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=9SRFBHHram525MYJ7%2fxqcw%3d%3d">Pigsinblankets Limited</a> <span class="muted">Stream Cottage, Glen Road, Laxey, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205360">way 1126205360</a></td>
-      </tr>
-      <tr>
-        <td>Sycamore Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 266 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 13 Feb 2007 <span class="muted">Sycamore Cottage, Glen Road, Laxey, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=mfPFFr%2b7uqib7aYykkSP%2bQ%3d%3d">Castletown Parks Charity</a> <span class="muted">SYCAMORE COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=2bpJLFOWIh5LR%2fmKZLJw8A%3d%3d">SYCAMORE INVESTMENTS LIMITED</a> <span class="muted">SYCAMORE COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533718">way 1199533718</a></td>
-      </tr>
-      <tr>
-        <td>The Braes, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 210 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 07 Apr 2025 <span class="muted">The Braes, Glen Road, Laxey, IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TKSOERIPG3700">26/00841/B</a> <span class="muted">The Braes Glen Road Laxey IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205380">way 1126205380</a></td>
-      </tr>
-      <tr>
         <td>Thie Gennal, Crossag Road, Ballasalla</td><td>Medium confidence</td><td><code>addr:postcode=IM9 3DX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. 432 m from a feature with IM9 3DX.</td>
         <td>Land transaction: Completed 20 Nov 2023 <span class="muted">Thie Gennal, Crossag Road, Ballasalla, IM9 3DX</span></td><td><a href="https://www.openstreetmap.org/way/220274069">way 220274069</a></td>
-      </tr>
-      <tr>
-        <td>Thorny Cottage, Thorny Road, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM2 5EA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM2 5EA isn&#x27;t in OpenStreetMap yet; 159 m from one in IM2 5E.</td>
-        <td>Land transaction: Completed 09 Nov 2016 <span class="muted">Portion Of Thorny Cottage, Thorny Road, Douglas, IM2 5EA</span><br>Land transaction: Completed 29 Aug 2018 <span class="muted">Thorny Cottage, Thorny Road, Douglas, IM2 5EA</span></td><td><a href="https://www.openstreetmap.org/way/1450902733">way 1450902733</a></td>
-      </tr>
-      <tr>
-        <td>Tower House, Castle Street, Douglas</td><td>Medium confidence</td><td><code>addr:postcode=IM1 2EZ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM1 2EZ isn&#x27;t in OpenStreetMap yet; 25 m from one in IM1 2E. Also given: IM1 2EU (1), against 29 for IM1 2EZ.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AQoQlN%2bkyHtUt58MjykT4Q%3d%3d">ATLAS FAIRWEATHER (IOM) LIMITED</a> <span class="muted">UNIT 6 FIRST FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=U84XxUrm8cV7DbJaaw%2f%2b8w%3d%3d">Arthur Holdings Limited</a> <span class="muted">UNIT 9, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Njqd8A63AhJHFlXg7o0O1g%3d%3d">By Katerina Limited</a> <span class="muted">UNIT 9, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=sSJV2o%2bacWfzeTDMummEMA%3d%3d">CP GROUP</a> <span class="muted">UNIT 15 SECOND FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XtmcUbfHk9ysZl2ZDDxiug%3d%3d">DIGITAL GROUP LTD</a> <span class="muted">TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=5gEkK%2bigrcpVmZXOKFYijQ%3d%3d">East Asia Travel Limited</a> <span class="muted">UNIT 3A GROUND FLOOR, TOWER HOUSE, CASTLE STREET, DOUGLAS, IM1 2EZ</span><br><span class="muted">and 24 more</span></td><td><a href="https://www.openstreetmap.org/way/58730910">way 58730910</a></td>
-      </tr>
-      <tr>
-        <td>Tyn-Rhoss, Croit E Caley</td><td>Medium confidence</td><td><code>addr:postcode=IM9 4AR</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 4AR isn&#x27;t in OpenStreetMap yet; 207 m from one in IM9 4A.</td>
-        <td>Land transaction: Completed 15 Apr 2009 <span class="muted">Tyn Rhoss, Croit-E-Caley, Colby, IM9 4AR</span></td><td><a href="https://www.openstreetmap.org/way/105051136">way 105051136</a></td>
-      </tr>
-      <tr>
-        <td>Unit 2, Albert Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AW isn&#x27;t in OpenStreetMap yet; 184 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 12 Feb 2019 <span class="muted">Albert Cottage, 2 Victoria Terrace, Glen Road, Laxey, IM4 7AW</span></td><td><a href="https://www.openstreetmap.org/way/1126205359">way 1126205359</a></td>
-      </tr>
-      <tr>
-        <td>Utopia, The Meadows, Kirk Michael</td><td>Medium confidence</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM6 1EX isn&#x27;t in OpenStreetMap yet; 294 m from one in IM6 1E.</td>
-        <td>Land transaction: Completed 30 Sep 2026 <span class="muted">Utopia, The Meadows, Kirk Michael, IM6 1EX</span></td><td><a href="https://www.openstreetmap.org/way/162796045">way 162796045</a></td>
-      </tr>
-      <tr>
-        <td>Veg Veen Cottage, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 200 m from one in IM4 7A.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=zn3lJA1Hw5hCAiDJZBwlQg%3d%3d">ALL PAWS</a> <span class="muted">VEG VEEN COTTAGE, GLEN ROAD, LAXEY, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205379">way 1126205379</a></td>
-      </tr>
-      <tr>
-        <td>Verndale, Glen Road</td><td>Medium confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7AN isn&#x27;t in OpenStreetMap yet; 191 m from one in IM4 7A.</td>
-        <td>Land transaction: Completed 17 Feb 2026 <span class="muted">Verndale, Glen Road, Laxey, IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=STUFA0IPK8K00">25/90342/B</a> <span class="muted">Verndale Glen Road Laxey IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TA74CAIPI7700">26/00103/B</a> <span class="muted">Holly Cottage (Formerly Verndale) Glen Road Laxey IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1126205378">way 1126205378</a></td>
-      </tr>
-      <tr>
-        <td>Victoria Buildings, Parliament Street, Ramsey</td><td>Medium confidence</td><td><code>addr:postcode=IM8 1AX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM8 1AX isn&#x27;t in OpenStreetMap yet; 13 m from one in IM8 1A. Also given: IM8 1AY (2), against 8 for IM8 1AX.</td>
-        <td>Land transaction: Completed 09 Nov 2023 <span class="muted">4 Victoria Buildings, Parliament Street, Ramsey, IM8 1AY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=j1n%2baRxY8Lw7X4xX%2fkCdsg%3d%3d">H Q HAIR DESIGN</a> <span class="muted">8 Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=KVmXVgNOF%2bjF%2f9RdQmQ8vg%3d%3d">J D Therapies Limited</a> <span class="muted">FLAT 5, VICTORIA BUILDINGS, PARLIAMENT STREET, RAMSEY, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=E3JNRPS9EY40w93xPu0rxw%3d%3d">JULIE DROPINSKI DC DOCTOR OF CHIROPRACTIC</a> <span class="muted">Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Iqpl9oHPl5MYUiRfjETNqw%3d%3d">ROSS &amp; GEORGE MOTORS</a> <span class="muted">2 VICTORIA BUILDINGS, PARLIAMENT STREET, RAMSEY, IM8 1AX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Qv8%2flgws5ewFgjWX13oCNg%3d%3d">THE GYM LIMITED</a> <span class="muted">Victoria Buildings, Parliament Street, Ramsey, IM8 1AX</span><br><span class="muted">and 4 more</span></td><td><a href="https://www.openstreetmap.org/way/102856210">way 102856210</a></td>
-      </tr>
-      <tr>
-        <td>West House, Auckland Terrace, West Street, Ramsey</td><td>Medium confidence</td><td><code>addr:postcode=IM8 1AE</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM8 1AE isn&#x27;t in OpenStreetMap yet; 7 m from one in IM8 1A. Also given: IM8 1DB (1), against 5 for IM8 1AE.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=7o7S8Xwm%2fVexVvS3ELe8Cg%3d%3d">BALLAFAYLE LIMITED</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=LQWnpMJcHiJPujyKEnIe5g%3d%3d">BALLAFAYLE MANAGEMENT LIMITED</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=pzm6Hrw486kz7Jj5QhsZ%2bQ%3d%3d">Congary Limited</a> <span class="muted">Unit 5, West House, West Street, Ramsey, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=tvp1ZSuPh8RNhq4AKgwbzA%3d%3d">Ellipse Limited</a> <span class="muted">UNIT 5, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=0JZmIcQHs4ryhR4lOlXUyQ%3d%3d">J. J.  BYRNE BARBER</a> <span class="muted">BASEMENT, WEST HOUSE, WEST STREET, RAMSEY, IM8 1AE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=y0JoFIAubiZmahLILjOa5A%3d%3d">COVENTRY CHARTER LIMITED</a> <span class="muted">6 WEST HOUSE, WEST STREET, RAMSEY, IM8 1DB</span></td><td><a href="https://www.openstreetmap.org/way/102856185">way 102856185</a></td>
       </tr>
       <tr>
         <td>Westend, 28, Droghadfayle Road, Port Erin</td><td>Medium confidence</td><td><code>addr:postcode=IM9 6EN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9365,309 +9365,309 @@
         <td>Land transaction: Completed 25 May 2023 <span class="muted">Westend, 28 Droghadfayle Road, Port Erin, IM9 6EN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=UvzB7ca42C91JEE7M1FEpg%3d%3d">BPG DESIGNS</a> <span class="muted">WESTEND, 28 DROGHADFAYLE ROAD, PORT ERIN, IM9 6EN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2bdm4t6MZDyOp1afxBtVJRQ%3d%3d">Railway Coffee Shop Limited</a> <span class="muted">WESTEND, 28 DROGHADFAYLE ROAD, PORT ERIN, IM9 6EN</span></td><td><a href="https://www.openstreetmap.org/way/104032022">way 104032022</a></td>
       </tr>
       <tr>
-        <td>1 Osborne Cottages, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>1 Osborne Cottages, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 343 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 20 Feb 2006 <span class="muted">1 Osborne Cottages, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533732">way 1199533732</a></td>
       </tr>
       <tr>
-        <td>1, Second Avenue, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM3 4LD</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM3 4LD isn&#x27;t in OpenStreetMap yet; 773 m from one in sector IM3 4.</td>
-        <td>Land transaction: Completed 15 Jan 2021 <span class="muted">1 Second Avenue, Onchan, IM3 4LD</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=a9%2bgw3IDEqm0%2bEhDht7lLA%3d%3d">TAWANS THAI KITCHEN</a> <span class="muted">1 Second Avenue, Onchan, IM3 4LD</span></td><td><a href="https://www.openstreetmap.org/way/1339064449">way 1339064449</a></td>
-      </tr>
-      <tr>
-        <td>10, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>10, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6EY isn&#x27;t in OpenStreetMap yet; 568 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 08 Jan 2025 <span class="muted">10 Cronk Y Berry, Douglas, IM2 6EY</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TCKCDHIPJHW00">26/00294/B</a> <span class="muted">Arden 10 Cronk Y Berry Douglas IM2 6EY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=joZXYfHXTsNe2ffP75QfDQ%3d%3d">Yoga Connect</a> <span class="muted">ARDEN, 10 CRONK Y BERRY, DOUGLAS, IM2 6EY</span></td><td><a href="https://www.openstreetmap.org/node/13733575725">node 13733575725</a></td>
       </tr>
       <tr>
-        <td>10, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>10, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 369 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 14 Nov 2016 <span class="muted">10 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=6F5T%2fBxMAlz4Bc4MNSffpw%3d%3d">JHD CONSTRUCTION AND MAINTENANCE</a> <span class="muted">10 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AhzeJrDtFbfKvxr4%2fJj2%2fQ%3d%3d">JHD Construction and Maintenance Limited</a> <span class="muted">10 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=R63RgBnY6FYQ3Gmr6B6C%2fA%3d%3d">Serenity Hair Limited</a> <span class="muted">10 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976495">way 112976495</a></td>
       </tr>
       <tr>
-        <td>11, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>11, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 381 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 30 Jul 2026 <span class="muted">11 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976488">way 112976488</a></td>
       </tr>
       <tr>
-        <td>12, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>12, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 405 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 25 Mar 2019 <span class="muted">12 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=IQSeCDXubW%2f3fvKvCXFnzw%3d%3d">Manx Growth Solutions</a> <span class="muted">12 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=F064AlpUh8f1znhBUUQVuQ%3d%3d">Manx Growth Solutions Limited</a> <span class="muted">12 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Zy%2fsIQ1eV1ureTn8dCLgxA%3d%3d">Sunset Properties Limited</a> <span class="muted">12 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976482">way 112976482</a></td>
       </tr>
       <tr>
-        <td>13, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>13, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 399 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 18 Dec 2020 <span class="muted">13 The Meadows, Kirk Michael, IM6 1EU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=YUGWnMme23%2f0v9gt%2f1pCsA%3d%3d">Triskelion Digital Limited</a> <span class="muted">13 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/162796047">way 162796047</a></td>
       </tr>
       <tr>
-        <td>15, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>15, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EX isn&#x27;t in OpenStreetMap yet; 391 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 28 Jun 2022 <span class="muted">15 The Meadows, Kirk Michael, IM6 1EX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=UoUVBMWlY3nr4CeZKA8f8w%3d%3d">Jenny Brew Registered Nurse Aesthetics Limited</a> <span class="muted">15 THE MEADOWS, KIRK MICHAEL, IM6 1EX</span></td><td><a href="https://www.openstreetmap.org/way/162796049">way 162796049</a></td>
       </tr>
       <tr>
-        <td>2, Keppel Road</td><td>Low confidence</td><td><code>addr:postcode=IM2 6NX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>2, Keppel Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6NX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM2 6NX isn&#x27;t in OpenStreetMap yet; 302 m from one in IM2 6N.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=v5Jhyw2nWxpVikBxZgw8Iw%3d%3d">Eryngo Limited</a> <span class="muted">2 KEPPEL ROAD, WILLASTON, DOUGLAS, IM2 6NX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2b7SxUPcpG7eZUF5OSErdVA%3d%3d">Green Thumb</a> <span class="muted">2 KEPPEL ROAD, WILLASTON, IM2 6NX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=UoMAxMCibCA19zARNTcaDw%3d%3d">Jim Callister Garden Design</a> <span class="muted">2 KEPPEL ROAD, WILLASTON, IM2 6NX</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Jw5i8NGsi9CgLdx2jIDzdg%3d%3d">Jim Callister Landscape</a> <span class="muted">2 KEPPEL ROAD, WILLASTON, IM2 6NX</span></td><td><a href="https://www.openstreetmap.org/node/13328174668">node 13328174668</a></td>
       </tr>
       <tr>
-        <td>2, King Edward Road, Onchan</td><td>Low confidence</td><td><code>addr:postcode=IM3 2JB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>2, King Edward Road, Onchan</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM3 2JB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM3 2JB isn&#x27;t in OpenStreetMap yet; 671 m from one in IM3 2J.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=IBGpzuCfrapVbGmUXXYrrg%3d%3d">MANXPAYROLL</a> <span class="muted">Northcliff, 2 King Edward Road, Onchan, IM3 2JB</span></td><td><a href="https://www.openstreetmap.org/way/1110824721">way 1110824721</a></td>
       </tr>
       <tr>
-        <td>2, Second Avenue, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM3 4LE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. IM3 4LE isn&#x27;t in OpenStreetMap yet; 723 m from one in sector IM3 4.</td>
-        <td>Land transaction: Completed 15 Dec 2022 <span class="muted">2 Second Avenue, Onchan, IM3 4LE</span></td><td><a href="https://www.openstreetmap.org/way/1339064447">way 1339064447</a></td>
-      </tr>
-      <tr>
-        <td>2, Tynwald Road, Peel</td><td>Low confidence</td><td><code>addr:postcode=IM5 1LA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>2, Tynwald Road, Peel</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM5 1LA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM5 1LA isn&#x27;t in OpenStreetMap yet; 17 m from one in sector IM5 1.</td>
         <td>Land transaction: Completed 19 Jun 2020 <span class="muted">The White House Hotel, 2 Tynwald Road, Peel, IM5 1LA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=nI%2fBTQz5yOknvnWOoWPTmw%3d%3d">GLOBE HOSPITALITY LIMITED</a> <span class="muted">The Whitehouse Hotel, 2 Tynwald Road, Peel, IM5 1LA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=weymF31MlxP0TPicZEZG%2fw%3d%3d">Two Fellas Limited</a> <span class="muted">THE WHITEHOUSE HOTEL, 2 TYNWALD ROAD, PEEL, IM5 1LA</span></td><td><a href="https://www.openstreetmap.org/way/147604400">way 147604400</a></td>
       </tr>
       <tr>
-        <td>20, Julian Road</td><td>Low confidence</td><td><code>addr:postcode=IM2 6EP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>20, Julian Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6EP</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6EP isn&#x27;t in OpenStreetMap yet; 371 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 08 Jun 2023 <span class="muted">20 Julian Road, Glen Park, Douglas, IM2 6EP</span></td><td><a href="https://www.openstreetmap.org/way/1494299439">way 1494299439</a></td>
       </tr>
       <tr>
-        <td>20, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>20, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EX</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EX isn&#x27;t in OpenStreetMap yet; 360 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 03 May 2016 <span class="muted">20 The Meadows, Kirk Michael, IM6 1EX</span></td><td><a href="https://www.openstreetmap.org/way/162796054">way 162796054</a></td>
       </tr>
       <tr>
-        <td>21, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>21, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 361 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 23 Nov 2005 <span class="muted">21 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/162796055">way 162796055</a></td>
       </tr>
       <tr>
-        <td>23, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>23, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 333 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 18 May 2021 <span class="muted">23 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/162796057">way 162796057</a></td>
       </tr>
       <tr>
-        <td>24, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>24, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 322 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 20 Sep 2025 <span class="muted">24 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/118243427">way 118243427</a></td>
       </tr>
       <tr>
-        <td>25, High Street, Port Saint Mary</td><td>Low confidence</td><td><code>addr:postcode=IM9 5PD</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>25, High Street, Port Saint Mary</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM9 5PD</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM9 5PD isn&#x27;t in OpenStreetMap yet; 376 m from one in IM9 5P.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XTcrW%2fZu08FLXZFA6FSnPA%3d%3d">Pitt Plant Hire Limited</a> <span class="muted">25 HIGH STREET, PORT ST. MARY, IM9 5PD</span></td><td><a href="https://www.openstreetmap.org/way/1115565549">way 1115565549</a></td>
       </tr>
       <tr>
-        <td>3 Mona Terrace, Finch Road, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>3 Mona Terrace, Finch Road, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3NA isn&#x27;t in OpenStreetMap yet; 41 m from one in sector IM1 3.</td>
         <td>Land transaction: Completed 14 Dec 2022 <span class="muted">3 Mona Terrace, Douglas, IM1 3NA</span></td><td><a href="https://www.openstreetmap.org/way/104901889">way 104901889</a></td>
       </tr>
       <tr>
-        <td>3, James Street, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 2DB</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>3, James Street, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 2DB</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
         <td>Matched on house number. IM1 2DB isn&#x27;t in OpenStreetMap yet; 33 m from one in sector IM1 2.</td>
         <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SPS0Y8IP0EE00">25/10003/AIR</a> <span class="muted">East Of 3 James Street James Street Douglas IM1 2DB</span></td><td><a href="https://www.openstreetmap.org/way/186691554">way 186691554</a></td>
       </tr>
       <tr>
-        <td>3, Mona Terrace Lane, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>3, Mona Terrace Lane, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM1 3NA isn&#x27;t in OpenStreetMap yet; 12 m from one in sector IM1 3.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=uWYRkOguJrYBS92gLAtM3g%3d%3d">THE ISLE OF MAN ISLAMIC ASSOCIATION</a> <span class="muted">3 MONA TERRACE LANE, DOUGLAS, IM1 3NA</span></td><td><a href="https://www.openstreetmap.org/way/463943307">way 463943307</a></td>
       </tr>
       <tr>
-        <td>31, Christian Road, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 2GJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>31, Christian Road, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 2GJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM1 2GJ isn&#x27;t in OpenStreetMap yet; 17 m from one in sector IM1 2.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=H4z5WO0BwByQtkRUr76EuQ%3d%3d">Booboo&#x27;s Groom Room</a> <span class="muted">31 Christian Road, Douglas, IM1 2GJ</span></td><td><a href="https://www.openstreetmap.org/way/1288114142">way 1288114142</a></td>
       </tr>
       <tr>
-        <td>32, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>32, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 318 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 11 Jun 2025 <span class="muted">32 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796060">way 162796060</a></td>
       </tr>
       <tr>
-        <td>33, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>33, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 335 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 25 Feb 2025 <span class="muted">33 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796061">way 162796061</a></td>
       </tr>
       <tr>
-        <td>34, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>34, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6ES isn&#x27;t in OpenStreetMap yet; 563 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 31 Jul 2014 <span class="muted">34 Cronk Y Berry, Douglas, IM2 6ES</span></td><td><a href="https://www.openstreetmap.org/node/13733575733">node 13733575733</a></td>
       </tr>
       <tr>
-        <td>34, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>34, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 330 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 05 Sep 2016 <span class="muted">34 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796062">way 162796062</a></td>
       </tr>
       <tr>
-        <td>35, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>35, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EY isn&#x27;t in OpenStreetMap yet; 329 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 06 Mar 2014 <span class="muted">35 The Meadows, Kirk Michael, IM6 1EY</span></td><td><a href="https://www.openstreetmap.org/way/162796063">way 162796063</a></td>
       </tr>
       <tr>
-        <td>36, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>36, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6ES isn&#x27;t in OpenStreetMap yet; 597 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 02 Aug 2021 <span class="muted">36, Cronk Y Berry, Douglas, IM2 6ES</span></td><td><a href="https://www.openstreetmap.org/node/13733575731">node 13733575731</a></td>
       </tr>
       <tr>
-        <td>38, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>38, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6ES isn&#x27;t in OpenStreetMap yet; 605 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 18 May 2010 <span class="muted">38 Cronk-Y-Berry, Douglas, IM2 6ES</span></td><td><a href="https://www.openstreetmap.org/node/13733575732">node 13733575732</a></td>
       </tr>
       <tr>
-        <td>4 Mona Terrace, Finch Road, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>4 Mona Terrace, Finch Road, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3NA isn&#x27;t in OpenStreetMap yet; 43 m from one in sector IM1 3.</td>
         <td>Land transaction: Completed 13 Sep 2023 <span class="muted">4 Mona Terrace, Douglas, IM1 3NA</span></td><td><a href="https://www.openstreetmap.org/way/104901917">way 104901917</a></td>
       </tr>
       <tr>
-        <td>43, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6ET</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>43, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6ET</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6ET isn&#x27;t in OpenStreetMap yet; 558 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 12 Sep 2016 <span class="muted">43 Cronk Y Berry, Douglas, IM2 6ET</span></td><td><a href="https://www.openstreetmap.org/node/13733575726">node 13733575726</a></td>
       </tr>
       <tr>
-        <td>47, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>47, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM2 6ET isn&#x27;t in OpenStreetMap yet; 522 m from one in IM2 6E.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=6t3NyUCdldOooeW7f3CBvQ%3d%3d">DREAM DECORATORS</a> <span class="muted">47 Cronk Y Berry, Douglas, IM2 6ET</span></td><td><a href="https://www.openstreetmap.org/node/13733575728">node 13733575728</a></td>
       </tr>
       <tr>
-        <td>5 Mona Terrace, Finch Road, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>5 Mona Terrace, Finch Road, Douglas</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM1 3NA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3NA isn&#x27;t in OpenStreetMap yet; 47 m from one in sector IM1 3.</td>
         <td>Land transaction: Completed 26 Apr 2018 <span class="muted">5 Mona Terrace, Douglas, IM1 3NA</span></td><td><a href="https://www.openstreetmap.org/way/104901885">way 104901885</a></td>
       </tr>
       <tr>
-        <td>50, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>50, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6EU isn&#x27;t in OpenStreetMap yet; 514 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 31 May 2011 <span class="muted">50 Cronk Y Berry, Douglas, IM2 6EU</span></td><td><a href="https://www.openstreetmap.org/node/13733575730">node 13733575730</a></td>
       </tr>
       <tr>
-        <td>52, Oak Avenue</td><td>Low confidence</td><td><code>addr:postcode=IM2 1ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>52, Oak Avenue</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 1ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM2 1ET isn&#x27;t in OpenStreetMap yet; 96 m from one in sector IM2 1.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=1pzwQcaaBjwexz9G6%2ft6cw%3d%3d">Robcom Limited</a> <span class="muted">52 OAK AVENUE, PULROSE, DOUGLAS, IM2 1ET</span></td><td><a href="https://www.openstreetmap.org/node/13720806522">node 13720806522</a></td>
       </tr>
       <tr>
-        <td>59, Cronk Y Berry</td><td>Low confidence</td><td><code>addr:postcode=IM2 6EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>59, Cronk Y Berry</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 6EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6EU isn&#x27;t in OpenStreetMap yet; 619 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 23 Dec 2021 <span class="muted">Famara, 59 Cronk Y Berry, Douglas, IM2 6EU</span></td><td><a href="https://www.openstreetmap.org/node/13733575720">node 13733575720</a></td>
       </tr>
       <tr>
-        <td>6, Strawberry Fields</td><td>Low confidence</td><td><code>addr:postcode=IM9 4BZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>6, Strawberry Fields</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM9 4BZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 4BZ isn&#x27;t in OpenStreetMap yet; 600 m from one in IM9 4B.</td>
         <td>Land transaction: Completed 06 Feb 2018 <span class="muted">6 Strawberry Fields, Croit-E-Caley, Colby, IM9 4BZ</span></td><td><a href="https://www.openstreetmap.org/way/105051144">way 105051144</a></td>
       </tr>
       <tr>
-        <td>6, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>6, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 319 m from one in IM6 1E.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=1d6j3VbGnHyIHok7Vyklmg%3d%3d">MANX VEHICLE GLASS LIMITED</a> <span class="muted">6 THE MEADOWS, KIRK MICHAEL, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976496">way 112976496</a></td>
       </tr>
       <tr>
-        <td>7, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>7, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 331 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 24 Aug 2007 <span class="muted">7 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976489">way 112976489</a></td>
       </tr>
       <tr>
-        <td>8, Oak Avenue</td><td>Low confidence</td><td><code>addr:postcode=IM2 1ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>8, Oak Avenue</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM2 1ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house number. IM2 1ET isn&#x27;t in OpenStreetMap yet; 167 m from one in sector IM2 1.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=bK%2brJib4U8v8BITD5R4WdA%3d%3d">SHOOZ BY SHAZ</a> <span class="muted">8 Oak Avenue, Douglas, IM2 1ET</span></td><td><a href="https://www.openstreetmap.org/node/13720806545">node 13720806545</a></td>
       </tr>
       <tr>
-        <td>9, The Meadows, Kirk Michael</td><td>Low confidence</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>9, The Meadows, Kirk Michael</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM6 1EU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM6 1EU isn&#x27;t in OpenStreetMap yet; 356 m from one in IM6 1E.</td>
         <td>Land transaction: Completed 24 Jan 2018 <span class="muted">9 The Meadows, Kirk Michael, IM6 1EU</span></td><td><a href="https://www.openstreetmap.org/way/112976494">way 112976494</a></td>
       </tr>
       <tr>
-        <td>Ballayelse, Corlea Road</td><td>Low confidence</td><td><code>addr:postcode=IM9 4HH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Ballayelse, Corlea Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM9 4HH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. IM9 4HH isn&#x27;t in OpenStreetMap yet; 768 m from one in IM9 4H.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=qDF3vGlqV7l5HLuGcaQo6g%3d%3d">JESH PARTNERS LIMITED</a> <span class="muted">BALLAYELSE, CORLEA ROAD, RONAGUE, CASTLETOWN, IM9 4HH</span></td><td><a href="https://www.openstreetmap.org/node/10816303526">node 10816303526</a></td>
       </tr>
       <tr>
-        <td>Bulrhenny, Richmond Hill, New Castletown Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 1JH</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 1JH isn&#x27;t in OpenStreetMap yet; 380 m from one in IM4 1J.</td>
-        <td>Land transaction: Completed 18 Nov 2015 <span class="muted">Bulrhenny, Richmond Hill, Braddan, IM4 1JH</span><br>Land transaction: Completed 24 Aug 2018 <span class="muted">Parcels Of Land Part Of Bulrhenny, Richmond Hill, Braddan, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=EyH5EBAtDRU7%2fguT0SEN3g%3d%3d">Isle of Man Home of Rest for Old Horses</a> <span class="muted">BULRHENNY COTTAGE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=MdcZAxj8QY%2bkfyvjH5VLyA%3d%3d">Lekka Valley Wines Limited</a> <span class="muted">FLAT 1, BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=gsX5HV3stcyRrkdmGqt%2fpA%3d%3d">Lekka Wines</a> <span class="muted">FLAT 1, BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=vPUInGoZ8n7biq4D7vp%2feQ%3d%3d">VILJOEN LIMITED</a> <span class="muted">FLAT 1 BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span></td><td><a href="https://www.openstreetmap.org/node/480447860">node 480447860</a></td>
-      </tr>
-      <tr>
-        <td>Burnside, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Burnside, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 362 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 19 Oct 2021 <span class="muted">Burnside, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533739">way 1199533739</a></td>
       </tr>
       <tr>
-        <td>Clough Willey, Tosaby Road</td><td>Low confidence</td><td><code>addr:postcode=IM9 3AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 3AN isn&#x27;t in OpenStreetMap yet; 655 m from one in IM9 3A.</td>
-        <td>Land transaction: Completed 08 Nov 2023 <span class="muted">Clough Willey, Tosaby Road, St Marks, IM9 3AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=uOgNEBfTJrIVGkNGPNyShg%3d%3d">Caliban Holdings Limited</a> <span class="muted">CLOUGH WILLEY, TOSABY ROAD, ST MARKS, BALLASALLA, IM9 3AN</span></td><td><a href="https://www.openstreetmap.org/way/1164447194">way 1164447194</a></td>
-      </tr>
-      <tr>
-        <td>Dreemskerry, Tynwald Road, Peel</td><td>Low confidence</td><td><code>addr:postcode=IM5 1LA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Dreemskerry, Tynwald Road, Peel</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM5 1LA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM5 1LA isn&#x27;t in OpenStreetMap yet; 48 m from one in sector IM5 1.</td>
         <td>Land transaction: Completed 27 Sep 2007 <span class="muted">Dreemskerry, 8 Tynwald Road, Peel, IM5 1LA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=RXlfMauUbo0PtbM4cZXZBQ%3d%3d">MILLER INNS LIMITED</a> <span class="muted">DREEMSKERRY, 8 TYNWALD ROAD, PEEL, IM5 1LA</span></td><td><a href="https://www.openstreetmap.org/way/147860343">way 147860343</a></td>
       </tr>
       <tr>
-        <td>Figtree Cottage, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Figtree Cottage, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 357 m from one in IM4 7A.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=6ublBZPclMkNMv2BoGVIfA%3d%3d">BIOMANN LIMITED</a> <span class="muted">Figtree Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AiWGL0lfaNg67p9WtgLYUQ%3d%3d">LAXEY RECREATION AMENITIES CONSERVATION &amp; EDUCATION FOUNDATION</a> <span class="muted">Figtree Cottage, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533733">way 1199533733</a></td>
       </tr>
       <tr>
-        <td>Glen Cottage, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Glen Cottage, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 350 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 14 Nov 2024 <span class="muted">Glen Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Land transaction: Completed 14 Nov 2024 <span class="muted">Parcel of land close to, Glen Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Land transaction: Completed 20 Nov 2020 <span class="muted">Parcel Of Land Close To Glen Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SPVQ8XIP0FV00">25/90030/C</a> <span class="muted">Glen Cottage Glen Road Laxey IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533738">way 1199533738</a></td>
       </tr>
       <tr>
-        <td>Glen View, New Road, Laxey</td><td>Low confidence</td><td><code>addr:postcode=IM4 7BF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM4 7BF isn&#x27;t in OpenStreetMap yet; 500 m from one in IM4 7B.</td>
-        <td>Land transaction: Completed 15 Dec 2022 <span class="muted">Glen View, 20 New Road, Laxey, IM4 7BF</span></td><td><a href="https://www.openstreetmap.org/way/1126198603">way 1126198603</a></td>
-      </tr>
-      <tr>
-        <td>Gumtree Cottage, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Gumtree Cottage, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 344 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 20 May 2025 <span class="muted">Gumtree Cottage, 2 Osborne Cottages, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533731">way 1199533731</a></td>
       </tr>
       <tr>
-        <td>Mauna Kea, Ramsey Road, Laxey</td><td>Low confidence</td><td><code>addr:postcode=IM4 7PY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Mauna Kea, Ramsey Road, Laxey</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7PY</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7PY isn&#x27;t in OpenStreetMap yet; 342 m from one in IM4 7P.</td>
         <td>Land transaction: Completed 02 Apr 2012 <span class="muted">Mauna Kea, Ramsey Road, Laxey, IM4 7PY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=tmyeGZv5HPwwU2gFEDB7cg%3d%3d">G S A Holdings Limited</a> <span class="muted">MAUNA KEA, RAMSEY ROAD, LAXEY, IM4 7PY</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=UxrP4z8IFFQvz3ZrRRikQA%3d%3d">Garmond Holdings Limited</a> <span class="muted">MAUNA KEA, RAMSEY ROAD, LAXEY, IM4 7PY</span></td><td><a href="https://www.openstreetmap.org/node/11123466016">node 11123466016</a></td>
       </tr>
       <tr>
-        <td>Meyrick Villas, 2, Ramsey Road, Peel</td><td>Low confidence</td><td><code>addr:postcode=IM5 1UB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Meyrick Villas, 2, Ramsey Road, Peel</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM5 1UB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM5 1UB isn&#x27;t in OpenStreetMap yet; 454 m from one in IM5 1U.</td>
         <td>Land transaction: Completed 06 Apr 2004 <span class="muted">2 Ramsey Road, Peel, IM5 1UB</span></td><td><a href="https://www.openstreetmap.org/way/147204844">way 147204844</a></td>
       </tr>
       <tr>
-        <td>Ny Croityn, Howe Road, Port Saint Mary</td><td>Low confidence</td><td><code>addr:postcode=IM9 5LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Ny Croityn, Howe Road, Port Saint Mary</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM9 5LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM9 5LB isn&#x27;t in OpenStreetMap yet; 448 m from one in IM9 5L.</td>
         <td>Land transaction: Completed 04 Sep 2024 <span class="muted">Ny Croityn, Howe Road, Port St Mary, IM9 5LB</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SQQM9XIPJ8800">25/90092/B</a> <span class="muted">Ny Croityn Howe Road Port St Mary IM9 5LB</span></td><td><a href="https://www.openstreetmap.org/way/102227039">way 102227039</a></td>
       </tr>
       <tr>
-        <td>Osborne Cottage, 34, New Road, Laxey</td><td>Low confidence</td><td><code>addr:postcode=IM4 7HS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Osborne Cottage, 34, New Road, Laxey</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7HS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM4 7HS isn&#x27;t in OpenStreetMap yet; 465 m from one in IM4 7H.</td>
         <td>Land transaction: Completed 14 Feb 2025 <span class="muted">Osborne Cottage, 34 New Road, Laxey, IM4 7HS</span></td><td><a href="https://www.openstreetmap.org/way/1126198594">way 1126198594</a></td>
       </tr>
       <tr>
-        <td>Palm Lea, Glen Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>Palm Lea, Glen Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 317 m from one in IM4 7A. Also given: IM4 7AU (1), against 2 for IM4 7AJ.</td>
         <td>Land transaction: Completed 23 Apr 2025 <span class="muted">Palm Lea, Glen Road, Laxey, IM4 7AU</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SR49WTIPJCH00">25/90126/B</a> <span class="muted">Palm Lea Glen Road Laxey IM4 7AJ</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=STOPOOIPK6D00">25/90323/MCH</a> <span class="muted">Palm Lea Glen Road Laxey IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533727">way 1199533727</a></td>
       </tr>
       <tr>
-        <td>Quarry Cottage, Quarry Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 7NU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Quarry Cottage, Quarry Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7NU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7NU isn&#x27;t in OpenStreetMap yet; 16 m from one in sector IM4 7.</td>
         <td>Land transaction: Completed 21 Apr 2008 <span class="muted">Quarry Cottage, Quarry Road, Laxey, IM4 7NU</span></td><td><a href="https://www.openstreetmap.org/way/1198473804">way 1198473804</a></td>
       </tr>
       <tr>
-        <td>Stafflands Cottage, Ballafayle, Maughold</td><td>Low confidence</td><td><code>addr:postcode=IM7 1EB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Stafflands Cottage, Ballafayle, Maughold</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM7 1EB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM7 1EB isn&#x27;t in OpenStreetMap yet; 646 m from one in sector IM7 1.</td>
         <td>Land transaction: Completed 20 Feb 2025 <span class="muted">Stafflands Cottage, Ballafayle, Maughold, IM7 1EB</span></td><td><a href="https://www.openstreetmap.org/way/526688489">way 526688489</a></td>
       </tr>
       <tr>
-        <td>The Hibernian, Hibernia</td><td>Low confidence</td><td><code>addr:postcode=IM7 1ER</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The Hibernian, Hibernia</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM7 1ER</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM7 1ER isn&#x27;t in OpenStreetMap yet; 301 m from one in IM7 1E.</td>
         <td>Land transaction: Completed 24 Dec 2025 <span class="muted">The Hibernian, Hibernia, Maughold, IM7 1ER</span></td><td><a href="https://www.openstreetmap.org/node/475393900">node 475393900</a></td>
       </tr>
       <tr>
-        <td>The Mill House, Old Castletown Road, Santon</td><td>Low confidence</td><td><code>addr:postcode=IM4 1EX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The Mill House, Old Castletown Road, Santon</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 1EX</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. IM4 1EX isn&#x27;t in OpenStreetMap yet; 518 m from one in IM4 1E.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=LNMk0uqc0Z99qmmmSA8t6Q%3d%3d">RJDC Company Limited</a> <span class="muted">THE MILL HOUSE, OLD CASTLETOWN ROAD, SANTON, IM4 1EX</span></td><td><a href="https://www.openstreetmap.org/way/1098963896">way 1098963896</a></td>
       </tr>
       <tr>
-        <td>The New Inn, New Road, Laxey</td><td>Low confidence</td><td><code>addr:postcode=IM4 7HS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The New Inn, New Road, Laxey</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM4 7HS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7HS isn&#x27;t in OpenStreetMap yet; 433 m from one in IM4 7H.</td>
         <td>Land transaction: Completed 21 Feb 2024 <span class="muted">The New Inn, New Road, Laxey, IM4 7HS</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TJ930YIPMVK00">26/00751/B</a> <span class="muted">Former Car Park The New Inn New Road Laxey IM4 7HS</span></td><td><a href="https://www.openstreetmap.org/way/1126198593">way 1126198593</a></td>
       </tr>
       <tr>
-        <td>Walton Cottage, Ballakillowey Road</td><td>Low confidence</td><td><code>addr:postcode=IM9 4BN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Walton Cottage, Ballakillowey Road</td><td>Low confidence, new postcode</td><td><code>addr:postcode=IM9 4BN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM9 4BN isn&#x27;t in OpenStreetMap yet; 316 m from one in IM9 4B.</td>
         <td>Land transaction: Completed 12 Dec 2007 <span class="muted">Walton Cottage, Ballakillowey Road, Colby, Rushen, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=f9MFgYdvoC47mHwWvsY%2fUw%3d%3d">Drill Manx Limited</a> <span class="muted">WALTON COTTAGE, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2bHD89Ku0KT6h8PFc0h3j%2bg%3d%3d">Lemonia Limited</a> <span class="muted">WALTON COTTAGE, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=FWqZ0xtAmiXLIHSYkScHyQ%3d%3d">SASSY</a> <span class="muted">WALTON COTTAGE, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=4GDrUcecy4iG%2fbxC1DfmiQ%3d%3d">Sassy Hands Feet Hair and Beauty Spa</a> <span class="muted">WALTON COTTAGE, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=WDNB2m4h3m6xVDQ2qKth0Q%3d%3d">happy feet</a> <span class="muted">WALTON COTTAGE, BALLAKILLOWEY ROAD, COLBY, IM9 4BN</span></td><td><a href="https://www.openstreetmap.org/way/104864201">way 104864201</a></td>
+      </tr>
+      <tr>
+        <td>1, Second Avenue, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM3 4LD</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM3 4LD is only in OpenStreetMap further away; 773 m from one in sector IM3 4.</td>
+        <td>Land transaction: Completed 15 Jan 2021 <span class="muted">1 Second Avenue, Onchan, IM3 4LD</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=a9%2bgw3IDEqm0%2bEhDht7lLA%3d%3d">TAWANS THAI KITCHEN</a> <span class="muted">1 Second Avenue, Onchan, IM3 4LD</span></td><td><a href="https://www.openstreetmap.org/way/1339064449">way 1339064449</a></td>
+      </tr>
+      <tr>
+        <td>2, Second Avenue, Douglas</td><td>Low confidence</td><td><code>addr:postcode=IM3 4LE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM3 4LE is only in OpenStreetMap further away; 723 m from one in sector IM3 4.</td>
+        <td>Land transaction: Completed 15 Dec 2022 <span class="muted">2 Second Avenue, Onchan, IM3 4LE</span></td><td><a href="https://www.openstreetmap.org/way/1339064447">way 1339064447</a></td>
+      </tr>
+      <tr>
+        <td>Bulrhenny, Richmond Hill, New Castletown Road</td><td>Low confidence</td><td><code>addr:postcode=IM4 1JH</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 1JH is only in OpenStreetMap further away; 380 m from one in IM4 1J.</td>
+        <td>Land transaction: Completed 18 Nov 2015 <span class="muted">Bulrhenny, Richmond Hill, Braddan, IM4 1JH</span><br>Land transaction: Completed 24 Aug 2018 <span class="muted">Parcels Of Land Part Of Bulrhenny, Richmond Hill, Braddan, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=EyH5EBAtDRU7%2fguT0SEN3g%3d%3d">Isle of Man Home of Rest for Old Horses</a> <span class="muted">BULRHENNY COTTAGE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=MdcZAxj8QY%2bkfyvjH5VLyA%3d%3d">Lekka Valley Wines Limited</a> <span class="muted">FLAT 1, BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=gsX5HV3stcyRrkdmGqt%2fpA%3d%3d">Lekka Wines</a> <span class="muted">FLAT 1, BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=vPUInGoZ8n7biq4D7vp%2feQ%3d%3d">VILJOEN LIMITED</a> <span class="muted">FLAT 1 BULRHENNY HOUSE, RICHMOND HILL, DOUGLAS, IM4 1JH</span></td><td><a href="https://www.openstreetmap.org/node/480447860">node 480447860</a></td>
+      </tr>
+      <tr>
+        <td>Clough Willey, Tosaby Road</td><td>Low confidence</td><td><code>addr:postcode=IM9 3AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 3AN is only in OpenStreetMap further away; 655 m from one in IM9 3A.</td>
+        <td>Land transaction: Completed 08 Nov 2023 <span class="muted">Clough Willey, Tosaby Road, St Marks, IM9 3AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=uOgNEBfTJrIVGkNGPNyShg%3d%3d">Caliban Holdings Limited</a> <span class="muted">CLOUGH WILLEY, TOSABY ROAD, ST MARKS, BALLASALLA, IM9 3AN</span></td><td><a href="https://www.openstreetmap.org/way/1164447194">way 1164447194</a></td>
+      </tr>
+      <tr>
+        <td>Glen View, New Road, Laxey</td><td>Low confidence</td><td><code>addr:postcode=IM4 7BF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM4 7BF is only in OpenStreetMap further away; 500 m from one in IM4 7B.</td>
+        <td>Land transaction: Completed 15 Dec 2022 <span class="muted">Glen View, 20 New Road, Laxey, IM4 7BF</span></td><td><a href="https://www.openstreetmap.org/way/1126198603">way 1126198603</a></td>
       </tr>
       <tr>
         <td>1 Eyreton Terrace, Peel Road, Crosby</td><td>Conflicting postcodes</td><td></td>
