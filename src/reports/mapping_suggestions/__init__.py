@@ -35,7 +35,7 @@ Writes:
                   Manx street names reports use to link to them (improve.py)
 """
 
-# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man OpenStreetMap Mapping Suggestions"
 SHORT_TITLE = "Mapping suggestions"
 
@@ -239,7 +239,7 @@ def map_html(tasks, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     tabs = '<button data-mode="" class="active">All</button>' + "".join(
         f'<button data-mode="{m}">{html.escape(label)}</button>' for m, label in MODES.items())
-    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
+    return HEAD.format(title=page_title(SHORT_TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(intro_text(tasks))} <a href="list.html">Tables of every task</a></p>')}
@@ -360,7 +360,7 @@ def list_html(tasks, updated):
         <td class="num">{len(t['suggestions']):,}</td><td>{t['summary']}</td>
         <td><a href="index.html#{t['id']}">Map</a> · <a href="tasks/{t['id']}.geojson">GeoJSON</a></td></tr>"""
         for t in tasks)
-    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

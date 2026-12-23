@@ -26,7 +26,7 @@ Writes:
   list.html   tables of the course roads, the features and the issues
 """
 
-# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man TT Mountain Course"
 SHORT_TITLE = "TT course"
 
@@ -268,7 +268,7 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
+    return HEAD.format(title=page_title(SHORT_TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Tables of roads, features and issues</a></p>')}
@@ -358,7 +358,7 @@ def list_html(summary, road_groups, items, gaps, updated):
         for k, label in KINDS.items() if summary["by_kind"][k]
     )
 
-    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

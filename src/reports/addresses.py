@@ -29,7 +29,7 @@ Writes:
 """
 
 
-# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man Addresses"
 SHORT_TITLE = "Addresses"
 
@@ -234,7 +234,7 @@ def map_html(summary, updated):
         f'<optgroup label="{heading}">{options((r["slug"], r["name"]) for r in rows)}</optgroup>'
         for heading, rows in settlements.grouped(summary["by_place"], lambda r: r["type"]))
     missing_options = options((part, f"No {spec['label'].lower()}") for part, spec in PARTS.items())
-    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
+    return HEAD.format(title=page_title(SHORT_TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{e(stats_text(summary))} {summary["suggested"]:,} have a mapping suggestion to improve them. '
@@ -302,7 +302,7 @@ def list_html(summary, updated):
     part_heads = "".join(f'<th class="num" data-type="num">No {e(spec["label"].lower())}</th>' for spec in PARTS.values())
     task_heads = "".join(f'<th class="num" data-type="num">{e(text)}</th>' for text in SUGGESTION_TASKS.values())
 
-    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

@@ -28,7 +28,7 @@ update.py --wikidata.
 """
 
 
-# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man Registered Buildings"
 SHORT_TITLE = "Registered buildings"
 
@@ -511,7 +511,7 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
+    return HEAD.format(title=page_title(SHORT_TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>')}
@@ -567,7 +567,7 @@ def list_html(summary, buildings, updated):
     osm_only = (f" {summary['osm_only']} RB numbers used in OpenStreetMap are not in the register."
                 if summary["osm_only"] else "")
 
-    return HEAD.format(title=page_title(f"{TITLE}: table"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: table"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

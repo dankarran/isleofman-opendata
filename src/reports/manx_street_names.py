@@ -89,7 +89,7 @@ def write_moved_pages(output_dir):
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{page_title(TITLE)}</title>
+  <title>{page_title(SHORT_TITLE)}</title>
   <meta http-equiv="refresh" content="0; url={new}.html">
   <link rel="canonical" href="{new}.html">
 </head>
@@ -228,7 +228,7 @@ def write_place_index(output_dir, summaries, updated):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{page_title(TITLE)}</title>
+  <title>{page_title(SHORT_TITLE)}</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>

@@ -21,7 +21,7 @@ SOURCES = {
     "mapillary": "Mapillary",
 }
 
-# title: page headings and <title>; short_title: home page cards and the reports index
+# title: page headings; short_title: <title>, home page cards and the reports index
 # sources: keys of SOURCES, for the data the report is built from
 REPORTS = [
     {

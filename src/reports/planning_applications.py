@@ -44,7 +44,7 @@ Writes:
 """
 
 
-# TITLE: page headings and <title>, for findability; SHORT_TITLE: home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
 TITLE = "Isle of Man New Planning Applications"
 SHORT_TITLE = "New planning applications"
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
@@ -370,7 +370,7 @@ def map_html(summary, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
+    return HEAD.format(title=page_title(SHORT_TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'''<p>{html.escape(stats_text(summary))} {html.escape(map_stats_text(summary))}</p>
@@ -407,7 +407,7 @@ def map_html(summary, updated):
 def list_html(summary, updated):
     e = html.escape
     type_options = "".join(f'<option>{e(t["type"])}</option>' for t in sorted(summary["types"], key=lambda t: t["type"]))
-    return HEAD.format(title=page_title(f"{TITLE}: all applications"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: all applications"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">
@@ -472,7 +472,7 @@ def summary_html(summary, updated):
     )
     with_landuse = sum(l["total"] for l in summary["landuses"])
 
-    return HEAD.format(title=page_title(f"{TITLE}: summary"), extra="") + f"""
+    return HEAD.format(title=page_title(f"{SHORT_TITLE}: summary"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">
