@@ -13,7 +13,8 @@ datasets.json:
                a title, optional group and summary, an optional readme of its own (linked from its name), files: a path
                (relative to the datasets.json file) and an optional label, such as "2011-2023",
                and optional reports: the slugs (from reports/reports.json) of reports built
-               closely on the dataset, linked from its tile
+               closely on the dataset, linked from its tile, and projects: the name and url of
+               other sites and apps that show what can be done with the data, also linked from it
 
 A dataset's tile also links to the mapping suggestions tasks that use it, from
 reports/mapping-suggestions/tasks.json (written with the report), where each task lists its datasets
@@ -84,8 +85,8 @@ def tile(main, provider, dataset, reports, tasks):
         extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
         links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
 
-    # a header with the name and group, the summary and files, then what uses the dataset: its reports and the
-    # mapping suggestions tasks, at the foot of the tile
+    # a header with the name and group, the summary and files, then what uses the dataset: its reports, the
+    # mapping suggestions tasks and example projects elsewhere, at the foot of the tile
     # the id gives each tile an address, such as #datasets-govim-companies, used by the main README
     anchor = html.escape(f'datasets-{provider["provider"]["key"]}-{dataset["slug"]}')
     lines = [f'      <li class="tile" id="{anchor}">', '        <div class="tile-head">', f"          {title}"]
@@ -116,6 +117,11 @@ def tile(main, provider, dataset, reports, tasks):
                  f'{html.escape(t["title"])}</a> <span class="count" title="Suggestions">{t["suggestions"]:,}</span></div>'
                  for t in used]
         uses.append('<div class="tile-label">Mapping suggestions</div>' + "".join(items))
+    projects = dataset.get("projects", [])
+    if projects:
+        items = [f'<div class="tile-link"><a href="{html.escape(p["url"])}">{html.escape(p["name"])}</a></div>'
+                 for p in projects]
+        uses.append(f'<div class="tile-label">Example project{"s" if len(projects) > 1 else ""}</div>' + "".join(items))
     if uses:
         lines.append('        <div class="tile-foot">')
         lines += [f'          <div class="tile-group">{u}</div>' for u in uses]

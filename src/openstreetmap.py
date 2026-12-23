@@ -508,6 +508,8 @@ def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
             entry["readme"] = source["readme"]
         if source.get("reports"):
             entry["reports"] = source["reports"]
+        if source.get("projects"):
+            entry["projects"] = source["projects"]
         entry["files"] = [{"path": "outputs/" + dataset_dir + "/" + source["label"] + "." + fmt}
                           for fmt in ["csv", "geojson"] if fmt in source["output_formats"]]
         return entry
