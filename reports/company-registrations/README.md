@@ -7,7 +7,7 @@ Companies, business names, foundations and partnerships registered since 2024 th
 ## What's in it
 
   * Counts by year, postcode district, type of registration, month and land use.
-  * A map placing each company at its registered postcode, coloured by the urban land use area it falls in, with a list that can be filtered by type and sorted by date or name.
+  * A map placing each company at its registered postcode, coloured by the urban land use area it falls in (or is within 10 m of, such as on a road beside it), with a list that can be filtered by type and sorted by date or name.
   * A table page listing the companies, sortable by any column.
   * Both pages have a tab for each year and for the latest 30 days.
   * A summary page listing:

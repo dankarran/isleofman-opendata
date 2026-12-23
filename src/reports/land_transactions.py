@@ -11,7 +11,7 @@ from src.reports.updated import generated, format_date
 from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
-    LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
+    LANDUSE_BUFFER_M, LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
     locate, approximate, address_postcode, district_sort_key, year_cells, year_headers, closest_link,
     json_script, plural, landuse_file,
 )
@@ -556,7 +556,8 @@ def summary_html(summary, updated):
       </tbody>
     </table>
     <p class="muted">For the {with_landuse:,} transactions on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in. Only urban land use is included, so
+      (<code>landuse=*</code>) that their postcode's point falls in, or is within {LANDUSE_BUFFER_M} m of
+      (such as on a road beside it). Only urban land use is included, so
       transactions in the countryside, and in towns where no land use area is mapped yet, are counted as no urban
       land use mapped. Approximate location: postcode not in OpenStreetMap, placed in its sector, where the land
       use says little.</p>

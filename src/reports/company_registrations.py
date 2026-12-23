@@ -8,7 +8,9 @@ import hashlib
 import difflib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
+from pyproj import Transformer
 from shapely.geometry import shape, Point
+from shapely.ops import transform
 from shapely.strtree import STRtree
 from src.helpers import log
 from src.reports.updated import generated, format_date
@@ -283,8 +285,17 @@ def closest_boundary(postcode, boundaries):
     return None
 
 
+# How far outside a land use area a point can be and still count as in it, in metres. Areas are often drawn to
+# the edge of the road, so a point on a road between two of them would otherwise be in neither.
+LANDUSE_BUFFER_M = 10
+
+# For distances in metres
+to_metres = Transformer.from_crs("EPSG:4326", "EPSG:32630", always_xy=True).transform
+
+
 class LanduseLookup:
-    """The urban land use area a point falls in (the smallest, where they overlap)."""
+    """The urban land use area a point falls in (the smallest, where they overlap), or if it's in none, the
+    nearest within LANDUSE_BUFFER_M."""
 
     def __init__(self, path):
         with open(path) as fp:
@@ -294,7 +305,7 @@ class LanduseLookup:
             p = f["properties"]
             landuse = p.get("landuse") or ""
             self.areas.append({
-                "geometry": shape(f["geometry"]),
+                "geometry": transform(to_metres, shape(f["geometry"])),
                 "key": landuse if landuse in LANDUSE else "other",
                 "landuse": landuse,
                 "name": p.get("name") or "",
@@ -302,11 +313,12 @@ class LanduseLookup:
         self.tree = STRtree([a["geometry"] for a in self.areas])
 
     def find(self, lon, lat):
-        point = Point(lon, lat)
+        point = Point(*to_metres(lon, lat))
         hits = [self.areas[i] for i in self.tree.query(point, predicate="within")]
-        if not hits:
-            return None
-        return min(hits, key=lambda a: a["geometry"].area)
+        if hits:
+            return min(hits, key=lambda a: a["geometry"].area)
+        near = [self.areas[i] for i in self.tree.query(point, predicate="dwithin", distance=LANDUSE_BUFFER_M)]
+        return min(near, key=lambda a: a["geometry"].distance(point), default=None)
 
 
 def district_places():
@@ -908,8 +920,8 @@ def summary_html(summary, updated):
       </tbody>
     </table>
     <p class="muted">For the {mapped_landuse:,} companies on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in. Much of Douglas town centre, where many
-      registered offices are, has no land use area mapped yet.</p>
+      (<code>landuse=*</code>) that their postcode's point falls in, or is within {LANDUSE_BUFFER_M} m of
+      (such as on a road beside it).</p>
 
     <h2>By month</h2>
     <table class="cr-summary cr-months">

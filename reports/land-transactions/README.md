@@ -7,7 +7,7 @@ Land and property transactions completed since 2024, with their prices, mapped a
 ## What's in it
 
   * Counts and median prices by year and postcode district, and counts by parish, price band, month and land use.
-  * A map placing each transaction at its postcode, coloured by the urban land use area it falls in, with a list that can be filtered by price band and sorted by date or price.
+  * A map placing each transaction at its postcode, coloured by the urban land use area it falls in (or is within 10 m of, such as on a road beside it), with a list that can be filtered by price band and sorted by date or price.
   * A table page listing the transactions, sortable by any column.
   * Both pages open on the latest 60 days (long enough to always span more than one monthly update), with a tab for each year.
   * A summary page listing the postcodes not yet in OpenStreetMap.
