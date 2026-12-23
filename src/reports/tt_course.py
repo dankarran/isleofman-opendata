@@ -26,7 +26,7 @@ Writes:
   list.html   tables of the course roads, the features and the issues
 """
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
 TITLE = "Isle of Man TT Mountain Course"
 SHORT_TITLE = "TT course"
 

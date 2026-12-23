@@ -10,9 +10,9 @@ Shared parts of the report pages
 def breadcrumbs(short_title):
     """
     Breadcrumbs of a page under a report's main page, which is linked by its short title. The main pages don't have
-    any, as the site's header links to the home page.
+    any, as the site's header links to the list of reports, and highlights it.
     """
-    return f'<p class="crumbs"><a href="../../index.html#reports">Reports</a> / <a href="index.html">{short_title}</a></p>'
+    return f'<p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">{short_title}</a></p>'
 
 
 def page_footer(updated):

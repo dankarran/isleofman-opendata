@@ -493,7 +493,7 @@ def generate_postcode_boundaries(interactive=True):
 
 def write_datasets_json(tag_sources, postcode_boundary_sources, other_sources):
     """
-    Write datasets.json, the list of OpenStreetMap datasets on the GitHub Pages home page
+    Write datasets.json, the list of OpenStreetMap datasets on the GitHub Pages Datasets page
     (built by the publish-reports workflow, alongside the other providers' datasets.json files).
     The postcode boundaries share one tile, with a file for each level.
     """

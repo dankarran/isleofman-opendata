@@ -26,7 +26,7 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
 TITLE = "Isle of Man Postboxes"
 SHORT_TITLE = "Postboxes"
 

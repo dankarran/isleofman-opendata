@@ -12,38 +12,38 @@ Share what you know about a place, tell us about a mistake, or add to the map fr
 
 ## Datasets
 
-**[View the datasets](https://dankarran.github.io/isleofman-opendata/#datasets)**
+**[View the datasets](https://dankarran.github.io/isleofman-opendata/datasets/)**
 
 CSV and GeoJSON files, with a summary of each dataset, download links and further details.
 
 **Isle of Man Government**
 
-  * [Companies](https://dankarran.github.io/isleofman-opendata/#datasets-govim-companies)
-  * [Land transactions](https://dankarran.github.io/isleofman-opendata/#datasets-govim-land-transactions)
-  * [Planning applications](https://dankarran.github.io/isleofman-opendata/#datasets-govim-planning-applications)
-  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/#datasets-govim-registered-buildings)
+  * [Companies](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-govim-companies)
+  * [Land transactions](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-govim-land-transactions)
+  * [Planning applications](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-govim-planning-applications)
+  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-govim-registered-buildings)
 
 **OpenStreetMap**
 
-  * [OpenStreetMap datasets](https://dankarran.github.io/isleofman-opendata/#datasets-osm): addresses, buildings, places, Manx names, shops, boundaries and more
+  * [OpenStreetMap datasets](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-osm): addresses, buildings, places, Manx names, shops, boundaries and more
 
 **Microsoft**
 
-  * [Building footprints](https://dankarran.github.io/isleofman-opendata/#datasets-microsoft-global-ml-building-footprints)
+  * [Building footprints](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-microsoft-global-ml-building-footprints)
 
 **Mapillary**
 
-  * [Street-level image sequences](https://dankarran.github.io/isleofman-opendata/#datasets-mapillary-sequences)
+  * [Street-level image sequences](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-mapillary-sequences)
 
 **Wikidata**
 
-  * [Country names in Manx](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-country-names)
-  * [Manx place names](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-manx-place-names)
-  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-registered-buildings)
+  * [Country names in Manx](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-country-names)
+  * [Manx place names](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-manx-place-names)
+  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-registered-buildings)
 
 ## Reports
 
-**[View the reports](https://dankarran.github.io/isleofman-opendata/#reports)**
+**[View the reports](https://dankarran.github.io/isleofman-opendata/reports/)**
 
 Maps and tables built from the datasets. Follow the "more" link beside a report for further details. To share what you're looking at in a report, copy the page's address; the [reports README](reports/README.md) has more on this.
 

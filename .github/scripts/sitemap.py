@@ -2,7 +2,7 @@
 Write sitemap.xml for the published site, listing its HTML pages.
 
 Pages that only send visitors on to another address are left out. Report pages are dated from
-reports/reports.json, and the home page from the most recently updated report.
+reports/reports.json, and the list of them from the most recently updated report.
 
 Usage: python3 sitemap.py <site directory>
 """
@@ -35,7 +35,7 @@ def pages(site_dir):
 
 
 def last_modified(page, updated):
-    if page == "index.html":
+    if page == "reports/index.html":
         return max(updated.values(), default=None)
     parts = page.split("/")
     return updated.get(parts[1]) if parts[0] == "reports" and len(parts) > 2 else None

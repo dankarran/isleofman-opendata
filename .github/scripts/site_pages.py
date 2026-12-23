@@ -1,15 +1,17 @@
 """
-Fill in the Datasets section, the list of open data providers and the licence footer of the
-GitHub Pages home page from the datasets.json file in each provider's data directory
-(data/*/datasets.json), with a tile for each dataset linking to its CSV and GeoJSON files.
+Write the site's main pages: the home page (index.html), and the lists of reports (reports/index.html) and datasets
+(datasets/index.html), each with a tile for every report or dataset.
 
-Usage: python3 home_datasets.py <main checkout> <home page>
+The reports come from reports/reports.json (written with them), and the datasets, the open data providers and their
+licences from the datasets.json file in each provider's data directory (data/*/datasets.json).
+
+Usage: python3 site_pages.py <main checkout> <site directory>
 
 datasets.json:
   provider     key (badge-<key> in reports/assets/style.css), name, url and attribution (HTML for the footer)
   order        where the provider comes on the page
   readme       optional: the provider's README, relative to the file, linked above its tiles
-  datasets     each with a slug (its address on the page is #datasets-<provider key>-<slug>),
+  datasets     each with a slug (its address is datasets/#datasets-<provider key>-<slug>),
                a title, optional group and summary, an optional readme of its own (linked from its name), files: a path
                (relative to the datasets.json file) and an optional label, such as "2011-2023",
                and optional reports: the slugs (from reports/reports.json) of reports built
@@ -25,8 +27,11 @@ import glob
 import html
 import json
 import os
-import re
 import sys
+from datetime import date
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from src.page_layout import SITE_NAME, page_title, site_footer, site_header
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "dankarran/isleofman-opendata")
 FORMATS = {".csv": "CSV", ".geojson": "GeoJSON"}
@@ -51,8 +56,9 @@ def load(main):
 
 
 def load_reports(main):
+    """The reports, as listed in reports.json"""
     with open(os.path.join(main, "reports", "reports.json")) as fp:
-        return {r["slug"]: r.get("short_title") or r["title"] for r in json.load(fp)}
+        return json.load(fp)
 
 
 def load_tasks(main):
@@ -67,7 +73,7 @@ def load_tasks(main):
     return by_dataset
 
 
-def tile(main, provider, dataset, reports, tasks):
+def dataset_tile(main, provider, dataset, reports, tasks):
     base = provider["dir"]
     readme = dataset.get("readme")
     title = html.escape(dataset["title"])
@@ -87,7 +93,7 @@ def tile(main, provider, dataset, reports, tasks):
 
     # a header with the name and group, the summary and files, then what uses the dataset: its reports, the
     # mapping suggestions tasks and example projects elsewhere, at the foot of the tile
-    # the id gives each tile an address, such as #datasets-govim-companies, used by the main README
+    # the id gives each tile an address, such as #datasets-govim-companies, used by the main README (and by older links to the home page, which sends them on)
     anchor = html.escape(f'datasets-{provider["provider"]["key"]}-{dataset["slug"]}')
     lines = [f'      <li class="tile" id="{anchor}">', '        <div class="tile-head">', f"          {title}"]
     if dataset.get("group"):
@@ -108,12 +114,12 @@ def tile(main, provider, dataset, reports, tasks):
     uses = []
     related = [slug for slug in dataset.get("reports", []) if slug in reports]
     if related:
-        items = [f'<div class="tile-link"><a href="reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a></div>'
+        items = [f'<div class="tile-link"><a href="../reports/{html.escape(slug)}/index.html">{html.escape(reports[slug])}</a></div>'
                  for slug in related]
         uses.append(f'<div class="tile-label">Report{"s" if len(related) > 1 else ""}</div>' + "".join(items))
     used = tasks.get(f'{provider["provider"]["key"]}:{dataset.get("slug")}', [])
     if used:
-        items = [f'<div class="tile-link"><a href="reports/mapping-suggestions/index.html#{html.escape(t["id"])}">'
+        items = [f'<div class="tile-link"><a href="../reports/mapping-suggestions/index.html#{html.escape(t["id"])}">'
                  f'{html.escape(t["title"])}</a> <span class="count" title="Suggestions">{t["suggestions"]:,}</span></div>'
                  for t in used]
         uses.append('<div class="tile-label">Mapping suggestions</div>' + "".join(items))
@@ -142,7 +148,7 @@ def datasets_html(main, providers, reports, tasks):
         parts.append(f'\n    <h3 id="datasets-{html.escape(info["key"])}">'
                      f'<span class="badge badge-{html.escape(info["key"])}">{html.escape(info["name"])}</span>{more}</h3>')
         parts.append('    <ul class="cards">')
-        parts += [tile(main, p, d, reports, tasks) for d in p["datasets"]]
+        parts += [dataset_tile(main, p, d, reports, tasks) for d in p["datasets"]]
         parts.append("    </ul>")
     return "\n".join(parts)
 
@@ -153,37 +159,126 @@ def providers_html(providers):
     return '    <ul class="plain">\n' + "\n".join(items) + "\n    </ul>"
 
 
-def footer_html(providers):
+def licences_html(providers):
     lines = [f"        {p['provider']['attribution']}" for p in providers if p["provider"].get("attribution")]
-    return "<footer>\n      <p>\n" + "\n".join(lines) + "</p>\n    </footer>"
+    return '    <p class="licences">\n' + "\n".join(lines) + "</p>"
 
 
-def replace(page, pattern, text, what):
-    page, count = re.subn(pattern, lambda m: m.group(1) + text + m.group(2), page, count=1, flags=re.S)
-    if not count:
-        raise SystemExit(f"{what} not found in the home page")
-    return page
+def report_tile(r):
+    """Laid out like a dataset's tile, with where the report's data comes from and when it was updated at the foot"""
+    sources = r.get("sources") or []
+    label = f'<span class="tile-label">Provider{"s" if len(sources) > 1 else ""}</span>' if sources else ""
+    updated = ""
+    if r.get("updated"):
+        d = date.fromisoformat(r["updated"])
+        updated = f'<span class="updated">Updated {d.day} {d:%b %Y}</span>'
+    # coloured by badge-<key> in reports/assets/style.css
+    badges = " ".join(f'<span class="badge badge-{html.escape(s["key"])}">{html.escape(s["label"])}</span>' for s in sources)
+    foot = ""
+    if label or updated:
+        foot = (f'''        <div class="tile-foot">
+          <div>
+            <div class="tile-meta">{label}{updated}</div>
+            <div class="badges">{badges}</div>
+          </div>
+        </div>
+''')
+    return f'''      <li class="tile">
+        <div class="tile-head">
+          <a href="{html.escape(r["slug"])}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>
+        </div>
+        <div class="tile-body">
+          <p>{r["summary"]}</p>
+        </div>
+{foot}      </li>'''
 
 
-def main():
-    main_dir, home = sys.argv[1], sys.argv[2]
+def page_html(title, description, root, header, body, end=""):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <link rel="stylesheet" href="{root}reports/assets/style.css">
+</head>
+<body>
+  {header}
+  <main class="page">
+{body}
+  </main>{end}
+</body>
+</html>
+"""
+
+
+def home_html(reports, providers):
+    count = sum(len(p["datasets"]) for p in providers)
+    body = f"""    <p class="lede">This project takes open data for the Isle of Man and creates new data products from it:
+      cleaned and combined datasets, plus reports built on top of them.
+      The data and code live on <a href="https://github.com/{REPO}">GitHub</a>.</p>
+    <p><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
+      or add to the map.</p>
+
+    <div class="sections">
+      <a id="reports" href="reports/index.html">
+        <h2>Reports</h2>
+        <p>Maps and tables to explore, from street names and postcodes to planning applications and the TT course.</p>
+        <p class="count">{len(reports)} reports</p>
+      </a>
+      <a id="datasets" href="datasets/index.html">
+        <h2>Datasets</h2>
+        <p>Cleaned and combined data to download as CSV and GeoJSON files, for your own maps, apps and research.</p>
+        <p class="count">{count} datasets from {len(providers)} providers</p>
+      </a>
+    </div>
+
+    <h2 id="sources">Open data providers and licences</h2>
+{providers_html(providers)}
+{licences_html(providers)}"""
+    # the datasets were once listed here, so send on links to one of them or to a provider's
+    end = """
+  <script>
+    if (location.hash.startsWith("#datasets-")) location.replace("datasets/index.html" + location.hash);
+  </script>"""
+    return page_html(SITE_NAME, "New data products built from open data for the Isle of Man.", "",
+                     site_header(root="", home=True), body, end)
+
+
+def section_html(name, description, body):
+    """The page of a section of the site, which is a directory with the section's name"""
+    return page_html(page_title(name), description, "../", site_header(root="../", section=name, index=True),
+                     f"    <h1>{name}</h1>\n{body}", f"\n  {site_footer(root='../')}")
+
+
+def reports_html(reports):
+    return ("    <p>Maps and tables built from open data for the Isle of Man.</p>\n"
+            '    <ul class="cards">\n' + "\n".join(report_tile(r) for r in reports) + "\n    </ul>")
+
+
+def write(path, page):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fp:
+        fp.write(page)
+
+
+def main(main_dir, site_dir):
     providers = load(main_dir)
-    missing = {slug for p in providers for d in p["datasets"] for slug in d.get("reports", [])} - set(load_reports(main_dir))
+    reports = load_reports(main_dir)
+    names = {r["slug"]: r.get("short_title") or r["title"] for r in reports}
+    missing = {slug for p in providers for d in p["datasets"] for slug in d.get("reports", [])} - set(names)
     if missing:
         raise SystemExit(f"Unknown reports in datasets.json: {', '.join(sorted(missing))}")
-    with open(home) as fp:
-        page = fp.read()
 
-    page = replace(page, r'(<h2 id="datasets">[^<]*</h2>\n).*?(\n\s*<h2 )', datasets_html(main_dir, providers, load_reports(main_dir), load_tasks(main_dir)),
-                   "Datasets section")
-    page = replace(page, r'(<h2 id="sources">[^<]*</h2>\n).*?(\n\s*(?:<h2 |<footer>))', providers_html(providers),
-                   "Open data providers list")
-    page = replace(page, r'(\n\s*)<footer>.*?</footer>()', footer_html(providers), "Footer")
-
-    with open(home, "w") as fp:
-        fp.write(page)
-    print(f"{sum(len(p['datasets']) for p in providers)} datasets from {len(providers)} providers")
+    write(os.path.join(site_dir, "index.html"), home_html(reports, providers))
+    write(os.path.join(site_dir, "reports", "index.html"),
+          section_html("Reports", "Maps and tables built from open data for the Isle of Man.", reports_html(reports)))
+    write(os.path.join(site_dir, "datasets", "index.html"),
+          section_html("Datasets", "Open datasets for the Isle of Man to download as CSV and GeoJSON files.",
+                       datasets_html(main_dir, providers, names, load_tasks(main_dir))))
+    print(f"{len(reports)} reports, and {sum(len(p['datasets']) for p in providers)} datasets from {len(providers)} providers")
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:3])

@@ -100,7 +100,7 @@ python update.py --companies-latest --companies-unindexed --companies-latest-det
 
 ## Datasets on GitHub Pages
 
-The Datasets section of the GitHub Pages home page is built by the publish workflow (`.github/scripts/home_datasets.py`) from a `datasets.json` file in each provider's data directory (`data/gov.im`, `data/openstreetmap`, `data/microsoft`, `data/mapillary`, `data/wikidata`). Each file names the provider and lists its datasets, each with a title, an optional group and summary, its README, its CSV and GeoJSON files (paths relative to the file) and, under `reports`, the slugs of any reports built closely on it (from `reports/reports.json`), which its tile links to. It can also link to example projects elsewhere that use the same data, listed under `projects` with a `name` and `url`; add them to the list of projects in the [README](README.md) too. Add a dataset by adding it to its provider's file; a new provider needs a new `datasets.json` and, for its badge colour, a `badge-<key>` style in `reports/assets/style.css`. The OpenStreetMap file is generated from `sources.json` with `--openstreetmap-markdown`, so edit `sources.json` rather than the generated file.
+The [Datasets page](https://dankarran.github.io/isleofman-opendata/datasets/) on GitHub Pages is built by the publish workflow (`.github/scripts/site_pages.py`, which also writes the home page and the list of reports) from a `datasets.json` file in each provider's data directory (`data/gov.im`, `data/openstreetmap`, `data/microsoft`, `data/mapillary`, `data/wikidata`). Each file names the provider and lists its datasets, each with a title, an optional group and summary, its README, its CSV and GeoJSON files (paths relative to the file) and, under `reports`, the slugs of any reports built closely on it (from `reports/reports.json`), which its tile links to. It can also link to example projects elsewhere that use the same data, listed under `projects` with a `name` and `url`; add them to the list of projects in the [README](README.md) too. Add a dataset by adding it to its provider's file; a new provider needs a new `datasets.json` and, for its badge colour, a `badge-<key>` style in `reports/assets/style.css`. The OpenStreetMap file is generated from `sources.json` with `--openstreetmap-markdown`, so edit `sources.json` rather than the generated file.
 
 ## The "Help improve this" page
 
@@ -108,7 +108,7 @@ The Datasets section of the GitHub Pages home page is built by the publish workf
 
 ## Header and footer
 
-Every page has the same header and footer, from `src/page_layout.py`, and a `<title>` ending in the site's name. The report pages get them when they're regenerated with `--reports`, and the publish workflow adds them to `contributing.html` and the header to the home page, which keeps its own footer with the licences. The footer of a report page has the date it was last updated.
+Every page has the same header and footer, from `src/page_layout.py`, and a `<title>` ending in the site's name. The report pages get them when they're regenerated with `--reports`, and the other pages when they're written by the publish workflow. The header links to the reports, the datasets and the "Help improve this" page, and highlights the one the page is part of. The home page has no footer, as the licences are on the page itself. The footer of a report page has the date it was last updated.
 
 ## Places in the reports
 

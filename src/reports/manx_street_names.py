@@ -16,7 +16,7 @@ they have a Manx name (name:gv) in OpenStreetMap, with links to the mapping sugg
 
 """
 
-# No separate short title: the same is used on the home page cards, headings and <title>
+# No separate short title: the same is used in the list of reports, headings and <title>
 TITLE = "Manx street names"
 SHORT_TITLE = TITLE
 

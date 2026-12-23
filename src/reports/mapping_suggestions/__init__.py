@@ -30,12 +30,12 @@ Writes:
   tasks/<id>.geojson
                   each task's suggestions as GeoJSON points, for other tools (such as MapRoulette)
   tasks.json      each task's id, title, mode, whether it asks a question, number of suggestions and the datasets it uses, which the site's
-                  home page uses to link each dataset's tile to the tasks that use it
+                  Datasets page uses to link each dataset's tile to the tasks that use it
   places.json     the number of each task's suggestions in each city, town and village, which the gazetteer and
                   Manx street names reports use to link to them (improve.py)
 """
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
 TITLE = "Isle of Man OpenStreetMap Mapping Suggestions"
 SHORT_TITLE = "Mapping suggestions"
 

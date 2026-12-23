@@ -12,7 +12,7 @@ Reports: static HTML pages built from the processed datasets
 
 reports_dir = "reports/"
 
-# Where a report's data comes from, shown as badges on the home page cards and the reports index.
+# Where a report's data comes from, shown as badges in the list of reports.
 # The key is used for the badge's colour (badge-<key> in assets/style.css).
 SOURCES = {
     "osm": "OpenStreetMap",
@@ -21,7 +21,7 @@ SOURCES = {
     "mapillary": "Mapillary",
 }
 
-# title: page headings; short_title: <title>, home page cards and the reports index
+# title: page headings; short_title: <title> and the list of reports
 # sources: keys of SOURCES, for the data the report is built from
 REPORTS = [
     {
@@ -30,7 +30,7 @@ REPORTS = [
         "short_title": manx_street_names.SHORT_TITLE,
         "sources": ["osm"],
         "description": "Which roads in each town, village and hamlet have a Manx name (name:gv) in OpenStreetMap.",
-        # summary: longer HTML text for the card on the site's home page
+        # summary: longer HTML text for its tile in the list of reports
         "summary": "For each town, village and hamlet, a map of named streets coloured by whether they have a Manx name "
                    "(<code>name:gv</code>) in OpenStreetMap.",
         "build": manx_street_names.manx_street_names,
@@ -187,8 +187,8 @@ def reports(interactive=True):
 
 
 def write_index():
-    # There's no index page of the reports: the publish workflow lists them on the site's home page
-    # (on the gh-pages branch), which their headers link to (../../index.html), from this
+    # The publish workflow writes the page listing the reports (reports/index.html on the gh-pages branch), which their
+    # headers link to, from this
     listing = [
         {"slug": r["slug"], "title": r["title"], "short_title": r["short_title"], "summary": r.get("summary") or r["description"],
          "sources": [{"key": key, "label": SOURCES[key]} for key in r["sources"]],

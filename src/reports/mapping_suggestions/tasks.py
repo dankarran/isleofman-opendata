@@ -26,7 +26,7 @@ To add a task, add an entry to TASKS:
               or each status has its own
   sources     keys of SOURCES in src/reports/__init__.py, for the badges
   datasets    the datasets it uses, as "<provider key>:<slug>" from data/*/datasets.json (such as osm:farmyards),
-              so the dataset tiles on the site's home page can link to it (a tag_check's own dataset is added)
+              so the tiles on the site's Datasets page can link to it (a tag_check's own dataset is added)
   statuses    optional: labels for the suggestions' status values, in order (such as confidence)
   flags       optional: {flag: label}, for something that can be true of suggestions of any status (such as a new
               postcode), with a tick box to show only those

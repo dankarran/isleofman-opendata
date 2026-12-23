@@ -1,8 +1,7 @@
 """
-Publish CONTRIBUTING.md as a page of the site (contributing.html), and link to it from the home page.
-Also puts the site's header, which every page has (src/page_layout.py) and which links to it, on the home page.
+Publish CONTRIBUTING.md as a page of the site (contributing.html), which every page's header links to.
 
-On the page, the links to report a problem on GitHub start with the address of the report the visitor came from.
+On the page, the links to report a problem on GitHub start with the address of the report or list the visitor came from.
 
 Usage: python3 contributing_page.py <main checkout> <site directory>
 Needs the markdown package.
@@ -16,16 +15,12 @@ import sys
 import markdown
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-from src.page_layout import SITE_NAME, page_title, site_footer, site_header
+from src.page_layout import page_title, site_footer, site_header
 
-HOME_LINK = """    <p class="help"><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
-      or add to the map.</p>
-"""
-
-# The report someone came from, for the page's line in a new GitHub issue
+# The report, or list of reports or datasets, someone came from, for the page's line in a new GitHub issue
 SCRIPT = """
   <script>
-    if (document.referrer.startsWith(new URL("reports/", location.href).href)) {
+    if (["reports/", "datasets/"].some((dir) => document.referrer.startsWith(new URL(dir, location.href).href))) {
       document.querySelectorAll('a[href*="/issues/new?"]').forEach((a) => {
         const url = new URL(a.href);
         const body = url.searchParams.get("body") || "";
@@ -51,7 +46,7 @@ def page_html(text):
   <link rel="stylesheet" href="reports/assets/style.css">
 </head>
 <body>
-  {site_header(root="")}
+  {site_header(root="", section="Help")}
   <main class="page prose">
 {body}
   </main>
@@ -61,30 +56,11 @@ def page_html(text):
 """
 
 
-def update_home(path):
-    with open(path, encoding="utf-8") as fp:
-        page = fp.read()
-    if '<p class="help">' not in page:
-        # after the introduction
-        page, count = re.subn(r'(<p class="lede">.*?</p>\n)', lambda m: m.group(1) + HOME_LINK, page, count=1, flags=re.S)
-        if not count:
-            raise SystemExit("Introduction not found in index.html")
-    # the site's header, in place of any from before; the name in it is the page's heading, so it needs no other
-    page = re.sub(r'\n  <header class="site-header">.*?</header>', "", page, flags=re.S)
-    page, count = re.subn(r"<body>", lambda m: f'<body>\n  {site_header(root="", home=True)}', page, count=1)
-    if not count:
-        raise SystemExit("Body not found in index.html")
-    page = page.replace(f"    <h1>{SITE_NAME}</h1>\n", "")
-    with open(path, "w", encoding="utf-8") as fp:
-        fp.write(page)
-
-
 def main(main_dir, site_dir):
     with open(os.path.join(main_dir, "CONTRIBUTING.md"), encoding="utf-8") as fp:
         text = fp.read()
     with open(os.path.join(site_dir, "contributing.html"), "w", encoding="utf-8") as fp:
         fp.write(page_html(text))
-    update_home(os.path.join(site_dir, "index.html"))
 
 
 if __name__ == "__main__":

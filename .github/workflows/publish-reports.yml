@@ -1,7 +1,7 @@
 name: Publish reports to GitHub Pages
 
-# Copies reports/ from main onto the gh-pages branch, which also holds the
-# site's overview page (index.html). Runs when reports or the dataset lists
+# Copies reports/ from main onto the gh-pages branch, and writes the site's
+# other pages there. Runs when reports or the dataset lists
 # (data/*/datasets.json) change, or by hand.
 on:
   push:
@@ -10,7 +10,7 @@ on:
       - "reports/**"
       - ".github/workflows/publish-reports.yml"
       - ".github/scripts/cache_bust.py"
-      - ".github/scripts/home_datasets.py"
+      - ".github/scripts/site_pages.py"
       - "data/*/datasets.json"
       - "CONTRIBUTING.md"
       - ".github/scripts/contributing_page.py"
@@ -49,87 +49,10 @@ jobs:
           find site/reports -name '*.html' -exec \
             perl -pi -e "s#(href|src)=\"(\.\./)+data/#\$1=\"${repo_url}#g" {} +
 
-          # The reports are listed on the home page, so send old links to reports/ there.
-          cat > site/reports/index.html <<'HTML'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <title>Isle of Man open data</title>
-            <meta http-equiv="refresh" content="0; url=../index.html#reports">
-            <link rel="canonical" href="../index.html#reports">
-          </head>
-          <body>
-            <p>The reports are listed on the <a href="../index.html#reports">Isle of Man open data</a> home page.</p>
-          </body>
-          </html>
-          HTML
+      - name: Write the home page and the lists of reports and datasets
+        run: python3 main/.github/scripts/site_pages.py main site
 
-      - name: Update report cards on the home page
-        run: |
-          python3 - <<'EOF'
-          import html, json, re
-          from datetime import date
-
-          with open("main/reports/reports.json") as fp:
-              reports = json.load(fp)
-
-          def updated(r):
-              if not r.get("updated"):
-                  return ""
-              d = date.fromisoformat(r["updated"])
-              return f'<span class="updated">Updated {d.day} {d:%b %Y}</span>'
-
-          def foot(r):
-              # where the report's data comes from, coloured by badge-<key> in reports/assets/style.css,
-              # and when it was updated
-              sources = r.get("sources") or []
-              if not sources and not r.get("updated"):
-                  return ""
-              label = f'<span class="tile-label">Provider{"s" if len(sources) > 1 else ""}</span>' if sources else ""
-              badges = " ".join(
-                  f'<span class="badge badge-{html.escape(s["key"])}">{html.escape(s["label"])}</span>'
-                  for s in sources
-              )
-              return (
-                  f'        <div class="tile-foot">\n'
-                  f'          <div>\n'
-                  f'            <div class="tile-meta">{label}{updated(r)}</div>\n'
-                  + (f'            <div class="badges">{badges}</div>\n' if badges else "")
-                  + f'          </div>\n'
-                  f'        </div>\n'
-              )
-
-          # laid out like the dataset tiles from home_datasets.py
-          cards = "\n".join(
-              f'      <li class="tile">\n'
-              f'        <div class="tile-head">\n'
-              f'          <a href="reports/{r["slug"]}/index.html">{html.escape(r.get("short_title") or r["title"])}</a>\n'
-              f'        </div>\n'
-              f'        <div class="tile-body">\n'
-              f'          <p>{r["summary"]}</p>\n'
-              f'        </div>\n'
-              f'{foot(r)}'
-              f'      </li>'
-              for r in reports
-          )
-
-          path = "site/index.html"
-          with open(path) as fp:
-              page = fp.read()
-          # the card list that follows the Reports heading
-          pattern = re.compile(r'(<h2 id="reports">.*?<ul class="cards">\n).*?(\n\s*</ul>)', re.S)
-          page, count = pattern.subn(lambda m: m.group(1) + cards + m.group(2), page, count=1)
-          if not count:
-              raise SystemExit("Reports card list not found in index.html")
-          with open(path, "w") as fp:
-              fp.write(page)
-          EOF
-
-      - name: Update dataset tiles, providers and licences on the home page
-        run: python3 main/.github/scripts/home_datasets.py main site/index.html
-
-      - name: Publish CONTRIBUTING.md as a page, and update the home page's header
+      - name: Publish CONTRIBUTING.md as a page
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.4.1
@@ -145,7 +68,7 @@ jobs:
       - name: Commit and push
         working-directory: site
         run: |
-          git add -A reports index.html contributing.html sitemap.xml
+          git add -A reports datasets index.html contributing.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

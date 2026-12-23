@@ -45,7 +45,7 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, home page cards, the reports index and breadcrumbs
+# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
 TITLE = "Isle of Man New Land Transactions"
 SHORT_TITLE = "New land transactions"
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
