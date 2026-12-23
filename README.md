@@ -35,6 +35,10 @@ CSV and GeoJSON files, with a summary of each dataset, download links and furthe
 
   * [Street-level image sequences](https://dankarran.github.io/isleofman-opendata/#datasets-mapillary-sequences)
 
+**Wikidata**
+
+  * [Country names in Manx](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-country-names)
+
 ## Reports
 
 **[View the reports](https://dankarran.github.io/isleofman-opendata/#reports)**
@@ -73,6 +77,7 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
   * [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792)
   * [Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)
   * [Mapillary](https://www.mapillary.com)
+  * [Wikidata](https://www.wikidata.org)
 
 ## Projects using Isle of Man open data
 (not necessarily from this project)
@@ -97,3 +102,4 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
   * Contains data from [OpenStreetMap](https://www.openstreetmap.org/#map=10/54.2283/-4.5792) licensed under the [Open Database License](https://www.openstreetmap.org/copyright).
   * Contains data from Microsoft licensed under the Open Data Commons [Open Database License](https://opendatacommons.org/licenses/odbl/) (ODbL).
   * Contains data from [Mapillary](https://www.mapillary.com) licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  * Contains data from [Wikidata](https://www.wikidata.org), available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

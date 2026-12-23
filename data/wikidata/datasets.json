@@ -1,0 +1,20 @@
+{
+  "provider": {
+    "key": "wikidata",
+    "name": "Wikidata",
+    "url": "https://www.wikidata.org",
+    "attribution": "Contains data from <a href=\"https://www.wikidata.org\">Wikidata</a>, available under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>."
+  },
+  "order": 5,
+  "datasets": [
+    {
+      "slug": "country-names",
+      "title": "Country names in Manx",
+      "summary": "The world's countries and territories with their ISO codes, English and Manx names, a point for each, and links to Wikidata and OpenStreetMap.",
+      "readme": "README.md",
+      "files": [
+        {"path": "outputs/country-names/country-names.csv"}
+      ]
+    }
+  ]
+}
