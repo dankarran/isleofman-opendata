@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isle of Man open data</title>
   <meta name="description" content="New data products built from open data for the Isle of Man.">
-  <link rel="stylesheet" href="reports/assets/style.css?v=20614c8e9b">
+  <link rel="stylesheet" href="reports/assets/style.css?v=2058713d3b">
   <style>
     .page h2 { font-size: 1.15rem; margin: 1.8em 0 0.5em; }
     .lede { font-size: 1.05rem; color: #444; max-width: 44rem; }
@@ -78,6 +78,20 @@
         </div>
         <div class="tile-body">
           <p>A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, with a summary of each district.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="reports/addresses/index.html">Addresses</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of every address in OpenStreetMap, coloured by whether it is full or missing a part such as the postcode, with links to suggestions for improving them.</p>
         </div>
         <div class="tile-foot">
           <div>
@@ -328,6 +342,7 @@
           <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.csv">CSV</a> <span class="size">1.8 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.geojson">GeoJSON</a> <span class="size">11.7 MB</span></span></p>
         </div>
         <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="reports/addresses/index.html">Addresses</a></div></div>
           <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div><div class="tile-link"><a href="reports/mapping-suggestions/index.html#address-street">Fix the street name of an address</a> <span class="count" title="Suggestions">23</span></div><div class="tile-link"><a href="reports/mapping-suggestions/index.html#urban-house-numbers">Add house numbers along a street</a> <span class="count" title="Suggestions">871</span></div></div>
         </div>
       </li>
