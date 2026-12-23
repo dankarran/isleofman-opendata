@@ -105,8 +105,10 @@ TASKS = [
                "<code>source:addr:postcode</code> naming the dataset.",
         "tips": {
             "new-postcode": "This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The "
-                            "confidence is from how close others in the same sector are.",
-            "high": "Other features with this postcode are close by, so it's likely to be right.",
+                            "confidence is from how close others in the same sector are, and whether neighbours "
+                            "are matched to it too.",
+            "high": "Other features with this postcode, or neighbours matched to it too, are close by, so it's "
+                    "likely to be right.",
             "conflict": "The datasets disagree about this postcode, so check another source before adding one.",
         },
         "statuses": {"high": "High confidence", "medium": "Medium confidence", "low": "Low confidence",

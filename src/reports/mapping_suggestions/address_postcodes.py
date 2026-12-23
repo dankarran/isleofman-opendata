@@ -28,6 +28,9 @@ Matching an address:
      (IM2 4). This rules out a street of the same name in another town. How near sets the confidence.
      For a postcode not in OpenStreetMap at all, high confidence is close to others in its sector plus alpha,
      with no dataset giving a different one.
+  5. Low and medium confidence go up a level where neighbours agree: at least two of the three nearest other
+     addresses on the same street have the same postcode, matched from records of their own (see
+     agreeing_neighbours).
 
 Suggestions of a postcode not in OpenStreetMap at all have the flag "new-postcode", whatever their confidence:
 adding it puts a new postcode on the map.
@@ -65,6 +68,12 @@ CONFIDENCE = [
     ("low", "sector_alpha", 800),
     ("low", "sector", 800),
 ]
+
+# Neighbours that raise the confidence a level: how many of how many nearest, and how near (metres)
+MIN_NEIGHBOURS = 2
+NEAREST_NEIGHBOURS = 3
+NEIGHBOUR_METRES = 75
+RAISED = {"low": "medium", "medium": "high"}
 
 # Words spelled out before matching. Street, saint and st all become "st".
 ABBREVIATIONS = {
@@ -319,6 +328,49 @@ def confidence(point, postcode, locations):
     return None
 
 
+def street_key(p):
+    return " ".join(tokens(p.get("addr:street") or p.get("addr:place") or ""))
+
+
+def agreeing_neighbours(matched, addresses):
+    """
+    {key: number of neighbours that agree}, for matched addresses where enough of the nearest ones do to raise the
+    confidence.
+
+    matched is {key: (OSM address, postcode, records giving it)}. Neighbours are other addresses on the same street
+    within NEIGHBOUR_METRES: those matched to a postcode by a record that isn't one of this address's own (one record
+    can match several addresses), and those with a postcode in OpenStreetMap. The nearest ones count, rather than most
+    of them, as a street's postcode can change along it.
+    """
+    streets = defaultdict(list)  # street -> [(house, point, postcode, records or None if from OpenStreetMap)]
+
+    def add(p, postcode, records):
+        house = (p.get("addr:housenumber") or "", (p.get("addr:housename") or "").lower())
+        if street_key(p) and any(house):
+            streets[street_key(p)].append((house, (float(p["lat"]), float(p["lon"])), postcode, records))
+        return house
+
+    for p in addresses:
+        if p.get("addr:postcode"):
+            add(p, p["addr:postcode"], None)
+    houses = {key: add(*match) for key, match in matched.items()}
+
+    agreeing = {}
+    for key, (p, postcode, records) in matched.items():
+        point = (float(p["lat"]), float(p["lon"]))
+        near = {}  # (house, postcode) -> metres
+        for house, q, code, theirs in streets.get(street_key(p), []):
+            if house == houses[key] or not (theirs is None or theirs - records):
+                continue
+            metres = distance(point, q)
+            if metres <= min(NEIGHBOUR_METRES, near.get((house, code), NEIGHBOUR_METRES)):
+                near[house, code] = metres
+        nearest = sorted(near, key=lambda n: (near[n], n))[:NEAREST_NEIGHBOURS]
+        if sum(1 for _, code in nearest if code == postcode) >= MIN_NEIGHBOURS:
+            agreeing[key] = sum(1 for _, code in near if code == postcode)
+    return agreeing
+
+
 def osm_label(p):
     number = p.get("addr:housenumber") or ""
     street = p.get("addr:street") or p.get("addr:place") or ""
@@ -358,18 +410,28 @@ def find(task):
             osm[key] = p
             matches[key].append({"postcode": postcode, "record": record, "how": how, "confidence": conf})
 
-    suggestions = []
-    ranks = {"high": 0, "medium": 1, "low": 2}
+    # how many different records give each postcode (the same company is often listed more than once)
+    counted, matched = {}, {}
     for key, found in matches.items():
-        p = osm[key]
-        # how many different records give each postcode (the same company is often listed more than once)
         seen = defaultdict(set)
         for m in found:
             seen[m["postcode"]].add((m["record"]["text"], m["record"]["address"].lower()))
         counts = sorted(((len(v), code) for code, v in seen.items()), reverse=True)
         top_count, top = counts[0]
         others = sum(n for n, _ in counts[1:])
-        if others and top_count < MAJORITY * others:
+        conflict = bool(others) and top_count < MAJORITY * others
+        counted[key] = (counts, others, conflict)
+        if not conflict:
+            matched[key] = (osm[key], top, seen[top])
+    neighbours = agreeing_neighbours(matched, addresses)
+
+    suggestions = []
+    ranks = {"high": 0, "medium": 1, "low": 2}
+    for key, found in matches.items():
+        p = osm[key]
+        counts, others, conflict = counted[key]
+        top_count, top = counts[0]
+        if conflict:
             status, tags, new = "conflict", {}, False
             note = "Datasets give different postcodes: " + ", ".join(f"{code} ({n})" for n, code in counts)
         else:
@@ -383,10 +445,16 @@ def find(task):
                      "sector": f"{mapped}; {metres} m from one in sector {parts['sector']}",
                      }[level]
             dataset = min((m["record"]["dataset"] for m in found if m["postcode"] == top), key=datasets.index)
-            if label == "high" and new and others:
-                label = "medium"  # a new postcode is only high confidence if no dataset disagrees
+            raised = RAISED.get(label) if key in neighbours else None
+            if new and others:  # a new postcode is only high confidence if no dataset disagrees
+                raised = None if raised == "high" else raised
+                label = "medium" if label == "high" else label
             status, tags = label, {"addr:postcode": top, "source:addr:postcode": SOURCES[dataset]["tag"]}
             note = f"Matched on {best['how']}. {where}."
+            if raised:
+                note += (f" Raised from {label} confidence, as {neighbours[key]} neighbours on "
+                         f"{p.get('addr:street') or p.get('addr:place')} have {top} too.")
+                status = raised
             if others:
                 note += " Also given: " + ", ".join(f"{code} ({n})" for n, code in counts[1:]) + \
                         f", against {top_count} for {top}."
