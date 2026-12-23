@@ -16,7 +16,7 @@ import sys
 import markdown
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-from src.page_layout import SITE_NAME, site_footer, site_header
+from src.page_layout import SITE_NAME, page_title, site_footer, site_header
 
 HOME_LINK = """    <p class="help"><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
       or add to the map.</p>
@@ -46,7 +46,7 @@ def page_html(text):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}: Isle of Man open data</title>
+  <title>{page_title(title)}</title>
   <meta name="description" content="How to help improve the Isle of Man open data maps and reports, and OpenStreetMap.">
   <link rel="stylesheet" href="reports/assets/style.css">
 </head>

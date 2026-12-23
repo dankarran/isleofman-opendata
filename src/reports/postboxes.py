@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from src.helpers import log
 from src.reports.updated import osm_updated
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 
 """
 Postboxes report
@@ -239,7 +239,7 @@ def map_html(summary, data, updated):
     extra = """
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
-    return HEAD.format(title=TITLE, extra=extra) + f"""
+    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Tables of missing numbers and postboxes</a></p>')}
@@ -312,7 +312,7 @@ def list_html(summary, boxes, gaps, updated):
         for s, label in STATUSES.items() if summary["by_status"][s]
     )
 
-    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
+    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

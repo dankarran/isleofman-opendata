@@ -1,4 +1,4 @@
-from src.page_layout import site_header, site_footer
+from src.page_layout import page_title, site_header, site_footer
 from src.reports.updated import updated_html
 
 """

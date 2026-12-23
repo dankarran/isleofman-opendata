@@ -1,11 +1,16 @@
 """
-Header and footer shared by every page of the site
+Header, footer and form of title shared by every page of the site
 
 Used by the report pages (src/reports/page.py), and by the publish workflow for the home page and contributing.html
 (.github/scripts/contributing_page.py), so this has no dependencies.
 """
 
 SITE_NAME = "Isle of Man open data"
+
+
+def page_title(title):
+    """The <title> of any page but the home page, which has only the site's name. title is already escaped."""
+    return f"{title} - {SITE_NAME}"
 
 
 def site_header(root="../../", home=False):

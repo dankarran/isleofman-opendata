@@ -7,7 +7,7 @@ from shapely import prepare
 from shapely.geometry import Point, Polygon, shape
 from src.helpers import log
 from src.reports.updated import osm_updated
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 from src.reports import places as settlements
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.urban_landuse import SORT_SCRIPT
@@ -234,7 +234,7 @@ def map_html(summary, updated):
         f'<optgroup label="{heading}">{options((r["slug"], r["name"]) for r in rows)}</optgroup>'
         for heading, rows in settlements.grouped(summary["by_place"], lambda r: r["type"]))
     missing_options = options((part, f"No {spec['label'].lower()}") for part, spec in PARTS.items())
-    return HEAD.format(title=TITLE, extra=extra) + f"""
+    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{e(stats_text(summary))} {summary["suggested"]:,} have a mapping suggestion to improve them. '
@@ -302,7 +302,7 @@ def list_html(summary, updated):
     part_heads = "".join(f'<th class="num" data-type="num">No {e(spec["label"].lower())}</th>' for spec in PARTS.values())
     task_heads = "".join(f'<th class="num" data-type="num">{e(text)}</th>' for text in SUGGESTION_TASKS.values())
 
-    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
+    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

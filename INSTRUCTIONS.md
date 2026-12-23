@@ -108,7 +108,7 @@ The Datasets section of the GitHub Pages home page is built by the publish workf
 
 ## Header and footer
 
-Every page has the same header and footer, from `src/page_layout.py`. The report pages get them when they're regenerated with `--reports`, and the publish workflow adds them to `contributing.html` and the header to the home page, which keeps its own footer with the licences. The footer of a report page has the date it was last updated.
+Every page has the same header and footer, from `src/page_layout.py`, and a `<title>` ending in the site's name. The report pages get them when they're regenerated with `--reports`, and the publish workflow adds them to `contributing.html` and the header to the home page, which keeps its own footer with the licences. The footer of a report page has the date it was last updated.
 
 ## Places in the reports
 

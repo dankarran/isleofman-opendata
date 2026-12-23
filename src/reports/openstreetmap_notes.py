@@ -8,7 +8,7 @@ from shapely.geometry import Point
 from src.helpers import log
 from src.reports import places as settlements
 from src.reports.updated import format_date
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 from src.reports.mapping_suggestions.photos import NOTE_METRES, note_photos
 from src.reports.urban_landuse import SORT_SCRIPT, groups_in_order, group_key, read_place_areas, OUTSIDE, OUTSIDE_TYPE
 
@@ -166,7 +166,7 @@ def map_html(summary, data, updated):
                             for heading, rows in settlements.grouped(summary["groups"], lambda g: g["type"]))
     if outside:
         place_options += f'<optgroup label="{OUTSIDE}">{options(outside)}</optgroup>'
-    return HEAD.format(title=TITLE, extra=extra) + f"""
+    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{intro_html(summary)} <a href="list.html">Table of every note</a></p>')}
@@ -250,7 +250,7 @@ def list_html(summary, notes, updated):
     legend = " · ".join(f'<span><span class="dot" style="display:inline-block;background:{colour}"></span> '
                         f'{e(label)}: {ages[key]}</span>' for key, label, colour, _ in AGES if ages[key])
 
-    return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
+    return HEAD.format(title=page_title(f"{TITLE}: table"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

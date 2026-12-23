@@ -6,7 +6,7 @@ from shapely.geometry import shape, mapping
 from shapely.strtree import STRtree
 from src.helpers import log
 from src.reports.updated import osm_updated
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 from src.reports import places as settlements
 from src.reports.company_registrations import LANDUSE
 
@@ -257,7 +257,7 @@ def map_html(summary, data, updated):
     place_options = ("".join(f'<optgroup label="{heading}">{options(rows)}</optgroup>'
                              for heading, rows in settlements.grouped(summary["by_place"], lambda r: r["type"])) +
                      f'<optgroup label="{OUTSIDE}">{options(r for r in summary["by_place"] if not r["in_place"])}</optgroup>')
-    return HEAD.format(title=TITLE, extra=extra) + f"""
+    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Tables of land use by place and of every area</a></p>')}
@@ -326,7 +326,7 @@ def list_html(summary, areas, updated):
 
     others = ", ".join(f"<code>{e(k)}</code> ({v})" for k, v in summary["others"].items())
 
-    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
+    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

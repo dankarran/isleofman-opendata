@@ -4,7 +4,7 @@ import json
 import html
 from src.helpers import log
 from src.reports.updated import generated
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 from src.reports.places import GROUPS, read_places
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.mapping_suggestions import tag_checks
@@ -239,7 +239,7 @@ def map_html(tasks, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     tabs = '<button data-mode="" class="active">All</button>' + "".join(
         f'<button data-mode="{m}">{html.escape(label)}</button>' for m, label in MODES.items())
-    return HEAD.format(title=TITLE, extra=extra) + f"""
+    return HEAD.format(title=page_title(TITLE), extra=extra) + f"""
 <body class="map-page">
   {map_header(TITLE,
                f'<p>{html.escape(intro_text(tasks))} <a href="list.html">Tables of every task</a></p>')}
@@ -360,7 +360,7 @@ def list_html(tasks, updated):
         <td class="num">{len(t['suggestions']):,}</td><td>{t['summary']}</td>
         <td><a href="index.html#{t['id']}">Map</a> · <a href="tasks/{t['id']}.geojson">GeoJSON</a></td></tr>"""
         for t in tasks)
-    return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
+    return HEAD.format(title=page_title(f"{TITLE}: tables"), extra="") + f"""
 <body>
   {site_header()}
   <main class="page wide">

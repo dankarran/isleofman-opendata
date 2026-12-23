@@ -6,7 +6,7 @@ from src.helpers import log
 from src.reports import improve, places
 from src.reports.places import round_geometry
 from src.reports.updated import osm_updated
-from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 
 """
 Manx street names report
@@ -89,7 +89,7 @@ def write_moved_pages(output_dir):
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{TITLE}</title>
+  <title>{page_title(TITLE)}</title>
   <meta http-equiv="refresh" content="0; url={new}.html">
   <link rel="canonical" href="{new}.html">
 </head>
@@ -177,7 +177,7 @@ def place_html(summary, data, updated, signs):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
+  <title>{page_title(title)}</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../assets/style.css">
@@ -228,7 +228,7 @@ def write_place_index(output_dir, summaries, updated):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{TITLE}</title>
+  <title>{page_title(TITLE)}</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
