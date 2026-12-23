@@ -104,7 +104,11 @@ The Datasets section of the GitHub Pages home page is built by the publish workf
 
 ## The "Help improve this" page
 
-[CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every report page links to it from its breadcrumbs (`src/reports/page.py`), and so does the home page.
+[CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every page links to it from the site's header.
+
+## Header and footer
+
+Every page has the same header and footer, from `src/page_layout.py`. The report pages get them when they're regenerated with `--reports`, and the publish workflow adds them to `contributing.html` and the header to the home page, which keeps its own footer with the licences. The footer of a report page has the date it was last updated.
 
 ## Places in the reports
 

@@ -6,8 +6,8 @@ from shapely.geometry import shape, LineString, Point
 from shapely.ops import transform
 from src.helpers import log
 from src.osm_relations import projections, METRES_PER_MILE
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 
 """
 Isle of Man TT Mountain Course report
@@ -270,7 +270,7 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Tables of roads, features and issues</a></p>')}
   <div class="layout">
     <aside>
@@ -280,6 +280,7 @@ def map_html(summary, data, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -359,10 +360,10 @@ def list_html(summary, road_groups, items, gaps, updated):
 
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
     <p class="tt-kinds">{kind_counts}</p>
     {SOURCES}
@@ -390,6 +391,7 @@ def list_html(summary, road_groups, items, gaps, updated):
       </tbody>
     </table>
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

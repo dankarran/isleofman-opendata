@@ -3,8 +3,8 @@ import glob
 import json
 import html
 from src.helpers import log
-from src.reports.updated import generated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import generated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 from src.reports.places import GROUPS, read_places
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.mapping_suggestions import tag_checks
@@ -241,7 +241,7 @@ def map_html(tasks, updated):
         f'<button data-mode="{m}">{html.escape(label)}</button>' for m, label in MODES.items())
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{html.escape(intro_text(tasks))} <a href="list.html">Tables of every task</a></p>')}
   <div class="layout">
     <aside class="ms-aside">
@@ -257,6 +257,7 @@ def map_html(tasks, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
@@ -360,10 +361,10 @@ def list_html(tasks, updated):
         for t in tasks)
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(intro_text(tasks))}</p>
     {SOURCES}
     <table class="pb-table">
@@ -374,6 +375,7 @@ def list_html(tasks, updated):
     </table>
 {''.join(task_section(t) for t in tasks)}
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

@@ -188,7 +188,7 @@ def reports(interactive=True):
 
 def write_index():
     # There's no index page of the reports: the publish workflow lists them on the site's home page
-    # (on the gh-pages branch), which their breadcrumbs link to (../../index.html), from this
+    # (on the gh-pages branch), which their headers link to (../../index.html), from this
     listing = [
         {"slug": r["slug"], "title": r["title"], "short_title": r["short_title"], "summary": r.get("summary") or r["description"],
          "sources": [{"key": key, "label": SOURCES[key]} for key in r["sources"]],

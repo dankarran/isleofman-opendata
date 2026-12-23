@@ -1,14 +1,24 @@
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #222;
   line-height: 1.4;
 }
 a { color: #0b5cad; }
 h1 { margin: 0.2em 0; font-size: 1.5rem; }
-.crumbs { margin: 0; font-size: 0.85rem; display: flow-root; }
-.help-link { float: right; margin-left: 1em; }
-.help-link .narrow { display: none; }
+.crumbs { margin: 0; font-size: 0.85rem; }
+
+/* The site's header and footer, on every page (src/page_layout.py) */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 1rem;
+  border-bottom: 1px solid #ddd; background: #fff; }
+.site-name { margin: 0; font-size: 1.25rem; font-weight: bold; }
+.site-name a { color: inherit; text-decoration: none; }
+.site-header .help-link { font-size: 0.85rem; white-space: nowrap; }
+.help-link .narrow, .site-footer .narrow { display: none; }
+/* sticky at the full height of the window keeps it at the bottom of a page shorter than that */
+.site-footer { position: sticky; top: 100vh; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem;
+  padding: 0.25rem 1rem; border-top: 1px solid #ddd; background: #fff; font-size: 0.75rem; color: #666; }
 .muted { color: #777; font-size: 0.85em; }
 
 .page { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
@@ -23,9 +33,12 @@ th.group { padding-top: 1.4em; font-size: 1.05rem; }
 .num { text-align: right; }
 
 /* Map pages */
-.map-page { display: flex; flex-direction: column; height: 100vh; }
-.map-page header { padding: 0.6rem 1rem; border-bottom: 1px solid #ddd; }
-.map-page header p { margin: 0; }
+.map-page { display: flex; flex-direction: column; height: 100vh; min-height: 0; }
+/* allows for the address bar on phones, so the footer stays in view */
+@supports (height: 100dvh) { .map-page { height: 100dvh; } }
+.map-page .site-footer { position: static; }
+.report-header { padding: 0.6rem 1rem; border-bottom: 1px solid #ddd; }
+.report-header p { margin: 0; }
 .layout { flex: 1; display: flex; min-height: 0; }
 aside { width: 20rem; display: flex; flex-direction: column; border-right: 1px solid #ddd; }
 #map { flex: 1; }
@@ -78,10 +91,10 @@ tr.unmapped .dot { background: #d7191c; }
 tr.deregistered .dot { background: #8c8c8c; }
 tr.osm-only .dot { background: #7b3294; }
 
-/* Map page header: heading with an 'i' button that shows the intro on narrow screens */
-.map-page header { position: relative; z-index: 1001; background: #fff; }
-.map-page header .head { display: flex; align-items: flex-start; gap: 0.6rem; }
-.map-page header .head > div { flex: 1; min-width: 0; }
+/* The report's own header on a map page: heading with an 'i' button that shows the intro on narrow screens */
+.report-header { position: relative; z-index: 1001; background: #fff; }
+.report-header .head { display: flex; align-items: flex-start; gap: 0.6rem; }
+.report-header .head > div { flex: 1; min-width: 0; }
 .info-toggle { display: none; }
 .narrow-only { display: none; }
 /* a long legend shows its first few rows until opened (the header's script folds it) */
@@ -101,12 +114,15 @@ tr.osm-only .dot { background: #7b3294; }
   .layout { flex-direction: column-reverse; }
   aside { width: auto; height: 55%; border-right: 0; border-top: 1px solid #ddd; }
 
-  .map-page header { padding: 0.4rem 0.75rem; }
+  .site-header { padding: 0.35rem 0.75rem; }
+  .site-name { font-size: 1.05rem; }
+  .site-footer { padding: 0.25rem 0.75rem; }
+  .report-header { padding: 0.4rem 0.75rem; }
   .map-page h1 { font-size: 1.05rem; margin: 0; }
   .map-page .crumbs { font-size: 0.75rem; }
-  /* just "Help out", to fit beside the breadcrumbs */
-  .help-link .wide { display: none; }
-  .help-link .narrow { display: inline; }
+  /* just "Help out", to fit beside the site's name */
+  .help-link .wide, .site-footer .wide { display: none; }
+  .help-link .narrow, .site-footer .narrow { display: inline; }
   .info-toggle { display: block; flex: none; margin-left: auto; width: 1.9rem; height: 1.9rem; padding: 0;
     border: 1.5px solid #0b5cad; border-radius: 50%; background: #fff; color: #0b5cad; cursor: pointer;
     font: italic 700 1.05rem/1 Georgia, serif; }
@@ -155,9 +171,6 @@ tr.osm-only .dot { background: #7b3294; }
 .sector-tables table { font-size: 0.85rem; }
 .pc-popup h4 { margin: 0.8em 0 0; font-size: 0.85rem; color: #444; }
 .pc-popup .desc { margin: 0.3em 0 0; }
-
-/* Last updated line under each report's heading */
-p.updated { margin: 0 0 0.3em; }
 
 /* Postboxes */
 .tabs { display: flex; border-bottom: 1px solid #eee; }

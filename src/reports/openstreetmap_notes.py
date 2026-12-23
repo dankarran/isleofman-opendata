@@ -7,8 +7,8 @@ from datetime import datetime
 from shapely.geometry import Point
 from src.helpers import log
 from src.reports import places as settlements
-from src.reports.updated import updated_html, format_date
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import format_date
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 from src.reports.urban_landuse import SORT_SCRIPT, groups_in_order, group_key, read_place_areas, OUTSIDE, OUTSIDE_TYPE
 
 """
@@ -163,7 +163,7 @@ def map_html(summary, data, updated):
         place_options += f'<optgroup label="{OUTSIDE}">{options(outside)}</optgroup>'
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{intro_html(summary)} <a href="list.html">Table of every note</a></p>')}
   <div class="layout">
     <aside class="cr-aside">
@@ -187,6 +187,7 @@ def map_html(summary, data, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -233,10 +234,10 @@ def list_html(summary, notes, updated):
 
     return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{intro_html(summary)}</p>
     <p class="pb-statuses">{legend}</p>
     <p class="muted">Source: the <a href="../../data/openstreetmap/outputs/notes/">open notes</a> dataset, from the
@@ -250,6 +251,7 @@ def list_html(summary, notes, updated):
       </tbody>
     </table>
   </main>
+  {page_footer(updated)}
   <script>{SORT_SCRIPT}</script>
 </body>
 </html>

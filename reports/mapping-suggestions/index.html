@@ -9,20 +9,22 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  <header>
+  <header class="site-header">
+    <p class="site-name"><a href="../../index.html">Isle of Man open data</a></p>
+    <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a>
+  </header>
+  <div class="report-header">
     <div class="head">
       <div>
-        <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
         <h1>Isle of Man OpenStreetMap Mapping Suggestions</h1>
       </div>
       <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
               title="About this report" aria-label="About this report">i</button>
     </div>
     <div class="intro" id="intro">
-      <p class="updated muted">Last updated 23 December 2026 (date the page was generated)</p>
       <p>7,324 suggestions for improving OpenStreetMap from 12 tasks: 4,188 can be done from home (armchair mapping) and 3,136 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account. <a href="list.html">Tables of every task</a></p>
     </div>
-  </header>
+  </div>
   <script src="../assets/hash.js"></script>
   <script src="../assets/header.js"></script>
   <div class="layout">
@@ -39,6 +41,10 @@
     </aside>
     <div id="map"></div>
   </div>
+  <footer class="site-footer">
+    <span>Last updated 23 December 2026 <span class="wide">(date the page was generated)</span></span>
+    <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
+  </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>

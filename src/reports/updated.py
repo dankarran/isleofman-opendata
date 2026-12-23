@@ -1,6 +1,5 @@
 import os
 import json
-import html
 from datetime import datetime, timezone
 
 """
@@ -35,11 +34,8 @@ def format_date(iso_date):
     return f"{d.day} {d:%B %Y}"
 
 
-def updated_text(updated):
+def updated_html(updated):
+    """The date a report was last updated, with what it is the date of (left out on narrow screens)."""
     note = {"OpenStreetMap data": "date of the OpenStreetMap data",
             "OpenStreetMap notes": "date the notes were downloaded"}.get(updated["basis"], "date the page was generated")
-    return f"Last updated {format_date(updated['date'])} ({note})"
-
-
-def updated_html(updated):
-    return f'<p class="updated muted">{html.escape(updated_text(updated))}</p>'
+    return f"""Last updated {format_date(updated['date'])} <span class="wide">({note})</span>"""

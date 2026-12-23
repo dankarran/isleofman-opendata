@@ -5,8 +5,8 @@ import geopandas
 from src.helpers import log
 from src.reports import improve, places
 from src.reports.places import round_geometry
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 
 """
 Manx street names report
@@ -183,9 +183,9 @@ def place_html(summary, data, updated, signs):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  {map_header(f'<a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a>', title, updated,
+  {map_header(title,
                f'''<p id="stats"></p>
-      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''')}
+      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''', breadcrumbs(SHORT_TITLE))}
   <div class="layout">
     <aside>
       <div class="legend" id="legend"></div>{improve_html(summary, signs)}
@@ -194,6 +194,7 @@ def place_html(summary, data, updated, signs):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -231,10 +232,9 @@ def write_place_index(output_dir, summaries, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  {site_header()}
   <main class="page">
-    {breadcrumbs()}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>Named streets from the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset,
       coloured by whether they have a Manx name (<code>name:gv</code>).
@@ -251,6 +251,7 @@ def write_place_index(output_dir, summaries, updated):
 {rows}
     </table>
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

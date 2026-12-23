@@ -1,6 +1,6 @@
 """
 Publish CONTRIBUTING.md as a page of the site (contributing.html), and link to it from the home page.
-The reports link to it from their headers (help_link in src/reports/page.py).
+Also puts the site's header, which every page has (src/page_layout.py) and which links to it, on the home page.
 
 On the page, the links to report a problem on GitHub start with the address of the report the visitor came from.
 
@@ -14,6 +14,9 @@ import re
 import sys
 
 import markdown
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from src.page_layout import SITE_NAME, site_footer, site_header
 
 HOME_LINK = """    <p class="help"><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
       or add to the map.</p>
@@ -48,24 +51,30 @@ def page_html(text):
   <link rel="stylesheet" href="reports/assets/style.css">
 </head>
 <body>
+  {site_header(root="")}
   <main class="page prose">
-    <p class="crumbs"><a href="index.html">Isle of Man open data</a></p>
 {body}
-  </main>{SCRIPT}
+  </main>
+  {site_footer(root="")}{SCRIPT}
 </body>
 </html>
 """
 
 
-def link_home(path):
+def update_home(path):
     with open(path, encoding="utf-8") as fp:
         page = fp.read()
-    if 'href="contributing.html"' in page:
-        return
-    # after the introduction
-    page, count = re.subn(r'(<p class="lede">.*?</p>\n)', lambda m: m.group(1) + HOME_LINK, page, count=1, flags=re.S)
+    if '<p class="help">' not in page:
+        # after the introduction
+        page, count = re.subn(r'(<p class="lede">.*?</p>\n)', lambda m: m.group(1) + HOME_LINK, page, count=1, flags=re.S)
+        if not count:
+            raise SystemExit("Introduction not found in index.html")
+    # the site's header, in place of any from before; the name in it is the page's heading, so it needs no other
+    page = re.sub(r'\n  <header class="site-header">.*?</header>', "", page, flags=re.S)
+    page, count = re.subn(r"<body>", lambda m: f'<body>\n  {site_header(root="", home=True)}', page, count=1)
     if not count:
-        raise SystemExit("Introduction not found in index.html")
+        raise SystemExit("Body not found in index.html")
+    page = page.replace(f"    <h1>{SITE_NAME}</h1>\n", "")
     with open(path, "w", encoding="utf-8") as fp:
         fp.write(page)
 
@@ -75,7 +84,7 @@ def main(main_dir, site_dir):
         text = fp.read()
     with open(os.path.join(site_dir, "contributing.html"), "w", encoding="utf-8") as fp:
         fp.write(page_html(text))
-    link_home(os.path.join(site_dir, "index.html"))
+    update_home(os.path.join(site_dir, "index.html"))
 
 
 if __name__ == "__main__":

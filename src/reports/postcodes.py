@@ -7,8 +7,8 @@ from shapely.geometry import shape, mapping
 from shapely.ops import transform
 from pyproj import Transformer
 from src.helpers import log
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 
 """
 Postcodes report
@@ -245,7 +245,7 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'''<p>{html.escape(stats_text(summary))} <a href="districts.html">Table of districts and sectors</a></p>
       <p class="muted">Click anywhere on the map to see the nearest postcode, and to add a missing address in
         OpenStreetMap or leave a note for mappers.</p>''')}
@@ -256,6 +256,7 @@ def map_html(summary, data, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -301,10 +302,10 @@ def districts_html(summary, updated):
 
     return HEAD.format(title=f"{TITLE}: districts", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['with_features']:,} postcodes are on at least one address;
       {pct(summary['official'], summary['features'])} of addresses give an Isle of Man Government
       source for their postcode.</p>
@@ -331,6 +332,7 @@ def districts_html(summary, updated):
 {chr(10).join(sector_sections)}
     </div>
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

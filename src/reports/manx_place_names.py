@@ -6,8 +6,8 @@ from urllib.parse import quote
 from shapely.geometry import shape, Point
 from src.helpers import log
 from src.wikidata import item_url, qid_sort_key, read_items, wikipedia_url as page_url, write_csv, write_items
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 from src.reports import improve
 from src.reports import places as settlements
 from src.reports.registered_buildings import get_entities, label
@@ -366,7 +366,7 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of places</a></p>')}
   <div class="layout">
     <aside>
@@ -381,6 +381,7 @@ def map_html(summary, data, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -453,10 +454,10 @@ def list_html(summary, places, updated):
 
     return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
     <p class="pn-statuses">{status_counts}</p>
     {SOURCES}
@@ -483,6 +484,7 @@ def list_html(summary, places, updated):
 
     {"".join(place_table(r) for r in summary["by_area"])}
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

@@ -8,8 +8,8 @@ from collections import defaultdict
 from shapely.geometry import shape
 from src.helpers import log
 from src.wikidata import commons_url, item_url, qid_sort_key, read_items, wikipedia_url, write_csv, write_items
-from src.reports.updated import generated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import generated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 
 """
 Registered buildings report
@@ -513,7 +513,7 @@ def map_html(summary, data, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>')}
   <div class="layout">
     <aside class="cr-aside">
@@ -527,6 +527,7 @@ def map_html(summary, data, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <a id="data-base" href="../../data/" hidden></a>
@@ -568,10 +569,10 @@ def list_html(summary, buildings, updated):
 
     return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))} {summary['deregistered']} others have been de-registered.{osm_only}</p>
     {SOURCES}
 
@@ -598,6 +599,7 @@ def list_html(summary, buildings, updated):
       </tbody>
     </table>
   </main>
+  {page_footer(updated)}
   <script src="../assets/hash.js"></script>
   <script src="list.js"></script>
 </body>

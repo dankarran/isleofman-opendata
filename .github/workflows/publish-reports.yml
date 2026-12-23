@@ -14,6 +14,7 @@ on:
       - "data/*/datasets.json"
       - "CONTRIBUTING.md"
       - ".github/scripts/contributing_page.py"
+      - "src/page_layout.py"
       - ".github/scripts/sitemap.py"
   workflow_dispatch:
 
@@ -128,7 +129,7 @@ jobs:
       - name: Update dataset tiles, providers and licences on the home page
         run: python3 main/.github/scripts/home_datasets.py main site/index.html
 
-      - name: Publish CONTRIBUTING.md as a page
+      - name: Publish CONTRIBUTING.md as a page, and update the home page's header
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.4.1

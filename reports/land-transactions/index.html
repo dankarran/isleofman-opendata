@@ -9,22 +9,24 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  <header>
+  <header class="site-header">
+    <p class="site-name"><a href="../../index.html">Isle of Man open data</a></p>
+    <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a>
+  </header>
+  <div class="report-header">
     <div class="head">
       <div>
-        <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
         <h1>Isle of Man New Land Transactions</h1>
       </div>
       <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
               title="About this report" aria-label="About this report">i</button>
     </div>
     <div class="intro" id="intro">
-      <p class="updated muted">Last updated 23 December 2026 (date the page was generated)</p>
       <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 3,479 are on the map at their postcode; 2,346 have a postcode not yet in OpenStreetMap, 2,344 of them shown at an approximate location in the postcode&#x27;s sector, and 353 have no postcode.</p>
       <p class="narrow-only muted">Circle size: transactions at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</p>
       <p><a href="list.html">Table of all transactions</a> · <a href="summary.html">Summary by year and district</a></p>
     </div>
-  </header>
+  </div>
   <script src="../assets/hash.js"></script>
   <script src="../assets/header.js"></script>
   <div class="layout">
@@ -46,6 +48,10 @@
     </aside>
     <div id="map"></div>
   </div>
+  <footer class="site-footer">
+    <span>Last updated 23 December 2026 <span class="wide">(date the page was generated)</span></span>
+    <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
+  </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>

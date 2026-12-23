@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 from src.helpers import log
 from src.reports import improve, places
 from src.reports.places import round_geometry, slugify
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 
 """
 Gazetteer report
@@ -479,11 +479,10 @@ def place_html(summary, data, image, updated, suggestions):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="map-page">
-  {map_header(f'<a href="../../index.html">Isle of Man open data</a> / <a href="index.html">{SHORT_TITLE}</a>',
-               html.escape(name), updated,
+  {map_header(html.escape(name),
                f'''<p>{summary["type"].capitalize()} · {count} · {summary["length_km"]} km of road ·
       <a href="{image}">Map image</a></p>
-      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''')}
+      <p class="muted">Area: {html.escape(summary["area_note"])}</p>''', breadcrumbs(SHORT_TITLE))}
   <div class="layout">
     <aside>{improve_html(summary, suggestions)}
       <input type="search" id="filter" placeholder="Filter streets">
@@ -491,6 +490,7 @@ def place_html(summary, data, image, updated, suggestions):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>const DATA = {data_json};</script>
@@ -529,10 +529,9 @@ def write_index(output_dir, summaries, updated):
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  {site_header()}
   <main class="page wide">
-    {breadcrumbs()}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>The streets of each city, town, village and hamlet in OpenStreetMap (<code>place=*</code>), from the
       <a href="../../data/openstreetmap/outputs/named-highways/">named highways</a> dataset.
       A place's area is its town or village boundary where it has one, otherwise its mapped outline or the
@@ -543,6 +542,7 @@ def write_index(output_dir, summaries, updated):
       streets of their own and marked as paths.</p>
 {sections}
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

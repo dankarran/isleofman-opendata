@@ -7,10 +7,13 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <header class="site-header">
+    <p class="site-name"><a href="../../index.html">Isle of Man open data</a></p>
+    <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a>
+  </header>
   <main class="page wide">
-    <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">Addresses</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
+    <p class="crumbs"><a href="../../index.html#reports">Reports</a> / <a href="index.html">Addresses</a></p>
     <h1>Isle of Man Addresses</h1>
-    <p class="updated muted">Last updated 22 December 2026 (date of the OpenStreetMap data)</p>
     <p>10,239 addresses mapped in OpenStreetMap. 3,431 (34%) are full, with a house number or name, a street or place, a town or village, and a postcode. The other 6,808 are missing at least one of those.</p>
     <p class="muted">Source: the OpenStreetMap <a href="../../data/openstreetmap/outputs/addresses/">addresses</a>
       dataset, which can be downloaded in full, with places from the <a href="../gazetteer/index.html">gazetteer</a>.
@@ -379,6 +382,10 @@
       </tbody>
     </table>
   </main>
+  <footer class="site-footer">
+    <span>Last updated 22 December 2026 <span class="wide">(date of the OpenStreetMap data)</span></span>
+    <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
+  </footer>
   <script>
 document.querySelectorAll("table.sortable").forEach((table) => {
   const body = table.tBodies[0];

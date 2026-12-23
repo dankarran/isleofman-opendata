@@ -7,8 +7,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 from statistics import median
 from src.helpers import log
-from src.reports.updated import generated, updated_html, format_date
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import generated, format_date
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
     LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
@@ -386,7 +386,7 @@ def map_html(summary, updated):
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'''<p>{html.escape(stats_text(summary))} {html.escape(map_stats_text(summary))}</p>
       <p class="narrow-only muted">{html.escape(MAP_NOTE)}</p>
       <p><a href="list.html">Table of all transactions</a> · <a href="summary.html">Summary by year and district</a></p>''')}
@@ -409,6 +409,7 @@ def map_html(summary, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
@@ -423,10 +424,10 @@ def list_html(summary, updated):
     e = html.escape
     return HEAD.format(title=f"{TITLE}: all transactions", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
     {NAV}
     {SOURCES}
@@ -448,6 +449,7 @@ def list_html(summary, updated):
       <tbody></tbody>
     </table>
   </main>
+  {page_footer(updated)}
   <script src="data.js"></script>
   <script src="../assets/hash.js"></script>
   <script src="years.js"></script>
@@ -492,10 +494,10 @@ def summary_html(summary, updated):
 
     return HEAD.format(title=f"{TITLE}: summary", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))} {e(map_stats_text(summary))}</p>
     {NAV}
     {SOURCES}
@@ -582,6 +584,7 @@ def summary_html(summary, updated):
       </tbody>
     </table>
   </main>
+  {page_footer(updated)}
 </body>
 </html>
 """

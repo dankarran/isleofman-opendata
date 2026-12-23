@@ -6,8 +6,8 @@ from collections import Counter
 from shapely import prepare
 from shapely.geometry import Point, Polygon, shape
 from src.helpers import log
-from src.reports.updated import osm_updated, updated_html
-from src.reports.page import breadcrumbs, map_header
+from src.reports.updated import osm_updated
+from src.reports.page import breadcrumbs, map_header, page_footer, site_header
 from src.reports import places as settlements
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.urban_landuse import SORT_SCRIPT
@@ -236,7 +236,7 @@ def map_html(summary, updated):
     missing_options = options((part, f"No {spec['label'].lower()}") for part, spec in PARTS.items())
     return HEAD.format(title=TITLE, extra=extra) + f"""
 <body class="map-page">
-  {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
+  {map_header(TITLE,
                f'<p>{e(stats_text(summary))} {summary["suggested"]:,} have a mapping suggestion to improve them. '
                f'<a href="list.html">Tables of what is missing in each place</a></p>')}
   <div class="layout">
@@ -253,6 +253,7 @@ def map_html(summary, updated):
     </aside>
     <div id="map"></div>
   </div>
+  {page_footer(updated)}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="data.js"></script>
@@ -303,10 +304,10 @@ def list_html(summary, updated):
 
     return HEAD.format(title=f"{TITLE}: tables", extra="") + f"""
 <body>
+  {site_header()}
   <main class="page wide">
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
-    {updated_html(updated)}
     <p>{e(stats_text(summary))}</p>
     <p class="muted">Source: the OpenStreetMap <a href="../../data/openstreetmap/outputs/addresses/">addresses</a>
       dataset, which can be downloaded in full, with places from the <a href="../gazetteer/index.html">gazetteer</a>.
@@ -343,6 +344,7 @@ def list_html(summary, updated):
       </tbody>
     </table>
   </main>
+  {page_footer(updated)}
   <script>{SORT_SCRIPT}</script>
 </body>
 </html>
