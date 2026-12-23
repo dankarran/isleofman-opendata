@@ -16,6 +16,8 @@ Share what you know about a place, tell us about a mistake, or add to the map fr
 
 CSV and GeoJSON files, with a summary of each dataset, download links and further details.
 
+To look inside a file without downloading it, open it in the [data viewer](https://dankarran.github.io/isleofman-opendata/viewer/), which shows it as a table or map that you can filter.
+
 **Isle of Man Government**
 
   * [Companies](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-govim-companies)

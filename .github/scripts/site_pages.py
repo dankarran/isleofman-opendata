@@ -1,6 +1,8 @@
 """
 Write the site's main pages: the home page (index.html), and the lists of reports (reports/index.html) and datasets
-(datasets/index.html), each with a tile for every report or dataset.
+(datasets/index.html), each with a tile for every report or dataset. Also writes the page of the data viewer
+(viewer/index.html), and its list of the CSV and GeoJSON files in the repository (viewer/files.json). The viewer's
+script and styles are in viewer/.
 
 The reports come from reports/reports.json (written with them), and the datasets, the open data providers and their
 licences from the datasets.json file in each provider's data directory (data/*/datasets.json).
@@ -27,14 +29,18 @@ import glob
 import html
 import json
 import os
+import subprocess
 import sys
 from datetime import date
+from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from src.page_layout import SITE_NAME, page_title, site_footer, site_header
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "dankarran/isleofman-opendata")
 FORMATS = {".csv": "CSV", ".geojson": "GeoJSON"}
+# the largest file the data viewer opens, in bytes, as larger ones are slow to download and filter in a browser
+MAX_PREVIEW = 10_000_000
 
 
 def size(path):
@@ -89,6 +95,9 @@ def dataset_tile(main, provider, dataset, reports, tasks):
         text = html.escape(f"{f['label']} {fmt}" if f.get("label") else fmt)
         url = f"https://raw.githubusercontent.com/{REPO}/main/{base}/{f['path']}"
         extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
+        if os.path.isfile(local) and os.path.getsize(local) <= MAX_PREVIEW:
+            path = os.path.normpath(f"{base}/{f['path']}")
+            extra += f' <a class="preview" href="../viewer/index.html#{quote(path)}" title="Preview the {text} file">Preview</a>'
         links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
 
     # a header with the name and group, the summary and files, then what uses the dataset: its reports, the
@@ -139,7 +148,8 @@ def dataset_tile(main, provider, dataset, reports, tasks):
 def datasets_html(main, providers, reports, tasks):
     parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
              f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
-             'Follow a format to download it. Where a dataset\'s name is a link, it leads to details of what\'s in it.</p>']
+             'Follow a format to download it, or preview it here as a table or map. '
+             '<a href="../viewer/index.html">Preview any other file in the repository</a>. Where a dataset\'s name is a link, it leads to details of what\'s in it.</p>']
     for p in providers:
         info = p["provider"]
         more = ""
@@ -257,6 +267,89 @@ def reports_html(reports):
             '    <ul class="cards">\n' + "\n".join(report_tile(r) for r in reports) + "\n    </ul>")
 
 
+def viewer_html():
+    """The data viewer. viewer.js shows either the list of files or the file in the page's address."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{page_title("Data viewer")}</title>
+  <meta name="description" content="Preview and filter the CSV and GeoJSON files of the Isle of Man open data project.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../reports/assets/style.css">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body data-repo="{html.escape(REPO)}" data-max-bytes="{MAX_PREVIEW}">
+  {site_header(root="../", section="Datasets")}
+  <main class="page" id="chooser" hidden>
+    <h1>Data viewer</h1>
+    <p>Preview any CSV or GeoJSON file in the <a href="https://github.com/{REPO}">GitHub repository</a> as a table or
+      map, and filter it. Pick a file, or enter its path or its address on GitHub.</p>
+    <form id="choose">
+      <input type="search" id="path" placeholder="data/openstreetmap/outputs/shops/shops.csv" aria-label="File">
+      <button>Open</button>
+    </form>
+    <p id="problem" role="alert" hidden></p>
+    <p class="muted" id="file-count"></p>
+    <div id="files"></div>
+  </main>
+  <div id="file" hidden>
+    <div class="report-header">
+      <div class="head">
+        <div>
+          <p class="crumbs"><a href="index.html">Data viewer</a> / <span id="file-dir"></span></p>
+          <h1 id="file-name"></h1>
+        </div>
+        <button type="button" class="info-toggle" aria-expanded="false" aria-controls="intro"
+                title="About this file" aria-label="About this file">i</button>
+      </div>
+      <div class="intro" id="intro"><p id="about"></p></div>
+    </div>
+    <p id="status" role="status">Loading…</p>
+    <div class="layout" id="viewer" hidden>
+      <aside>
+        <input type="search" id="filter" placeholder="Filter by any text" aria-label="Filter by any text">
+        <div class="dv-count"><span id="count" role="status"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+        <input type="search" id="find-field" placeholder="Find a column" aria-label="Find a column" hidden>
+        <div id="fields"></div>
+      </aside>
+      <div class="dv-main">
+        <div class="tabs" id="tabs">
+          <button type="button" data-tab="map">Map</button>
+          <button type="button" data-tab="table">Table</button>
+        </div>
+        <div class="dv-panels">
+          <div id="map" hidden></div>
+          <button type="button" id="zoom" hidden>Zoom to results</button>
+          <div id="table-panel" hidden>
+            <label><input type="checkbox" id="all-columns"> Show every column</label>
+            <table id="table"></table>
+            <button type="button" id="more" hidden></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {site_footer(root="../")}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../reports/assets/hash.js"></script>
+  <script src="../reports/assets/header.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
+"""
+
+
+def data_files(main):
+    """The path and size in bytes of every CSV and GeoJSON file in the repository"""
+    paths = subprocess.run(["git", "ls-files", "-z", "*.csv", "*.geojson"], cwd=main, check=True,
+                           capture_output=True, encoding="utf-8").stdout.split("\0")
+    return [[p, os.path.getsize(os.path.join(main, p))] for p in sorted(paths) if p and os.path.isfile(os.path.join(main, p))]
+
+
 def write(path, page):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fp:
@@ -277,6 +370,8 @@ def main(main_dir, site_dir):
     write(os.path.join(site_dir, "datasets", "index.html"),
           section_html("Datasets", "Open datasets for the Isle of Man to download as CSV and GeoJSON files.",
                        datasets_html(main_dir, providers, names, load_tasks(main_dir))))
+    write(os.path.join(site_dir, "viewer", "index.html"), viewer_html())
+    write(os.path.join(site_dir, "viewer", "files.json"), json.dumps(data_files(main_dir), separators=(",", ":")))
     print(f"{len(reports)} reports, and {sum(len(p['datasets']) for p in providers)} datasets from {len(providers)} providers")
 
 

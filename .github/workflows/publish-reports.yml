@@ -1,13 +1,14 @@
 name: Publish reports to GitHub Pages
 
 # Copies reports/ from main onto the gh-pages branch, and writes the site's
-# other pages there. Runs when reports or the dataset lists
+# other pages there. Runs when reports, the data viewer or the dataset lists
 # (data/*/datasets.json) change, or by hand.
 on:
   push:
     branches: [main]
     paths:
       - "reports/**"
+      - "viewer/**"
       - ".github/workflows/publish-reports.yml"
       - ".github/scripts/cache_bust.py"
       - ".github/scripts/site_pages.py"
@@ -49,7 +50,10 @@ jobs:
           find site/reports -name '*.html' -exec \
             perl -pi -e "s#(href|src)=\"(\.\./)+data/#\$1=\"${repo_url}#g" {} +
 
-      - name: Write the home page and the lists of reports and datasets
+      - name: Copy the data viewer
+        run: rsync -a --delete main/viewer/ site/viewer/
+
+      - name: Write the home page, the lists of reports and datasets, and the data viewer's page
         run: python3 main/.github/scripts/site_pages.py main site
 
       - name: Publish CONTRIBUTING.md as a page
@@ -68,7 +72,7 @@ jobs:
       - name: Commit and push
         working-directory: site
         run: |
-          git add -A reports datasets index.html contributing.html sitemap.xml
+          git add -A reports datasets viewer index.html contributing.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0

@@ -102,6 +102,12 @@ python update.py --companies-latest --companies-unindexed --companies-latest-det
 
 The [Datasets page](https://dankarran.github.io/isleofman-opendata/datasets/) on GitHub Pages is built by the publish workflow (`.github/scripts/site_pages.py`, which also writes the home page and the list of reports) from a `datasets.json` file in each provider's data directory (`data/gov.im`, `data/openstreetmap`, `data/microsoft`, `data/mapillary`, `data/wikidata`). Each file names the provider and lists its datasets, each with a title, an optional group and summary, its README, its CSV and GeoJSON files (paths relative to the file) and, under `reports`, the slugs of any reports built closely on it (from `reports/reports.json`), which its tile links to. It can also link to example projects elsewhere that use the same data, listed under `projects` with a `name` and `url`; add them to the list of projects in the [README](README.md) too. Add a dataset by adding it to its provider's file; a new provider needs a new `datasets.json` and, for its badge colour, a `badge-<key>` style in `reports/assets/style.css`. The OpenStreetMap file is generated from `sources.json` with `--openstreetmap-markdown`, so edit `sources.json` rather than the generated file.
 
+## The data viewer
+
+The [data viewer](https://dankarran.github.io/isleofman-opendata/viewer/) previews any CSV or GeoJSON file on the main branch as a table and, if it has locations, a map, with filters for each column. Put the file's path after `#` to link to it, such as [`viewer/#data/openstreetmap/outputs/shops/shops.geojson`](https://dankarran.github.io/isleofman-opendata/viewer/#data/openstreetmap/outputs/shops/shops.geojson). The filters are kept in the address too, so a link opens the file the same way. The options are listed at the top of `viewer/viewer.js`.
+
+The files are read from GitHub, not published with the site, and only files in this repository can be opened. Files over 10 MB aren't previewed, only linked to download (`MAX_PREVIEW` in `.github/scripts/site_pages.py`). The publish workflow writes the page and its list of files. The list is only as recent as the last publish, but a newer file can still be opened by its path.
+
 ## The "Help improve this" page
 
 [CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every page links to it from the site's header.
