@@ -51,10 +51,12 @@
 #table td > div { width: max-content; max-width: 24rem; max-height: 6.5em; overflow-y: auto; overflow-wrap: break-word; }
 #table .dv-pin button { font: inherit; font-size: 0.75rem; cursor: pointer; }
 #more { margin: 0.8rem; font: inherit; }
-.leaflet-popup-content td, .leaflet-popup-content th { overflow-wrap: anywhere; vertical-align: top; }
+.leaflet-popup-content td, .leaflet-popup-content th { vertical-align: top; }
+.leaflet-popup-content td { min-width: 8em; overflow-wrap: anywhere; }
 
 @media (max-width: 700px) {
   .dv-count { margin: 0 0.75rem 0.4rem; }
   #find-field { margin: 0 0.75rem 0.4rem; }
   .map-page .layout aside { height: 45%; }
+  #map:has(.leaflet-popup) ~ #zoom { display: none; }
 }

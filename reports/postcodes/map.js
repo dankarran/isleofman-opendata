@@ -195,7 +195,8 @@ function showLinked() {
   if (!boundary) return false;
   setLevel(boundary.level.key);
   const bounds = boundsByCode[code];
-  map.fitBounds(bounds, {padding: [30, 30], maxZoom: 17});
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.fitBounds(bounds, {padding: [30, 30], maxZoom: 17, animate: false});
   openPopup(bounds.getCenter(), boundaryPopup(boundary.level, boundary.f));
   return true;
 }

@@ -136,7 +136,8 @@ DATA.buildings.forEach((b) => {
   if (layers) {
     li.addEventListener("click", () => {
       const bounds = L.featureGroup(layers.shapes).getBounds();
-      map.fitBounds(bounds, {maxZoom: 18, padding: [30, 30]});
+      // not animated, as that would get in the way of the popup moving the map to fit itself in
+      map.fitBounds(bounds, {maxZoom: 18, padding: [30, 30], animate: false});
       layers.open(bounds.getCenter());
     });
   } else {

@@ -168,7 +168,8 @@ els.list.addEventListener("click", (e) => {
       (c.postcode ? `${esc(c.postcode)} is not in OpenStreetMap or is non-geographic.` : "no postcode in the address.") + `</p></div>`).openOn(map);
     return;
   }
-  map.setView([c.location.lat, c.location.lon], Math.max(map.getZoom(), 16));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([c.location.lat, c.location.lon], Math.max(map.getZoom(), 16), {animate: false});
   openLocation(c.location, c);
 });
 
