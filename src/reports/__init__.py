@@ -3,7 +3,7 @@ import json
 from src.helpers import log, prompt
 from src.reports import manx_street_names, manx_place_names, registered_buildings, postcodes, postboxes, tt_course, \
     company_registrations, planning_applications, land_transactions, gazetteer, mapping_suggestions, urban_landuse, \
-    openstreetmap_notes
+    openstreetmap_notes, addresses
 
 """
 Reports: static HTML pages built from the processed datasets
@@ -64,6 +64,16 @@ REPORTS = [
         "summary": "A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, "
                    "with a summary of each district.",
         "build": postcodes.postcodes,
+    },
+    {
+        "slug": "addresses",
+        "title": addresses.TITLE,
+        "short_title": addresses.SHORT_TITLE,
+        "sources": ["osm"],
+        "description": "Every address in OpenStreetMap, showing which are full and which are missing a part such as the postcode, with links to suggestions for improving them.",
+        "summary": "A map of every address in OpenStreetMap, coloured by whether it is full or missing a part such as "
+                   "the postcode, with links to suggestions for improving them.",
+        "build": addresses.addresses,
     },
     {
         "slug": "postboxes",
