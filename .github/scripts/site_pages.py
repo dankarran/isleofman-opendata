@@ -226,14 +226,40 @@ def page_html(title, description, root, header, body, end="", hero=""):
 
 def home_html(reports, providers):
     count = sum(len(p["datasets"]) for p in providers)
+    # the photo with shapes traced over it as on a map, which draw themselves in when the page opens. The drawing's
+    # coordinates are the photo's pixels, and .hero-scene in style.css sizes and crops the two together.
     hero = """
   <div class="hero">
-    <img src="reports/assets/hero/coast.webp" width="1996" height="941" sizes="(max-width: 700px) 200vw, 100vw"
-         srcset="reports/assets/hero/coast-1200.webp 1200w, reports/assets/hero/coast.webp 1996w"
-         alt="A pink cottage on a rocky Isle of Man shore, with the building, footpath and coastline traced over the photo like shapes on a map">
-    <p>Open data for the Isle of Man, cleaned up, combined and turned into maps, reports and new datasets.</p>
+    <div class="hero-scene">
+      <img src="reports/assets/hero/coast.webp" width="1996" height="940" sizes="(max-width: 700px) 200vw, 100vw"
+           srcset="reports/assets/hero/coast-1200.webp 1200w, reports/assets/hero/coast.webp 1996w"
+           alt="A small cottage by the path along a rocky Isle of Man shore, each traced over like shapes on a map">
+      <svg viewBox="0 0 1996 940" aria-hidden="true">
+        <mask id="hero-path" maskUnits="userSpaceOnUse" x="0" y="560" width="400" height="380">
+          <path class="draw" pathLength="1" d="M120 940C117 915 112 890 116 862C120 800 140 793 185 768C225 748 250 742 250 720C250 695 182 672 182 648C184 630 222 617 256 607"/>
+        </mask>
+        <g mask="url(#hero-path)">
+          <path class="footpath" d="M120 940C117 915 112 890 116 862C120 800 140 793 185 768C225 748 250 742 250 720C250 695 182 672 182 648C184 630 222 617 250 609"/>
+        </g>
+        <g class="building">
+          <!-- level with the sea's horizon (y = 540), which its edges run towards -->
+          <path class="fill" d="M158 428L350 400L456 424V600L350 612L158 598Z"/>
+          <path class="draw" pathLength="1" d="M158 598L350 612L456 600"/>
+          <path class="draw walls" pathLength="1" d="M158 598V428"/>
+          <path class="draw walls" pathLength="1" d="M350 612V400"/>
+          <path class="draw walls" pathLength="1" d="M456 600V424"/>
+          <path class="draw roof" pathLength="1" d="M158 428L350 400L456 424L273 443Z"/>
+        </g>
+        <g class="coast">
+          <path class="draw" pathLength="1" d="M1639 541L944 540C955 552 960 562 975 573C1005 592 1040 597 1075 603C1100 606 1120 602 1140 605C1165 611 1175 627 1194 635C1198 627 1196 622 1208 618C1230 612 1255 613 1275 621C1295 630 1310 636 1343 634L1292 638C1315 645 1335 658 1352 667C1362 657 1370 650 1390 645C1425 638 1475 640 1510 647C1545 654 1572 668 1581 680C1570 697 1520 697 1484 701C1535 710 1590 726 1632 738C1650 730 1670 727 1700 726C1760 725 1800 733 1850 733C1900 732 1940 726 1996 732"/>
+        </g>
+      </svg>
+    </div>
   </div>"""
-    body = f"""    <p class="lede">The data and code live on <a href="https://github.com/{REPO}">GitHub</a>.</p>
+    body = f"""    <p class="tagline">Open mapping data to power your project</p>
+    <p class="lede">This project takes open data for the Isle of Man and creates new data products from it:
+      cleaned and combined datasets, plus reports built on top of them.
+      The data and code live on <a href="https://github.com/{REPO}">GitHub</a>.</p>
     <p><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
       or add to the map.</p>
 

@@ -403,20 +403,38 @@ h2 .badge { vertical-align: middle; }
 .ms-table td { font-size: 0.85rem; }
 
 /* Home page (built, like the lists of reports and datasets, by .github/scripts/site_pages.py) */
-/* the home page's photo, with a short description over its sky */
-.hero { position: relative; height: clamp(19rem, 40vw, 36rem); overflow: hidden; background: #4a86c5; }
-.hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-.hero p { position: absolute; top: 0; left: 0; right: 0; max-width: 60rem; margin: 0 auto;
-  padding: clamp(1.25rem, 3.5vw, 3.5rem) 1.5rem 0; color: #fff; font-size: clamp(1.5rem, 3.2vw, 2.6rem); font-weight: 700;
-  line-height: 1.2; text-wrap: balance; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6); }
-/* darkens the sky a little, as white text is hard to read on its clouds */
-.hero::before { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(rgba(10, 30, 60, 0.4), rgba(10, 30, 60, 0)); }
+/* the home page's photo, with shapes drawn over it */
+.hero { position: relative; container-type: size; height: clamp(16rem, 36vw, 42rem); overflow: hidden; background: #4a86c5; }
+/* covers the hero, like object-fit: cover, but with the photo and the drawing kept together. --x and --y are the part
+   of the photo to keep in view when it's cropped, from 0 (left, top) to 1 (right, bottom). */
+.hero-scene { --x: 0.5; --y: 0.8; --width: max(100cqw, 100cqh * 1996 / 940); --height: calc(var(--width) * 940 / 1996);
+  position: absolute; left: calc((100cqw - var(--width)) * var(--x)); top: calc((100cqh - var(--height)) * var(--y));
+  width: var(--width); height: var(--height); }
+.hero img, .hero svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.hero svg path { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.hero .building { stroke: #ff1f7d; }
+.hero .building .fill { fill: rgba(255, 31, 125, 0.25); stroke: none; }
+.hero .coast { stroke: #0c95ff; }
+.hero .footpath { stroke: #ff3020; stroke-dasharray: 22 18; stroke-linecap: butt; }
+.hero mask path { stroke: #fff; stroke-width: 24; }
+/* the footpath leads to the building, which goes up from its base, and the coast is traced alongside */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .draw { stroke-dasharray: 1 1; animation: hero-draw 1.6s 0.4s ease-in-out backwards; }
+  .hero .building .draw { animation-duration: 0.6s; animation-delay: 1.8s; }
+  .hero .building .walls { animation-delay: 2.3s; }
+  .hero .building .roof { animation-delay: 2.8s; }
+  .hero .building .fill { animation: hero-fade 0.8s 3.2s backwards; }
+  .hero .coast .draw { animation-duration: 3s; }
+}
+/* hidden at the start, as a line of no length still shows its round end */
+@keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-fade { from { opacity: 0; } }
 @media (max-width: 700px) {
   /* keeps the cottage and the start of the sea in view */
-  .hero { height: 21rem; }
-  .hero img { object-position: 12% 50%; }
-  .hero p { padding-top: 1rem; font-size: 1.35rem; }
+  .hero-scene { --x: 0.12; }
 }
+.tagline { margin: 0.25rem 0 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
 .lede { font-size: 1.05rem; color: var(--text-2); max-width: 44rem; }
 .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 2rem 0; }
 .sections a { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: 6px;
