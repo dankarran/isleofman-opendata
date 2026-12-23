@@ -5,7 +5,7 @@ import time
 
 import requests
 
-from src.helpers import log, prompt
+from src.helpers import log
 
 
 """
@@ -65,13 +65,7 @@ SELECT ?item ?iso ?en ?mul ?gv ?coord ?relation ?country ?enwiki ?gvwiki WHERE {
 """
 
 
-def country_names(interactive=True):
-    update_text = 'y'
-    if interactive:
-        update_text = prompt("Download updated country names from Wikidata? (y/N) ")
-    if update_text != "y":
-        return False
-
+def country_names():
     countries = fetch_countries()
     if len(countries) < MIN_COUNTRIES:
         raise RuntimeError(f"Only {len(countries)} countries from Wikidata, so {csv_file} was not updated")
@@ -85,7 +79,6 @@ def country_names(interactive=True):
         writer.writerows(rows)
     named = sum(1 for r in rows if r["name_gv"])
     log(f"Wrote {len(rows)} countries to {csv_file}, {named} with a Manx name")
-    return True
 
 
 def fetch(method, url, attempts=5, **kwargs):

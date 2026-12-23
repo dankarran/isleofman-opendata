@@ -8,7 +8,7 @@ from src.openstreetmap import openstreetmap, generate_postcode_boundaries, print
 from src.osm_notes import openstreetmap_notes
 from src.global_ml_building_footprints import global_ml_building_footprints
 from src.mapillary import mapillary
-from src.country_names import country_names
+from src.wikidata_datasets import wikidata
 from src.reports import reports
 from src.helpers import log
 
@@ -75,8 +75,8 @@ if __name__ == '__main__':
     parser.add_argument('--mapillary', action='store_true',
                         help='Run the Mapillary image sequences update (needs MAPILLARY_ACCESS_TOKEN)')
 
-    parser.add_argument('--country-names', action='store_true',
-                        help='Run the update of country names in Manx from Wikidata')
+    parser.add_argument('--wikidata', action='store_true',
+                        help='Run the Wikidata update: country names in Manx, Manx place names and registered buildings')
 
     parser.add_argument('--reports', action='store_true', help='Regenerate the HTML reports in reports/')
 
@@ -172,10 +172,10 @@ if __name__ == '__main__':
         log('Updating Mapillary sequences...')
         mapillary(interactive=interactive)
 
-    # Country names
-    if args.country_names or run_all:
-        log('Updating country names from Wikidata...')
-        country_names(interactive=interactive)
+    # Wikidata
+    if args.wikidata or run_all:
+        log('Updating Wikidata datasets...')
+        wikidata(interactive=interactive)
 
     # Reports
     if args.reports or run_all:

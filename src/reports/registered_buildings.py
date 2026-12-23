@@ -7,6 +7,7 @@ import requests
 from collections import defaultdict
 from shapely.geometry import shape
 from src.helpers import log
+from src.wikidata import commons_url, item_url, qid_sort_key, read_items, wikipedia_url, write_csv, write_items
 from src.reports.updated import generated, updated_html
 from src.reports.page import breadcrumbs, map_header
 
@@ -20,6 +21,10 @@ each building through the OSM wikidata=* tag.
 Writes:
   index.html  map of the buildings mapped in OSM, with a list of every building
   list.html   table of every building, including those not yet mapped
+
+update_dataset() makes the Wikidata registered buildings dataset (data/wikidata/outputs/registered-buildings/), of
+the items the buildings mapped in OpenStreetMap link to, and fetches the details that the report uses. It's run by
+update.py --wikidata.
 """
 
 
@@ -31,8 +36,14 @@ register_file = "data/gov.im/registered-buildings/outputs/register.csv"
 # only used for the details extracted from the registration PDFs, which aren't in the register itself
 details_file = "data/gov.im/registered-buildings/outputs/index.csv"
 osm_file = "data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson"
-# Wikidata answers are kept here so the report can be rebuilt offline
-wikidata_cache_file = "data/wikidata/registered-buildings.json"
+# details of the buildings' Wikidata items, fetched by update_dataset()
+wikidata_cache_file = "data/wikidata/sources/registered-buildings.json"
+csv_file = "data/wikidata/outputs/registered-buildings/registered-buildings.csv"
+
+COLUMNS = ["registered_building", "name_en", "name_gv", "description", "wikidata_id", "wikidata_url",
+           "wikipedia_en_url", "wikipedia_gv_url", "instance_of", "inception", "architect", "architectural_style",
+           "heritage_designation", "demolished", "image_url", "commons_category_url", "osm_urls", "osm_name",
+           "osm_name_gv", "lat", "lon"]
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "Isle of Man Open Data"
@@ -64,8 +75,7 @@ def registered_buildings(output_dir):
     register = read_csv(register_file)
     details = read_csv(details_file)
     osm = read_osm()
-    qids = sorted({q for features in osm.values() for f in features for q in f["wikidata"]})
-    wikidata = load_wikidata(qids)
+    wikidata = read_items(wikidata_cache_file, wikidata_ids(osm))
 
     buildings = merge(register, details, osm, wikidata)
     summary = summarise(buildings)
@@ -134,28 +144,9 @@ Wikidata
 """
 
 
-def load_wikidata(qids):
-    """Details for each Wikidata item, fetched from the API, or from the cache if that fails."""
-    cache = {}
-    if os.path.exists(wikidata_cache_file):
-        with open(wikidata_cache_file) as fp:
-            cache = json.load(fp)
-
-    try:
-        items = fetch_wikidata(qids)
-    except requests.RequestException as e:
-        log(f"Could not fetch Wikidata ({e}), using cached copy")
-        return cache
-
-    os.makedirs(os.path.dirname(wikidata_cache_file), exist_ok=True)
-    with open(wikidata_cache_file, "w") as fp:
-        json.dump(items, fp, ensure_ascii=False, indent=1, sort_keys=True)
-    return items
-
-
 def fetch_wikidata(qids):
     log(f"Fetching {len(qids)} items from Wikidata")
-    entities = get_entities(qids, props="labels|descriptions|claims|sitelinks")
+    entities = get_entities(qids, props="labels|descriptions|claims|sitelinks", languages="en|gv|mul")
 
     # labels for the items the claims point to (architects, styles, ...)
     linked = set()
@@ -171,6 +162,8 @@ def fetch_wikidata(qids):
         if "missing" in entity:
             continue
         item = {"label": label(entity), "description": text(entity.get("descriptions"))}
+        if label(entity, "gv"):
+            item["label_gv"] = label(entity, "gv")
 
         for prop, name in WD_PROPS.items():
             values = []
@@ -204,7 +197,7 @@ WD_RETRY_DELAY_S = 10
 WD_MAX_RETRY_DELAY_S = 120
 
 
-def get_entities(ids, props):
+def get_entities(ids, props, languages="en|mul"):
     entities = {}
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
@@ -216,7 +209,7 @@ def get_entities(ids, props):
             "action": "wbgetentities",
             "ids": "|".join(ids[i:i + 50]),
             "props": props,
-            "languages": "en",
+            "languages": languages,
             "sitefilter": "enwiki|gvwiki",
             "format": "json",
         })
@@ -257,12 +250,15 @@ def claim_values(entity, prop):
     return values
 
 
-def label(entity):
-    return text(entity.get("labels"))
+def label(entity, language="en"):
+    name = text(entity.get("labels"), language)
+    # "mul" is Wikidata's label for all languages, used where the English one would be the same. Not used for
+    # Manx, as it would hide a missing name.
+    return name or text(entity.get("labels"), "mul") if language == "en" else name
 
 
-def text(values):
-    return (values or {}).get("en", {}).get("value", "")
+def text(values, language="en"):
+    return (values or {}).get(language, {}).get("value", "")
 
 
 def format_time(value):
@@ -291,6 +287,69 @@ def ordinal(n):
 
 
 """
+Dataset
+"""
+
+
+def wikidata_ids(osm):
+    return sorted({q for features in osm.values() for f in features for q in f["wikidata"]})
+
+
+def update_dataset():
+    """Fetch the buildings' details from Wikidata, for the dataset and the report."""
+    osm = read_osm()
+    wikidata = fetch_wikidata(wikidata_ids(osm))
+    write_items(wikidata_cache_file, wikidata)
+    write_dataset(osm, wikidata)
+
+
+def write_dataset(osm, wikidata):
+    """The Wikidata items as a CSV: one line for each, with the building's number and its features in OSM."""
+    linked = defaultdict(lambda: {"refs": [], "features": {}})
+    for ref in sorted(osm, key=rb_sort_key):
+        for f in osm[ref]:
+            for qid in f["wikidata"]:
+                if ref not in linked[qid]["refs"]:
+                    linked[qid]["refs"].append(ref)
+                linked[qid]["features"][(f["type"], f["id"])] = f
+
+    rows = []
+    for qid, link in linked.items():
+        item = wikidata.get(qid, {})
+        features = [link["features"][key] for key in sorted(link["features"])]
+
+        def values(name):
+            return ";".join(item.get(name, []))
+
+        rows.append({
+            "registered_building": ";".join(link["refs"]),
+            "name_en": item.get("label", ""),
+            "name_gv": item.get("label_gv", ""),
+            "description": item.get("description", ""),
+            "wikidata_id": qid,
+            "wikidata_url": item_url(qid),
+            "wikipedia_en_url": wikipedia_url("en", item.get("enwiki")),
+            "wikipedia_gv_url": wikipedia_url("gv", item.get("gvwiki")),
+            "instance_of": values("instance of"),
+            "inception": values("inception"),
+            "architect": values("architect"),
+            "architectural_style": values("architectural style"),
+            "heritage_designation": values("heritage designation"),
+            "demolished": values("demolished"),
+            "image_url": commons_url(f"File:{item['image']}") if item.get("image") else "",
+            "commons_category_url": commons_url(f"Category:{item['commons']}") if item.get("commons") else "",
+            "osm_urls": ";".join(f"https://www.openstreetmap.org/{f['type']}/{f['id']}" for f in features),
+            "osm_name": ";".join(dict.fromkeys(f["name"] for f in features if f["name"])),
+            "osm_name_gv": ";".join(dict.fromkeys(f["name_gv"] for f in features if f["name_gv"])),
+            "lat": round(sum(f["lat"] for f in features) / len(features), 6),
+            "lon": round(sum(f["lon"] for f in features) / len(features), 6),
+        })
+    rows.sort(key=lambda r: (rb_sort_key(r["registered_building"]), qid_sort_key(r["wikidata_id"])))
+    write_csv(csv_file, COLUMNS, rows)
+    log(f"Wrote {len(rows)} Wikidata items to {csv_file}")
+
+
+"""
 Merging
 """
 
@@ -306,7 +365,8 @@ def merge(register, details, osm, wikidata):
             "rb": ref,
             "in_register": row is not None,
             "osm": features,
-            "wikidata": [dict(wikidata.get(q, {}), qid=q) for q in qids],
+            # the Manx label is only for the dataset
+            "wikidata": [{**{k: v for k, v in wikidata.get(q, {}).items() if k != "label_gv"}, "qid": q} for q in qids],
         }
         if row:
             extracted = details.get(ref, {})

@@ -1,16 +1,16 @@
 import os
 import json
 import html
-import requests
 from collections import defaultdict
 from urllib.parse import quote
 from shapely.geometry import shape, Point
 from src.helpers import log
+from src.wikidata import item_url, qid_sort_key, read_items, wikipedia_url as page_url, write_csv, write_items
 from src.reports.updated import osm_updated, updated_html
 from src.reports.page import breadcrumbs, map_header
 from src.reports import improve
 from src.reports import places as settlements
-from src.reports.registered_buildings import get_entities
+from src.reports.registered_buildings import get_entities, label
 
 """
 Manx place names report
@@ -25,6 +25,9 @@ out: the main places also have a point. Natural features count with the other pl
 Writes:
   index.html  map of the places, which can be filtered to cities, towns and villages or to the other places
   list.html   counts by type of place and a table of every place
+
+update_dataset() makes the Wikidata Manx place names dataset (data/wikidata/outputs/manx-place-names/), of the
+places with a Wikidata item, and fetches the details that the report uses. It's run by update.py --wikidata.
 """
 
 # No separate short title: the same is used on the home page cards, headings and <title>
@@ -33,8 +36,12 @@ SHORT_TITLE = TITLE
 
 places_file = "data/openstreetmap/outputs/named-places/named-places.geojson"
 natural_file = "data/openstreetmap/outputs/named-natural/named-natural.geojson"
-# Wikipedia page titles for the places' wikidata items, kept so the report can be rebuilt offline
-wikidata_cache_file = "data/wikidata/manx-place-names.json"
+# Names and Wikipedia page titles for the places' wikidata items, fetched by update_dataset()
+wikidata_cache_file = "data/wikidata/sources/manx-place-names.json"
+csv_file = "data/wikidata/outputs/manx-place-names/manx-place-names.csv"
+
+COLUMNS = ["name_en", "name_gv", "wikidata_id", "wikidata_url", "wikipedia_en_url", "wikipedia_gv_url", "osm_tag",
+           "osm_url", "osm_name", "osm_name_gv", "lat", "lon"]
 
 PRECISION = 6
 
@@ -186,36 +193,66 @@ def add_areas(places):
 
 def add_wikipedia(places):
     """Add the English and Manx Wikipedia page titles ("enwiki", "gvwiki") from each place's Wikidata item."""
-    qids = sorted({p["wikidata"] for p in places if p["wikidata"]})
-    pages = load_wikipedia(qids)
+    items = read_items(wikidata_cache_file, wikidata_ids(places))
     for p in places:
-        for site, title in pages.get(p["wikidata"], {}).items():
-            p[site] = title
+        for site in ("enwiki", "gvwiki"):
+            if site in items.get(p["wikidata"], {}):
+                p[site] = items[p["wikidata"]][site]
 
 
-def load_wikipedia(qids):
-    """Wikipedia page titles for each Wikidata item, fetched from the API, or from the cache if that fails."""
-    try:
-        log(f"Fetching {len(qids)} items from Wikidata")
-        entities = get_entities(qids, props="sitelinks")
-    except requests.RequestException as e:
-        log(f"Could not fetch Wikidata ({e}), using cached copy")
-        if os.path.exists(wikidata_cache_file):
-            with open(wikidata_cache_file) as fp:
-                return json.load(fp)
-        return {}
+def wikidata_ids(places):
+    return sorted({p["wikidata"] for p in places if p["wikidata"]})
 
-    pages = {}
+
+def update_dataset():
+    """Fetch the places' details from Wikidata, for the dataset and the report."""
+    places = read_points()
+    items = fetch_wikidata(wikidata_ids(places))
+    write_items(wikidata_cache_file, items)
+    write_dataset(places, items)
+
+
+def write_dataset(places, items):
+    """The places with a Wikidata item as a CSV, with their names on Wikidata and in OpenStreetMap."""
+    rows = []
+    for p in places:
+        qid = p["wikidata"]
+        if not qid:
+            continue
+        item = items.get(qid, {})
+        rows.append({
+            "name_en": item.get("label", ""),
+            "name_gv": item.get("label_gv", ""),
+            "wikidata_id": qid,
+            "wikidata_url": item_url(qid),
+            "wikipedia_en_url": page_url("en", item.get("enwiki")),
+            "wikipedia_gv_url": page_url("gv", item.get("gvwiki")),
+            "osm_tag": f"{p['key']}={p['place']}",
+            "osm_url": f"https://www.openstreetmap.org/{p['type']}/{p['id']}",
+            "osm_name": p["name"],
+            "osm_name_gv": p["name_gv"],
+            "lat": p["lat"],
+            "lon": p["lon"],
+        })
+    rows.sort(key=lambda r: (r["osm_name"].lower(), qid_sort_key(r["wikidata_id"])))
+    write_csv(csv_file, COLUMNS, rows)
+    log(f"Wrote {len(rows)} places to {csv_file}")
+
+
+def fetch_wikidata(qids):
+    """English and Manx names and Wikipedia page titles for each Wikidata item."""
+    log(f"Fetching {len(qids)} items from Wikidata")
+    entities = get_entities(qids, props="labels|sitelinks", languages="en|gv|mul")
+
+    items = {}
     for qid, entity in entities.items():
         sitelinks = {site: link["title"] for site, link in entity.get("sitelinks", {}).items()
                      if site in ("enwiki", "gvwiki")}
-        if sitelinks:
-            pages[qid] = sitelinks
-    os.makedirs(os.path.dirname(wikidata_cache_file), exist_ok=True)
-    with open(wikidata_cache_file, "w") as fp:
-        json.dump(pages, fp, ensure_ascii=False, indent=1, sort_keys=True)
-        fp.write("\n")
-    return pages
+        names = {"label": label(entity), "label_gv": label(entity, "gv")}
+        item = {**{key: name for key, name in names.items() if name}, **sitelinks}
+        if item:
+            items[qid] = item
+    return items
 
 
 def link_street_pages(points):

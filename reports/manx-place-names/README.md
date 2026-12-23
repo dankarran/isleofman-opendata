@@ -19,4 +19,4 @@ A map of every named place and natural feature in OpenStreetMap, from towns and 
 
 ## How it's built
 
-Built by `src/reports/manx_place_names.py`. Wikidata answers are cached in `data/wikidata/manx-place-names.json`.
+Built by `src/reports/manx_place_names.py`. Wikipedia links come from `data/wikidata/sources/manx-place-names.json`, updated with `python update.py --wikidata` along with a CSV [dataset](../../data/wikidata/).

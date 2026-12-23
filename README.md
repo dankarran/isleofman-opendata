@@ -38,6 +38,8 @@ CSV and GeoJSON files, with a summary of each dataset, download links and furthe
 **Wikidata**
 
   * [Country names in Manx](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-country-names)
+  * [Manx place names](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-manx-place-names)
+  * [Registered buildings](https://dankarran.github.io/isleofman-opendata/#datasets-wikidata-registered-buildings)
 
 ## Reports
 

@@ -15,6 +15,26 @@
       "files": [
         {"path": "outputs/country-names/country-names.csv"}
       ]
+    },
+    {
+      "slug": "manx-place-names",
+      "title": "Manx place names",
+      "summary": "Places and natural features on the Island that have a Wikidata item, with their English and Manx names there and in OpenStreetMap, and links to Wikipedia.",
+      "readme": "README.md",
+      "files": [
+        {"path": "outputs/manx-place-names/manx-place-names.csv"}
+      ],
+      "reports": ["manx-place-names"]
+    },
+    {
+      "slug": "registered-buildings",
+      "title": "Registered buildings",
+      "summary": "Registered buildings that have a Wikidata item, with their architect, date and style where known, and links to pictures, Wikipedia and OpenStreetMap.",
+      "readme": "README.md",
+      "files": [
+        {"path": "outputs/registered-buildings/registered-buildings.csv"}
+      ],
+      "reports": ["registered-buildings"]
     }
   ]
 }

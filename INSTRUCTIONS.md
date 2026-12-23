@@ -46,8 +46,8 @@ To run specific updates without interactive prompts, you can use command-line ar
 *   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use). Every feature records when it was last edited in OpenStreetMap and its version (`osm_timestamp` and `osm_version` in the CSV files and the tag query GeoJSON files, `@timestamp` and `@version` in the relation and area GeoJSON files). For a way or relation this is when the way or relation itself was last changed, which moving its nodes doesn't change.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
 *   `--mapillary`: Run the Mapillary image sequences update: where and when the island's street-level photos were taken, whether they're 360° and their resolution. Needs a Mapillary client access token in `MAPILLARY_ACCESS_TOKEN` or `.env` (see the [Mapillary README](https://github.com/dankarran/isleofman-opendata/tree/main/data/mapillary/)).
-*   `--country-names`: Run the update of country names in Manx from Wikidata, with each country's OpenStreetMap relation (see the [Wikidata README](data/wikidata/README.md)).
-*   `--reports`: Regenerate the HTML reports in `reports/`.
+*   `--wikidata`: Run the update of the Wikidata datasets: country names in Manx, Manx place names and registered buildings. The last two are for the places and buildings in the OpenStreetMap datasets, so run it with or after `--openstreetmap`. Follow it with `--reports` to update the reports that use them (see the [Wikidata README](data/wikidata/README.md)).
+*   `--reports`: Regenerate the HTML reports in `reports/`. Nothing is downloaded for them: details from Wikidata are those last fetched with `--wikidata`.
 
 **Granular task updates:**
 
@@ -88,13 +88,13 @@ python update.py --openstreetmap --openstreetmap-notes --generate-postcode-bound
 weekly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --wikidata --reports
 ```
 
 monthly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --wikidata --reports
 ```
 
 
