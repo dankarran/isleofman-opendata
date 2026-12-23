@@ -23,6 +23,7 @@ const EMPTY = "(empty)";
 const ROWS_AT_A_TIME = 200;
 const VALUES_AT_A_TIME = 30;
 const COLOUR = "#0b5cad";
+const SMALLEST_SHAPE = 8;  // in pixels: a shape smaller than this on the map is shown as a dot
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -459,7 +460,7 @@ function showFile(path, size, {fields, records}) {
 
   function zoomTo(list, options) {
     const bounds = L.latLngBounds([]);
-    list.forEach((r) => { if (r.layer) bounds.extend(r.layer.getBounds ? r.layer.getBounds() : r.layer.getLatLng()); });
+    list.forEach((r) => { if (r.layer) bounds.extend(r.shape ? r.shape.getBounds() : r.layer.getBounds ? r.layer.getBounds() : r.layer.getLatLng()); });
     if (bounds.isValid()) map.fitBounds(bounds, {padding: [20, 20], maxZoom: 17, ...options});
   }
   function makeMap() {
@@ -472,17 +473,46 @@ function showFile(path, size, {fields, records}) {
     map.setView([54.23, -4.55], 10);
     const style = {color: COLOUR, weight: 2, fillOpacity: 0.15};
     const radius = mapped.length > 2000 ? 3 : 5;
-    const pointToLayer = (feature, latlng) => L.circleMarker(latlng, {radius, color: "#fff", weight: 1, fillColor: COLOUR, fillOpacity: 0.85});
+    const dot = (latlng) => L.circleMarker(latlng, {radius, color: "#fff", weight: 1, fillColor: COLOUR, fillOpacity: 0.85});
+    const pointToLayer = (feature, latlng) => dot(latlng);
+    const addDetails = (layer, r) => {
+      layer.bindPopup(() => popup(r), {maxWidth: 340, maxHeight: 280});
+      if (titleField) layer.bindTooltip(() => esc(valueOf(r, titleField)) || "No name", {sticky: true});
+    };
     mapped.forEach((r) => {
       // a shape that can't be drawn is left out, and still in the table
       try { r.layer = L.GeoJSON.geometryToLayer({type: "Feature", properties: {}, geometry: r.geometry}, {...style, pointToLayer}); } catch (e) { return; }
       if (!r.layer) return;
-      r.layer.bindPopup(() => popup(r), {maxWidth: 340, maxHeight: 280});
-      if (titleField) r.layer.bindTooltip(() => esc(valueOf(r, titleField)) || "No name", {sticky: true});
+      addDetails(r.layer, r);
+      if (!r.layer.getBounds) return;
+      // a dot stands in for a shape until the map is zoomed in far enough to see it, which is from dotBelow
+      const bounds = r.layer.getBounds();
+      if (!bounds.isValid()) return;
+      const size = L.bounds(map.project(bounds.getNorthWest(), 0), map.project(bounds.getSouthEast(), 0)).getSize();
+      r.shape = r.layer;
+      r.dot = dot(bounds.getCenter());
+      r.dotBelow = Math.log2(SMALLEST_SHAPE / Math.max(size.x, size.y));
+      addDetails(r.dot, r);
     });
     shown = L.layerGroup().addTo(map);
+    map.on("zoomend", swapDots);
+    swapDots();
     drawMap();
     pageHash.map(map, () => zoomTo(current, {animate: false}));
+  }
+  function swapDots() {
+    mapped.forEach((r) => {
+      if (!r.dot) return;
+      const layer = map.getZoom() < r.dotBelow ? r.dot : r.shape;
+      if (layer === r.layer) return;
+      const old = r.layer;
+      const open = old.isPopupOpen();
+      r.layer = layer;
+      if (!shown.hasLayer(old)) return;
+      shown.removeLayer(old);
+      shown.addLayer(layer);
+      if (open) layer.openPopup();
+    });
   }
   function drawMap() {
     const keep = new Set(current);

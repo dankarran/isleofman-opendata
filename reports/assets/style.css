@@ -397,7 +397,12 @@ h3 .more { font-size: 0.85rem; font-weight: normal; margin-left: 0.5em; }
 .cards li.tile p.files { margin-top: 0.6em; line-height: 1.6; }
 .cards li.tile p.files a { font-weight: normal; }
 .cards li.tile p.files .file { white-space: nowrap; }
-.cards li.tile p.files .preview { font-size: 0.8rem; }
+/* An eye, which opens a file in the data viewer */
+.preview { display: inline-block; width: 1em; height: 1em; background: #888; vertical-align: -0.15em;
+  -webkit-mask: var(--eye) center / contain no-repeat; mask: var(--eye) center / contain no-repeat;
+  --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.cards li.tile p.files .preview { margin-left: 0.15em; padding: 0.15em; }
+a.preview:hover, a.preview:focus-visible { background: #0b5cad; }
 .cards li.tile p.files.list .file { display: block; }
 .cards li.tile p.files .size { color: #888; font-size: 0.8rem; }
 .cards li.tile .tile-foot { margin-top: auto; padding: 0.6rem 1rem 0.75rem; border-top: 1px solid #eee;

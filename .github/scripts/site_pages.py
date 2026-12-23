@@ -97,7 +97,7 @@ def dataset_tile(main, provider, dataset, reports, tasks):
         extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
         if os.path.isfile(local) and os.path.getsize(local) <= MAX_PREVIEW:
             path = os.path.normpath(f"{base}/{f['path']}")
-            extra += f' <a class="preview" href="../viewer/index.html#{quote(path)}" title="Preview the {text} file">Preview</a>'
+            extra += f' <a class="preview" href="../viewer/index.html#{quote(path)}" title="Preview {text}" aria-label="Preview {text}"></a>'
         links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
 
     # a header with the name and group, the summary and files, then what uses the dataset: its reports, the
@@ -148,7 +148,7 @@ def dataset_tile(main, provider, dataset, reports, tasks):
 def datasets_html(main, providers, reports, tasks):
     parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
              f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
-             'Follow a format to download it, or preview it here as a table or map. '
+             'Follow a format to download it, or the <span class="preview" role="img" aria-label="preview"></span> beside it to preview it as a table or map. '
              '<a href="../viewer/index.html">Preview any other file in the repository</a>. Where a dataset\'s name is a link, it leads to details of what\'s in it.</p>']
     for p in providers:
         info = p["provider"]
