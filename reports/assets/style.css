@@ -84,7 +84,12 @@ tr.osm-only .dot { background: #7b3294; }
 .map-page header .head > div { flex: 1; min-width: 0; }
 .info-toggle { display: none; }
 .narrow-only { display: none; }
-.legend-toggle { display: none; }
+/* a long legend shows its first few rows until opened (the header's script folds it) */
+.legend.folded { overflow: hidden; box-sizing: border-box; padding-bottom: 0; border-bottom: 0; flex: none; }
+.legend.unfolded { max-height: 50vh; overflow-y: auto; flex: none; }
+.legend-toggle { display: block; flex: none; width: 100%; padding: 0.15rem 1rem; border: 0; border-bottom: 1px solid #eee;
+  background: #f6f8fb; color: #0b5cad; font: inherit; font-size: 0.75rem; text-align: right; cursor: pointer; }
+.legend-toggle[hidden] { display: none; }
 
 @media (max-width: 700px) {
   .layout { flex-direction: column-reverse; }
@@ -117,12 +122,10 @@ tr.osm-only .dot { background: #7b3294; }
   #filter { margin: 0.4rem 0.75rem; }
   .items li, #streets li { padding: 0.35em 0.75rem; }
 
-  /* a long legend shows its first three lines until opened (the header's script folds it) */
-  .legend.folded { max-height: 4.6em; overflow: hidden; }
-  .legend.open { max-height: 40vh; overflow-y: auto; }
-  .legend-toggle { display: block; flex: none; width: 100%; padding: 0.15rem 0.75rem; border: 0; border-bottom: 1px solid #eee;
-    background: #f6f8fb; color: #0b5cad; font: inherit; font-size: 0.75rem; text-align: right; cursor: pointer; }
-  .legend-toggle[hidden] { display: none; }
+  /* three lines of a long legend */
+  .legend.folded { max-height: 4.6em; box-sizing: content-box; padding-bottom: 0.4rem; border-bottom: 1px solid #eee; flex: 0 1 auto; }
+  .legend.unfolded { max-height: 40vh; flex: 0 1 auto; }
+  .legend-toggle { padding: 0.15rem 0.75rem; }
   .cr-count { margin: 0 0.75rem 0.2rem; }
 }
 
@@ -312,7 +315,8 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
 h2 .badge { vertical-align: middle; }
 .ms-aside .legend label { align-items: baseline; }
 .ms-aside .legend .dot { flex: none; }
-.ms-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1em; padding-right: 1rem; }
+.ms-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1em; padding: 0 1rem 0.3rem; }
+.ms-count .cr-count { margin: 0; }
 .ms-count label { font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
 .ms-items li > div { flex: 1; min-width: 0; }
 .ms-items .stats { font-size: 0.8rem; color: #555; margin-top: 0.15em; }
