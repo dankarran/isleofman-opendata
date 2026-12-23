@@ -24,6 +24,15 @@ Information about land transactions from ~2001 onwards, including address and pr
   * *Data quality* - addressing data is often messy, with information ending up in the wrong columns, and this dataset is no different
   * *Incomplete data* - addressing data is incomplete as it's based on where land transactions have taken place since the process began to be digitised
 
+## Automatic fixes
+
+Spaces around house numbers are removed, as most have one at the start in the source.
+
+House numbers at the start of the street name are moved to the house number, where that's empty: `24 Sprucewood View` 
+becomes `24` and `Sprucewood View`, and `4 And 5 Hillside Terrace` becomes `4 And 5` and `Hillside Terrace`. Street names 
+that start with a number but aren't clearly a numbered address on one street are left as they are and noted as issues, 
+such as `5 Acres` or `142 Bucks Road And 2A Windsor Road`.
+
 ## Fixing issues
 
 To fix issues in land transactions, copy row from [outputs/issue-rows.csv](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/outputs/issue-rows.csv) and paste 

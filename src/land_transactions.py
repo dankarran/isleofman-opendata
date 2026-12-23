@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import csv
 import json
+import re
 import urllib.parse
 
 import bs4
@@ -24,6 +25,12 @@ invalid_streets_regex = '^$|[0-9]|[(]|Abutting|Adjacent |Adjoining |At |Allotmen
                             + '|^Parcel |Part Of |Pathway |Patio Area |Plot |Private |Rear Of '
 invalid_localities_regex = '[0-9]|&| And |Abutting|Adjacent To|Adjoining| Road| Drive| Street|^$'
 invalid_towns_regex = ' Road|[0-9]|Isle [oO]f Man|Part Of| And |^Nr '
+# House numbers at the start of a street name: one (24, 35A), or a range or list (4 - 8, 11/12, 5 And 5A,
+# 15, 17 And 19), followed by the rest of the street name
+house_number_regex = r'^(\d+[A-Za-z]?(?:(?:\s*(?:[-/&,]|\bAnd\b)\s*|\s+)\d+[A-Za-z]?)*)\s+(\S.*)$'
+# What can follow a number that isn't a house number, or isn't only one street: quantities (5 Acres, 2 Garages Off
+# Westbourne Drive), and more than one thing (21 Stanley Road And Garage Premises)
+not_numbered_street_regex = r'^(?:Acre|Field|Garage)s?\b|\bAnd\b|[&,]'
 im_postcode_regex = '^IM[0-9]9? [0-9][A-Z]{2}$'
 
 issues = []
@@ -228,6 +235,7 @@ def apply_corrections(data):
 
 
 def process_addresses(data):
+    data = extract_house_numbers(data)
     data = process_parishes(data)
     data = process_towns(data)
     data = process_localities(data)
@@ -244,6 +252,30 @@ def process_addresses(data):
     addresses.to_csv(data_dir + 'outputs/addressing/addresses.csv', index=False, quoting=csv.QUOTE_ALL)
 
     log("    ", len(addresses), "addresses added")
+
+    return data
+
+
+def extract_house_numbers(data):
+    """Trim house numbers, and move them from the start of the street name (24 Sprucewood View) to the house
+    number, where that's empty and what's left is a single valid street name. Any others are left as they are,
+    to be noted as issues."""
+    log(" - House numbers")
+
+    # most have a leading space in the source
+    data["House_Number"] = data["House_Number"].astype(str).str.strip()
+
+    streets = data["Street_Name"].astype(str).str.strip()
+    parts = streets.str.extract(house_number_regex, flags=re.IGNORECASE)
+
+    rows = parts[1].notna() & (data["House_Number"] == "") \
+        & ~parts[1].str.contains(invalid_streets_regex, na=False) \
+        & ~parts[1].str.contains(not_numbered_street_regex, flags=re.IGNORECASE, na=False)
+
+    data.loc[rows, "House_Number"] = parts.loc[rows, 0]
+    data.loc[rows, "Street_Name"] = parts.loc[rows, 1]
+
+    log("    ", rows.sum(), "house numbers moved from street names")
 
     return data
 
