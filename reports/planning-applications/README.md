@@ -7,7 +7,7 @@ Planning applications received since 2025, mapped at the postcode in their addre
 ## What's in it
 
   * Counts by year, postcode district, type of application, month and land use.
-  * A map placing each application at its postcode, coloured by the urban land use area it falls in, with a list that can be filtered by type.
+  * A map placing each application at its postcode, coloured by the urban land use area it falls in (or is within 10 m of, such as on a road beside it), with a list that can be filtered by type.
   * A table page listing the applications, sortable by any column.
   * Both pages open on the latest 30 days, with a tab for each year.
   * Each application's proposal and address are shown separately.
