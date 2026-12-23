@@ -55,7 +55,7 @@ function popup(p) {
   });
   out += "</table>";
   if (p.status === "possible") {
-    out += `<p class="links"><a href="../mapping-suggestions/index.html#manx-name-possible&map=17/${p.lat}/${p.lon}">Is this a Manx name? Help check it</a></p>`;
+    out += `<p class="links"><a href="../mapping-suggestions/index.html#manx-name-possible&open=manx-name-possible/${p.type}/${p.id}&map=17/${p.lat}/${p.lon}">Is this a Manx name? Help check it</a></p>`;
   }
   if (p.streets) {
     out += `<p class="links"><a href="../manx-street-names/${esc(p.streets)}.html">Manx street names in ${esc(p.streets_name)}</a></p>`;
