@@ -26,8 +26,8 @@ def map_header(crumbs, title, updated, intro):
 
     crumbs and intro are HTML; title is already escaped. On wide screens the intro shows under the
     heading. On narrow screens it folds away behind an 'i' button and opens over the map, leaving
-    the room for the map and its list. A long legend in the side panel also folds to three lines
-    there, with a button to show the rest (both in assets/header.js). The page's state (filters and map
+    the room for the map and its list. A long legend in the side panel also folds to its first few
+    lines, on any screen, with a button to show the rest (both in assets/header.js). The page's state (filters and map
     view) is kept after # in its address by assets/hash.js, for the report's own script to use.
     """
     return f"""<header>

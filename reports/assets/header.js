@@ -5,22 +5,35 @@
 document.querySelector(".info-toggle").addEventListener("click", function () {
   this.setAttribute("aria-expanded", document.body.classList.toggle("show-intro"));
 });
-// On narrow screens a long legend folds to its first three lines, with a button under it to show it all.
-// One that is only a little longer stays open, as folding it would hide next to nothing.
+// A long legend folds, with a button under it to show it all, to leave room for the list below. On narrow screens it
+// folds to its first three lines, unless it is only a little longer, as folding it would hide next to nothing. On
+// wider ones, where there is a row for each entry, it folds to its first few rows if it takes more than a third of
+// the side panel.
 document.addEventListener("DOMContentLoaded", function () {
   var narrow = window.matchMedia("(max-width: 700px)");
   document.querySelectorAll("aside .legend").forEach(function (legend) {
+    var aside = legend.closest("aside");
     var button = document.createElement("button");
     button.type = "button";
     button.className = "legend-toggle";
     button.setAttribute("aria-expanded", "false");
     legend.after(button);
+    // The height of the rows that fit whole within a height, so none is cut through
+    function wholeRows(height) {
+      var top = legend.getBoundingClientRect().top - legend.scrollTop;
+      var ends = Array.from(legend.querySelectorAll("label, :scope > *"))
+        .filter(function (row) { return row.tagName === "LABEL" || !row.querySelector("label"); })
+        .map(function (row) { return Math.ceil(row.getBoundingClientRect().bottom - top) + 2; });
+      return Math.max.apply(null, ends.filter(function (end) { return end <= height; }).concat(Math.min.apply(null, ends)));
+    }
     function check() {
       var style = getComputedStyle(legend);
       var folded = parseFloat(style.fontSize) * 4.6 + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      var foldable = narrow.matches && legend.scrollHeight > folded * 1.6;
+      var foldable = legend.scrollHeight > (narrow.matches ? folded * 1.6 : aside.clientHeight / 3);
       var open = legend.classList.contains("open");
       legend.classList.toggle("folded", foldable && !open);
+      legend.classList.toggle("unfolded", foldable && open);
+      legend.style.maxHeight = foldable && !open && !narrow.matches ? wholeRows(aside.clientHeight / 5) + "px" : "";
       button.hidden = !foldable;
       button.textContent = open ? "Show fewer ▴" : "Show all ▾";
     }
@@ -29,7 +42,9 @@ document.addEventListener("DOMContentLoaded", function () {
       check();
     });
     new MutationObserver(check).observe(legend, {childList: true, subtree: true, characterData: true});
-    new ResizeObserver(check).observe(legend);
+    var resized = new ResizeObserver(check);
+    resized.observe(legend);
+    resized.observe(aside);
     narrow.addEventListener("change", check);
     check();
   });
