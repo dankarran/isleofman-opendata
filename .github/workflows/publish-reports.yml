@@ -14,6 +14,7 @@ on:
       - "data/*/datasets.json"
       - "CONTRIBUTING.md"
       - ".github/scripts/contributing_page.py"
+      - ".github/scripts/sitemap.py"
   workflow_dispatch:
 
 permissions:
@@ -137,10 +138,13 @@ jobs:
         # map.js -> map.js?v=<hash>, so browsers fetch changed scripts and styles straight away
         run: python3 main/.github/scripts/cache_bust.py site
 
+      - name: Write sitemap.xml
+        run: python3 main/.github/scripts/sitemap.py site
+
       - name: Commit and push
         working-directory: site
         run: |
-          git add -A reports index.html contributing.html
+          git add -A reports index.html contributing.html sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to publish."
             exit 0
