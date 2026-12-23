@@ -118,7 +118,8 @@ list.addEventListener("click", (e) => {
   if (!li) return;
   const i = byKey[li.dataset.key];
   if (!map.hasLayer(layers[i.kind])) layers[i.kind].addTo(map);
-  map.setView([i.lat, i.lon], Math.max(map.getZoom(), 16));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([i.lat, i.lon], Math.max(map.getZoom(), 16), {animate: false});
   markers[key(i)].openPopup();
 });
 const filter = document.getElementById("filter");

@@ -115,7 +115,8 @@ list.addEventListener("click", (e) => {
   const li = e.target.closest("li");
   if (!li) return;
   const p = DATA.places.find((x) => String(x.id) === li.dataset.id);
-  map.setView([p.lat, p.lon], Math.max(map.getZoom(), 14));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([p.lat, p.lon], Math.max(map.getZoom(), 14), {animate: false});
   markerFor[p.id].openPopup();
 });
 

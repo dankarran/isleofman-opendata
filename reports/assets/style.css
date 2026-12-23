@@ -141,6 +141,12 @@ tr.osm-only .dot { background: #7b3294; }
   .map-page .intro p + p { margin-top: 0.4em; }
   .narrow-only { display: block; }
 
+  /* an open popup has the small map to itself: the controls, which Leaflet always draws on top, are hidden until it's
+     closed, and it's kept within the map, scrolling if it's too tall */
+  #map { container-type: size; }
+  #map:has(.leaflet-popup) .leaflet-control-container { display: none; }
+  #map .leaflet-popup-content { max-width: calc(100cqw - 3.75rem); max-height: calc(100cqh - 5rem) !important; overflow-y: auto; }
+
   /* legends flow along a line or two instead of a row each */
   .legend { display: flex; flex-wrap: wrap; gap: 0.1em 0.9em; padding: 0.4rem 0.75rem; font-size: 0.8rem; }
   .legend > div:not(.cr-note), .legend label, #legend label, #levels label { gap: 0.3em; padding: 0; }

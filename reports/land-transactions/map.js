@@ -168,7 +168,8 @@ els.list.addEventListener("click", (e) => {
       `</p></div>`).openOn(map);
     return;
   }
-  map.setView([a.location.lat, a.location.lon], Math.max(map.getZoom(), a.location.approx ? 14 : 16));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([a.location.lat, a.location.lon], Math.max(map.getZoom(), a.location.approx ? 14 : 16), {animate: false});
   openLocation(a.location, a);
 });
 

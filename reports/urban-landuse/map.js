@@ -162,7 +162,8 @@ els.list.addEventListener("click", (e) => {
   if (!li) return;
   const id = li.dataset.id;
   select(id);
-  map.fitBounds(shapes[id].getBounds(), {padding: [60, 60], maxZoom: 17});
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.fitBounds(shapes[id].getBounds(), {padding: [60, 60], maxZoom: 17, animate: false});
   shapes[id].openPopup(shapes[id].getBounds().getCenter());
 });
 DATA.areas.forEach((a) => {

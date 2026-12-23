@@ -74,7 +74,8 @@ const highlight = L.layerGroup().addTo(map);
 
 function showBox(b) {
   if (!map.hasLayer(layers[b.status])) layers[b.status].addTo(map);
-  map.setView([b.lat, b.lon], Math.max(map.getZoom(), 16));
+  // not animated, as that would get in the way of the popup moving the map to fit itself in
+  map.setView([b.lat, b.lon], Math.max(map.getZoom(), 16), {animate: false});
   markers[b.id].openPopup();
 }
 
