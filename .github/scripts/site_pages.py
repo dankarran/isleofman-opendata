@@ -203,7 +203,8 @@ def report_tile(r):
 {foot}      </li>'''
 
 
-def page_html(title, description, root, header, body, end=""):
+def page_html(title, description, root, header, body, end="", hero=""):
+    """hero: anything to go across the full width of the page, above its body"""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,7 +215,7 @@ def page_html(title, description, root, header, body, end=""):
   <link rel="stylesheet" href="{root}reports/assets/style.css">
 </head>
 <body>
-  {header}
+  {header}{hero}
   <main class="page">
 {body}
   </main>{end}
@@ -225,9 +226,14 @@ def page_html(title, description, root, header, body, end=""):
 
 def home_html(reports, providers):
     count = sum(len(p["datasets"]) for p in providers)
-    body = f"""    <p class="lede">This project takes open data for the Isle of Man and creates new data products from it:
-      cleaned and combined datasets, plus reports built on top of them.
-      The data and code live on <a href="https://github.com/{REPO}">GitHub</a>.</p>
+    hero = """
+  <div class="hero">
+    <img src="reports/assets/hero/coast.webp" width="1996" height="941" sizes="(max-width: 700px) 200vw, 100vw"
+         srcset="reports/assets/hero/coast-1200.webp 1200w, reports/assets/hero/coast.webp 1996w"
+         alt="A pink cottage on a rocky Isle of Man shore, with the building, footpath and coastline traced over the photo like shapes on a map">
+    <p>Open data for the Isle of Man, cleaned up, combined and turned into maps, reports and new datasets.</p>
+  </div>"""
+    body = f"""    <p class="lede">The data and code live on <a href="https://github.com/{REPO}">GitHub</a>.</p>
     <p><a href="contributing.html">Help improve this</a>: share what you know, tell us about a mistake,
       or add to the map.</p>
 
@@ -253,7 +259,7 @@ def home_html(reports, providers):
     if (location.hash.startsWith("#datasets-")) location.replace("datasets/index.html" + location.hash);
   </script>"""
     return page_html(SITE_NAME, "New data products built from open data for the Isle of Man.", "",
-                     site_header(root="", home=True), body, end)
+                     site_header(root="", home=True), body, end, hero)
 
 
 def section_html(name, description, body):

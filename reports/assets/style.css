@@ -403,6 +403,20 @@ h2 .badge { vertical-align: middle; }
 .ms-table td { font-size: 0.85rem; }
 
 /* Home page (built, like the lists of reports and datasets, by .github/scripts/site_pages.py) */
+/* the home page's photo, with a short description over its sky */
+.hero { position: relative; height: clamp(19rem, 40vw, 36rem); overflow: hidden; background: #4a86c5; }
+.hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero p { position: absolute; top: 0; left: 0; right: 0; max-width: 60rem; margin: 0 auto;
+  padding: clamp(1.25rem, 3.5vw, 3.5rem) 1.5rem 0; color: #fff; font-size: clamp(1.5rem, 3.2vw, 2.6rem); font-weight: 700;
+  line-height: 1.2; text-wrap: balance; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 2px 18px rgba(0, 0, 0, 0.6); }
+/* darkens the sky a little, as white text is hard to read on its clouds */
+.hero::before { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(rgba(10, 30, 60, 0.4), rgba(10, 30, 60, 0)); }
+@media (max-width: 700px) {
+  /* keeps the cottage and the start of the sea in view */
+  .hero { height: 21rem; }
+  .hero img { object-position: 12% 50%; }
+  .hero p { padding-top: 1rem; font-size: 1.35rem; }
+}
 .lede { font-size: 1.05rem; color: var(--text-2); max-width: 44rem; }
 .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 2rem 0; }
 .sections a { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--line); border-radius: 6px;
