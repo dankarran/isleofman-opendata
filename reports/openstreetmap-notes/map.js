@@ -51,7 +51,7 @@ function popup(n) {
     `<div class="muted">${esc(n.where)}</div>` +
     // the links and photos are above the text, so they can be seen without scrolling past a long discussion
     `<p class="links">${ext(`${OSM}/note/${n.id}`, "View or reply in OSM")} · ` +
-    `${ext(`${OSM}/edit#map=19/${n.lat}/${n.lon}`, "Edit the map here")}</p>${photoLink(n.photos)}` +
+    `${ext(`${OSM}/edit?note=${n.id}#map=19/${n.lat}/${n.lon}`, "Edit the map here")}</p>${photoLink(n.photos)}` +
     `<div class="on-reply on-text">${linkify(n.text)}</div>${events}</div>`;
 }
 
