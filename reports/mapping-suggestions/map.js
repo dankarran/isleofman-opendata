@@ -125,7 +125,7 @@ function popup(s) {
   out += `<details class="how"${tipsOpen ? " open" : ""}><summary>Mapping tips</summary>${tipsHtml(s)}</details>`;
   const features = s.osm_note ? ext(`${OSM}/note/${s.osm_note}`, `note ${s.osm_note}`)
     : s.elements.map((e) => ext(`${OSM}/${e.type}/${e.id}`, `${e.type} ${e.id}`)).join(", ");
-  const editUrl = s.osm_note ? `${OSM}/edit?editor=id#map=19/${s.lat}/${s.lon}`
+  const editUrl = s.osm_note ? `${OSM}/edit?editor=id&note=${s.osm_note}#map=19/${s.lat}/${s.lon}`
     : `${OSM}/edit?editor=id&${first.type}=${first.id}`;
   out += `<p class="links">View: ${features}<br>` +
     `${ext(editUrl, "Edit in iD")} · ` +
