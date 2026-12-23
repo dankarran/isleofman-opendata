@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datasets - Isle of Man open data</title>
+  <meta name="description" content="Open datasets for the Isle of Man to download as CSV and GeoJSON files.">
+  <link rel="stylesheet" href="../reports/assets/style.css?v=3560aa27d1">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">Isle of Man open data</a></p>
+    <nav>
+      <a href="../reports/index.html">Reports</a>
+      <a href="../datasets/index.html" aria-current="page">Datasets</a>
+      <a href="../contributing.html">Help<span class="wide"> improve this</span></a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1>Datasets</h1>
+    <p>Each dataset is a CSV or GeoJSON file in the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data">GitHub repository</a>. Follow a format to download it. Where a dataset's name is a link, it leads to details of what's in it.</p>
+
+    <h3 id="datasets-govim"><span class="badge badge-govim">Isle of Man Government</span></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-govim-companies">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/README.md">Companies</a>
+          <p class="group">Companies Registry</p>
+        </div>
+        <div class="tile-body">
+          <p>Companies, business names, foundations and partnerships registered on the Island, live and dissolved, with their former names.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/companies-live.csv">Live CSV</a> <span class="size">10.2 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/companies-non-live.csv">Non-live CSV</a> <span class="size">34.9 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/old-names.csv">Old names CSV</a> <span class="size">4.7 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/companies/outputs/registries.csv">Registries CSV</a> <span class="size">285 bytes</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/company-registrations/index.html">New company registrations</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-land-transactions">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/README.md">Land transactions</a>
+          <p class="group">Land Registry</p>
+        </div>
+        <div class="tile-body">
+          <p>Land and property transactions from about 2001 onwards, with addresses and prices, partly cleaned up.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/land-transactions.csv">CSV</a> <span class="size">7.1 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/issues.csv">Issues CSV</a> <span class="size">291 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/land-transactions/index.html">New land transactions</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div></div>
+          <div class="tile-group"><div class="tile-label">Example project</div><div class="tile-link"><a href="https://propertyprices.im">Manx Property Prices</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-land-transaction-addresses">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/README.md">Land transaction addresses</a>
+          <p class="group">Land Registry</p>
+        </div>
+        <div class="tile-body">
+          <p>The addresses, streets, localities, towns, postcodes and parishes that appear in land transactions.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/addresses.csv">Addresses CSV</a> <span class="size">2.0 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/streets.csv">Streets CSV</a> <span class="size">106 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/localities.csv">Localities CSV</a> <span class="size">8.2 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/towns.csv">Towns CSV</a> <span class="size">1.6 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/postcodes.csv">Postcodes CSV</a> <span class="size">36.8 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/land-transactions/outputs/addressing/parishes.csv">Parishes CSV</a> <span class="size">165 bytes</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-planning-applications">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning applications</a>
+          <p class="group">Planning</p>
+        </div>
+        <div class="tile-body">
+          <p>Planning applications from 2011 onwards: to 2023 from the annual lists, and since then from the weekly lists.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/planning-applications.csv">2011-2023 CSV</a> <span class="size">6.2 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/planning-applications-weekly.csv">2023-now CSV</a> <span class="size">1.6 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/planning-applications/index.html">New planning applications</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-delegated-decisions">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Delegated planning decisions</a>
+          <p class="group">Planning</p>
+        </div>
+        <div class="tile-body">
+          <p>Planning decisions made by officers under delegated powers, 2011 to 2023.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/delegated-decisions.csv">CSV</a> <span class="size">5.0 MB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-planning-appeals">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning appeals</a>
+          <p class="group">Planning</p>
+        </div>
+        <div class="tile-body">
+          <p>Appeals against planning decisions, 2011 to 2023.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/appeals.csv">CSV</a> <span class="size">545 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-planning-postcodes">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/planning-applications/README.md">Planning application postcodes</a>
+          <p class="group">Planning</p>
+        </div>
+        <div class="tile-body">
+          <p>The postcodes that appear in planning application addresses.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/planning-applications/outputs/addressing/postcodes.csv">CSV</a> <span class="size">34.8 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-govim-registered-buildings">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/registered-buildings/README.md">Registered buildings</a>
+          <p class="group">Protected Buildings Register</p>
+        </div>
+        <div class="tile-body">
+          <p>The buildings on the Protected Buildings Register and those that have been de-registered, with links to their registration documents.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/gov.im/registered-buildings/outputs/register.csv">CSV</a> <span class="size">52.3 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/registered-buildings/index.html">Registered buildings</a></div></div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="datasets-osm"><span class="badge badge-osm">OpenStreetMap</span> <a class="more" href="https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/README.md">About these datasets</a></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-osm-addresses">
+        <div class="tile-head">
+          <strong>Addresses</strong>
+          <p class="group">Addressing</p>
+        </div>
+        <div class="tile-body">
+          <p>Every mapped address, with its house number or name, flat, street, locality, town and postcode.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.csv">CSV</a> <span class="size">1.8 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/addresses/addresses.geojson">GeoJSON</a> <span class="size">11.7 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/addresses/index.html">Addresses</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-street">Fix the street name of an address</a> <span class="count" title="Suggestions">23</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#urban-house-numbers">Add house numbers along a street</a> <span class="count" title="Suggestions">871</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-admin-boundaries">
+        <div class="tile-head">
+          <strong>Administrative boundaries</strong>
+          <p class="group">Boundaries</p>
+        </div>
+        <div class="tile-body">
+          <p>The boundaries of the Island, its sheadings and parishes, and the towns and villages with their own commissioners.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.csv">CSV</a> <span class="size">5.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson">GeoJSON</a> <span class="size">2.1 MB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-archaeological-sites">
+        <div class="tile-head">
+          <strong>Archaeological sites</strong>
+        </div>
+        <div class="tile-body">
+          <p>Archaeological sites such as burial mounds, cairns, keeills, earthworks and forts, with links to the Isle of Man Historic Environment Record where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/archaeological-sites/archaeological-sites.csv">CSV</a> <span class="size">38.0 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/archaeological-sites/archaeological-sites.geojson">GeoJSON</a> <span class="size">189 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-buildings">
+        <div class="tile-head">
+          <strong>Buildings</strong>
+        </div>
+        <div class="tile-body">
+          <p>Every mapped building, with its type and any name or address.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/buildings/buildings.csv">CSV</a> <span class="size">5.4 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/buildings/buildings.geojson">GeoJSON</a> <span class="size">35.0 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#residential-buildings">Draw the buildings in a residential area</a> <span class="count" title="Suggestions">29</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#urban-house-numbers">Add house numbers along a street</a> <span class="count" title="Suggestions">871</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-bus-stops">
+        <div class="tile-head">
+          <strong>Bus stops</strong>
+        </div>
+        <div class="tile-body">
+          <p>Bus stops, with their names in English and Manx and their stop numbers.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/bus-stops/bus-stops.csv">CSV</a> <span class="size">128 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/bus-stops/bus-stops.geojson">GeoJSON</a> <span class="size">615 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-charging-stations">
+        <div class="tile-head">
+          <strong>Charging stations</strong>
+        </div>
+        <div class="tile-body">
+          <p>Electric vehicle charging points, with who runs them and how many vehicles each can charge at once.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charging-stations/charging-stations.csv">CSV</a> <span class="size">9.0 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charging-stations/charging-stations.geojson">GeoJSON</a> <span class="size">60.6 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-charities">
+        <div class="tile-head">
+          <strong>Charities</strong>
+        </div>
+        <div class="tile-body">
+          <p>Charity shops, lifeboat stations and other places run by charities, with their registered charity number and contact details where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charities/charities.csv">CSV</a> <span class="size">10.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/charities/charities.geojson">GeoJSON</a> <span class="size">58.2 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-construction">
+        <div class="tile-head">
+          <strong>Construction areas</strong>
+        </div>
+        <div class="tile-body">
+          <p>Building sites and other land under construction, with what&#x27;s being built and when it&#x27;s due to open where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/construction/construction.csv">CSV</a> <span class="size">7.6 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/construction/construction.geojson">GeoJSON</a> <span class="size">71.7 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#construction-site">Check how a construction site is getting on</a> <span class="count" title="Suggestions">45</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-defibrillators">
+        <div class="tile-head">
+          <strong>Defibrillators</strong>
+        </div>
+        <div class="tile-body">
+          <p>Public access defibrillators, with where to find them, who can use them and when.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/defibrillators/defibrillators.csv">CSV</a> <span class="size">8.9 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/defibrillators/defibrillators.geojson">GeoJSON</a> <span class="size">32.3 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-facilities">
+        <div class="tile-head">
+          <strong>Facilities and sites</strong>
+        </div>
+        <div class="tile-body">
+          <p>The grounds of schools, hospitals, shops, sports centres, campsites, quarries, sewage works and other sites, with any names.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/facilities/facilities.csv">CSV</a> <span class="size">244 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/facilities/facilities.geojson">GeoJSON</a> <span class="size">2.3 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-farmyards">
+        <div class="tile-head">
+          <strong>Farmyards</strong>
+        </div>
+        <div class="tile-body">
+          <p>The yards around farm buildings, with the farm&#x27;s name, address and postcode where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/farmyards/farmyards.csv">CSV</a> <span class="size">28.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/farmyards/farmyards.geojson">GeoJSON</a> <span class="size">330 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-fixme">
+        <div class="tile-head">
+          <strong>Fixme notes</strong>
+        </div>
+        <div class="tile-body">
+          <p>Features that mappers have marked as needing to be checked or fixed, with the note they left.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fixme/fixme.csv">CSV</a> <span class="size">96.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fixme/fixme.geojson">GeoJSON</a> <span class="size">573 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#resolve-note">Resolve a note</a> <span class="count" title="Suggestions">470</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-food-and-drink">
+        <div class="tile-head">
+          <strong>Food and drink</strong>
+        </div>
+        <div class="tile-body">
+          <p>Pubs, bars, cafés, restaurants and takeaways, with addresses and contact details.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/food-and-drink/food-and-drink.csv">CSV</a> <span class="size">89.8 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/food-and-drink/food-and-drink.geojson">GeoJSON</a> <span class="size">438 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-healthcare">
+        <div class="tile-head">
+          <strong>Healthcare</strong>
+        </div>
+        <div class="tile-body">
+          <p>Pharmacies, dentists, GP surgeries, clinics, hospitals and other healthcare, with addresses, contact details and opening hours.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/healthcare/healthcare.csv">CSV</a> <span class="size">20.4 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/healthcare/healthcare.geojson">GeoJSON</a> <span class="size">95.8 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-tt-course">
+        <div class="tile-head">
+          <strong>Isle of Man TT Mountain Course</strong>
+        </div>
+        <div class="tile-body">
+          <p>The TT Mountain Course as one line from the start line, with its roads, corners, milestones and other features in order and how far along the course each one is.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tt-course/tt-course.csv">CSV</a> <span class="size">51.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tt-course/tt-course.geojson">GeoJSON</a> <span class="size">491 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/tt-course/index.html">TT course</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-main-roads">
+        <div class="tile-head">
+          <strong>Main roads</strong>
+        </div>
+        <div class="tile-body">
+          <p>Trunk, primary and secondary roads and their link roads, whether or not they have a name, with their road numbers. A road is split into many pieces.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/main-roads/main-roads.csv">CSV</a> <span class="size">250 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/main-roads/main-roads.geojson">GeoJSON</a> <span class="size">2.4 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/gazetteer/index.html">Gazetteer</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-manx-names">
+        <div class="tile-head">
+          <strong>Manx names</strong>
+        </div>
+        <div class="tile-body">
+          <p>Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names/manx-names.csv">CSV</a> <span class="size">380 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names/manx-names.geojson">GeoJSON</a> <span class="size">3.1 MB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-manx-names-signed">
+        <div class="tile-head">
+          <strong>Manx names on signs</strong>
+        </div>
+        <div class="tile-body">
+          <p>Streets and other features recorded as having, or not having, their Manx name on their signs.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names-signed/manx-names-signed.csv">CSV</a> <span class="size">26.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/manx-names-signed/manx-names-signed.geojson">GeoJSON</a> <span class="size">210 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-signed">Read the Manx name on the street sign</a> <span class="count" title="Suggestions">38</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-unknown">Check a street sign for a Manx name</a> <span class="count" title="Suggestions">1,226</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-named-natural">
+        <div class="tile-head">
+          <strong>Named natural features</strong>
+        </div>
+        <div class="tile-body">
+          <p>Named bays, hills, headlands, beaches, lakes, woods and other natural features, with heights where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-natural/named-natural.csv">CSV</a> <span class="size">43.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-natural/named-natural.geojson">GeoJSON</a> <span class="size">531 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/manx-place-names/index.html">Manx place names</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-possible">Check a possible Manx place name</a> <span class="count" title="Suggestions">664</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-named-places">
+        <div class="tile-head">
+          <strong>Named places</strong>
+        </div>
+        <div class="tile-body">
+          <p>Towns, villages, hamlets, localities, farms and islands, with their Manx names where known.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-places/named-places.csv">CSV</a> <span class="size">196 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-places/named-places.geojson">GeoJSON</a> <span class="size">1.1 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/manx-place-names/index.html">Manx place names</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#farm">Improve the mapping of a farm</a> <span class="count" title="Suggestions">1,034</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-possible">Check a possible Manx place name</a> <span class="count" title="Suggestions">664</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-named-highways">
+        <div class="tile-head">
+          <strong>Named roads and paths</strong>
+        </div>
+        <div class="tile-body">
+          <p>Every named road, street, lane and path, with its other names and road number. A long street can be split into several pieces.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-highways/named-highways.csv">CSV</a> <span class="size">1.1 MB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/named-highways/named-highways.geojson">GeoJSON</a> <span class="size">8.2 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Reports</div><div class="tile-link"><a href="../reports/gazetteer/index.html">Gazetteer</a></div><div class="tile-link"><a href="../reports/manx-street-names/index.html">Manx street names</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-street">Fix the street name of an address</a> <span class="count" title="Suggestions">23</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#street-name-variant">Check a street name spelt two ways</a> <span class="count" title="Suggestions">1</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-unknown">Check a street sign for a Manx name</a> <span class="count" title="Suggestions">1,226</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#urban-house-numbers">Add house numbers along a street</a> <span class="count" title="Suggestions">871</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-offices">
+        <div class="tile-head">
+          <strong>Offices</strong>
+        </div>
+        <div class="tile-body">
+          <p>Offices of companies, lawyers, government, estate agents and other organisations, with addresses and contact details.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.csv">CSV</a> <span class="size">56.6 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/offices/offices.geojson">GeoJSON</a> <span class="size">266 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-notes">
+        <div class="tile-head">
+          <strong>Open notes</strong>
+        </div>
+        <div class="tile-body">
+          <p>Messages left on the map that are still open, such as places to check or mistakes to fix, with any replies and when each was left.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/notes/notes.csv">CSV</a> <span class="size">35.4 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/notes/notes.geojson">GeoJSON</a> <span class="size">70.2 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/openstreetmap-notes/index.html">OpenStreetMap notes</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#resolve-note">Resolve a note</a> <span class="count" title="Suggestions">470</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-fuel">
+        <div class="tile-head">
+          <strong>Petrol stations</strong>
+        </div>
+        <div class="tile-body">
+          <p>Petrol stations, with their brand and who runs them.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fuel/fuel.csv">CSV</a> <span class="size">3.1 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/fuel/fuel.geojson">GeoJSON</a> <span class="size">22.1 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-places-of-worship">
+        <div class="tile-head">
+          <strong>Places of worship</strong>
+        </div>
+        <div class="tile-body">
+          <p>Churches, chapels and other places of worship, with their religion, denomination, service times and contact details.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/places-of-worship/places-of-worship.csv">CSV</a> <span class="size">23.2 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/places-of-worship/places-of-worship.geojson">GeoJSON</a> <span class="size">150 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-postboxes">
+        <div class="tile-head">
+          <strong>Postboxes</strong>
+        </div>
+        <div class="tile-body">
+          <p>Postboxes, with their box numbers, collection times, type and royal cypher.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postboxes/postboxes.csv">CSV</a> <span class="size">37.3 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postboxes/postboxes.geojson">GeoJSON</a> <span class="size">147 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/postboxes/index.html">Postboxes</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-postcode-boundaries">
+        <div class="tile-head">
+          <strong>Postcode boundaries</strong>
+          <p class="group">Addressing</p>
+        </div>
+        <div class="tile-body">
+          <p>Approximate postcode areas, from districts (IM1) down to full postcodes (IM1 1AA), each drawn around the mapped features with that postcode.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_districts.geojson">Districts GeoJSON</a> <span class="size">5.3 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_sectors.geojson">Sectors GeoJSON</a> <span class="size">22.3 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_sector_alphas.geojson">Sectors plus alpha GeoJSON</a> <span class="size">132 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcode_areas.geojson">Full postcodes GeoJSON</a> <span class="size">672 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/postcodes/index.html">Postcodes</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-postcodes">
+        <div class="tile-head">
+          <strong>Postcodes of addresses</strong>
+          <p class="group">Addressing</p>
+        </div>
+        <div class="tile-body">
+          <p>Every mapped address with a postcode, with its street and, where recorded, where the postcode came from.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcodes.csv">CSV</a> <span class="size">784 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postcodes/postcodes.geojson">GeoJSON</a> <span class="size">5.8 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/postcodes/index.html">Postcodes</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-postal_codes">
+        <div class="tile-head">
+          <strong>Postcodes of streets and places</strong>
+          <p class="group">Addressing</p>
+        </div>
+        <div class="tile-body">
+          <p>The postcodes given to whole streets, places, farms and other areas, rather than to single addresses.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postal_codes/postal_codes.csv">CSV</a> <span class="size">219 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/postal_codes/postal_codes.geojson">GeoJSON</a> <span class="size">1.6 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#address-postcode">Add the postcode to an address</a> <span class="count" title="Suggestions">1,967</span></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-registered-buildings">
+        <div class="tile-head">
+          <strong>Registered buildings</strong>
+        </div>
+        <div class="tile-body">
+          <p>Mapped buildings that are on the Protected Buildings Register, with their register number and links to the register and Wikidata.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.csv">CSV</a> <span class="size">90.5 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson">GeoJSON</a> <span class="size">619 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/registered-buildings/index.html">Registered buildings</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-shops">
+        <div class="tile-head">
+          <strong>Shops</strong>
+        </div>
+        <div class="tile-body">
+          <p>Shops of every kind, with addresses and contact details.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/shops/shops.csv">CSV</a> <span class="size">171 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/shops/shops.geojson">GeoJSON</a> <span class="size">818 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-tourism">
+        <div class="tile-head">
+          <strong>Tourism</strong>
+        </div>
+        <div class="tile-body">
+          <p>Attractions, hotels, guest houses, holiday chalets, museums, viewpoints, campsites and other places for visitors.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tourism/tourism.csv">CSV</a> <span class="size">100 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/tourism/tourism.geojson">GeoJSON</a> <span class="size">598 KB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-osm-urban-landuse">
+        <div class="tile-head">
+          <strong>Urban land use areas</strong>
+        </div>
+        <div class="tile-body">
+          <p>Residential, commercial, retail, industrial and other built-up areas, with any names. Fields, woods and other rural land are left out.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.csv">CSV</a> <span class="size">71.8 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson">GeoJSON</a> <span class="size">1.4 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/urban-landuse/index.html">Urban land use</a></div></div>
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#residential-buildings">Draw the buildings in a residential area</a> <span class="count" title="Suggestions">29</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#urban-house-numbers">Add house numbers along a street</a> <span class="count" title="Suggestions">871</span></div></div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="datasets-microsoft"><span class="badge badge-microsoft">Microsoft</span></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-microsoft-global-ml-building-footprints">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/microsoft/global-ml-building-footprints/README.md">Building footprints</a>
+          <p class="group">Global ML Building Footprints</p>
+        </div>
+        <div class="tile-body">
+          <p>Building outlines detected automatically from aerial and satellite imagery, in two tiles covering the north and south of the Island.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/microsoft/global-ml-building-footprints/sources/31311023.geojson">North GeoJSON</a> <span class="size">12.0 MB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/microsoft/global-ml-building-footprints/sources/31311201.geojson">South GeoJSON</a> <span class="size">6.3 MB</span></span></p>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="datasets-mapillary"><span class="badge badge-mapillary">Mapillary</span></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-mapillary-sequences">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/mapillary/README.md">Street-level image sequences</a>
+        </div>
+        <div class="tile-body">
+          <p>Where and when the Island&#x27;s street-level photos were taken, whether they&#x27;re 360° and their resolution, with a link to each sequence on Mapillary.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/mapillary/outputs/sequences/sequences.csv">CSV</a> <span class="size">212 KB</span></span> · <span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/mapillary/outputs/sequences/sequences.geojson">GeoJSON</a> <span class="size">2.2 MB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Mapping suggestions</div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#resolve-note">Resolve a note</a> <span class="count" title="Suggestions">470</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#manx-name-unknown">Check a street sign for a Manx name</a> <span class="count" title="Suggestions">1,226</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#rural-building">Find the name of a rural building</a> <span class="count" title="Suggestions">956</span></div><div class="tile-link"><a href="../reports/mapping-suggestions/index.html#construction-site">Check how a construction site is getting on</a> <span class="count" title="Suggestions">45</span></div></div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="datasets-wikidata"><span class="badge badge-wikidata">Wikidata</span></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-wikidata-country-names">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/wikidata/README.md">Country names in Manx</a>
+        </div>
+        <div class="tile-body">
+          <p>The world&#x27;s countries and territories with their ISO codes, English and Manx names, a point for each, and links to Wikidata, Wikipedia and OpenStreetMap.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/wikidata/outputs/country-names/country-names.csv">CSV</a> <span class="size">62.1 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Example project</div><div class="tile-link"><a href="https://kaart.im">Kaart Çheerey</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-wikidata-manx-place-names">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/wikidata/README.md">Manx place names</a>
+        </div>
+        <div class="tile-body">
+          <p>Places and natural features on the Island that have a Wikidata item, with their English and Manx names there and in OpenStreetMap, and links to Wikipedia.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/wikidata/outputs/manx-place-names/manx-place-names.csv">CSV</a> <span class="size">25.0 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/manx-place-names/index.html">Manx place names</a></div></div>
+        </div>
+      </li>
+      <li class="tile" id="datasets-wikidata-registered-buildings">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/wikidata/README.md">Registered buildings</a>
+        </div>
+        <div class="tile-body">
+          <p>Registered buildings that have a Wikidata item, with their architect, date and style where known, and links to pictures, Wikipedia and OpenStreetMap.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/wikidata/outputs/registered-buildings/registered-buildings.csv">CSV</a> <span class="size">92.3 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/registered-buildings/index.html">Registered buildings</a></div></div>
+        </div>
+      </li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <span></span>
+    <a href="../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
+  </footer>
+</body>
+</html>

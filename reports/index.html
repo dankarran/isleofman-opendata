@@ -2,11 +2,225 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Isle of Man open data</title>
-  <meta http-equiv="refresh" content="0; url=../index.html#reports">
-  <link rel="canonical" href="../index.html#reports">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports - Isle of Man open data</title>
+  <meta name="description" content="Maps and tables built from open data for the Isle of Man.">
+  <link rel="stylesheet" href="../reports/assets/style.css?v=3560aa27d1">
 </head>
 <body>
-  <p>The reports are listed on the <a href="../index.html#reports">Isle of Man open data</a> home page.</p>
+  <header class="site-header">
+    <p class="site-name"><a href="../index.html">Isle of Man open data</a></p>
+    <nav>
+      <a href="../reports/index.html" aria-current="page">Reports</a>
+      <a href="../datasets/index.html">Datasets</a>
+      <a href="../contributing.html">Help<span class="wide"> improve this</span></a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1>Reports</h1>
+    <p>Maps and tables built from open data for the Isle of Man.</p>
+    <ul class="cards">
+      <li class="tile">
+        <div class="tile-head">
+          <a href="manx-street-names/index.html">Manx street names</a>
+        </div>
+        <div class="tile-body">
+          <p>For each town, village and hamlet, a map of named streets coloured by whether they have a Manx name (<code>name:gv</code>) in OpenStreetMap.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="manx-place-names/index.html">Manx place names</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of every place in OpenStreetMap, from towns and villages down to localities and farms, labelled with its Manx name and coloured by whether it has one (<code>name:gv</code>).</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="registered-buildings/index.html">Registered buildings</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and table of the Protected Buildings Register, showing which buildings are mapped in OpenStreetMap, with pictures and details from Wikidata.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span> <span class="badge badge-wikidata">Wikidata</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="postcodes/index.html">Postcodes</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of postcode districts, sectors and postcodes built from addresses in OpenStreetMap, with a summary of each district.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="addresses/index.html">Addresses</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of every address in OpenStreetMap, coloured by whether it is full or missing a part such as the postcode, with links to suggestions for improving them.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="postboxes/index.html">Postboxes</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and table of postboxes in OpenStreetMap, flagging numbers missing from the sequence (possibly unmapped boxes) and postboxes without a <code>ref</code>.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="tt-course/index.html">TT course</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of the Snaefell Mountain Course with mile markers and the named corners, milestones and other features along it, flagging gaps in the course and milestones missing from it.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="company-registrations/index.html">New company registrations</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and sortable list of companies and business names registered since 2024, by year and postcode district, placed at the postcode of their registered address with the land use there.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="planning-applications/index.html">New planning applications</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and sortable list of planning applications received since 2025, for the latest 30 days and each year, by postcode district and type of application, placed at their postcode with the land use there.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="land-transactions/index.html">New land transactions</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and sortable list of land transactions completed since 2024, for the latest 60 days and each year, by postcode district, parish and price, placed at their postcode with the land use there.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="gazetteer/index.html">Gazetteer</a>
+        </div>
+        <div class="tile-body">
+          <p>A page for each city, town, village and hamlet with a map and list of its streets from OpenStreetMap.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="urban-landuse/index.html">Urban land use</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of the urban land use areas mapped in OpenStreetMap, coloured by land use, with their names and the city, town, village or hamlet (or parish) each falls within.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Provider</span><span class="updated">Updated 22 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="mapping-suggestions/index.html">Mapping suggestions</a>
+        </div>
+        <div class="tile-body">
+          <p>A map of tasks that would improve OpenStreetMap, from home (such as adding postcodes seen in land transaction, planning application and company addresses) or in person (such as reading Manx names off street signs and checking construction sites).</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-govim">IoM Government</span> <span class="badge badge-osm">OpenStreetMap</span> <span class="badge badge-mapillary">Mapillary</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="tile">
+        <div class="tile-head">
+          <a href="openstreetmap-notes/index.html">OpenStreetMap notes</a>
+        </div>
+        <div class="tile-body">
+          <p>A map and sortable table of the open notes left on OpenStreetMap, such as places to check or mistakes to fix, with their replies and links to nearby street-level photos, coloured by age.</p>
+        </div>
+        <div class="tile-foot">
+          <div>
+            <div class="tile-meta"><span class="tile-label">Providers</span><span class="updated">Updated 23 Dec 2026</span></div>
+            <div class="badges"><span class="badge badge-osm">OpenStreetMap</span> <span class="badge badge-mapillary">Mapillary</span></div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <span></span>
+    <a href="../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
+  </footer>
 </body>
 </html>

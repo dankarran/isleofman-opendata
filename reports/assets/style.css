@@ -12,10 +12,13 @@ h1 { margin: 0.2em 0; font-size: 1.5rem; }
 /* The site's header and footer, on every page (src/page_layout.py) */
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 1rem;
   border-bottom: 1px solid #ddd; background: #fff; }
-.site-name { margin: 0; font-size: 1.25rem; font-weight: bold; }
+.site-name { margin: 0; font-size: 1.25rem; font-weight: bold; white-space: nowrap; }
 .site-name a { color: inherit; text-decoration: none; }
-.site-header .help-link { font-size: 0.85rem; white-space: nowrap; }
-.help-link .narrow, .site-footer .narrow { display: none; }
+.site-header nav { display: flex; gap: 1.25rem; font-size: 0.85rem; white-space: nowrap; }
+.site-header nav a { padding: 0.15rem 0; border-bottom: 2px solid transparent; text-decoration: none; }
+.site-header nav a:hover { border-bottom-color: #b9cfe6; }
+.site-header nav a[aria-current] { border-bottom-color: #0b5cad; color: #222; font-weight: 600; }
+.site-footer .narrow { display: none; }
 /* sticky at the full height of the window keeps it at the bottom of a page shorter than that */
 .site-footer { position: sticky; top: 100vh; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem;
   padding: 0.25rem 1rem; border-top: 1px solid #ddd; background: #fff; font-size: 0.75rem; color: #666; }
@@ -115,14 +118,17 @@ tr.osm-only .dot { background: #7b3294; }
   aside { width: auto; height: 55%; border-right: 0; border-top: 1px solid #ddd; }
 
   .site-header { padding: 0.35rem 0.75rem; }
-  .site-name { font-size: 1.05rem; }
+  .site-name { font-size: 1rem; }
   .site-footer { padding: 0.25rem 0.75rem; }
   .report-header { padding: 0.4rem 0.75rem; }
   .map-page h1 { font-size: 1.05rem; margin: 0; }
   .map-page .crumbs { font-size: 0.75rem; }
-  /* just "Help out", to fit beside the site's name */
-  .help-link .wide, .site-footer .wide { display: none; }
-  .help-link .narrow, .site-footer .narrow { display: inline; }
+  /* just "Help", to fit beside the site's name */
+  .site-header { flex-wrap: wrap; gap: 0 0.6rem; }
+  .site-header nav { gap: 0.7rem; font-size: 0.8rem; }
+  .site-header nav a[aria-current] { font-weight: inherit; }
+  .site-header .wide, .site-footer .wide { display: none; }
+  .site-footer .narrow { display: inline; }
   .info-toggle { display: block; flex: none; margin-left: auto; width: 1.9rem; height: 1.9rem; padding: 0;
     border: 1.5px solid #0b5cad; border-radius: 50%; background: #fff; color: #0b5cad; cursor: pointer;
     font: italic 700 1.05rem/1 Georgia, serif; }
@@ -204,7 +210,7 @@ tr.noref .dot, .pb-statuses .noref .dot { background: #d7191c; }
 .tt-building .dot { background: #7b3294; }
 .tt-untagged .dot { background: #8c8c8c; }
 
-/* Data source badges on the home page */
+/* Data source badges on the lists of reports and datasets */
 .badge { display: inline-block; padding: 0.05em 0.5em; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
   line-height: 1.5; white-space: nowrap; vertical-align: 0.1em; background: #eee; color: #444; }
 .badge-osm { background: #e3f1da; color: #2d6a1c; }
@@ -357,7 +363,26 @@ h2 .badge { vertical-align: middle; }
 .ms-other { background: #fde0dd; padding: 0 0.3em; border-radius: 2px; font-size: 0.8rem; }
 .ms-table td { font-size: 0.85rem; }
 
-/* Report and dataset tiles on the home page (built by the publish workflow) */
+/* Home page (built, like the lists of reports and datasets, by .github/scripts/site_pages.py) */
+.lede { font-size: 1.05rem; color: #444; max-width: 44rem; }
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.sections a { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid #ddd; border-radius: 6px;
+  background: #f5f6f8; color: #444; text-decoration: none; }
+.sections a:hover { border-color: #0b5cad; background: #f3f6fa; }
+.sections h2 { margin: 0; font-size: 1.5rem; color: #0b5cad; }
+.sections a:hover h2 { text-decoration: underline; }
+.sections p { margin: 0.5em 0 0; }
+.sections .count { margin-top: auto; padding-top: 1em; font-size: 0.85rem; color: #666; }
+.plain { padding-left: 1.2em; }
+.plain li { margin: 0.2em 0; }
+.licences { font-size: 0.85rem; color: #666; }
+
+/* Report and dataset tiles */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.cards li { border: 1px solid #ddd; border-radius: 6px; }
+.cards li a { font-weight: 600; }
+.cards li p { font-size: 0.9rem; color: #555; }
 h3 .badge { font-size: 0.85rem; vertical-align: middle; }
 h3 .more { font-size: 0.85rem; font-weight: normal; margin-left: 0.5em; }
 /* Each tile: a header band with the name (and a dataset's group), the summary (and a dataset's files), and a foot
