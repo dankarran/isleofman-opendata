@@ -110,7 +110,7 @@ The files are read from GitHub, not published with the site, and only files in t
 
 ## The "Help improve this" page
 
-[CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. Every page links to it from the site's header.
+[CONTRIBUTING.md](CONTRIBUTING.md) is published on GitHub Pages as `contributing.html` by the publish workflow (`.github/scripts/contributing_page.py`), so edit the Markdown file to change it. The list of links to its sections is shown as cards, with the pictures in `reports/assets/personas/`. If you rename one of those sections, update `PERSONAS` in the script too, or its card loses its picture. Every page links to it from the site's header.
 
 ## Header and footer
 

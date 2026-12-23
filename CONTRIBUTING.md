@@ -6,8 +6,8 @@ Pick whichever suits you:
 
   * [I know something](#i-know-something) about a place, a street or a name
   * [I spotted a mistake](#i-spotted-a-mistake), or something missing
-  * [I have 10 minutes at home](#i-have-10-minutes-at-home)
-  * [I'm going for a walk](#im-going-for-a-walk)
+  * [I have 10 minutes at home](#i-have-10-minutes-at-home) and can edit the map online
+  * [I'm going for a walk](#im-going-for-a-walk) and can look out for things on the way
 
 ## I know something
 
