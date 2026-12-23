@@ -312,6 +312,8 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
 h2 .badge { vertical-align: middle; }
 .ms-aside .legend label { align-items: baseline; }
 .ms-aside .legend .dot { flex: none; }
+.ms-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1em; padding-right: 1rem; }
+.ms-count label { font-size: 0.85rem; white-space: nowrap; cursor: pointer; }
 .ms-items li > div { flex: 1; min-width: 0; }
 .ms-items .stats { font-size: 0.8rem; color: #555; margin-top: 0.15em; }
 .ms-items li.more { cursor: default; justify-content: center; }

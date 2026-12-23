@@ -26,8 +26,11 @@ Matching an address:
   4. A candidate is only kept near where the postcode is: near OpenStreetMap features that already have
      that postcode, or failing that near ones in the same sector plus alpha (IM2 4D for IM2 4DF) or sector
      (IM2 4). This rules out a street of the same name in another town. How near sets the confidence.
-     The highest, "high-new", is for a postcode not in OpenStreetMap at all, close to others in its sector plus
-     alpha, with no dataset giving a different one: adding it puts a new postcode on the map.
+     For a postcode not in OpenStreetMap at all, high confidence is close to others in its sector plus alpha,
+     with no dataset giving a different one.
+
+Suggestions of a postcode not in OpenStreetMap at all have the flag "new-postcode", whatever their confidence:
+adding it puts a new postcode on the map.
 
 Where datasets suggest different postcodes for one OpenStreetMap address, it is listed as a conflict, with
 no postcode suggested. Where more than one dataset gives the postcode suggested, source:addr:postcode names the
@@ -55,7 +58,7 @@ LAND_TRANSACTIONS_FILE = "data/gov.im/land-transactions/outputs/land-transaction
 # same sector plus alpha or sector (metres), the first that applies. Further away than all of these, the
 # match is dropped. "new": only where the postcode isn't in OpenStreetMap at all.
 CONFIDENCE = [
-    ("high-new", "sector_alpha", 150, "new"),
+    ("high", "sector_alpha", 150, "new"),
     ("high", "postcode", 250),
     ("medium", "postcode", 600),
     ("medium", "sector_alpha", 300),
@@ -356,7 +359,7 @@ def find(task):
             matches[key].append({"postcode": postcode, "record": record, "how": how, "confidence": conf})
 
     suggestions = []
-    ranks = {"high-new": 0, "high": 1, "medium": 2, "low": 3}
+    ranks = {"high": 0, "medium": 1, "low": 2}
     for key, found in matches.items():
         p = osm[key]
         # how many different records give each postcode (the same company is often listed more than once)
@@ -367,19 +370,21 @@ def find(task):
         top_count, top = counts[0]
         others = sum(n for n, _ in counts[1:])
         if others and top_count < MAJORITY * others:
-            status, tags = "conflict", {}
+            status, tags, new = "conflict", {}, False
             note = "Datasets give different postcodes: " + ", ".join(f"{code} ({n})" for n, code in counts)
         else:
             best = min((m for m in found if m["postcode"] == top), key=lambda m: ranks[m["confidence"][0]])
             label, level, metres = best["confidence"]
             parts = postcode_parts(top)
+            new = not locations["postcode"].get(top)
+            mapped = f"{top} isn't in OpenStreetMap yet" if new else f"{top} is only in OpenStreetMap further away"
             where = {"postcode": f"{metres} m from a feature with {top}",
-                     "sector_alpha": f"{top} isn't in OpenStreetMap yet; {metres} m from one in {parts['sector_alpha']}",
-                     "sector": f"{top} isn't in OpenStreetMap yet; {metres} m from one in sector {parts['sector']}",
+                     "sector_alpha": f"{mapped}; {metres} m from one in {parts['sector_alpha']}",
+                     "sector": f"{mapped}; {metres} m from one in sector {parts['sector']}",
                      }[level]
             dataset = min((m["record"]["dataset"] for m in found if m["postcode"] == top), key=datasets.index)
-            if label == "high-new" and others:
-                label = "medium"  # a new postcode is only the highest confidence if no dataset disagrees
+            if label == "high" and new and others:
+                label = "medium"  # a new postcode is only high confidence if no dataset disagrees
             status, tags = label, {"addr:postcode": top, "source:addr:postcode": SOURCES[dataset]["tag"]}
             note = f"Matched on {best['how']}. {where}."
             if others:
@@ -397,6 +402,7 @@ def find(task):
             "lon": float(p["lon"]),
             "title": osm_label(p) or f"{p['osm_type']} {p['osm_id']}",
             "status": status,
+            **({"flags": ["new-postcode"]} if new else {}),
             "note": note,
             "tags": tags,
             "evidence_count": len(found),
@@ -409,8 +415,8 @@ def find(task):
             } for m in found[:MAX_EVIDENCE]],
         })
 
-    order = {"high-new": 0, "high": 1, "medium": 2, "low": 3, "conflict": 4}
-    suggestions.sort(key=lambda s: (order[s["status"]], s["title"].lower()))
+    order = {"high": 0, "medium": 1, "low": 2, "conflict": 3}
+    suggestions.sort(key=lambda s: (order[s["status"]], not s.get("flags"), s["title"].lower()))
     log(f"  Address postcodes: {checked} addresses with a postcode checked, {len(suggestions)} OpenStreetMap "
         f"addresses matched ({sum(1 for s in suggestions if s['status'] == 'conflict')} with conflicting postcodes)")
     return suggestions

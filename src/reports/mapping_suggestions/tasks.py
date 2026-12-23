@@ -15,7 +15,8 @@ To add a task, add an entry to TASKS:
   summary     a sentence on what the task finds and why it helps (HTML)
   how         how to do it, shown with every suggestion as its mapping tips (HTML). Optional if there are tips
   tips        optional: {status: how to do those (HTML)}, shown before how with the suggestions of that status
-              only, for a task whose statuses are different jobs or need different care
+              only, for a task whose statuses are different jobs or need different care. A tip for a flag is
+              shown instead of the status's
   photo_tip   optional: how to use the Mapillary photos (HTML), shown after how with suggestions that have some
   ask         optional: for tasks someone local may know the answer to without editing the map, {"question", "note"}:
               what to ask them, and the start of an OpenStreetMap note for them to finish (text, with {title}
@@ -27,6 +28,8 @@ To add a task, add an entry to TASKS:
   datasets    the datasets it uses, as "<provider key>:<slug>" from data/*/datasets.json (such as osm:farmyards),
               so the dataset tiles on the site's home page can link to it (a tag_check's own dataset is added)
   statuses    optional: labels for the suggestions' status values, in order (such as confidence)
+  flags       optional: {flag: label}, for something that can be true of suggestions of any status (such as a new
+              postcode), with a tick box to show only those
   find        function(task) returning the suggestions, each a dict of:
                 elements   [{"type": "node" | "way", "id": 123}], the OpenStreetMap features to edit
                            (empty for an open note, which isn't on one)
@@ -40,6 +43,7 @@ To add a task, add an entry to TASKS:
                 photos     optional: places with Mapillary photos nearby, [{text, date, when, pano, lat, lon}]
                            (see photos.py)
                 status     optional: one of the task's statuses
+                flags      optional: a list of the task's flags
               in the order they should be listed
   options     anything find needs
 
@@ -100,14 +104,14 @@ TASKS = [
         "how": "Check the address matches, then add <code>addr:postcode</code>, with "
                "<code>source:addr:postcode</code> naming the dataset.",
         "tips": {
-            "high-new": "This postcode isn't in OpenStreetMap yet, but others in its sector plus alpha are close by, "
-                        "so adding it puts it on the map.",
+            "new-postcode": "This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The "
+                            "confidence is from how close others in the same sector are.",
             "high": "Other features with this postcode are close by, so it's likely to be right.",
             "conflict": "The datasets disagree about this postcode, so check another source before adding one.",
         },
-        "statuses": {"high-new": "High confidence, new postcode", "high": "High confidence",
-                     "medium": "Medium confidence", "low": "Low confidence",
+        "statuses": {"high": "High confidence", "medium": "Medium confidence", "low": "Low confidence",
                      "conflict": "Conflicting postcodes"},
+        "flags": {"new-postcode": "New postcode"},
         "find": address_postcodes.find,
         # datasets with addresses, in order of preference for source:addr:postcode where more than one agrees
         "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},

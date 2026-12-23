@@ -59,10 +59,10 @@ def check_datasets():
 
 
 def check_tips():
-    """Every task has tips for all its suggestions, and its tips and asks are for statuses it has."""
+    """Every task has tips for all its suggestions, and its tips and asks are for statuses (or, for tips, flags) it has."""
     for t in TASKS:
         tips, statuses = set(t.get("tips", {})), set(t.get("statuses", {}))
-        if tips - statuses or not (t.get("how") or (statuses and tips == statuses)):
+        if tips - statuses - set(t.get("flags", {})) or not (t.get("how") or (statuses and tips >= statuses)):
             raise ValueError(f"Mapping suggestions: tips in tasks.py don't match the statuses of {t['id']}")
         if set(t.get("asks", {})) - statuses:
             raise ValueError(f"Mapping suggestions: asks in tasks.py don't match the statuses of {t['id']}")
@@ -187,6 +187,8 @@ def task_geojson(task):
             props["note_url"] = note_url(s)
         if s.get("status"):
             props["status"] = s["status"]
+        if s.get("flags"):
+            props["flags"] = ";".join(s["flags"])
         props.update({f"tag:{k}": v for k, v in s.get("tags", {}).items()})
         props.update({f"current:{k}": v for k, v in s.get("current", {}).items()})
         features.append({"type": "Feature", "properties": props,
@@ -250,7 +252,7 @@ def map_html(tasks, updated):
         <select id="status" aria-label="Status" hidden><option value="">Any status</option></select>
         <input type="search" id="filter" placeholder="Filter by name, address or postcode">
       </div>
-      <p class="muted cr-count" id="count"></p>
+      <div class="ms-count"><p class="muted cr-count" id="count"></p><span id="flags"></span></div>
       <ul id="suggestions" class="items ms-items"></ul>
     </aside>
     <div id="map"></div>
@@ -302,7 +304,7 @@ def photos_html(s):
 
 def tips_html(task):
     """All of a task's tips, those for one status labelled with it (popups on the map show only those that apply)"""
-    tips = "".join(f"<li>{html.escape(task['statuses'][status])}: {tip}</li>"
+    tips = "".join(f"<li>{html.escape({**task.get('statuses', {}), **task.get('flags', {})}[status])}: {tip}</li>"
                    for status, tip in task.get("tips", {}).items())
     general = " ".join(filter(None, [task.get("how"), task.get("photo_tip")]))
     return (f'<ul class="muted">{tips}</ul>' if tips else "") + (f'<p class="muted">{general}</p>' if general else "")
@@ -310,10 +312,21 @@ def tips_html(task):
 
 def task_section(task):
     e = html.escape
-    statuses = task.get("statuses", {})
+    statuses, flags = task.get("statuses", {}), task.get("flags", {})
+
+    def status_text(s):
+        return ", ".join([statuses.get(s.get("status"), s.get("status") or "")]
+                         + [flags[f].lower() for f in s.get("flags", [])])
+
+    def count_text(status):
+        found = [s for s in task["suggestions"] if s.get("status") == status]
+        flagged = [(label, sum(1 for s in found if f in s.get("flags", []))) for f, label in flags.items()]
+        extra = ", ".join(f"{n:,} {e(label.lower())}" for label, n in flagged if n)
+        return f"{e(statuses[status])}: {len(found):,}" + (f" ({extra})" if extra else "")
+
     rows = []
     for s in task["suggestions"]:
-        status = f'<td>{e(statuses.get(s.get("status"), s.get("status") or ""))}</td>' if statuses else ""
+        status = f'<td>{e(status_text(s))}</td>' if statuses else ""
         rows.append(f"""      <tr>
         <td>{e(s['title'])}</td>{status}<td>{tags_html(s.get('tags', {}))}</td>
         <td>{e(s.get('note', ''))}{('<br>' + tags_html(s['current'])) if s.get('current') else ''}</td>
@@ -321,8 +334,7 @@ def task_section(task):
       </tr>""")
     counts = ""
     if statuses:
-        n = {k: sum(1 for s in task["suggestions"] if s.get("status") == k) for k in statuses}
-        counts = "<p>" + " · ".join(f"{e(label)}: {n[k]:,}" for k, label in statuses.items()) + "</p>"
+        counts = "<p>" + " · ".join(count_text(k) for k in statuses) + "</p>"
     return f"""
     <h2 id="{task['id']}">{e(task['title'])} <span class="badge ms-mode-{task['mode']}">{MODES[task['mode']]}</span></h2>
     <p>{task['summary']}</p>
