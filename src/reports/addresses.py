@@ -38,14 +38,15 @@ suggestions_dir = "reports/mapping-suggestions/tasks/"
 
 STATUSES = {"full": "Full address", "partial": "Partial address"}
 
-# What a full address has: any one of the tags for each part
+# What a full address has: any one of the tags for each part. addr:place counts as both the street and the town, as
+# rural addresses often have it instead of either.
 PARTS = {
     "property": {"label": "House number or name",
                  "tags": ["addr:housenumber", "addr:housename", "addr:unit"]},
     "street": {"label": "Street or place",
                "tags": ["addr:street", "addr:substreet", "addr:place"]},
     "town": {"label": "Town or village",
-             "tags": ["addr:city", "addr:town", "addr:village", "addr:hamlet"]},
+             "tags": ["addr:city", "addr:town", "addr:village", "addr:hamlet", "addr:place"]},
     "postcode": {"label": "Postcode",
                  "tags": ["addr:postcode"]},
 }
@@ -314,7 +315,8 @@ def list_html(summary, updated):
 
     <h2>What counts as a full address</h2>
     <p>One with at least one of the tags for each of these. The name of a shop or a school (<code>name</code>) isn't
-      counted as a house name.</p>
+      counted as a house name. <code>addr:place</code> counts as both the street and the town, as rural addresses often
+      have it instead of either.</p>
     <ul>
 {definition}
     </ul>
