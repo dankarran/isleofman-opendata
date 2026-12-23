@@ -12,8 +12,8 @@ from src.helpers import log, prompt
 Names of the world's countries and territories in Manx, from Wikidata
 
 One line per current ISO 3166-1 code, whether or not Wikidata has a Manx name for it yet, so the gaps show.
-Names, codes and coordinates are from Wikidata. The boundary relation for each country, and its Manx name
-there, are from OpenStreetMap, looked up with the Overpass API.
+Names, codes, coordinates and Wikipedia links are from Wikidata. The boundary relation for each country, and its
+names there, are from OpenStreetMap, looked up with the Overpass API.
 """
 
 output_dir = "data/wikidata/outputs/country-names/"
@@ -39,12 +39,12 @@ COUNTRY_TYPES = "wd:Q6256 wd:Q3624078"
 # Fewer than this means the query has gone wrong (there are 249 codes, and XK)
 MIN_COUNTRIES = 245
 
-COLUMNS = ["iso_code", "name_en", "name_gv", "wikidata_id", "wikidata_url", "osm_relation_id", "osm_relation_url",
-           "osm_name", "osm_name_gv", "lat", "lon"]
+COLUMNS = ["iso_code", "name_en", "name_gv", "wikidata_id", "wikidata_url", "wikipedia_en_url", "wikipedia_gv_url",
+           "osm_relation_id", "osm_relation_url", "osm_name", "osm_name_en", "osm_name_gv", "lat", "lon"]
 
 # Labels fall back to "mul", Wikidata's label for all languages, for English only: in Manx it would hide a missing name
 QUERY = """
-SELECT ?item ?iso ?en ?mul ?gv ?coord ?relation ?country WHERE {
+SELECT ?item ?iso ?en ?mul ?gv ?coord ?relation ?country ?enwiki ?gvwiki WHERE {
   {
     ?item p:P297 ?statement .
     ?statement a wikibase:BestRank ; ps:P297 ?iso .
@@ -58,6 +58,8 @@ SELECT ?item ?iso ?en ?mul ?gv ?coord ?relation ?country WHERE {
   OPTIONAL { ?item rdfs:label ?gv FILTER(LANG(?gv) = "gv") }
   OPTIONAL { ?item wdt:P625 ?coord }
   OPTIONAL { ?item wdt:P402 ?relation }
+  OPTIONAL { ?enwiki schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }
+  OPTIONAL { ?gvwiki schema:about ?item ; schema:isPartOf <https://gv.wikipedia.org/> }
   BIND(EXISTS { VALUES ?type { %(types)s } ?item wdt:P31 ?type } AS ?country)
 }
 """
@@ -123,6 +125,7 @@ def fetch_countries():
             continue
         item = items.setdefault((iso, qid), {
             "iso": iso, "qid": qid, "en": line.get("en") or line.get("mul", ""), "gv": line.get("gv", ""),
+            "enwiki": line.get("enwiki", ""), "gvwiki": line.get("gvwiki", ""),
             "country": line["country"] in ("true", "1"), "relations": set(), "coords": set()})
         if "relation" in line:
             item["relations"].add(int(line["relation"]))
@@ -188,9 +191,12 @@ def build_row(country, relation):
         "name_gv": country["gv"],
         "wikidata_id": country["qid"],
         "wikidata_url": f"https://www.wikidata.org/wiki/{country['qid']}",
+        "wikipedia_en_url": country["enwiki"],
+        "wikipedia_gv_url": country["gvwiki"],
         "osm_relation_id": relation["id"] if relation else "",
         "osm_relation_url": f"https://www.openstreetmap.org/relation/{relation['id']}" if relation else "",
         "osm_name": tags.get("name", ""),
+        "osm_name_en": tags.get("name:en", ""),
         "osm_name_gv": tags.get("name:gv", ""),
         "lat": lat,
         "lon": lon,

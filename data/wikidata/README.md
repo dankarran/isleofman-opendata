@@ -13,8 +13,9 @@ There is one line for each country or territory with a current ISO 3166-1 code, 
 | `iso_code` | the two-letter ISO 3166-1 code |
 | `name_en`, `name_gv` | the English and Manx names: the item's labels on Wikidata |
 | `wikidata_id`, `wikidata_url` | the country's Wikidata item, and a link to it |
+| `wikipedia_en_url`, `wikipedia_gv_url` | links to the country's pages on the English and Manx Wikipedias, empty where there isn't one |
 | `osm_relation_id`, `osm_relation_url` | the country's boundary relation in OpenStreetMap, and a link to it |
-| `osm_name`, `osm_name_gv` | the relation's name in the country's own language or languages (`name`) and in Manx (`name:gv`) |
+| `osm_name`, `osm_name_en`, `osm_name_gv` | the relation's name in the country's own language or languages (`name`), in English (`name:en`) and in Manx (`name:gv`) |
 | `lat`, `lon` | the item's coordinates on Wikidata: a point to place a label, not a calculated centroid. Most are near the middle of the country, but some are not: Norway's is in Oslo and Portugal's is in Lisbon |
 
 Things to know about the names:
