@@ -85,7 +85,13 @@ tr.osm-only .dot { background: #7b3294; }
 .info-toggle { display: none; }
 .narrow-only { display: none; }
 /* a long legend shows its first few rows until opened (the header's script folds it) */
-.legend.folded { overflow: hidden; box-sizing: border-box; padding-bottom: 0; border-bottom: 0; flex: none; }
+.legend.folded { overflow-y: auto; box-sizing: border-box; padding-bottom: 0; border-bottom: 0; flex: none; }
+@media (min-width: 701px) {
+  /* a column, so the script can put the ticked entries first */
+  .legend.folded { display: flex; flex-direction: column; }
+  .legend.folded > * { flex: none; }
+  .legend.folded > .muted { margin-left: 0; }
+}
 .legend.unfolded { max-height: 50vh; overflow-y: auto; flex: none; }
 .legend-toggle { display: block; flex: none; width: 100%; padding: 0.15rem 1rem; border: 0; border-bottom: 1px solid #eee;
   background: #f6f8fb; color: #0b5cad; font: inherit; font-size: 0.75rem; text-align: right; cursor: pointer; }
