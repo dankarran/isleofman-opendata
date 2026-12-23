@@ -18,7 +18,7 @@ Addresses report
 Every address mapped in OpenStreetMap (the nodes and ways with address tags in the addresses dataset), each at its
 point, or the centroid of its area. An address is full if it has every one of PARTS, otherwise partial.
 
-An address with a suggestion in either of the mapping suggestions tasks in SUGGESTION_TASKS links to it. Those are
+An address with a suggestion in any of the mapping suggestions tasks in SUGGESTION_TASKS links to it. Those are
 read from the tasks' GeoJSON files, so the Mapping suggestions report is built before this one (see reports in
 __init__.py).
 
@@ -55,6 +55,7 @@ PARTS = {
 # Mapping suggestions tasks to link addresses to, with the text of the link
 SUGGESTION_TASKS = {
     "address-postcode": "Add the postcode",
+    "address-postcode-check": "Check the postcode",
     "address-street": "Fix the street name",
 }
 

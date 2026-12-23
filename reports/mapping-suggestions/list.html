@@ -18,7 +18,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,324 suggestions for improving OpenStreetMap from 12 tasks: 4,188 can be done from home (armchair mapping) and 3,136 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,392 suggestions for improving OpenStreetMap from 13 tasks: 4,256 can be done from home (armchair mapping) and 3,136 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -35,6 +35,9 @@
       <tr><td><a href="#address-postcode">Add the postcode to an address</a></td><td>Remote</td>
         <td class="num">1,967</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
         <td><a href="index.html#address-postcode">Map</a> · <a href="tasks/address-postcode.geojson">GeoJSON</a></td></tr>
+      <tr><td><a href="#address-postcode-check">Check the postcode of an address</a></td><td>Remote</td>
+        <td class="num">68</td><td>Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning applications or companies' registered addresses, where neighbours on the street have the datasets' postcode too.</td>
+        <td><a href="index.html#address-postcode-check">Map</a> · <a href="tasks/address-postcode-check.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#address-street">Fix the street name of an address</a></td><td>Remote</td>
         <td class="num">23</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
         <td><a href="index.html#address-street">Map</a> · <a href="tasks/address-street.geojson">GeoJSON</a></td></tr>
@@ -9915,6 +9918,358 @@
         <td>Unit 7-12, Westmoreland Court, Westmoreland Road, Douglas</td><td>Conflicting postcodes</td><td></td>
         <td>Datasets give different postcodes: IM1 4AL (15), IM1 4AF (9), IM1 4AW (4), IM1 4DL (1), IM1 4AG (1), IM1 4AE (1)</td>
         <td>Land transaction: Completed 03 Sep 2019 <span class="muted">Apartment 4, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 08 Apr 2025 <span class="muted">Apartment 11, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 09 Apr 2019 <span class="muted">Apartment 12, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 12 Dec 2025 <span class="muted">Apartment 9, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 12 Jul 2024 <span class="muted">Apartment 5, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br>Land transaction: Completed 14 May 2009 <span class="muted">Apartment 16, Westmoreland Court, Westmoreland Road, Douglas, IM1 4AL</span><br><span class="muted">and 25 more</span></td><td><a href="https://www.openstreetmap.org/node/10727439959">node 10727439959</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <h2 id="address-postcode-check">Check the postcode of an address <span class="badge ms-mode-remote">Remote</span></h2>
+    <p>Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning applications or companies' registered addresses, where neighbours on the street have the datasets' postcode too.</p>
+    <ul class="muted"><li>Used elsewhere on the street: The street has both postcodes, so check which side of the change this address is on.</li></ul><p class="muted">Either could be wrong. Look at the address's history in OpenStreetMap for where its postcode came from, and keep it if that's a better source, such as someone who lives there. Otherwise change <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset.</p>
+    <p>68 suggestions · <a href="index.html#address-postcode-check">Map</a> ·
+      <a href="tasks/address-postcode-check.geojson">GeoJSON</a></p>
+    <p>Not used on this street in the datasets: 40 · Used elsewhere on the street: 28</p>
+    <table class="pb-table ms-table">
+      <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
+        <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
+      <tbody>
+      <tr>
+        <td>1, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 3 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Land transaction: Completed 03 Aug 2015 <span class="muted">1 Bayr Grianagh, Ballalough, Castletown, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347919">way 91347919</a></td>
+      </tr>
+      <tr>
+        <td>2, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 6 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Land transaction: Completed 24 Mar 2023 <span class="muted">2 Bayr Grianagh, Ballalough, Castletown, IM9 1HJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=kmYb8WzrtUALYtc7JObPNw%3d%3d">Ken Carr Independent Smart Repairer</a> <span class="muted">2 BAYR GRIANAGH, CASTLETOWN, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91348072">way 91348072</a></td>
+      </tr>
+      <tr>
+        <td>3, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 7 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Land transaction: Completed 10 Feb 2017 <span class="muted">3 Bayr Grianagh, Ballalough, Castletown, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347917">way 91347917</a></td>
+      </tr>
+      <tr>
+        <td>4, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 7 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=f8lZK%2b1Oava1OOa2oTaIpA%3d%3d">ISLAND FUELS LIMITED</a> <span class="muted">4 BAYR GRIANAGH, CASTLETOWN, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347849">way 91347849</a></td>
+      </tr>
+      <tr>
+        <td>5, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 6 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Land transaction: Completed 23 Feb 2019 <span class="muted">5 Bayr Grianagh, Castletown, IM9 1HJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=2GF09dZFLEqNanCVrAhMCw%3d%3d">EASY MIX CONCRETE LIMITED</a> <span class="muted">5 BAYR GRIANAGH, CASTLETOWN, IM9 1HJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=D%2fDmCUclhfsakKkFilYbVg%3d%3d">MAP GROUNDWORKS LIMITED</a> <span class="muted">5 BAYR GRIANAGH, CASTLETOWN, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347830">way 91347830</a></td>
+      </tr>
+      <tr>
+        <td>6, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 6 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Land transaction: Completed 16 Aug 2011 <span class="muted">6 Bayr Grianagh, Ballalough, Castletown, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347880">way 91347880</a></td>
+      </tr>
+      <tr>
+        <td>7, Bayr Grianagh, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1HJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM9 1HJ, as they do for 6 neighbours on Bayr Grianagh. They don&#x27;t have IM9 1JL for any address on this part of the street.<br><code>addr:postcode=IM9 1JL</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=o347nh65A6kQZ9qhnWhxUA%3d%3d">Tayson Limited</a> <span class="muted">7 BAYR GRIANAGH, BALALOUGH, CASTLETOWN, IM9 1HJ</span></td><td><a href="https://www.openstreetmap.org/way/91347999">way 91347999</a></td>
+      </tr>
+      <tr>
+        <td>6, Birch Hill Avenue</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM3 4EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 4EW, as they do for 2 neighbours on Birch Hill Avenue. They don&#x27;t have IM3 3JN for any address on this part of the street.<br><code>addr:postcode=IM3 3JN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 09 Feb 2011 <span class="muted">6 Birch Hill Avenue, Onchan, IM3 4EW</span></td><td><a href="https://www.openstreetmap.org/way/981865784">way 981865784</a></td>
+      </tr>
+      <tr>
+        <td>8, Birch Hill Avenue</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM3 4EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 4EW, as they do for 2 neighbours on Birch Hill Avenue. They don&#x27;t have IM3 3JL for any address on this part of the street.<br><code>addr:postcode=IM3 3JL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 07 Sep 2022 <span class="muted">8 Birch Hill Avenue, Onchan, IM3 4EW</span></td><td><a href="https://www.openstreetmap.org/way/981865783">way 981865783</a></td>
+      </tr>
+      <tr>
+        <td>12, Birch Hill Avenue</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM3 4EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 4EW, as they do for 2 neighbours on Birch Hill Avenue. They don&#x27;t have IM3 3JL for any address on this part of the street.<br><code>addr:postcode=IM3 3JL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 15 May 2013 <span class="muted">12 Birch Hill Avenue, Onchan, IM3 4EW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=pOQXhLX8cr5yjkLs514EZQ%3d%3d">Leo Construction Limited</a> <span class="muted">12 BIRCH HILL AVENUE, ONCHAN, IM3 4EW</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=gT1TtmMWGwu3KsVU101G7g%3d%3d">Little Manx Beach Huts</a> <span class="muted">12 BIRCH HILL AVENUE, ONCHAN, IM3 4EW</span></td><td><a href="https://www.openstreetmap.org/way/981865781">way 981865781</a></td>
+      </tr>
+      <tr>
+        <td>Forrest View, 4, Bowring Road, Ramsey</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM8 2LQ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM8 2LQ, as they do for 3 neighbours on Bowring Road. They don&#x27;t have IM8 2LH for any address on this part of the street.<br><code>addr:postcode=IM8 2LH</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2f4XuQ9MPID7svhm%2bqfB5CA%3d%3d">IMIGIN PROPERTY MANAGEMENT</a> <span class="muted">FOREST VIEW, 4 BOWRING ROAD, RAMSEY, IM8 2LQ</span></td><td><a href="https://www.openstreetmap.org/way/102856205">way 102856205</a></td>
+      </tr>
+      <tr>
+        <td>2, Cambridge Terrace</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 3LL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LL, as they do for 2 neighbours on Cambridge Terrace. They don&#x27;t have IM2 3LL for any address on this part of the street.<br><code>addr:postcode=IM2 3LL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 22 Jan 2021 <span class="muted">2 Cambridge Terrace, Douglas, IM1 3LL</span></td><td><a href="https://www.openstreetmap.org/way/1465372868">way 1465372868</a></td>
+      </tr>
+      <tr>
+        <td>The Lilacs, 7, Cambridge Terrace</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 3LL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LL, as they do for 2 neighbours on Cambridge Terrace. They don&#x27;t have IM2 3LL for any address on this part of the street.<br><code>addr:postcode=IM2 3LL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 27 Jun 2017 <span class="muted">The Lilacs, 7 Cambridge Terrace, Douglas, IM1 3LL</span></td><td><a href="https://www.openstreetmap.org/way/1465372863">way 1465372863</a></td>
+      </tr>
+      <tr>
+        <td>11, Cambridge Terrace</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 3LL</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LL, as they do for 2 neighbours on Cambridge Terrace. They don&#x27;t have IM2 3LL for any address on this part of the street.<br><code>addr:postcode=IM2 3LL</code></td>
+        <td>Land transaction: Completed 24 Feb 2015 <span class="muted">11 Cambridge Terrace, Douglas, IM1 3LL</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=4NFeK2EujSgbaTYWwXHLKg%3d%3d">WGE CONSULTANTS LIMITED</a> <span class="muted">11 CAMBRIDGE TERRACE, DOUGLAS, IM1 3LL</span></td><td><a href="https://www.openstreetmap.org/way/1465372859">way 1465372859</a></td>
+      </tr>
+      <tr>
+        <td>36, Church Road, Port Erin</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 6AQ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 6AQ, as they do for 6 neighbours on Church Road. They don&#x27;t have IM9 6AE for any address on this part of the street.<br><code>addr:postcode=IM9 6AE</code></td>
+        <td>Land transaction: Completed 27 Feb 2025 <span class="muted">32 and 36 Church Road, Port Erin, IM9 6AQ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=qFtdHA1GASeI0N4cZms5FQ%3d%3d">Perfume Shark Limited</a> <span class="muted">36 CHURCH ROAD, PORT ERIN, IM9 6AQ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=2ClbkupGVfK0S9EUscx60w%3d%3d">Pharmacodynamics Limited</a> <span class="muted">36 CHURCH ROAD, PORT ERIN, IM9 6AQ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=oyCDH8k2rnXf7e2hCVf%2f5Q%3d%3d">Soaral Limited</a> <span class="muted">36 Church Road, Port Erin, IM9 6AQ</span></td><td><a href="https://www.openstreetmap.org/way/1152668733">way 1152668733</a></td>
+      </tr>
+      <tr>
+        <td>62, Duke Street, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 2AR</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 2AR, as they do for 2 neighbours on Duke Street. They don&#x27;t have IM1 2SE for any address on this part of the street.<br><code>addr:postcode=IM1 2SE</code></td>
+        <td>Land transaction: Completed 13 Dec 2021 <span class="muted">62 Duke Street, Douglas, IM1 2AR</span></td><td><a href="https://www.openstreetmap.org/way/419052368">way 419052368</a></td>
+      </tr>
+      <tr>
+        <td>6-8, Michael Street, Peel</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM5 1HA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM5 1HA, as they do for 3 neighbours on Michael Street. They don&#x27;t have IM5 1HE for any address on this part of the street.<br><code>addr:postcode=IM5 1HE</code></td>
+        <td>Land transaction: Completed 24 Feb 2007 <span class="muted">6/8 Michael Street And 19 Douglas Street, Peel, IM5 1HA</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Htlsiub3ZoKbO68NZFwyyg%3d%3d">Aviamarine Medservices Limited</a> <span class="muted">Flat 3, 6-8 Michael Street, Peel, IM5 1HA</span></td><td><a href="https://www.openstreetmap.org/way/146972138">way 146972138</a></td>
+      </tr>
+      <tr>
+        <td>2, Prospect Hill, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 1EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 1EJ, as they do for 5 neighbours on Prospect Hill. They don&#x27;t have IM1 2AL for any address on this part of the street.<br><code>addr:postcode=IM1 2AL</code><br><code>source=Bing;photograph</code></td>
+        <td>Land transaction: Completed 04 Jan 2022 <span class="muted">Nelson House, 2 Prospect Hill, Douglas, IM1 1EJ</span><br>Land transaction: Completed 08 Apr 2019 <span class="muted">2 Prospect Hill, Douglas, IM1 1EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=swQeX8I5v0URmoa6cCsiBQ%3d%3d">161 Limited</a> <span class="muted">NELSON HOUSE, 2 PROSPECT HILL, DOUGLAS, IM1 1EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=oTume1WKXL1MzA3Dp74PNQ%3d%3d">AB CONSULTING CIVIL &amp; STRUCTURAL ENGINEERS LIMITED</a> <span class="muted">NELSON HOUSE, 2 PROSPECT HILL, DOUGLAS, IM1 1EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=jZj1wQndMLtB7ivWbNJGtg%3d%3d">AP Medical Services Limited</a> <span class="muted">NELSON HOUSE, 2 PROSPECT HILL, DOUGLAS, IM1 1EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=2aYQtFYwscvqb0QH1nlVtg%3d%3d">Alt Lodge Limited</a> <span class="muted">NELSON HOUSE, 2 PROSPECT HILL, DOUGLAS, IM1 1EJ</span><br><span class="muted">and 62 more</span></td><td><a href="https://www.openstreetmap.org/way/419950958">way 419950958</a></td>
+      </tr>
+      <tr>
+        <td>Tearmann, 40, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 17 Oct 2020 <span class="muted">40 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464931">way 100464931</a></td>
+      </tr>
+      <tr>
+        <td>Dubbey Mooar, 44-46, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 14 Nov 2024 <span class="muted">44/46 Queen Street, Castletown, IM9 1NZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xXXUGli0F5w7qXFfZwldfQ%3d%3d">Dubbey Mooar Holdings Limited</a> <span class="muted">44-46 QUEEN ST, CASTLETOWN, IM9 1NZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=3%2bLP%2fpJ9yYcCOxg1Y1Jh9w%3d%3d">Shearwater Recruitment Limited</a> <span class="muted">44-46 QUEEN STREET, CASTLETOWN, IM9 1NZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=M5Vt3qXM8sVQVq2OJ8MrGg%3d%3d">UNDERCOVER ESCAPE</a> <span class="muted">44-46 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464788">way 100464788</a></td>
+      </tr>
+      <tr>
+        <td>48, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 29 Aug 2018 <span class="muted">48 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464848">way 100464848</a></td>
+      </tr>
+      <tr>
+        <td>50, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 24 Nov 2026 <span class="muted">50 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464866">way 100464866</a></td>
+      </tr>
+      <tr>
+        <td>Seal Rock Cottage, 52, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 20 Feb 2017 <span class="muted">Seal Rock Cottage, 52 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464782">way 100464782</a></td>
+      </tr>
+      <tr>
+        <td>Seabreeze, 60, Queen Street, Castletown</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM9 1NZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1NZ, as they do for 6 neighbours on Queen Street. They don&#x27;t have IM9 1PZ for any address on this part of the street.<br><code>addr:postcode=IM9 1PZ</code></td>
+        <td>Land transaction: Completed 23 May 2024 <span class="muted">60 Queen Street, Castletown, IM9 1NZ</span></td><td><a href="https://www.openstreetmap.org/way/100464701">way 100464701</a></td>
+      </tr>
+      <tr>
+        <td>7, Snaefell Road, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 6LU</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM2 6LU, as they do for 2 neighbours on Snaefell Road. They don&#x27;t have IM2 6LX for any address on this part of the street.<br><code>addr:postcode=IM2 6LX</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=zITqYxYzXRLRlfjk0XHNTQ%3d%3d">WILLASTON BUTCHERS LIMITED</a> <span class="muted">7 Snaefell Road, Douglas, IM2 6LU</span></td><td><a href="https://www.openstreetmap.org/way/165129875">way 165129875</a></td>
+      </tr>
+      <tr>
+        <td>13, Snaefell Road, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 6LU</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM2 6LU, as they do for 2 neighbours on Snaefell Road. They don&#x27;t have IM2 6LX for any address on this part of the street.<br><code>addr:postcode=IM2 6LX</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=C2BsBn6Ukj8VKf9ppaTezA%3d%3d">Golden Gate Chinese Takeaway Limited</a> <span class="muted">13 SNAEFELL ROAD, DOUGLAS, IM2 6LU</span></td><td><a href="https://www.openstreetmap.org/way/165129858">way 165129858</a></td>
+      </tr>
+      <tr>
+        <td>15, Snaefell Road, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 6LU</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM2 6LU, as they do for 2 neighbours on Snaefell Road. They don&#x27;t have IM2 6LX for any address on this part of the street.<br><code>addr:postcode=IM2 6LX</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=qFEXRJqWHo%2f71LjWaItycQ%3d%3d">JEANNE&#x27;S</a> <span class="muted">15 SNAEFELL ROAD, WILLASTON, DOUGLAS, IM2 6LU</span></td><td><a href="https://www.openstreetmap.org/way/165129876">way 165129876</a></td>
+      </tr>
+      <tr>
+        <td>49, Strand Street, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 2EJ, as they do for 4 neighbours on Strand Street. They don&#x27;t have IM1 3LB for any address on this part of the street.<br><code>addr:postcode=IM1 3LB</code><br><code>source=photo</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xsrWN6pIATL%2bx6kt%2b7oh1A%3d%3d">Artificial Spaces Limited</a> <span class="muted">49 STRAND STREET, DOUGLAS, IM1 2EJ</span></td><td><a href="https://www.openstreetmap.org/way/419113949">way 419113949</a></td>
+      </tr>
+      <tr>
+        <td>63, Strand Street</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 2EN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 2EN, as they do for 6 neighbours on Strand Street. They don&#x27;t have IM1 2RL for any address on this part of the street.<br><code>addr:postcode=IM1 2RL</code><br><code>source=Bing;photograph</code></td>
+        <td>Land transaction: Completed 04 Nov 2022 <span class="muted">63 Strand Street, Douglas, IM1 2EN</span></td><td><a href="https://www.openstreetmap.org/way/419113942">way 419113942</a></td>
+      </tr>
+      <tr>
+        <td>3, Vicarage Park, Braddan, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 6 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Mapbox</code></td>
+        <td>Land transaction: Completed 24 Apr 2017 <span class="muted">3 Vicarage Park, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493310448">way 493310448</a></td>
+      </tr>
+      <tr>
+        <td>5, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 8 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 20 Feb 2008 <span class="muted">5 Vicarage Park, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493310439">way 493310439</a></td>
+      </tr>
+      <tr>
+        <td>7, Vicarage Park, Braddan, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 5 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Mapbox</code></td>
+        <td>Land transaction: Completed 23 Mar 2026 <span class="muted">7 Vicarage Park, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493310427">way 493310427</a></td>
+      </tr>
+      <tr>
+        <td>8, Vicarage Park, Braddan, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 5 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Mapbox</code></td>
+        <td>Land transaction: Completed 28 Apr 2016 <span class="muted">8 Vicarage Park, Saddlestone, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493311642">way 493311642</a></td>
+      </tr>
+      <tr>
+        <td>10, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 4 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 06 Jan 2015 <span class="muted">10 Vicarage Park, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493414764">way 493414764</a></td>
+      </tr>
+      <tr>
+        <td>15, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 3 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 22 Aug 2014 <span class="muted">15 Vicarage Park, Douglas, IM2 2QB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=mqpnWkYode2CJQ1n4uA2qg%3d%3d">RS Driving School</a> <span class="muted">15 VICARAGE PARK, DOUGLAS, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493414766">way 493414766</a></td>
+      </tr>
+      <tr>
+        <td>18, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 3 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 06 Sep 2023 <span class="muted">18 Vicarage Park, Douglas, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493414760">way 493414760</a></td>
+      </tr>
+      <tr>
+        <td>20, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QB, as they do for 4 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 04 Apr 2016 <span class="muted">20 Vicarage Park, Braddan, IM2 2QB</span></td><td><a href="https://www.openstreetmap.org/way/493414763">way 493414763</a></td>
+      </tr>
+      <tr>
+        <td>42, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QE</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>The datasets give IM2 2QE, as they do for 2 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TMACDSIPGRE00">26/00924/B</a> <span class="muted">42 Vicarage Park Douglas IM2 2QE</span></td><td><a href="https://www.openstreetmap.org/way/493658447">way 493658447</a></td>
+      </tr>
+      <tr>
+        <td>44, Vicarage Park, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM2 2QE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2QE, as they do for 2 neighbours on Vicarage Park. They don&#x27;t have IM2 2BD for any address on this part of the street.<br><code>addr:postcode=IM2 2BD</code><br><code>source=Bing</code></td>
+        <td>Land transaction: Completed 21 Nov 2017 <span class="muted">44 Vicarage Park, Douglas, IM2 2QE</span></td><td><a href="https://www.openstreetmap.org/way/493658451">way 493658451</a></td>
+      </tr>
+      <tr>
+        <td>34, Victoria Street, Douglas</td><td>Not used on this street in the datasets</td><td><code>addr:postcode=IM1 2LB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 2LB, as they do for 3 neighbours on Victoria Street. They don&#x27;t have IM1 3PZ for any address on this part of the street. Also given: IM1 2LD (1), against 2 for IM1 2LB.<br><code>addr:postcode=IM1 3PZ</code><br><code>source=Bing;photograph</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=PFwJA0OjLlJ1q6XNiMybzQ%3d%3d">Beauty by Angela</a> <span class="muted">34 VICTORIA STREET, DOUGLAS, IM1 2LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=vlSMNyI6H6U5fDr9FlE%2bFA%3d%3d">RADIANCE COLONICS AND TRAINING</a> <span class="muted">COSMETIC MEDICAL, 34, VICTORIA STREET, DOUGLAS, IM1 2LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=z1Y1i4D8et71Gpah8T%2fCTA%3d%3d">Elite Medical Limited</a> <span class="muted">34 VICTORIA STREET, DOUGLAS, IM1 2LD</span></td><td><a href="https://www.openstreetmap.org/way/419950955">way 419950955</a></td>
+      </tr>
+      <tr>
+        <td>51, Ballaquark</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM2 2ES</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 2ES, as they do for 3 neighbours on Ballaquark. They have IM2 2ER for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM2 2ER</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Land transaction: Completed 09 Sep 2026 <span class="muted">51 Ballaquark, Douglas, IM2 2ES</span></td><td><a href="https://www.openstreetmap.org/node/13388454091">node 13388454091</a></td>
+      </tr>
+      <tr>
+        <td>10, Bayr Grianagh, Castletown</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM9 1HN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HN, as they do for 2 neighbours on Bayr Grianagh. They have IM9 1HL for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM9 1HL</code></td>
+        <td>Land transaction: Completed 23 May 2016 <span class="muted">10 Bayr Grianagh, Castletown, IM9 1HN</span></td><td><a href="https://www.openstreetmap.org/way/91347899">way 91347899</a></td>
+      </tr>
+      <tr>
+        <td>12, Bayr Grianagh, Castletown</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM9 1HN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HN, as they do for 2 neighbours on Bayr Grianagh. They have IM9 1HL for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM9 1HL</code></td>
+        <td>Land transaction: Completed 17 Jun 2010 <span class="muted">12 Bayr Grianagh, Ballalough, Castletown, IM9 1HN</span></td><td><a href="https://www.openstreetmap.org/way/91348018">way 91348018</a></td>
+      </tr>
+      <tr>
+        <td>Thie ny Shee, 14, Bayr Grianagh, Castletown</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM9 1HN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM9 1HN, as they do for 2 neighbours on Bayr Grianagh. They have IM9 1HL for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM9 1HL</code></td>
+        <td>Land transaction: Completed 08 Feb 2020 <span class="muted">14 Bayr Grianagh, Castletown, IM9 1HN</span></td><td><a href="https://www.openstreetmap.org/way/91347884">way 91347884</a></td>
+      </tr>
+      <tr>
+        <td>42, Bucks Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3AD</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>The datasets give IM1 3AD, as they do for 7 neighbours on Bucks Road. They have IM1 3AH for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3AH</code><br><code>source=Isle of Man Government aerial imagery (2001);survey</code></td>
+        <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TBQEKKIPJ0N00">26/00224/C</a> <span class="muted">42 Bucks Road Douglas IM1 3AD</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=UTFPZLQ%2fSzlZ2U58cf6uiw%3d%3d">NELI LIMITED</a> <span class="muted">Isle of Gelato, 42 Bucks Road, Douglas, IM1 3AD</span></td><td><a href="https://www.openstreetmap.org/way/280860894">way 280860894</a></td>
+      </tr>
+      <tr>
+        <td>132, Bucks Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3AH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 3AH, as they do for 8 neighbours on Bucks Road. They have IM1 3AJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3AJ</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=R7kCJDpyJJQrZ%2fGh0QzAAA%3d%3d">GOOD FOR YOU BEAUTY THERAPY</a> <span class="muted">132 BUCKS ROAD, DOUGLAS, IM1 3AH</span></td><td><a href="https://www.openstreetmap.org/node/10782024752">node 10782024752</a></td>
+      </tr>
+      <tr>
+        <td>132, Bucks Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3AH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 3AH, as they do for 8 neighbours on Bucks Road. They have IM1 3AJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3AJ</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=R7kCJDpyJJQrZ%2fGh0QzAAA%3d%3d">GOOD FOR YOU BEAUTY THERAPY</a> <span class="muted">132 BUCKS ROAD, DOUGLAS, IM1 3AH</span></td><td><a href="https://www.openstreetmap.org/way/1465372792">way 1465372792</a></td>
+      </tr>
+      <tr>
+        <td>24, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM3 2EH, as they do for 4 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=PgN9zBnSDmTr%2f32xU6m2DA%3d%3d">PUPPY LOVE</a> <span class="muted">24 GROUDLE ROAD, ONCHAN, IM3 2EH</span></td><td><a href="https://www.openstreetmap.org/way/1250927099">way 1250927099</a></td>
+      </tr>
+      <tr>
+        <td>26, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EH</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM3 2EH, as they do for 4 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=AUcCFr5qmotjs3digGbcZQ%3d%3d">PULLYMAN</a> <span class="muted">26 GROUDLE ROAD, ONCHAN, IM3 2EH</span></td><td><a href="https://www.openstreetmap.org/way/1250927098">way 1250927098</a></td>
+      </tr>
+      <tr>
+        <td>30, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EH</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EH, as they do for 3 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 18 Nov 2022 <span class="muted">30 Groudle Road, Onchan, IM3 2EH</span></td><td><a href="https://www.openstreetmap.org/way/1250927096">way 1250927096</a></td>
+      </tr>
+      <tr>
+        <td>32, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EH</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EH, as they do for 3 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 21 Jul 2011 <span class="muted">32 Groudle Road, Onchan, IM3 2EH</span></td><td><a href="https://www.openstreetmap.org/way/1250927094">way 1250927094</a></td>
+      </tr>
+      <tr>
+        <td>40, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 4 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 06 Aug 2018 <span class="muted">40 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1250927089">way 1250927089</a></td>
+      </tr>
+      <tr>
+        <td>44, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 6 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 09 Apr 2019 <span class="muted">44 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1250927087">way 1250927087</a></td>
+      </tr>
+      <tr>
+        <td>46, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 6 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 16 Dec 2011 <span class="muted">46 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1272903310">way 1272903310</a></td>
+      </tr>
+      <tr>
+        <td>48, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 6 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 14 Dec 2020 <span class="muted">48 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1272903309">way 1272903309</a></td>
+      </tr>
+      <tr>
+        <td>50, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 5 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 13 Apr 2015 <span class="muted">50 Groudle Road, Onchan, IM3 2EE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=YlPUyFaFk42Y42FebVhZLw%3d%3d">KENNAUGH SPORT LIMITED</a> <span class="muted">50 GROUDLE ROAD, ONCHAN, IM3 2EE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xzf1X%2fNLzGO%2b1JwjgkqTRw%3d%3d">Never Strays Far Ltd</a> <span class="muted">50 GROUDLE ROAD, ONCHAN, IM3 2EE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=LImTc4p84EWMvj2eEZ88%2bw%3d%3d">P R K LIMITED</a> <span class="muted">50 Groudle Road, Onchan, IM3 2EE</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=YfTrcU%2fhyETtW31G5Keccg%3d%3d">TIM KENNAUGH COACHING</a> <span class="muted">50 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1250927086">way 1250927086</a></td>
+      </tr>
+      <tr>
+        <td>52, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 5 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 25 May 2021 <span class="muted">52 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1250927085">way 1250927085</a></td>
+      </tr>
+      <tr>
+        <td>54, Groudle Road, Onchan</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM3 2EE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM3 2EE, as they do for 4 neighbours on Groudle Road. They have IM3 2EJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM3 2EJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Land transaction: Completed 21 Sep 2025 <span class="muted">54 Groudle Road, Onchan, IM3 2EE</span></td><td><a href="https://www.openstreetmap.org/way/1250927084">way 1250927084</a></td>
+      </tr>
+      <tr>
+        <td>1, Hutchinson Square, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM2 4HU</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM2 4HU, as they do for 3 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM2 4HT</code><br><code>source=bing</code></td>
+        <td>Land transaction: Completed 11 Jan 2018 <span class="muted">1 Hutchinson Square, Douglas, IM2 4HU</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=lLMzayHpw1r9u%2fWhSbM%2bKQ%3d%3d">HANNAH THOMPSON CHILD MINDING SERVICES</a> <span class="muted">Flat 1, 1 Hutchinson Square, Douglas, IM2 4HU</span></td><td><a href="https://www.openstreetmap.org/way/1241477849">way 1241477849</a></td>
+      </tr>
+      <tr>
+        <td>60, Parliament Street, Ramsey</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM8 1AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM8 1AN, as they do for 4 neighbours on Parliament Street. They have IM8 1AJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM8 1AJ</code></td>
+        <td>Land transaction: Completed 25 Sep 2003 <span class="muted">60 Parliament Street, Ramsey, IM8 1AN</span></td><td><a href="https://www.openstreetmap.org/way/102856197">way 102856197</a></td>
+      </tr>
+      <tr>
+        <td>62, Parliament Street, Ramsey</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM8 1AN</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM8 1AN, as they do for 4 neighbours on Parliament Street. They have IM8 1AJ for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM8 1AJ</code></td>
+        <td>Land transaction: Completed 24 Jun 2025 <span class="muted">62 Parliament Street, Ramsey, IM8 1AN</span></td><td><a href="https://www.openstreetmap.org/way/102856158">way 102856158</a></td>
+      </tr>
+      <tr>
+        <td>38-40, Victoria Street, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 2LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 2LB, as they do for 3 neighbours on Victoria Street. They have IM1 2LW;IM2 1LB for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 2LW;IM2 1LB</code><br><code>source=Bing;photograph</code></td>
+        <td>Land transaction: Completed 15 Jun 2022 <span class="muted">38-40 Victoria Street, Douglas, IM1 2LB</span></td><td><a href="https://www.openstreetmap.org/way/419950956">way 419950956</a></td>
+      </tr>
+      <tr>
+        <td>8, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=r6SpvMIVsif7ZXscBqtjXA%3d%3d">SECOND CHANCE</a> <span class="muted">8 Windsor Road, Douglas, IM1 3LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=panHGM9qxEZ1O0Ds4Fiemw%3d%3d">blond. Limited</a> <span class="muted">8 WINDSOR ROAD, DOUGLAS, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1154139332">way 1154139332</a></td>
+      </tr>
+      <tr>
+        <td>12, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code></td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=D8r3ZrfdscQtIQHbVqD5bw%3d%3d">JAMES GREEN &amp; CO</a> <span class="muted">12 WINDSOR ROAD, DOUGLAS, IM1 3LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XqK%2f0AcpzPSxoFV1%2blLaug%3d%3d">Starr Group Limited</a> <span class="muted">12 WINDSOR ROAD, DOUGLAS, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1236557381">way 1236557381</a></td>
+      </tr>
+      <tr>
+        <td>14, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code></td>
+        <td>Land transaction: Completed 27 Feb 2017 <span class="muted">14 Windsor Road, Douglas, IM1 3LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=JPW85B60PUzzrcD7jDwnYg%3d%3d">Dream Castle Limited</a> <span class="muted">14 WINDSOR ROAD, DOUGLAS, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1236557380">way 1236557380</a></td>
+      </tr>
+      <tr>
+        <td>Amberley House, 16, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code><br><code>source:addr=mapillary</code></td>
+        <td>Land transaction: Completed 18 Dec 2024 <span class="muted">16 Windsor Road, Douglas, IM1 3LB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=lqkAGeFjEkE7hTyRz%2bLFBA%3d%3d">CMF ROOFING SERVICES</a> <span class="muted">FLAT 1, 16 WINDSOR ROAD, DOUGLAS, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1236557379">way 1236557379</a></td>
+      </tr>
+      <tr>
+        <td>18, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code></td>
+        <td>Land transaction: Completed 06 Jul 2021 <span class="muted">18 Windsor Road, Douglas, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1236557378">way 1236557378</a></td>
+      </tr>
+      <tr>
+        <td>20, Windsor Road, Douglas</td><td>Used elsewhere on the street</td><td><code>addr:postcode=IM1 3LB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>The datasets give IM1 3LB, as they do for 5 neighbours on Windsor Road. They have IM1 3LG for other addresses on the street, so it may change near here.<br><code>addr:postcode=IM1 3LG</code></td>
+        <td>Land transaction: Completed 26 Sep 2008 <span class="muted">20 Windsor Road, Douglas, IM1 3LB</span></td><td><a href="https://www.openstreetmap.org/way/1236557377">way 1236557377</a></td>
       </tr>
       </tbody>
     </table>

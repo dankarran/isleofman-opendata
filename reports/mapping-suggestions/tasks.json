@@ -15,6 +15,21 @@
     ]
   },
   {
+    "id": "address-postcode-check",
+    "title": "Check the postcode of an address",
+    "mode": "remote",
+    "ask": false,
+    "suggestions": 68,
+    "datasets": [
+      "osm:addresses",
+      "osm:postcodes",
+      "osm:postal_codes",
+      "govim:land-transactions",
+      "govim:planning-applications",
+      "govim:companies"
+    ]
+  },
+  {
     "id": "address-street",
     "title": "Fix the street name of an address",
     "mode": "remote",

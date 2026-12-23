@@ -12,7 +12,7 @@ A map of every address in OpenStreetMap, showing which are full and which are pa
     * a street or place (`addr:street`, `addr:substreet` or `addr:place`)
     * a town or village (`addr:city`, `addr:town`, `addr:village`, `addr:hamlet` or `addr:place`)
     * a postcode (`addr:postcode`)
-  * Addresses with a suggestion in the "Add the postcode to an address" or "Fix the street name of an address" tasks are outlined, and link to it on the [mapping suggestions](../mapping-suggestions/) map.
+  * Addresses with a suggestion in the "Add the postcode to an address", "Check the postcode of an address" or "Fix the street name of an address" tasks are outlined, and link to it on the [mapping suggestions](../mapping-suggestions/) map.
   * The list can be filtered by place, by what is missing, by suggestion and by text, such as [addresses in Peel with no postcode](https://dankarran.github.io/isleofman-opendata/reports/addresses/index.html#place=peel&missing=postcode).
   * A table page with the number of full addresses, and what is missing, in each place.
 

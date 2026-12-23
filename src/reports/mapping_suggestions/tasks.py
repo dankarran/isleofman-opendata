@@ -119,6 +119,27 @@ TASKS = [
         "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
     },
     {
+        "id": "address-postcode-check",
+        "title": "Check the postcode of an address",
+        "mode": "remote",
+        "colour": "#6a3d9a",
+        "sources": ["govim", "osm"],
+        "datasets": ["osm:addresses", "osm:postcodes", "osm:postal_codes", "govim:land-transactions",
+                     "govim:planning-applications", "govim:companies"],
+        "summary": "Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning "
+                   "applications or companies' registered addresses, where neighbours on the street have the "
+                   "datasets' postcode too.",
+        "how": "Either could be wrong. Look at the address's history in OpenStreetMap for where its postcode came "
+               "from, and keep it if that's a better source, such as someone who lives there. Otherwise change "
+               "<code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset.",
+        "tips": {
+            "used": "The street has both postcodes, so check which side of the change this address is on.",
+        },
+        "statuses": {"unused": "Not used on this street in the datasets", "used": "Used elsewhere on the street"},
+        "find": address_postcodes.find_disputed,
+        "options": {"sources": ["land-transactions", "planning-idox", "companies-live", "companies-non-live"]},
+    },
+    {
         "id": "address-street",
         "title": "Fix the street name of an address",
         "mode": "remote",

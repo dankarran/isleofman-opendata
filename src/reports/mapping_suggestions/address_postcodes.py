@@ -4,6 +4,7 @@ import glob
 import json
 import math
 from datetime import datetime
+from functools import lru_cache
 from collections import defaultdict
 from src.helpers import log
 
@@ -38,6 +39,8 @@ adding it puts a new postcode on the map.
 Where datasets suggest different postcodes for one OpenStreetMap address, it is listed as a conflict, with
 no postcode suggested. Where more than one dataset gives the postcode suggested, source:addr:postcode names the
 one listed first in the task's sources.
+
+The same matching finds postcodes in OpenStreetMap that the datasets disagree with (see find_disputed).
 """
 
 addresses_file = "data/openstreetmap/outputs/addresses/addresses.geojson"
@@ -73,6 +76,8 @@ CONFIDENCE = [
 MIN_NEIGHBOURS = 2
 NEAREST_NEIGHBOURS = 3
 NEIGHBOUR_METRES = 75
+# How far along a street to look for addresses the datasets have with its OpenStreetMap postcode (metres)
+STREET_METRES = 500
 RAISED = {"low": "medium", "medium": "high"}
 
 # Words spelled out before matching. Street, saint and st all become "st".
@@ -371,6 +376,11 @@ def agreeing_neighbours(matched, addresses):
     return agreeing
 
 
+def house_number(p):
+    digits = re.match(r"\d+", p.get("addr:housenumber") or "")
+    return int(digits.group()) if digits else 0
+
+
 def osm_label(p):
     number = p.get("addr:housenumber") or ""
     street = p.get("addr:street") or p.get("addr:place") or ""
@@ -380,24 +390,23 @@ def osm_label(p):
     return ", ".join(v for v in parts if v)
 
 
-def find(task):
-    """Suggestions to add addr:postcode to OpenStreetMap addresses, from the task's address datasets."""
-    options = task.get("options", {})
-    addresses = read_osm_addresses()
-    index = street_index(addresses)
-    locations = postcode_locations(addresses)
+def task_datasets(task):
+    """The datasets in order of preference, for source:addr:postcode and the evidence"""
+    return list(task.get("options", {}).get("sources", SOURCES))
+
+
+@lru_cache(maxsize=None)
+def read_records(dataset):
+    return [{**r, "dataset": dataset, "source": SOURCES[dataset]["label"]} for r in SOURCES[dataset]["read"]()]
+
+
+def match_records(datasets, index, locations):
+    """The datasets' addresses matched to those in the index: {key: [{postcode, record, how, confidence}]} and
+    {key: OSM address}, with (osm_type, osm_id) keys, and how many addresses had a postcode to check."""
     non_geographic = read_non_geographic()
-
-    # the datasets in order of preference, for source:addr:postcode and the evidence
-    datasets = list(options.get("sources", SOURCES))
-    records = []
-    for key in datasets:
-        records += [{**r, "dataset": key, "source": SOURCES[key]["label"]} for r in SOURCES[key]["read"]()]
-
-    matches = defaultdict(list)  # (osm_type, osm_id) -> [(postcode, record, how, confidence...)]
-    osm = {}
+    matches, osm = defaultdict(list), {}
     checked = 0
-    for record in records:
+    for record in (r for dataset in datasets for r in read_records(dataset)):
         postcode = parse_postcode(record["address"])
         if not postcode or postcode.split(" ")[0] in NON_GEOGRAPHIC_DISTRICTS or postcode in non_geographic:
             continue
@@ -409,8 +418,13 @@ def find(task):
             key = (p["osm_type"], p["osm_id"])
             osm[key] = p
             matches[key].append({"postcode": postcode, "record": record, "how": how, "confidence": conf})
+    return matches, osm, checked
 
-    # how many different records give each postcode (the same company is often listed more than once)
+
+def count_postcodes(matches, osm):
+    """How many different records give each postcode (the same company is often listed more than once):
+    {key: ([(records, postcode)] with most first, records giving any but the first, whether they conflict)}, and
+    those that don't conflict as {key: (OSM address, postcode, records giving it)}."""
     counted, matched = {}, {}
     for key, found in matches.items():
         seen = defaultdict(set)
@@ -423,6 +437,35 @@ def find(task):
         counted[key] = (counts, others, conflict)
         if not conflict:
             matched[key] = (osm[key], top, seen[top])
+    return counted, matched
+
+
+def evidence(found, top, datasets):
+    """One line per record, in the order of the datasets, those giving the suggested postcode first"""
+    records = {}
+    for m in found:
+        records.setdefault((m["record"]["source"], m["record"]["text"], m["record"]["address"].lower()), m)
+    found = sorted(records.values(), key=lambda m: (datasets.index(m["record"]["dataset"]),
+                                                    m["postcode"] != top, m["record"]["text"]))
+    return {
+        "evidence_count": len(found),
+        "evidence": [{
+            "source": m["record"]["source"],
+            "text": m["record"]["text"],
+            "address": m["record"]["address"],
+            "url": m["record"]["url"],
+            "value": m["postcode"],
+        } for m in found[:MAX_EVIDENCE]],
+    }
+
+
+def find(task):
+    """Suggestions to add addr:postcode to OpenStreetMap addresses, from the task's address datasets."""
+    datasets = task_datasets(task)
+    addresses = read_osm_addresses()
+    locations = postcode_locations(addresses)
+    matches, osm, checked = match_records(datasets, street_index(addresses), locations)
+    counted, matched = count_postcodes(matches, osm)
     neighbours = agreeing_neighbours(matched, addresses)
 
     suggestions = []
@@ -458,12 +501,6 @@ def find(task):
             if others:
                 note += " Also given: " + ", ".join(f"{code} ({n})" for n, code in counts[1:]) + \
                         f", against {top_count} for {top}."
-        # one line per record, in the order of the datasets, those giving the suggested postcode first
-        records = {}
-        for m in found:
-            records.setdefault((m["record"]["source"], m["record"]["text"], m["record"]["address"].lower()), m)
-        found = sorted(records.values(), key=lambda m: (datasets.index(m["record"]["dataset"]),
-                                                        m["postcode"] != top, m["record"]["text"]))
         suggestions.append({
             "elements": [{"type": p["osm_type"], "id": p["osm_id"]}],
             "lat": float(p["lat"]),
@@ -473,18 +510,69 @@ def find(task):
             **({"flags": ["new-postcode"]} if new else {}),
             "note": note,
             "tags": tags,
-            "evidence_count": len(found),
-            "evidence": [{
-                "source": m["record"]["source"],
-                "text": m["record"]["text"],
-                "address": m["record"]["address"],
-                "url": m["record"]["url"],
-                "value": m["postcode"],
-            } for m in found[:MAX_EVIDENCE]],
+            **evidence(found, top, datasets),
         })
 
     order = {"high": 0, "medium": 1, "low": 2, "conflict": 3}
     suggestions.sort(key=lambda s: (order[s["status"]], not s.get("flags"), s["title"].lower()))
     log(f"  Address postcodes: {checked} addresses with a postcode checked, {len(suggestions)} OpenStreetMap "
         f"addresses matched ({sum(1 for s in suggestions if s['status'] == 'conflict')} with conflicting postcodes)")
+    return suggestions
+
+
+def find_disputed(task):
+    """
+    Suggestions to check addr:postcode on OpenStreetMap addresses, where the task's address datasets give another.
+
+    One record with another postcode is often old, mistyped or a company's office elsewhere, so they are only
+    suggested where neighbours agree: at least two of the three nearest addresses on the street that match a record
+    have the datasets' postcode too (see agreeing_neighbours). Postcodes in OpenStreetMap don't count as neighbours
+    here, as a whole street can have the same wrong one. Addresses where any record has the OpenStreetMap postcode
+    are left out.
+    """
+    datasets = task_datasets(task)
+    addresses = read_osm_addresses()
+    locations = postcode_locations(addresses)
+    # every address, as if none had a postcode
+    index = street_index([{**p, "addr:postcode": "", "current": p.get("addr:postcode") or ""} for p in addresses])
+    matches, osm, _ = match_records(datasets, index, locations)
+    counted, matched = count_postcodes(matches, osm)
+    neighbours = agreeing_neighbours(matched, [])
+
+    streets = defaultdict(list)  # street -> [(point, postcode)], from the datasets
+    for p, postcode, _ in matched.values():
+        streets[street_key(p)].append(((float(p["lat"]), float(p["lon"])), postcode))
+
+    suggestions = []
+    for key, n in neighbours.items():
+        p, top, _ = matched[key]
+        codes = {c.strip().upper() for c in p["current"].split(";") if c.strip()}
+        counts, others, _ = counted[key]
+        if not codes or any(code in codes for _, code in counts):
+            continue
+        point = (float(p["lat"]), float(p["lon"]))
+        used = any(code in codes and distance(point, q) <= STREET_METRES for q, code in streets[street_key(p)])
+        street = p.get("addr:street") or p.get("addr:place")
+        note = (f"The datasets give {top}, as they do for {n} neighbours on {street}. " +
+                (f"They have {p['current']} for other addresses on the street, so it may change near here."
+                 if used else f"They don't have {p['current']} for any address on this part of the street."))
+        if others:
+            note += " Also given: " + ", ".join(f"{code} ({c})" for c, code in counts[1:]) + \
+                    f", against {counts[0][0]} for {top}."
+        dataset = min((m["record"]["dataset"] for m in matches[key] if m["postcode"] == top), key=datasets.index)
+        suggestions.append({
+            "elements": [{"type": p["osm_type"], "id": p["osm_id"]}],
+            "lat": point[0],
+            "lon": point[1],
+            "title": osm_label(p) or f"{p['osm_type']} {p['osm_id']}",
+            "status": "used" if used else "unused",
+            "note": note,
+            "current": {"addr:postcode": p["current"],
+                        **{k: p[k] for k in ("source:addr:postcode", "source:addr", "source") if p.get(k)}},
+            "tags": {"addr:postcode": top, "source:addr:postcode": SOURCES[dataset]["tag"]},
+            **evidence(matches[key], top, datasets),
+            "_sort": (used, street.lower(), house_number(p), key),
+        })
+    suggestions.sort(key=lambda s: s.pop("_sort"))
+    log(f"  Address postcodes to check: {len(suggestions)}")
     return suggestions
