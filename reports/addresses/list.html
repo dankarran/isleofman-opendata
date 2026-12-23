@@ -11,7 +11,7 @@
     <p class="crumbs"><a href="../../index.html">Isle of Man open data</a> / <a href="index.html">Addresses</a> <a class="help-link" href="../../contributing.html">Help <span class="wide">improve this</span><span class="narrow">out</span></a></p>
     <h1>Isle of Man Addresses</h1>
     <p class="updated muted">Last updated 22 December 2026 (date of the OpenStreetMap data)</p>
-    <p>10,239 addresses mapped in OpenStreetMap. 3,395 (33%) are full, with a house number or name, a street or place, a town or village, and a postcode. The other 6,844 are missing at least one of those.</p>
+    <p>10,239 addresses mapped in OpenStreetMap. 3,431 (34%) are full, with a house number or name, a street or place, a town or village, and a postcode. The other 6,808 are missing at least one of those.</p>
     <p class="muted">Source: the OpenStreetMap <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/addresses/">addresses</a>
       dataset, which can be downloaded in full, with places from the <a href="../gazetteer/index.html">gazetteer</a>.
       The suggestions are from the <a href="../mapping-suggestions/index.html#tasks=address-postcode,address-street">mapping
@@ -19,11 +19,12 @@
 
     <h2>What counts as a full address</h2>
     <p>One with at least one of the tags for each of these. The name of a shop or a school (<code>name</code>) isn't
-      counted as a house name.</p>
+      counted as a house name. <code>addr:place</code> counts as both the street and the town, as rural addresses often
+      have it instead of either.</p>
     <ul>
       <li>House number or name: <code>addr:housenumber</code>, <code>addr:housename</code>, <code>addr:unit</code></li>
       <li>Street or place: <code>addr:street</code>, <code>addr:substreet</code>, <code>addr:place</code></li>
-      <li>Town or village: <code>addr:city</code>, <code>addr:town</code>, <code>addr:village</code>, <code>addr:hamlet</code></li>
+      <li>Town or village: <code>addr:city</code>, <code>addr:town</code>, <code>addr:village</code>, <code>addr:hamlet</code>, <code>addr:place</code></li>
       <li>Postcode: <code>addr:postcode</code></li>
     </ul>
 
@@ -46,7 +47,7 @@
       </tr>
       <tr>
         <td data-sort="Baldwin"><a href="index.html#place=baldwin">Baldwin</a></td><td>hamlet</td>
-        <td class="num">5</td><td class="num" data-sort="0"></td><td class="num" data-sort="0.0000">0%</td><td class="num" data-sort="0"></td><td class="num" data-sort="3"><a href="index.html#place=baldwin&amp;missing=street">3</a></td><td class="num" data-sort="5"><a href="index.html#place=baldwin&amp;missing=town">5</a></td><td class="num" data-sort="4"><a href="index.html#place=baldwin&amp;missing=postcode">4</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">5</td><td class="num" data-sort="1"><a href="index.html#place=baldwin&amp;hide=partial">1</a></td><td class="num" data-sort="0.2000">20%</td><td class="num" data-sort="0"></td><td class="num" data-sort="3"><a href="index.html#place=baldwin&amp;missing=street">3</a></td><td class="num" data-sort="3"><a href="index.html#place=baldwin&amp;missing=town">3</a></td><td class="num" data-sort="4"><a href="index.html#place=baldwin&amp;missing=postcode">4</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Ballabeg"><a href="index.html#place=ballabeg">Ballabeg</a> <span class="muted">Balley Beg</span></td><td>village</td>
@@ -58,7 +59,7 @@
       </tr>
       <tr>
         <td data-sort="Balladoole"><a href="index.html#place=balladoole">Balladoole</a></td><td>hamlet</td>
-        <td class="num">4</td><td class="num" data-sort="1"><a href="index.html#place=balladoole&amp;hide=partial">1</a></td><td class="num" data-sort="0.2500">25%</td><td class="num" data-sort="1"><a href="index.html#place=balladoole&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="2"><a href="index.html#place=balladoole&amp;missing=town">2</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">4</td><td class="num" data-sort="2"><a href="index.html#place=balladoole&amp;hide=partial">2</a></td><td class="num" data-sort="0.5000">50%</td><td class="num" data-sort="1"><a href="index.html#place=balladoole&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="1"><a href="index.html#place=balladoole&amp;missing=town">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Ballafesson"><a href="index.html#place=ballafesson">Ballafesson</a></td><td>hamlet</td>
@@ -134,7 +135,7 @@
       </tr>
       <tr>
         <td data-sort="Cregneash"><a href="index.html#place=cregneash">Cregneash</a> <span class="muted">Creneash</span></td><td>hamlet</td>
-        <td class="num">18</td><td class="num" data-sort="0"></td><td class="num" data-sort="0.0000">0%</td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;missing=property">1</a></td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;missing=street">1</a></td><td class="num" data-sort="16"><a href="index.html#place=cregneash&amp;missing=town">16</a></td><td class="num" data-sort="13"><a href="index.html#place=cregneash&amp;missing=postcode">13</a></td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;suggestion=address-postcode">1</a></td><td class="num" data-sort="0"></td>
+        <td class="num">18</td><td class="num" data-sort="5"><a href="index.html#place=cregneash&amp;hide=partial">5</a></td><td class="num" data-sort="0.2778">28%</td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;missing=property">1</a></td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;missing=street">1</a></td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;missing=town">1</a></td><td class="num" data-sort="13"><a href="index.html#place=cregneash&amp;missing=postcode">13</a></td><td class="num" data-sort="1"><a href="index.html#place=cregneash&amp;suggestion=address-postcode">1</a></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Crogga"><a href="index.html#place=crogga">Crogga</a> <span class="muted">Crogga</span></td><td>hamlet</td>
@@ -166,11 +167,11 @@
       </tr>
       <tr>
         <td data-sort="Dollagh"><a href="index.html#place=dollagh">Dollagh</a></td><td>hamlet</td>
-        <td class="num">2</td><td class="num" data-sort="0"></td><td class="num" data-sort="0.0000">0%</td><td class="num" data-sort="1"><a href="index.html#place=dollagh&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="2"><a href="index.html#place=dollagh&amp;missing=town">2</a></td><td class="num" data-sort="1"><a href="index.html#place=dollagh&amp;missing=postcode">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">2</td><td class="num" data-sort="0"></td><td class="num" data-sort="0.0000">0%</td><td class="num" data-sort="1"><a href="index.html#place=dollagh&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="1"><a href="index.html#place=dollagh&amp;missing=postcode">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Douglas"><a href="index.html#place=douglas">Douglas</a> <span class="muted">Doolish</span></td><td>city</td>
-        <td class="num">4,263</td><td class="num" data-sort="1336"><a href="index.html#place=douglas&amp;hide=partial">1,336</a></td><td class="num" data-sort="0.3134">31%</td><td class="num" data-sort="718"><a href="index.html#place=douglas&amp;missing=property">718</a></td><td class="num" data-sort="14"><a href="index.html#place=douglas&amp;missing=street">14</a></td><td class="num" data-sort="1393"><a href="index.html#place=douglas&amp;missing=town">1,393</a></td><td class="num" data-sort="2520"><a href="index.html#place=douglas&amp;missing=postcode">2,520</a></td><td class="num" data-sort="868"><a href="index.html#place=douglas&amp;suggestion=address-postcode">868</a></td><td class="num" data-sort="8"><a href="index.html#place=douglas&amp;suggestion=address-street">8</a></td>
+        <td class="num">4,263</td><td class="num" data-sort="1337"><a href="index.html#place=douglas&amp;hide=partial">1,337</a></td><td class="num" data-sort="0.3136">31%</td><td class="num" data-sort="718"><a href="index.html#place=douglas&amp;missing=property">718</a></td><td class="num" data-sort="14"><a href="index.html#place=douglas&amp;missing=street">14</a></td><td class="num" data-sort="1390"><a href="index.html#place=douglas&amp;missing=town">1,390</a></td><td class="num" data-sort="2520"><a href="index.html#place=douglas&amp;missing=postcode">2,520</a></td><td class="num" data-sort="868"><a href="index.html#place=douglas&amp;suggestion=address-postcode">868</a></td><td class="num" data-sort="8"><a href="index.html#place=douglas&amp;suggestion=address-street">8</a></td>
       </tr>
       <tr>
         <td data-sort="Dreemskerry"><a href="index.html#place=dreemskerry">Dreemskerry</a> <span class="muted">Dreemskerry</span></td><td>village</td>
@@ -214,7 +215,7 @@
       </tr>
       <tr>
         <td data-sort="Kewaigue"><a href="index.html#place=kewaigue">Kewaigue</a></td><td>hamlet</td>
-        <td class="num">5</td><td class="num" data-sort="1"><a href="index.html#place=kewaigue&amp;hide=partial">1</a></td><td class="num" data-sort="0.2000">20%</td><td class="num" data-sort="3"><a href="index.html#place=kewaigue&amp;missing=property">3</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="2"><a href="index.html#place=kewaigue&amp;missing=town">2</a></td><td class="num" data-sort="1"><a href="index.html#place=kewaigue&amp;missing=postcode">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">5</td><td class="num" data-sort="1"><a href="index.html#place=kewaigue&amp;hide=partial">1</a></td><td class="num" data-sort="0.2000">20%</td><td class="num" data-sort="3"><a href="index.html#place=kewaigue&amp;missing=property">3</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="1"><a href="index.html#place=kewaigue&amp;missing=town">1</a></td><td class="num" data-sort="1"><a href="index.html#place=kewaigue&amp;missing=postcode">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Kirk Michael"><a href="index.html#place=kirk-michael">Kirk Michael</a> <span class="muted">Balley Keeill Vaayl</span></td><td>village</td>
@@ -226,7 +227,7 @@
       </tr>
       <tr>
         <td data-sort="Lezayre"><a href="index.html#place=lezayre">Lezayre</a></td><td>hamlet</td>
-        <td class="num">7</td><td class="num" data-sort="3"><a href="index.html#place=lezayre&amp;hide=partial">3</a></td><td class="num" data-sort="0.4286">43%</td><td class="num" data-sort="1"><a href="index.html#place=lezayre&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="3"><a href="index.html#place=lezayre&amp;missing=town">3</a></td><td class="num" data-sort="3"><a href="index.html#place=lezayre&amp;missing=postcode">3</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">7</td><td class="num" data-sort="3"><a href="index.html#place=lezayre&amp;hide=partial">3</a></td><td class="num" data-sort="0.4286">43%</td><td class="num" data-sort="1"><a href="index.html#place=lezayre&amp;missing=property">1</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="3"><a href="index.html#place=lezayre&amp;missing=postcode">3</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Lower Foxdale"><a href="index.html#place=lower-foxdale">Lower Foxdale</a></td><td>hamlet</td>
@@ -250,11 +251,11 @@
       </tr>
       <tr>
         <td data-sort="Onchan"><a href="index.html#place=onchan">Onchan</a> <span class="muted">Kione Droghad</span></td><td>town</td>
-        <td class="num">1,138</td><td class="num" data-sort="300"><a href="index.html#place=onchan&amp;hide=partial">300</a></td><td class="num" data-sort="0.2636">26%</td><td class="num" data-sort="102"><a href="index.html#place=onchan&amp;missing=property">102</a></td><td class="num" data-sort="10"><a href="index.html#place=onchan&amp;missing=street">10</a></td><td class="num" data-sort="362"><a href="index.html#place=onchan&amp;missing=town">362</a></td><td class="num" data-sort="583"><a href="index.html#place=onchan&amp;missing=postcode">583</a></td><td class="num" data-sort="189"><a href="index.html#place=onchan&amp;suggestion=address-postcode">189</a></td><td class="num" data-sort="4"><a href="index.html#place=onchan&amp;suggestion=address-street">4</a></td>
+        <td class="num">1,138</td><td class="num" data-sort="304"><a href="index.html#place=onchan&amp;hide=partial">304</a></td><td class="num" data-sort="0.2671">27%</td><td class="num" data-sort="102"><a href="index.html#place=onchan&amp;missing=property">102</a></td><td class="num" data-sort="10"><a href="index.html#place=onchan&amp;missing=street">10</a></td><td class="num" data-sort="358"><a href="index.html#place=onchan&amp;missing=town">358</a></td><td class="num" data-sort="583"><a href="index.html#place=onchan&amp;missing=postcode">583</a></td><td class="num" data-sort="189"><a href="index.html#place=onchan&amp;suggestion=address-postcode">189</a></td><td class="num" data-sort="4"><a href="index.html#place=onchan&amp;suggestion=address-street">4</a></td>
       </tr>
       <tr>
         <td data-sort="Orrisdale"><a href="index.html#place=orrisdale">Orrisdale</a></td><td>hamlet</td>
-        <td class="num">7</td><td class="num" data-sort="1"><a href="index.html#place=orrisdale&amp;hide=partial">1</a></td><td class="num" data-sort="0.1429">14%</td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="2"><a href="index.html#place=orrisdale&amp;missing=town">2</a></td><td class="num" data-sort="4"><a href="index.html#place=orrisdale&amp;missing=postcode">4</a></td><td class="num" data-sort="2"><a href="index.html#place=orrisdale&amp;suggestion=address-postcode">2</a></td><td class="num" data-sort="1"><a href="index.html#place=orrisdale&amp;suggestion=address-street">1</a></td>
+        <td class="num">7</td><td class="num" data-sort="3"><a href="index.html#place=orrisdale&amp;hide=partial">3</a></td><td class="num" data-sort="0.4286">43%</td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td><td class="num" data-sort="4"><a href="index.html#place=orrisdale&amp;missing=postcode">4</a></td><td class="num" data-sort="2"><a href="index.html#place=orrisdale&amp;suggestion=address-postcode">2</a></td><td class="num" data-sort="1"><a href="index.html#place=orrisdale&amp;suggestion=address-street">1</a></td>
       </tr>
       <tr>
         <td data-sort="Patrick"><a href="index.html#place=patrick">Patrick</a> <span class="muted">Pherick</span></td><td>village</td>
@@ -270,7 +271,7 @@
       </tr>
       <tr>
         <td data-sort="Port Erin"><a href="index.html#place=port-erin">Port Erin</a> <span class="muted">Purt Çhiarn</span></td><td>village</td>
-        <td class="num">304</td><td class="num" data-sort="71"><a href="index.html#place=port-erin&amp;hide=partial">71</a></td><td class="num" data-sort="0.2336">23%</td><td class="num" data-sort="44"><a href="index.html#place=port-erin&amp;missing=property">44</a></td><td class="num" data-sort="4"><a href="index.html#place=port-erin&amp;missing=street">4</a></td><td class="num" data-sort="140"><a href="index.html#place=port-erin&amp;missing=town">140</a></td><td class="num" data-sort="137"><a href="index.html#place=port-erin&amp;missing=postcode">137</a></td><td class="num" data-sort="44"><a href="index.html#place=port-erin&amp;suggestion=address-postcode">44</a></td><td class="num" data-sort="0"></td>
+        <td class="num">304</td><td class="num" data-sort="71"><a href="index.html#place=port-erin&amp;hide=partial">71</a></td><td class="num" data-sort="0.2336">23%</td><td class="num" data-sort="44"><a href="index.html#place=port-erin&amp;missing=property">44</a></td><td class="num" data-sort="4"><a href="index.html#place=port-erin&amp;missing=street">4</a></td><td class="num" data-sort="139"><a href="index.html#place=port-erin&amp;missing=town">139</a></td><td class="num" data-sort="137"><a href="index.html#place=port-erin&amp;missing=postcode">137</a></td><td class="num" data-sort="44"><a href="index.html#place=port-erin&amp;suggestion=address-postcode">44</a></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Port Saint Mary"><a href="index.html#place=port-saint-mary">Port Saint Mary</a> <span class="muted">Purt le Moirrey</span></td><td>village</td>
@@ -278,7 +279,7 @@
       </tr>
       <tr>
         <td data-sort="Quine&#x27;s Hill"><a href="index.html#place=quines-hill">Quine&#x27;s Hill</a></td><td>hamlet</td>
-        <td class="num">13</td><td class="num" data-sort="3"><a href="index.html#place=quines-hill&amp;hide=partial">3</a></td><td class="num" data-sort="0.2308">23%</td><td class="num" data-sort="7"><a href="index.html#place=quines-hill&amp;missing=property">7</a></td><td class="num" data-sort="2"><a href="index.html#place=quines-hill&amp;missing=street">2</a></td><td class="num" data-sort="7"><a href="index.html#place=quines-hill&amp;missing=town">7</a></td><td class="num" data-sort="7"><a href="index.html#place=quines-hill&amp;missing=postcode">7</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">13</td><td class="num" data-sort="3"><a href="index.html#place=quines-hill&amp;hide=partial">3</a></td><td class="num" data-sort="0.2308">23%</td><td class="num" data-sort="7"><a href="index.html#place=quines-hill&amp;missing=property">7</a></td><td class="num" data-sort="2"><a href="index.html#place=quines-hill&amp;missing=street">2</a></td><td class="num" data-sort="4"><a href="index.html#place=quines-hill&amp;missing=town">4</a></td><td class="num" data-sort="7"><a href="index.html#place=quines-hill&amp;missing=postcode">7</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Ramsey"><a href="index.html#place=ramsey">Ramsey</a> <span class="muted">Rhumsaa</span></td><td>town</td>
@@ -294,7 +295,7 @@
       </tr>
       <tr>
         <td data-sort="Rushen"><a href="index.html#place=rushen">Rushen</a> <span class="muted">Rosien</span></td><td>hamlet</td>
-        <td class="num">114</td><td class="num" data-sort="2"><a href="index.html#place=rushen&amp;hide=partial">2</a></td><td class="num" data-sort="0.0175">2%</td><td class="num" data-sort="3"><a href="index.html#place=rushen&amp;missing=property">3</a></td><td class="num" data-sort="1"><a href="index.html#place=rushen&amp;missing=street">1</a></td><td class="num" data-sort="106"><a href="index.html#place=rushen&amp;missing=town">106</a></td><td class="num" data-sort="97"><a href="index.html#place=rushen&amp;missing=postcode">97</a></td><td class="num" data-sort="72"><a href="index.html#place=rushen&amp;suggestion=address-postcode">72</a></td><td class="num" data-sort="1"><a href="index.html#place=rushen&amp;suggestion=address-street">1</a></td>
+        <td class="num">114</td><td class="num" data-sort="14"><a href="index.html#place=rushen&amp;hide=partial">14</a></td><td class="num" data-sort="0.1228">12%</td><td class="num" data-sort="3"><a href="index.html#place=rushen&amp;missing=property">3</a></td><td class="num" data-sort="1"><a href="index.html#place=rushen&amp;missing=street">1</a></td><td class="num" data-sort="94"><a href="index.html#place=rushen&amp;missing=town">94</a></td><td class="num" data-sort="97"><a href="index.html#place=rushen&amp;missing=postcode">97</a></td><td class="num" data-sort="72"><a href="index.html#place=rushen&amp;suggestion=address-postcode">72</a></td><td class="num" data-sort="1"><a href="index.html#place=rushen&amp;suggestion=address-street">1</a></td>
       </tr>
       <tr>
         <td data-sort="Saint Jude&#x27;s"><a href="index.html#place=saint-judes">Saint Jude&#x27;s</a></td><td>hamlet</td>
@@ -322,7 +323,7 @@
       </tr>
       <tr>
         <td data-sort="Strang"><a href="index.html#place=strang">Strang</a> <span class="muted">Yn Strang</span></td><td>village</td>
-        <td class="num">53</td><td class="num" data-sort="4"><a href="index.html#place=strang&amp;hide=partial">4</a></td><td class="num" data-sort="0.0755">8%</td><td class="num" data-sort="13"><a href="index.html#place=strang&amp;missing=property">13</a></td><td class="num" data-sort="1"><a href="index.html#place=strang&amp;missing=street">1</a></td><td class="num" data-sort="30"><a href="index.html#place=strang&amp;missing=town">30</a></td><td class="num" data-sort="28"><a href="index.html#place=strang&amp;missing=postcode">28</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
+        <td class="num">53</td><td class="num" data-sort="9"><a href="index.html#place=strang&amp;hide=partial">9</a></td><td class="num" data-sort="0.1698">17%</td><td class="num" data-sort="13"><a href="index.html#place=strang&amp;missing=property">13</a></td><td class="num" data-sort="1"><a href="index.html#place=strang&amp;missing=street">1</a></td><td class="num" data-sort="18"><a href="index.html#place=strang&amp;missing=town">18</a></td><td class="num" data-sort="28"><a href="index.html#place=strang&amp;missing=postcode">28</a></td><td class="num" data-sort="0"></td><td class="num" data-sort="0"></td>
       </tr>
       <tr>
         <td data-sort="Sulby"><a href="index.html#place=sulby">Sulby</a> <span class="muted">Sulby</span></td><td>village</td>
@@ -350,24 +351,24 @@
       </tr>
       <tr>
         <td data-sort="~"><a href="index.html#place=outside">Outside towns, villages and hamlets</a></td><td></td>
-        <td class="num">291</td><td class="num" data-sort="96"><a href="index.html#place=outside&amp;hide=partial">96</a></td><td class="num" data-sort="0.3299">33%</td><td class="num" data-sort="90"><a href="index.html#place=outside&amp;missing=property">90</a></td><td class="num" data-sort="15"><a href="index.html#place=outside&amp;missing=street">15</a></td><td class="num" data-sort="54"><a href="index.html#place=outside&amp;missing=town">54</a></td><td class="num" data-sort="116"><a href="index.html#place=outside&amp;missing=postcode">116</a></td><td class="num" data-sort="20"><a href="index.html#place=outside&amp;suggestion=address-postcode">20</a></td><td class="num" data-sort="4"><a href="index.html#place=outside&amp;suggestion=address-street">4</a></td>
+        <td class="num">291</td><td class="num" data-sort="101"><a href="index.html#place=outside&amp;hide=partial">101</a></td><td class="num" data-sort="0.3471">35%</td><td class="num" data-sort="90"><a href="index.html#place=outside&amp;missing=property">90</a></td><td class="num" data-sort="15"><a href="index.html#place=outside&amp;missing=street">15</a></td><td class="num" data-sort="44"><a href="index.html#place=outside&amp;missing=town">44</a></td><td class="num" data-sort="116"><a href="index.html#place=outside&amp;missing=postcode">116</a></td><td class="num" data-sort="20"><a href="index.html#place=outside&amp;suggestion=address-postcode">20</a></td><td class="num" data-sort="4"><a href="index.html#place=outside&amp;suggestion=address-street">4</a></td>
       </tr>
       </tbody>
-      <tfoot><tr><th>Total</th><td></td><td class="num">10,239</td><td class="num" data-sort="3395">3,395</td><td class="num" data-sort="0.3316">33%</td><td class="num" data-sort="1532">1,532</td><td class="num" data-sort="112">112</td><td class="num" data-sort="2521">2,521</td><td class="num" data-sort="5537">5,537</td><td class="num" data-sort="1967">1,967</td><td class="num" data-sort="37">37</td></tr></tfoot>
+      <tfoot><tr><th>Total</th><td></td><td class="num">10,239</td><td class="num" data-sort="3431">3,431</td><td class="num" data-sort="0.3351">34%</td><td class="num" data-sort="1532">1,532</td><td class="num" data-sort="112">112</td><td class="num" data-sort="2450">2,450</td><td class="num" data-sort="5537">5,537</td><td class="num" data-sort="1967">1,967</td><td class="num" data-sort="37">37</td></tr></tfoot>
     </table>
 
     <h2>What partial addresses are missing</h2>
     <table class="cr-summary">
       <thead><tr><th>Missing</th><th class="num">Addresses</th></tr></thead>
       <tbody>
-      <tr><td>Postcode</td><td class="num">3,334</td></tr>
-      <tr><td>Town or village, Postcode</td><td class="num">1,355</td></tr>
-      <tr><td>House number or name</td><td class="num">678</td></tr>
-      <tr><td>Town or village</td><td class="num">552</td></tr>
-      <tr><td>House number or name, Town or village, Postcode</td><td class="num">493</td></tr>
-      <tr><td>House number or name, Postcode</td><td class="num">280</td></tr>
+      <tr><td>Postcode</td><td class="num">3,361</td></tr>
+      <tr><td>Town or village, Postcode</td><td class="num">1,328</td></tr>
+      <tr><td>House number or name</td><td class="num">681</td></tr>
+      <tr><td>Town or village</td><td class="num">516</td></tr>
+      <tr><td>House number or name, Town or village, Postcode</td><td class="num">488</td></tr>
+      <tr><td>House number or name, Postcode</td><td class="num">285</td></tr>
       <tr><td>Street or place, Town or village, Postcode</td><td class="num">62</td></tr>
-      <tr><td>House number or name, Town or village</td><td class="num">40</td></tr>
+      <tr><td>House number or name, Town or village</td><td class="num">37</td></tr>
       <tr><td>House number or name, Street or place</td><td class="num">16</td></tr>
       <tr><td>House number or name, Street or place, Town or village</td><td class="num">15</td></tr>
       <tr><td>House number or name, Street or place, Postcode</td><td class="num">7</td></tr>
