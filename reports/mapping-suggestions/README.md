@@ -16,7 +16,7 @@ Tasks that would improve OpenStreetMap for the Isle of Man. Some can be done rem
 
   * **Address postcodes**: adding `addr:postcode` to OpenStreetMap addresses that match a land transaction, planning application or Companies Registry address, with a `source:addr:postcode` naming the dataset (the first of those three where more than one agrees).
     * Matches are on house number or name and street, kept only near features that already have that postcode, or in its sector where it isn't mapped yet.
-    * Each has a confidence based on how near it is, with conflicts where the datasets disagree. Postcodes not yet in OpenStreetMap at all are flagged as new, whatever their confidence, and can be shown on their own.
+    * Each has a confidence based on how near it is, raised a level where at least two of the three nearest neighbours on the same street have the same postcode, with conflicts where the datasets disagree. Postcodes not yet in OpenStreetMap at all are flagged as new, whatever their confidence, and can be shown on their own.
   * **Address street names**: fixing addresses whose `addr:street` isn't any name of a street within 500 m (`name`, `alt_name`, `name:en`, `name:gv` and others), suggesting a street nearby spelt nearly the same; and addresses with a house number but no street.
   * **Street name spellings**: checking street names spelt two nearly identical ways where their ways meet, suggesting the spelling used on more of the street.
   * **Buildings in residential areas**: drawing the buildings in residential areas (`landuse=residential`) with none mapped yet, largest first.
