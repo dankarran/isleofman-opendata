@@ -37,7 +37,9 @@ To add a task, add an entry to TASKS:
                 lat, lon   where to show it on the map
                 title      what it is: an address, a street name
                 note       why it is suggested (text)
-                tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit)
+                tags       optional: tags to add, {key: value} (offered as a one-click JOSM edit). Where they
+                           include address tags, any missing addr:city and addr:country are added to them
+                           (see address_towns.py)
                 current    optional: relevant tags it has now, {key: value}
                 evidence   optional: [{source, text, url, address, value}], the records behind it
                 photos     optional: places with Mapillary photos nearby, [{text, date, when, pano, lat, lon}]
@@ -102,7 +104,9 @@ TASKS = [
                    "land transaction, a planning application or a company's registered address, near features "
                    "that already have that postcode (or, for a postcode not yet mapped, others in its sector).",
         "how": "Check the address matches, then add <code>addr:postcode</code>, with "
-               "<code>source:addr:postcode</code> naming the dataset.",
+               "<code>source:addr:postcode</code> naming the dataset. <code>addr:city</code> and "
+               "<code>addr:country</code> are included where it doesn't have them: the town is the one its neighbours "
+               "have, or failing that the one in the dataset.",
         "tips": {
             "new-postcode": "This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The "
                             "confidence is from how close others in the same sector are, and whether neighbours "

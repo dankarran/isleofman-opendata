@@ -8,6 +8,7 @@ from src.reports.page import breadcrumbs, map_header, page_footer, page_title, s
 from src.reports.places import GROUPS, read_places
 from src.reports.mapping_suggestions.tasks import TASKS
 from src.reports.mapping_suggestions import tag_checks
+from src.reports.mapping_suggestions.address_towns import add_towns
 from shapely import prepare
 from shapely.geometry import Point, shape
 from shapely.ops import nearest_points, transform, unary_union
@@ -134,6 +135,9 @@ def mapping_suggestions(output_dir):
         log(f"Mapping suggestions: {task['id']}: {len(suggestions)} suggestions")
         tasks.append({**{k: v for k, v in task.items() if k not in ("find", "options", "datasets")},
                       "suggestions": suggestions})
+    added = add_towns(tasks, read_places())
+    log(f"Mapping suggestions: added {added['addr:city']} towns ({added['from records']} only from "
+        f"records) and {added['addr:country']} countries to address tags")
     places = add_places(tasks)
 
     for task in tasks:
