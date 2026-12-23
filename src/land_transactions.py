@@ -235,6 +235,10 @@ def apply_corrections(data):
 
 
 def process_addresses(data):
+    # most house numbers have a leading space in the source, and some house names have spaces around them
+    for column in ("House_Number", "House_Name"):
+        data[column] = data[column].astype(str).str.strip()
+
     data = extract_house_numbers(data)
     data = process_parishes(data)
     data = process_towns(data)
@@ -257,13 +261,9 @@ def process_addresses(data):
 
 
 def extract_house_numbers(data):
-    """Trim house numbers, and move them from the start of the street name (24 Sprucewood View) to the house
-    number, where that's empty and what's left is a single valid street name. Any others are left as they are,
-    to be noted as issues."""
+    """Move house numbers from the start of the street name (24 Sprucewood View) to the house number, where that's
+    empty and what's left is a single valid street name. Any others are left as they are, to be noted as issues."""
     log(" - House numbers")
-
-    # most have a leading space in the source
-    data["House_Number"] = data["House_Number"].astype(str).str.strip()
 
     streets = data["Street_Name"].astype(str).str.strip()
     parts = streets.str.extract(house_number_regex, flags=re.IGNORECASE)

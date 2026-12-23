@@ -26,7 +26,7 @@ Information about land transactions from ~2001 onwards, including address and pr
 
 ## Automatic fixes
 
-Spaces around house numbers are removed, as most have one at the start in the source.
+Spaces around house numbers and house names are removed, as most house numbers have one at the start in the source.
 
 House numbers at the start of the street name are moved to the house number, where that's empty: `24 Sprucewood View` 
 becomes `24` and `Sprucewood View`, and `4 And 5 Hillside Terrace` becomes `4 And 5` and `Hillside Terrace`. Street names 
