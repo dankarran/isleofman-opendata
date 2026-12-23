@@ -13,8 +13,8 @@ from src.reports.page import breadcrumbs, map_header
 """
 Registered buildings report
 
-Combines the gov.im Protected Buildings Register (with details extracted from the registration
-PDFs) with the registered buildings mapped in OpenStreetMap, and adds what Wikidata knows about
+Combines the gov.im Protected Buildings Register and list of de-registered buildings (with details
+extracted earlier from the registration PDFs, for the buildings that have them) with the registered buildings mapped in OpenStreetMap, and adds what Wikidata knows about
 each building through the OSM wikidata=* tag.
 
 Writes:
@@ -27,7 +27,9 @@ Writes:
 TITLE = "Isle of Man Registered Buildings"
 SHORT_TITLE = "Registered buildings"
 
-register_file = "data/gov.im/registered-buildings/outputs/index.csv"
+register_file = "data/gov.im/registered-buildings/outputs/register.csv"
+# only used for the details extracted from the registration PDFs, which aren't in the register itself
+details_file = "data/gov.im/registered-buildings/outputs/index.csv"
 osm_file = "data/openstreetmap/outputs/registered-buildings/registered-buildings.geojson"
 # Wikidata answers are kept here so the report can be rebuilt offline
 wikidata_cache_file = "data/wikidata/registered-buildings.json"
@@ -44,6 +46,14 @@ WD_PROPS = {
     "P1435": "heritage designation",
     "P576": "demolished",
 }
+NOT_IN_REGISTER = "Not in register"
+# the status filter's options, by the value kept in the page's address; the pages open on the first
+STATUSES = {
+    "registered": "Registered",
+    "deregistered": "De-registered",
+    "unlisted": NOT_IN_REGISTER,
+}
+
 WD_IMAGE = "P18"
 WD_COMMONS_CATEGORY = "P373"
 
@@ -51,12 +61,13 @@ WD_COMMONS_CATEGORY = "P373"
 def registered_buildings(output_dir):
     os.makedirs(output_dir, exist_ok=True)
 
-    register = read_register()
+    register = read_csv(register_file)
+    details = read_csv(details_file)
     osm = read_osm()
     qids = sorted({q for features in osm.values() for f in features for q in f["wikidata"]})
     wikidata = load_wikidata(qids)
 
-    buildings = merge(register, osm, wikidata)
+    buildings = merge(register, details, osm, wikidata)
     summary = summarise(buildings)
     log(f"Registered buildings: {summary['registered']} registered, {summary['mapped']} mapped in OSM, "
         f"{summary['wikidata']} with Wikidata, {summary['osm_only']} in OSM but not the register")
@@ -76,9 +87,9 @@ Sources
 """
 
 
-def read_register():
-    """gov.im register rows, by RB number."""
-    with open(register_file, newline="") as fp:
+def read_csv(path):
+    """Rows of a gov.im registered buildings file, by RB number."""
+    with open(path, newline="") as fp:
         return {row["RB_Number"]: row for row in csv.DictReader(fp)}
 
 
@@ -284,7 +295,7 @@ Merging
 """
 
 
-def merge(register, osm, wikidata):
+def merge(register, details, osm, wikidata):
     buildings = []
     for ref in sorted(set(register) | set(osm), key=rb_sort_key):
         row = register.get(ref)
@@ -298,25 +309,26 @@ def merge(register, osm, wikidata):
             "wikidata": [dict(wikidata.get(q, {}), qid=q) for q in qids],
         }
         if row:
+            extracted = details.get(ref, {})
             building.update({
-                "name": row["Building_Name"],
-                "parish": row["Parish"],
+                "name": row["Property"],
+                "parish": row["District"],
                 "status": row["Status"],
                 "registered": row["Date_Registered"],
-                "deregistered": row.get("deregistration_date_text") or "",
-                "features": row["Features"],
-                "pdf": first_link(row["Links"]),
-                "architects": json_list(row.get("architect_names")),
-                "builders": json_list(row.get("builder_names")),
-                "reasons": json_list(row.get("reasons_for_registration")),
-                "built": built_text(row),
-                "md": row.get("md_path") or "",
+                "deregistered": extracted.get("deregistration_date_text") or "",
+                "features": extracted.get("Features") or "",
+                "pdf": first_link(row["Document_URL"]),
+                "architects": json_list(extracted.get("architect_names")),
+                "builders": json_list(extracted.get("builder_names")),
+                "reasons": json_list(extracted.get("reasons_for_registration")),
+                "built": built_text(extracted),
+                "md": extracted.get("md_path") or "",
             })
         else:
             building.update({
                 "name": next((f["name"] for f in features if f["name"]), ""),
                 "parish": "",
-                "status": "Not in register",
+                "status": NOT_IN_REGISTER,
             })
 
         if features:
@@ -409,6 +421,7 @@ HEAD = """<!DOCTYPE html>
 
 SOURCES = """<p class="muted">Sources: the gov.im
       <a href="https://pabc.gov.im/rbc/registered-buildings-and-conservation/protected-buildings-register/">Protected Buildings Register</a>
+      and list of <a href="https://pabc.gov.im/rbc/registered-buildings-and-conservation/de-registered/">de-registered buildings</a>
       (<a href="../../data/gov.im/registered-buildings/">registered buildings dataset</a>; details such as architects and
       dates are extracted from the registration PDFs by OCR and AI, so may be wrong),
       the OpenStreetMap <a href="../../data/openstreetmap/outputs/registered-buildings/">registered buildings</a> dataset
@@ -421,6 +434,18 @@ def stats_text(summary):
             f"{summary['wikidata']} linked to Wikidata.")
 
 
+def status_key(building):
+    return next(key for key, status in STATUSES.items() if status == building["status"])
+
+
+def status_select(buildings):
+    """The status filter, with the statuses that any building has. Without its script, a page shows every status."""
+    present = {b["status"] for b in buildings}
+    options = "".join(f'<option value="{key}">{html.escape(status)}</option>'
+                      for key, status in STATUSES.items() if status in present)
+    return f'<select id="status" aria-label="Status">{options}<option value="all">Any status</option></select>'
+
+
 def map_html(summary, data, updated):
     data_json = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     extra = """
@@ -431,9 +456,13 @@ def map_html(summary, data, updated):
   {map_header('<a href="../../index.html">Isle of Man open data</a>', TITLE, updated,
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of all buildings and parishes</a></p>')}
   <div class="layout">
-    <aside>
+    <aside class="cr-aside">
       <div class="legend" id="legend"></div>
-      <input type="search" id="filter" placeholder="Filter buildings, parishes, architects">
+      <div class="cr-controls">
+        {status_select(data["buildings"])}
+        <input type="search" id="filter" placeholder="Filter buildings, parishes, architects">
+      </div>
+      <p class="muted cr-count" id="count"></p>
       <ul id="buildings" class="items"></ul>
     </aside>
     <div id="map"></div>
@@ -468,11 +497,14 @@ def list_html(summary, buildings, updated):
             name = f'<a href="{e(b["pdf"])}">{name}</a>'
         built = b.get("built") or "; ".join(v for w in b["wikidata"] for v in w.get("inception", []))
         architects = b.get("architects") or [v for w in b["wikidata"] for v in w.get("architect", [])]
-        rows.append(f"""      <tr class="{b['category']}">
+        rows.append(f"""      <tr class="{b['category']}" data-status="{status_key(b)}">
         <td>{e(b['rb'])}</td><td>{name}</td><td>{e(b['parish'])}</td><td>{e(b.get('registered', ''))}</td>
         <td><span class="dot"></span>{e(CATEGORIES[b['category']])}</td>
         <td>{e(built)}</td><td>{e(', '.join(dict.fromkeys(architects)))}</td><td>{osm}</td><td>{wd}</td>
       </tr>""")
+
+    osm_only = (f" {summary['osm_only']} RB numbers used in OpenStreetMap are not in the register."
+                if summary["osm_only"] else "")
 
     return HEAD.format(title=f"{TITLE}: table", extra="") + f"""
 <body>
@@ -480,8 +512,7 @@ def list_html(summary, buildings, updated):
     {breadcrumbs(SHORT_TITLE)}
     <h1>{TITLE}</h1>
     {updated_html(updated)}
-    <p>{e(stats_text(summary))} {summary['deregistered']} have been de-registered, and
-      {summary['osm_only']} RB numbers used in OpenStreetMap are not in the register.</p>
+    <p>{e(stats_text(summary))} {summary['deregistered']} others have been de-registered.{osm_only}</p>
     {SOURCES}
 
     <h2>By parish</h2>
@@ -494,7 +525,12 @@ def list_html(summary, buildings, updated):
     </table>
 
     <h2>All buildings</h2>
-    <table class="rb-table">
+    <div class="cr-controls cr-table-controls">
+      <input type="search" id="filter" placeholder="Filter buildings, parishes, architects">
+      {status_select(buildings)}
+      <span class="muted" id="count"></span>
+    </div>
+    <table class="rb-table" id="buildings">
       <thead><tr><th>RB</th><th>Building</th><th>Parish</th><th>Registered</th><th>Status</th>
         <th>Built</th><th>Architect</th><th>OSM</th><th>Wikidata</th></tr></thead>
       <tbody>
@@ -502,6 +538,8 @@ def list_html(summary, buildings, updated):
       </tbody>
     </table>
   </main>
+  <script src="../assets/hash.js"></script>
+  <script src="list.js"></script>
 </body>
 </html>
 """

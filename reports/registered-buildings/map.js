@@ -106,15 +106,11 @@ DATA.buildings.filter((b) => b.osm.length).forEach((b) => {
 
   const dot = L.circleMarker([b.lat, b.lon], {radius: 6, color: "#fff", weight: 1.5, fillColor: colour, fillOpacity: 0.9});
   dot.on("click", (e) => open(e.latlng));
-  dots.addLayer(dot);
 
   const shapes = b.osm.map((f) => f.outline
     ? L.polygon(f.outline, {color: colour, weight: 2, fillOpacity: 0.35})
     : L.circleMarker([f.lat, f.lon], {radius: 7, color: "#fff", weight: 1.5, fillColor: colour, fillOpacity: 0.9}));
-  shapes.forEach((s) => {
-    s.on("click", (e) => open(e.latlng));
-    outlines.addLayer(s);
-  });
+  shapes.forEach((s) => s.on("click", (e) => open(e.latlng)));
   layersByRb.set(b.rb, {dot, shapes, open});
 });
 
@@ -124,17 +120,8 @@ function updateLayers() {
   if (!zoomedIn && map.hasLayer(outlines)) { map.removeLayer(outlines); map.addLayer(dots); }
 }
 map.on("zoomend", updateLayers);
-if (dots.getLayers().length) map.fitBounds(L.featureGroup(dots.getLayers()).getBounds(), {padding: [20, 20]});
-
-// Legend with counts
-const counts = {};
-DATA.buildings.forEach((b) => { counts[b.category] = (counts[b.category] || 0) + 1; });
-document.getElementById("legend").innerHTML = Object.entries(CATEGORY)
-  .filter(([k]) => counts[k])
-  .map(([k, c]) => `<div><span class="dot" style="background:${c.colour}"></span>${c.label}
-    <span class="muted">${counts[k]}</span></div>`).join("");
-
 // Building list: every building, including those not on the map
+const items = new Map();
 const list = document.getElementById("buildings");
 DATA.buildings.forEach((b) => {
   const c = CATEGORY[b.category];
@@ -160,16 +147,59 @@ DATA.buildings.forEach((b) => {
     });
   }
   list.appendChild(li);
+  items.set(b.rb, li);
 });
 
-document.getElementById("filter").addEventListener("input", (e) => {
-  const q = e.target.value.trim().toLowerCase();
-  list.querySelectorAll("li").forEach((li) => {
-    li.hidden = q && !li.dataset.search.includes(q);
+const statusSelect = document.getElementById("status");
+const filter = document.getElementById("filter");
+const hasStatus = (b) => statusSelect.value === "all" || b.status === statusSelect.selectedOptions[0].text;
+
+// The status applies to the map, legend and list
+function updateStatus() {
+  const shown = DATA.buildings.filter(hasStatus);
+  dots.clearLayers();
+  outlines.clearLayers();
+  shown.map((b) => layersByRb.get(b.rb)).filter(Boolean).forEach((layers) => {
+    dots.addLayer(layers.dot);
+    layers.shapes.forEach((s) => outlines.addLayer(s));
   });
-});
 
-// The filter text (q=, or any text after #) and the map view are kept in the address (see assets/hash.js)
+  const counts = {};
+  shown.forEach((b) => { counts[b.category] = (counts[b.category] || 0) + 1; });
+  document.getElementById("legend").innerHTML = Object.entries(CATEGORY)
+    .filter(([k]) => counts[k])
+    .map(([k, c]) => `<div><span class="dot" style="background:${c.colour}"></span>${c.label}
+      <span class="muted">${counts[k]}</span></div>`).join("");
+  updateList();
+}
+
+// The filter text only applies to the list
+function updateList() {
+  const q = filter.value.trim().toLowerCase();
+  let count = 0, others = 0;
+  DATA.buildings.forEach((b) => {
+    const li = items.get(b.rb);
+    const found = li.dataset.search.includes(q);
+    li.hidden = !(found && hasStatus(b));
+    if (!li.hidden) count++;
+    else if (found) others++;
+  });
+  // so a search for a de-registered building doesn't look like it isn't here at all
+  document.getElementById("count").textContent = `${count} building${count === 1 ? "" : "s"}` +
+    (q && others ? ` (and ${others} with another status)` : "");
+}
+
+statusSelect.addEventListener("change", () => {
+  map.closePopup();
+  updateStatus();
+});
+filter.addEventListener("input", updateList);
+
+// The status (status=), the filter text (q=, or any text after #) and the map view are kept in the address
+// (see assets/hash.js)
 pageHash.search();
-pageHash.input("q", document.getElementById("filter"));
+pageHash.input("status", statusSelect, true);
+pageHash.input("q", filter, true);
+updateStatus();
+if (dots.getLayers().length) map.fitBounds(L.featureGroup(dots.getLayers()).getBounds(), {padding: [20, 20]});
 pageHash.map(map);

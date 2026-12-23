@@ -3,6 +3,7 @@ import argparse
 from src.companies import companies, companies_unindexed, update_company_details
 from src.land_transactions import land_transactions
 from src.planning_applications import planning_applications
+from src.registered_buildings import registered_buildings
 from src.openstreetmap import openstreetmap, generate_postcode_boundaries, print_datasets_markdown
 from src.osm_notes import openstreetmap_notes
 from src.global_ml_building_footprints import global_ml_building_footprints
@@ -50,6 +51,9 @@ if __name__ == '__main__':
                         help='Run only the weekly planning application files update')
     parser.add_argument('--update-annual-planning', action='store_true',
                         help='Run only the annual planning application files update')
+
+    parser.add_argument('--registered-buildings', action='store_true',
+                        help='Download the Protected Buildings Register and the de-registered buildings list')
 
     parser.add_argument('--openstreetmap', action='store_true', help='Run the OpenStreetMap update')
     parser.add_argument('--openstreetmap-overpass', action='store_true',
@@ -130,6 +134,11 @@ if __name__ == '__main__':
     if args.update_annual_planning:
         log('Updating annual planning application files...')
         planning_applications(interactive=interactive, update_annual=True)
+
+    # Registered Buildings
+    if args.registered_buildings or run_all:
+        log('Updating Registered Buildings data...')
+        registered_buildings(interactive=interactive)
 
     # OpenStreetMap
     if args.openstreetmap or args.openstreetmap_overpass or run_all:

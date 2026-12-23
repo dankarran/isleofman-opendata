@@ -94,11 +94,11 @@
       "slug": "registered-buildings",
       "title": "Registered buildings",
       "group": "Protected Buildings Register",
-      "summary": "An index of the buildings on the Protected Buildings Register, with links to their registration documents.",
+      "summary": "The buildings on the Protected Buildings Register and those that have been de-registered, with links to their registration documents.",
       "readme": "registered-buildings/README.md",
       "reports": ["registered-buildings"],
       "files": [
-        {"path": "registered-buildings/outputs/index.csv"}
+        {"path": "registered-buildings/outputs/register.csv"}
       ]
     }
   ]
