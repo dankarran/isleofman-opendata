@@ -114,7 +114,7 @@ The files are read from GitHub, not published with the site, and only files in t
 
 ## Header and footer
 
-Every page has the same header and footer, from `src/page_layout.py`, and a `<title>` ending in the site's name. The report pages get them when they're regenerated with `--reports`, and the other pages when they're written by the publish workflow. The header links to the reports, the datasets and the "Help improve this" page, and highlights the one the page is part of. The home page has no footer, as the licences are on the page itself. The footer of a report page has the date it was last updated.
+Every page has the same header and footer, from `src/page_layout.py`, and a `<title>` ending in the site's name. The report pages get them when they're regenerated with `--reports`, and the other pages when they're written by the publish workflow. The header links to the reports, the datasets and the "Help improve this" page, and highlights the one the page is part of. The home page has no footer, as the licences are on the page itself. The footer of a report page has the date it was last updated. Browsers set to dark mode get dark colours, which are set as CSS variables at the top of `reports/assets/style.css`, so use those rather than fixed colours in new styles.
 
 ## Places in the reports
 
