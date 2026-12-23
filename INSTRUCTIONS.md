@@ -76,11 +76,26 @@ To run specific updates without interactive prompts, you can use command-line ar
   * `--companies-details-max-sleep`: Minimum sleep time (default 3s)
   * `--companies-details-force`: Force re-checking details for companies already fetched
 
-You can combine multiple arguments. For example, to run a weekly/monthly update:
+You can combine multiple arguments. Some examples:
+
+daily update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --land-transactions --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
+python update.py --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
 ```
+
+weekly update:
+
+```bash
+python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
+```
+
+monthly update:
+
+```bash
+python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --reports
+```
+
 
 ## Datasets on GitHub Pages
 
