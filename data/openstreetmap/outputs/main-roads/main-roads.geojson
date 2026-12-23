@@ -1435,14 +1435,15 @@
         ]
       },
       "properties": {
-        "crossing_ref": "zebra",
         "highway": "primary",
         "maxspeed": "30 mph",
         "name": "Shore Road",
+        "name:gv:signed": "no",
+        "sidewalk:both": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2022-09-15T13:10:20Z",
-        "osm_version": 14,
+        "osm_timestamp": "2026-12-22T17:09:21Z",
+        "osm_version": 15,
         "osm_id": 25986102,
         "lon": -4.644679318099826,
         "lat": 54.07735176148338,
@@ -16911,8 +16912,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.636489,
-            54.195008
+            -4.636481,
+            54.195018
           ],
           [
             -4.636399,
@@ -16921,6 +16922,10 @@
           [
             -4.63624,
             54.195251
+          ],
+          [
+            -4.635921,
+            54.195559
           ],
           [
             -4.635816,
@@ -16942,13 +16947,14 @@
         "name": "Curragh Road",
         "ref": "A3",
         "sidewalk:left": "separate",
+        "sidewalk:right": "no",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-02T14:03:52Z",
-        "osm_version": 11,
+        "osm_timestamp": "2026-12-21T21:50:14Z",
+        "osm_version": 12,
         "osm_id": 25987806,
-        "lon": -4.635712924142121,
-        "lat": 54.19576983532669,
+        "lon": -4.635708419748671,
+        "lat": 54.19577434047668,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987806"
       }
@@ -33513,11 +33519,12 @@
         "lanes": "1",
         "maxspeed": "40 mph",
         "name": "Rheligh",
+        "name:gv": "Rheligh",
         "ref": "B37",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2026-03-25T21:05:30Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-22T16:47:46Z",
+        "osm_version": 8,
         "osm_id": 25989493,
         "lon": -4.5820283193977955,
         "lat": 54.1533513467929,
@@ -45262,8 +45269,8 @@
             54.195029
           ],
           [
-            -4.636489,
-            54.195008
+            -4.636481,
+            54.195018
           ]
         ]
       },
@@ -45280,8 +45287,8 @@
         "osm_timestamp": "2026-03-31T20:06:29Z",
         "osm_version": 14,
         "osm_id": 38777433,
-        "lon": -4.639120392623417,
-        "lat": 54.19782468170146,
+        "lon": -4.639119225237581,
+        "lat": 54.19782347985355,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/38777433"
       }
@@ -51014,6 +51021,18 @@
             54.168169
           ],
           [
+            -4.562014,
+            54.167976
+          ],
+          [
+            -4.562116,
+            54.167724
+          ],
+          [
+            -4.562362,
+            54.167253
+          ],
+          [
             -4.562582,
             54.166862
           ],
@@ -51105,11 +51124,11 @@
         "ref": "A26",
         "sidewalk": "no",
         "surface": "asphalt",
-        "osm_timestamp": "2026-07-16T09:55:23Z",
-        "osm_version": 9,
+        "osm_timestamp": "2026-12-22T16:47:46Z",
+        "osm_version": 10,
         "osm_id": 58474563,
-        "lon": -4.56505722563856,
-        "lat": 54.16489289580768,
+        "lon": -4.565055138129925,
+        "lat": 54.164892701832045,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/58474563"
       }
@@ -61790,13 +61809,15 @@
         "highway": "primary",
         "lanes": "2",
         "name": "Sound Road",
+        "name:en": "Sound Road",
+        "name:gv": "Raad Cheyllys",
         "ref": "A31",
         "sidewalk": "no",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2023-08-22T19:59:51Z",
-        "osm_version": 7,
+        "osm_timestamp": "2026-12-22T19:19:06Z",
+        "osm_version": 8,
         "osm_id": 162110747,
         "lon": -4.7839190194575165,
         "lat": 54.06608431582739,
@@ -62309,13 +62330,15 @@
         "highway": "primary",
         "lanes": "2",
         "name": "Sound Road",
+        "name:en": "Sound Road",
+        "name:gv": "Raad Cheyllys",
         "ref": "A31",
         "sidewalk": "no",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2026-08-16T21:37:09Z",
-        "osm_version": 8,
+        "osm_timestamp": "2026-12-22T19:19:06Z",
+        "osm_version": 9,
         "osm_id": 162110753,
         "lon": -4.776213622220091,
         "lat": 54.068612550011856,
@@ -62369,13 +62392,15 @@
         "lane_markings": "no",
         "maxspeed": "20 mph",
         "name": "Sound Road",
+        "name:en": "Sound Road",
+        "name:gv": "Raad Cheyllys",
         "ref": "A31",
         "sidewalk": "no",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2024-08-20T13:42:11Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-22T19:19:06Z",
+        "osm_version": 11,
         "osm_id": 162110754,
         "lon": -4.769197828521383,
         "lat": 54.07003357549102,
@@ -67343,8 +67368,8 @@
             54.194964
           ],
           [
-            -4.636489,
-            54.195008
+            -4.636481,
+            54.195018
           ]
         ]
       },
@@ -67356,8 +67381,8 @@
         "osm_timestamp": "2026-12-14T12:01:03Z",
         "osm_version": 6,
         "osm_id": 165129757,
-        "lon": -4.636960483105869,
-        "lat": 54.19366351130272,
+        "lon": -4.636958364207779,
+        "lat": 54.19366951907846,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/165129757"
       }
@@ -71314,6 +71339,10 @@
             54.092571
           ],
           [
+            -4.763012,
+            54.09253
+          ],
+          [
             -4.762805,
             54.092434
           ],
@@ -71365,11 +71394,11 @@
         "sidewalk:both": "separate",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2025-10-02T09:21:15Z",
-        "osm_version": 6,
+        "osm_timestamp": "2026-12-22T01:58:22Z",
+        "osm_version": 7,
         "osm_id": 166054827,
-        "lon": -4.76256849375958,
-        "lat": 54.09229868342982,
+        "lon": -4.762568496563702,
+        "lat": 54.09229867743424,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/166054827"
       }
@@ -100268,17 +100297,15 @@
       },
       "properties": {
         "alt_name": "Ballamanagh Road",
-        "fixme": "check naming - signed as River Meadow Land / Claddagh by the Ginger Hall",
         "highway": "secondary",
         "maxspeed": "30 mph",
-        "name": "River Meadow Land",
-        "name:en": "River Meadow Land",
-        "name:gv": "Claddagh",
+        "name": "Claddagh Road",
+        "name:gv": "Bayr Claddagh",
         "ref": "B8",
         "sidewalk:left": "yes",
         "surface": "paved",
-        "osm_timestamp": "2023-08-30T12:51:37Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-22T14:43:29Z",
+        "osm_version": 5,
         "osm_id": 1177939062,
         "lon": -4.47067579289963,
         "lat": 54.320894152495434,

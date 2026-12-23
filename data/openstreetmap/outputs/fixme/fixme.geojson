@@ -315,10 +315,11 @@
       "properties": {
         "fixme": "check location",
         "name": "Broughjairg Beg",
+        "name:gv": "Broughjairg Beg",
         "place": "farm",
         "source": "Isle of Man Government 1:25000 map (2007)",
-        "osm_timestamp": "2023-02-24T13:40:35Z",
-        "osm_version": 4,
+        "osm_timestamp": "2026-12-22T13:19:55Z",
+        "osm_version": 5,
         "osm_id": 475393283,
         "lon": -4.560414,
         "lat": 54.310061,
@@ -1772,32 +1773,6 @@
         "lat": 54.329757,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/10673109799"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 10674039088,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.477896,
-          54.159886
-        ]
-      },
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housenumber": "13",
-        "addr:street": "Victoria Road",
-        "fixme": "maybe 13 Princes Road?",
-        "source:addr:housenumber": "streetside",
-        "osm_timestamp": "2025-11-19T10:38:19Z",
-        "osm_version": 3,
-        "osm_id": 10674039088,
-        "lon": -4.477896,
-        "lat": 54.159886,
-        "osm_type": "node",
-        "osm_url": "https://osm.org/node/10674039088"
       }
     },
     {
@@ -7166,8 +7141,8 @@
             54.195029
           ],
           [
-            -4.636489,
-            54.195008
+            -4.636481,
+            54.195018
           ]
         ]
       },
@@ -7184,8 +7159,8 @@
         "osm_timestamp": "2026-03-31T20:06:29Z",
         "osm_version": 14,
         "osm_id": 38777433,
-        "lon": -4.639120392623417,
-        "lat": 54.19782468170146,
+        "lon": -4.639119225237581,
+        "lat": 54.19782347985355,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/38777433"
       }
@@ -9591,59 +9566,62 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.73823,
-            54.075346
+            -4.738209,
+            54.075354
           ],
           [
-            -4.738262,
-            54.075274
+            -4.738241,
+            54.075282
           ],
           [
-            -4.738157,
-            54.07525
+            -4.738137,
+            54.075258
           ],
           [
-            -4.738171,
-            54.075233
+            -4.73815,
+            54.075241
           ],
           [
-            -4.73802,
-            54.075176
+            -4.738013,
+            54.075192
           ],
           [
-            -4.737985,
-            54.075187
+            -4.73798,
+            54.075191
           ],
           [
-            -4.737932,
-            54.075324
+            -4.737909,
+            54.075333
           ],
           [
-            -4.738112,
-            54.075351
+            -4.738092,
+            54.075358
           ],
           [
-            -4.73812,
-            54.075329
+            -4.738099,
+            54.075337
           ],
           [
-            -4.73823,
-            54.075346
+            -4.738209,
+            54.075354
           ]
         ]
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Seacliffe House",
+        "addr:postcode": "IM9 5AW",
         "addr:street": "Bay View Road",
         "building": "yes",
         "fixme": "Looks like building should be split in two",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-12-31T12:11:27Z",
-        "osm_version": 6,
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:19:54Z",
+        "osm_version": 7,
         "osm_id": 101812276,
-        "lon": -4.738093270097753,
-        "lat": 54.07527821791423,
+        "lon": -4.738073347265977,
+        "lat": 54.07528827723512,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/101812276"
       }
@@ -16974,6 +16952,10 @@
             54.228481
           ],
           [
+            -4.41401,
+            54.228542
+          ],
+          [
             -4.414107,
             54.228864
           ],
@@ -16984,6 +16966,10 @@
           [
             -4.414245,
             54.229437
+          ],
+          [
+            -4.414257,
+            54.229489
           ],
           [
             -4.414399,
@@ -17017,11 +17003,11 @@
         "name": "Public Right of Way No: 159",
         "source": "Isle of Man Government 1:25000 map (2007)",
         "surface": "unpaved",
-        "osm_timestamp": "2026-02-05T23:05:40Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-22T14:53:02Z",
+        "osm_version": 6,
         "osm_id": 902310868,
-        "lon": -4.414176503540627,
-        "lat": 54.22979971268553,
+        "lon": -4.414176513057269,
+        "lat": 54.22979970821137,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/902310868"
       }
@@ -17385,6 +17371,73 @@
         "lat": 54.301526062406666,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/931718833"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 963223742,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.388338,
+            54.325024
+          ],
+          [
+            -4.388251,
+            54.325044
+          ],
+          [
+            -4.388137,
+            54.325071
+          ],
+          [
+            -4.388096,
+            54.325076
+          ],
+          [
+            -4.388007,
+            54.324952
+          ],
+          [
+            -4.388234,
+            54.324904
+          ],
+          [
+            -4.388244,
+            54.324902
+          ],
+          [
+            -4.388266,
+            54.324908
+          ],
+          [
+            -4.388338,
+            54.325024
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Ramsey",
+        "addr:country": "IM",
+        "addr:housename": "Fawley Court",
+        "addr:housenumber": "2",
+        "addr:street": "North Shore Road",
+        "building": "yes",
+        "building:levels": "3",
+        "contact:facebook": "https://www.facebook.com/FitHubRamsey",
+        "fixme": "check addr:housename",
+        "leisure": "fitness_centre",
+        "name": "Fit Hub",
+        "source:addr:housename": "mapillary",
+        "website": "https://www.funfit.im",
+        "osm_timestamp": "2026-12-22T02:11:13Z",
+        "osm_version": 6,
+        "osm_id": 963223742,
+        "lon": -4.388173501187125,
+        "lat": 54.32498808006068,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/963223742"
       }
     },
     {
@@ -21227,54 +21280,6 @@
     },
     {
       "type": "Feature",
-      "id": 1177939062,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.470882,
-            54.32079
-          ],
-          [
-            -4.470696,
-            54.32087
-          ],
-          [
-            -4.470536,
-            54.320979
-          ],
-          [
-            -4.470522,
-            54.320988
-          ],
-          [
-            -4.470482,
-            54.32102
-          ]
-        ]
-      },
-      "properties": {
-        "alt_name": "Ballamanagh Road",
-        "fixme": "check naming - signed as River Meadow Land / Claddagh by the Ginger Hall",
-        "highway": "secondary",
-        "maxspeed": "30 mph",
-        "name": "River Meadow Land",
-        "name:en": "River Meadow Land",
-        "name:gv": "Claddagh",
-        "ref": "B8",
-        "sidewalk:left": "yes",
-        "surface": "paved",
-        "osm_timestamp": "2023-08-30T12:51:37Z",
-        "osm_version": 4,
-        "osm_id": 1177939062,
-        "lon": -4.47067579289963,
-        "lat": 54.320894152495434,
-        "osm_type": "way",
-        "osm_url": "https://osm.org/way/1177939062"
-      }
-    },
-    {
-      "type": "Feature",
       "id": 1185247126,
       "geometry": {
         "type": "LineString",
@@ -22300,6 +22305,52 @@
         "lat": 54.16935648529936,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1195188243"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1195657423,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.526778,
+            54.170361
+          ],
+          [
+            -4.526224,
+            54.170294
+          ],
+          [
+            -4.525442,
+            54.170234
+          ],
+          [
+            -4.525099,
+            54.170195
+          ],
+          [
+            -4.524909,
+            54.170173
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "maybe multiple terraces - Maitland at eastern end",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "Maitland Terrace",
+        "name:gv:signed": "yes",
+        "postal_code": "IM4 4AH",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-22T02:32:56Z",
+        "osm_version": 4,
+        "osm_id": 1195657423,
+        "lon": -4.525843658582518,
+        "lat": 54.17026562117017,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1195657423"
       }
     },
     {

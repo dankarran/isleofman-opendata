@@ -143,11 +143,13 @@
         "addr:country": "IM",
         "addr:flats": "1-9",
         "addr:housename": "Rosewood Apartments",
+        "addr:postcode": "IM2 4LG",
         "addr:street": "Mona Drive",
         "building": "apartments",
         "name": "Rosewood Apartments",
-        "osm_timestamp": "2023-01-25T18:38:54Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:53:15Z",
+        "osm_version": 3
       }
     },
     {
@@ -4638,15 +4640,17 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housename": "Castle Mona Hotel",
+        "addr:postcode": "IM2 4LY",
         "addr:street": "Castle Drive",
         "building": "yes",
         "listed_status": "Registered",
         "ref:registered_building": "82",
         "source": "Isle of Man Government aerial imagery (2001)",
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
         "url:registered_building": "https://www.gov.im/media/632075/0500082regbld-castlemona-hotel-v2.pdf",
         "wikidata": "Q60754647",
-        "osm_timestamp": "2023-08-23T11:38:52Z",
-        "osm_version": 6
+        "osm_timestamp": "2026-12-21T22:53:15Z",
+        "osm_version": 7
       }
     },
     {
@@ -32878,10 +32882,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Port St Mary",
+        "addr:housename": "Scoill Phurt le Moirrey",
+        "addr:postcode": "IM9 5RB",
+        "addr:street": "Station Road",
         "building": "school",
+        "name": "Scoill Phurt le Moirrey",
+        "name:gv": "Scoill Phurt le Moirrey",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2015-09-07T09:47:02Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-21T22:24:00Z",
+        "osm_version": 3
       }
     },
     {
@@ -34471,14 +34481,16 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housename": "Thie Clag",
+        "addr:postcode": "IM1 4AJ",
         "addr:street": "Westmoreland Road",
         "building": "residential",
         "name": "Thie Clag",
         "name:gv": "Thie Clag",
         "old_name": "Former Nurses' Home",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2025-05-14T20:17:16Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 5
       }
     },
     {
@@ -42671,24 +42683,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.430183,
-            54.373766
+            -4.430174,
+            54.37378
           ],
           [
             -4.429877,
-            54.373826
+            54.373841
           ],
           [
-            -4.429818,
-            54.373722
+            -4.429814,
+            54.373738
           ],
           [
-            -4.430108,
-            54.373663
+            -4.43011,
+            54.373676
           ],
           [
-            -4.430183,
-            54.373766
+            -4.430174,
+            54.37378
           ]
         ]
       },
@@ -149928,56 +149940,59 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.73823,
-            54.075346
+            -4.738209,
+            54.075354
           ],
           [
-            -4.738262,
-            54.075274
+            -4.738241,
+            54.075282
           ],
           [
-            -4.738157,
-            54.07525
+            -4.738137,
+            54.075258
           ],
           [
-            -4.738171,
-            54.075233
+            -4.73815,
+            54.075241
           ],
           [
-            -4.73802,
-            54.075176
+            -4.738013,
+            54.075192
           ],
           [
-            -4.737985,
-            54.075187
+            -4.73798,
+            54.075191
           ],
           [
-            -4.737932,
-            54.075324
+            -4.737909,
+            54.075333
           ],
           [
-            -4.738112,
-            54.075351
+            -4.738092,
+            54.075358
           ],
           [
-            -4.73812,
-            54.075329
+            -4.738099,
+            54.075337
           ],
           [
-            -4.73823,
-            54.075346
+            -4.738209,
+            54.075354
           ]
         ]
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Seacliffe House",
+        "addr:postcode": "IM9 5AW",
         "addr:street": "Bay View Road",
         "building": "yes",
         "fixme": "Looks like building should be split in two",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-12-31T12:11:27Z",
-        "osm_version": 6
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:19:54Z",
+        "osm_version": 7
       }
     },
     {
@@ -150026,12 +150041,15 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Old Police Station",
+        "addr:postcode": "IM9 5AW",
         "addr:street": "Bay View Road",
         "building": "yes",
         "old_name": "Port Saint Mary Police Station",
-        "osm_timestamp": "2024-12-31T12:11:27Z",
-        "osm_version": 7
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:19:54Z",
+        "osm_version": 8
       }
     },
     {
@@ -152449,9 +152467,10 @@
         ]
       },
       "properties": {
+        "amenity": "shelter",
         "building": "yes",
-        "osm_timestamp": "2011-02-26T21:09:51Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-21T22:17:56Z",
+        "osm_version": 2
       }
     },
     {
@@ -193037,12 +193056,15 @@
       },
       "properties": {
         "addr:city": "Ramsey",
+        "addr:country": "IM",
         "addr:housename": "Cooil Ny Marrey",
+        "addr:postcode": "IM8 1EQ",
         "addr:street": "Waterloo Road",
         "building": "yes",
         "description": "Due to be demolished and replaced with new Cummal Moar site",
-        "osm_timestamp": "2023-03-27T20:33:52Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-22T01:21:50Z",
+        "osm_version": 4
       }
     },
     {
@@ -247913,9 +247935,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Erin",
+        "addr:housename": "Seaview Cottage",
+        "addr:street": "Bradda Road",
         "building": "yes",
-        "osm_timestamp": "2011-03-16T21:03:14Z",
-        "osm_version": 1
+        "source:addr:housename": "mapillary",
+        "osm_timestamp": "2026-12-22T01:58:22Z",
+        "osm_version": 2
       }
     },
     {
@@ -280236,11 +280262,13 @@
         "addr:city": "Port St Mary",
         "addr:country": "IM",
         "addr:housename": "Avondale",
+        "addr:postcode": "IM9 5LY",
         "addr:street": "Shore Road",
         "building": "yes",
         "source": "Bing",
-        "osm_timestamp": "2023-01-10T17:56:02Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:19:54Z",
+        "osm_version": 4
       }
     },
     {
@@ -284709,9 +284737,9 @@
         ]
       },
       "properties": {
-        "building": "house",
-        "osm_timestamp": "2012-05-07T01:55:24Z",
-        "osm_version": 2
+        "building": "shed",
+        "osm_timestamp": "2026-12-21T22:48:20Z",
+        "osm_version": 3
       }
     },
     {
@@ -519204,14 +519232,18 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "3",
+        "addr:postcode": "IM1 2QH",
         "addr:street": "Christian Road",
         "building": "house",
         "building:levels": "4",
         "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-01-10T13:34:31Z",
-        "osm_version": 5
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T23:01:25Z",
+        "osm_version": 6
       }
     },
     {
@@ -632672,16 +632704,19 @@
       "properties": {
         "addr:city": "Ramsey",
         "addr:country": "IM",
+        "addr:housename": "Fawley Court",
         "addr:housenumber": "2",
         "addr:street": "North Shore Road",
         "building": "yes",
         "building:levels": "3",
         "contact:facebook": "https://www.facebook.com/FitHubRamsey",
+        "fixme": "check addr:housename",
         "leisure": "fitness_centre",
         "name": "Fit Hub",
+        "source:addr:housename": "mapillary",
         "website": "https://www.funfit.im",
-        "osm_timestamp": "2026-12-20T12:11:16Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-22T02:11:13Z",
+        "osm_version": 6
       }
     },
     {
@@ -634549,9 +634584,12 @@
         ]
       },
       "properties": {
+        "addr:city": "Ramsey",
+        "addr:housename": "Close ny Mooragh",
         "building": "yes",
-        "osm_timestamp": "2022-07-08T22:33:09Z",
-        "osm_version": 2
+        "source:addr:housename": "mapillary",
+        "osm_timestamp": "2026-12-22T02:11:13Z",
+        "osm_version": 3
       }
     },
     {
@@ -699877,31 +699915,55 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.551695,
-            54.174888
+            -4.55169,
+            54.174864
           ],
           [
-            -4.551581,
-            54.174945
+            -4.551541,
+            54.174933
           ],
           [
-            -4.551423,
-            54.174837
+            -4.551478,
+            54.174886
           ],
           [
-            -4.551537,
-            54.17478
+            -4.551497,
+            54.174877
           ],
           [
-            -4.551695,
-            54.174888
+            -4.551335,
+            54.174756
+          ],
+          [
+            -4.551433,
+            54.174711
+          ],
+          [
+            -4.55157,
+            54.174814
+          ],
+          [
+            -4.551618,
+            54.174792
+          ],
+          [
+            -4.551675,
+            54.174834
+          ],
+          [
+            -4.551663,
+            54.174844
+          ],
+          [
+            -4.55169,
+            54.174864
           ]
         ]
       },
       "properties": {
         "building": "yes",
-        "osm_timestamp": "2021-07-12T20:59:06Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T01:39:28Z",
+        "osm_version": 2
       }
     },
     {
@@ -757580,11 +757642,13 @@
         "addr:city": "Castletown",
         "addr:country": "IM",
         "addr:housenumber": "7",
+        "addr:postcode": "IM9 1BN",
         "addr:street": "James Road",
         "building": "house",
         "source": "Bing",
-        "osm_timestamp": "2022-01-15T03:44:10Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-22T01:17:53Z",
+        "osm_version": 4
       }
     },
     {
@@ -775395,11 +775459,13 @@
         "addr:country": "IM",
         "addr:housename": "Yn Thie Terrace",
         "addr:housenumber": "6",
+        "addr:postcode": "IM9 1AW",
         "addr:street": "Hope Street",
         "addr:substreet": "Springfield Terrace",
         "building": "house",
-        "osm_timestamp": "2023-01-25T19:12:12Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:17:53Z",
+        "osm_version": 3
       }
     },
     {
@@ -847257,11 +847323,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "17",
+        "addr:postcode": "IM1 4AH",
         "addr:street": "Westmoreland Road",
         "building": "yes",
         "source": "Isle of Man Government aerial imagery (2001)",
-        "osm_timestamp": "2024-09-11T12:04:39Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 3
       }
     },
     {
@@ -915368,12 +915436,15 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housename": "Marlborough",
+        "addr:postcode": "IM2 4LH",
         "addr:street": "Central Promenade",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2024-09-21T17:35:48Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:53:15Z",
+        "osm_version": 3
       }
     },
     {
@@ -921079,11 +921150,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "25",
+        "addr:postcode": "IM1 3DJ",
         "addr:street": "Allan Street",
         "building": "yes",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2023-03-13T22:55:29Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 2
       }
     },
     {
@@ -921161,11 +921234,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "21",
+        "addr:postcode": "IM1 3DJ",
         "addr:street": "Allan Street",
         "building": "yes",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2023-03-13T22:55:29Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 2
       }
     },
     {
@@ -922523,11 +922598,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "35",
+        "addr:postcode": "IM1 3DP",
         "addr:street": "Allan Street",
         "building": "house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-09-14T13:28:50Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 3
       }
     },
     {
@@ -922562,11 +922639,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "37",
+        "addr:postcode": "IM1 3DP",
         "addr:street": "Allan Street",
         "building": "house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-09-14T13:28:50Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 3
       }
     },
     {
@@ -926619,13 +926698,16 @@
         ]
       },
       "properties": {
+        "addr:country": "IM",
         "addr:housenumber": "14",
+        "addr:postcode": "IM1 3EA",
         "addr:street": "Demesne Road",
         "building": "terrace",
         "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-03-11T20:13:50Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:24:47Z",
+        "osm_version": 3
       }
     },
     {
@@ -1059818,10 +1059900,12 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "11",
+        "addr:postcode": "IM1 4EL",
         "addr:street": "Westminster Drive",
         "building": "semidetached_house",
-        "osm_timestamp": "2024-04-27T22:40:22Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:59:55Z",
+        "osm_version": 2
       }
     },
     {
@@ -1097642,12 +1097726,15 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "41",
+        "addr:postcode": "IM2 5BD",
         "addr:street": "Bray Hill",
         "building": "semidetached_house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-07-09T20:32:21Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -1097724,12 +1097811,15 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "33",
+        "addr:postcode": "IM2 5BD",
         "addr:street": "Bray Hill",
         "building": "semidetached_house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-07-09T20:32:21Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -1098208,12 +1098298,15 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "49",
+        "addr:postcode": "IM2 5BS",
         "addr:street": "Bray Hill",
         "building": "semidetached_house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-07-09T20:32:21Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -1098489,11 +1098582,14 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "67",
+        "addr:postcode": "IM2 5BS",
         "addr:street": "Bray Hill",
         "building": "semidetached_house",
-        "osm_timestamp": "2024-12-22T18:57:07Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -1099782,13 +1099878,16 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "66",
+        "addr:postcode": "IM2 5BG",
         "addr:street": "Bray Hill",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "streetside",
-        "osm_timestamp": "2024-07-09T20:32:21Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 2
       }
     },
     {
@@ -1100016,13 +1100115,16 @@
       },
       "properties": {
         "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "54",
+        "addr:postcode": "IM2 5BG",
         "addr:street": "Bray Hill",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-07-09T20:32:21Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 2
       }
     },
     {
@@ -1127547,11 +1127649,14 @@
       },
       "properties": {
         "addr:city": "Castletown",
+        "addr:country": "IM",
         "addr:housenumber": "125",
+        "addr:postcode": "IM9 1LU",
         "addr:street": "Malew Street",
         "building": "yes",
-        "osm_timestamp": "2024-08-15T21:35:51Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:17:53Z",
+        "osm_version": 2
       }
     },
     {
@@ -1127798,11 +1127903,13 @@
         "addr:city": "Port Erin",
         "addr:country": "IM",
         "addr:housename": "Creg Lea",
+        "addr:postcode": "IM9 6JN",
         "addr:street": "Beacon Croft Lane",
         "building": "house",
         "house": "semi-detached",
-        "osm_timestamp": "2025-03-12T02:27:02Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-22T01:20:53Z",
+        "osm_version": 4
       }
     },
     {
@@ -1138095,13 +1138202,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "29",
+        "addr:postcode": "IM1 2QH",
         "addr:street": "Christian Road",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-01-10T13:34:31Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T23:01:25Z",
+        "osm_version": 3
       }
     },
     {
@@ -1162404,11 +1162515,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM2 5BW",
         "addr:street": "Highcroft Avenue",
         "building": "semidetached_house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2025-11-21T20:25:07Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:57:28Z",
+        "osm_version": 3
       }
     },
     {
@@ -1211232,10 +1211345,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211275,10 +1211391,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211318,10 +1211437,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211365,10 +1211487,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211412,10 +1211537,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211459,10 +1211587,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211506,10 +1211637,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1211549,10 +1211683,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:street": "Princes Road",
         "building": "house",
         "house": "terraced",
-        "osm_timestamp": "2025-10-30T18:13:02Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T18:58:33Z",
+        "osm_version": 2
       }
     },
     {
@@ -1231163,12 +1231300,14 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "4",
+        "addr:postcode": "IM2 4AW",
         "addr:street": "Victoria Avenue",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2025-11-10T14:29:33Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-21T22:53:50Z",
+        "osm_version": 3
       }
     },
     {
@@ -1248216,13 +1248355,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "66",
+        "addr:postcode": "IM2 3HN",
         "addr:street": "Murrays Road",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-01-10T17:30:37Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:58:58Z",
+        "osm_version": 4
       }
     },
     {
@@ -1329724,13 +1329867,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "56",
+        "addr:postcode": "IM2 3HN",
         "addr:street": "Murrays Road",
         "building": "house",
         "house": "terraced",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2026-01-10T17:30:37Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-21T22:58:58Z",
+        "osm_version": 3
       }
     },
     {
@@ -1467170,9 +1467317,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2026-11-16T16:26:41Z",
-        "osm_version": 1
+        "building": "barn",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 2
       }
     },
     {
@@ -1467204,9 +1467351,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2026-11-16T16:26:41Z",
-        "osm_version": 1
+        "building": "barn",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 2
       }
     },
     {
@@ -1498277,6 +1498424,645 @@
         "source:addr:housenumber": "interpolation",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-21T17:59:14Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596484964,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.63676,
+            54.194602
+          ],
+          [
+            -4.63671,
+            54.194783
+          ],
+          [
+            -4.636818,
+            54.194794
+          ],
+          [
+            -4.636868,
+            54.194613
+          ],
+          [
+            -4.63676,
+            54.194602
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "osm_timestamp": "2026-12-21T21:50:14Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596511804,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.551207,
+            54.174618
+          ],
+          [
+            -4.551051,
+            54.174536
+          ],
+          [
+            -4.551136,
+            54.17448
+          ],
+          [
+            -4.551292,
+            54.174563
+          ],
+          [
+            -4.551207,
+            54.174618
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T01:39:28Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596512341,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.764028,
+            54.092143
+          ],
+          [
+            -4.764003,
+            54.092254
+          ],
+          [
+            -4.763889,
+            54.092245
+          ],
+          [
+            -4.763887,
+            54.092256
+          ],
+          [
+            -4.763458,
+            54.092222
+          ],
+          [
+            -4.76316,
+            54.092307
+          ],
+          [
+            -4.763028,
+            54.09243
+          ],
+          [
+            -4.762666,
+            54.092295
+          ],
+          [
+            -4.762799,
+            54.092171
+          ],
+          [
+            -4.76293,
+            54.092219
+          ],
+          [
+            -4.763404,
+            54.092095
+          ],
+          [
+            -4.764028,
+            54.092143
+          ]
+        ]
+      },
+      "properties": {
+        "amenity": "social_facility",
+        "building": "residential",
+        "name": "Spaldrick House",
+        "operator": "Spaldrick Care",
+        "social_facility": "nursing_home",
+        "social_facility:for": "senior",
+        "osm_timestamp": "2026-12-22T01:58:22Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596604186,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.539462,
+            54.306522
+          ],
+          [
+            -4.539395,
+            54.306461
+          ],
+          [
+            -4.539544,
+            54.306405
+          ],
+          [
+            -4.539573,
+            54.306432
+          ],
+          [
+            -4.539599,
+            54.306422
+          ],
+          [
+            -4.539625,
+            54.306424
+          ],
+          [
+            -4.539652,
+            54.306446
+          ],
+          [
+            -4.539644,
+            54.30646
+          ],
+          [
+            -4.539549,
+            54.306495
+          ],
+          [
+            -4.539572,
+            54.306516
+          ],
+          [
+            -4.53954,
+            54.306528
+          ],
+          [
+            -4.539513,
+            54.306503
+          ],
+          [
+            -4.539462,
+            54.306522
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T11:13:03Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626729,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.412161,
+            54.234572
+          ],
+          [
+            -4.412283,
+            54.234706
+          ],
+          [
+            -4.412383,
+            54.234675
+          ],
+          [
+            -4.412315,
+            54.2346
+          ],
+          [
+            -4.412343,
+            54.234592
+          ],
+          [
+            -4.412283,
+            54.234525
+          ],
+          [
+            -4.412241,
+            54.234539
+          ],
+          [
+            -4.412227,
+            54.234523
+          ],
+          [
+            -4.412185,
+            54.234536
+          ],
+          [
+            -4.412205,
+            54.234558
+          ],
+          [
+            -4.412161,
+            54.234572
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626730,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.412236,
+            54.234048
+          ],
+          [
+            -4.412082,
+            54.233992
+          ],
+          [
+            -4.412221,
+            54.233862
+          ],
+          [
+            -4.412338,
+            54.233905
+          ],
+          [
+            -4.412326,
+            54.233916
+          ],
+          [
+            -4.412363,
+            54.233929
+          ],
+          [
+            -4.412236,
+            54.234048
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626731,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.411134,
+            54.233772
+          ],
+          [
+            -4.410994,
+            54.233911
+          ],
+          [
+            -4.41112,
+            54.233955
+          ],
+          [
+            -4.41126,
+            54.233815
+          ],
+          [
+            -4.411134,
+            54.233772
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626732,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.413094,
+            54.232883
+          ],
+          [
+            -4.412857,
+            54.232935
+          ],
+          [
+            -4.412829,
+            54.232893
+          ],
+          [
+            -4.413067,
+            54.23284
+          ],
+          [
+            -4.413094,
+            54.232883
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626733,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.413274,
+            54.232828
+          ],
+          [
+            -4.413478,
+            54.232759
+          ],
+          [
+            -4.413427,
+            54.232707
+          ],
+          [
+            -4.413345,
+            54.232735
+          ],
+          [
+            -4.413315,
+            54.232704
+          ],
+          [
+            -4.413237,
+            54.232731
+          ],
+          [
+            -4.413269,
+            54.232762
+          ],
+          [
+            -4.413223,
+            54.232778
+          ],
+          [
+            -4.413274,
+            54.232828
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626734,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.413885,
+            54.232601
+          ],
+          [
+            -4.414045,
+            54.232553
+          ],
+          [
+            -4.413952,
+            54.232446
+          ],
+          [
+            -4.413855,
+            54.232475
+          ],
+          [
+            -4.41388,
+            54.232504
+          ],
+          [
+            -4.413817,
+            54.232523
+          ],
+          [
+            -4.413885,
+            54.232601
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626735,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.413601,
+            54.232661
+          ],
+          [
+            -4.413523,
+            54.232653
+          ],
+          [
+            -4.413558,
+            54.232535
+          ],
+          [
+            -4.413635,
+            54.232543
+          ],
+          [
+            -4.413601,
+            54.232661
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626736,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.411031,
+            54.232221
+          ],
+          [
+            -4.410849,
+            54.232314
+          ],
+          [
+            -4.410764,
+            54.232256
+          ],
+          [
+            -4.410946,
+            54.232164
+          ],
+          [
+            -4.411031,
+            54.232221
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626737,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.411168,
+            54.231701
+          ],
+          [
+            -4.410957,
+            54.231768
+          ],
+          [
+            -4.411039,
+            54.231856
+          ],
+          [
+            -4.411203,
+            54.231805
+          ],
+          [
+            -4.411169,
+            54.231768
+          ],
+          [
+            -4.411216,
+            54.231753
+          ],
+          [
+            -4.411168,
+            54.231701
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626738,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.410319,
+            54.232057
+          ],
+          [
+            -4.410053,
+            54.232132
+          ],
+          [
+            -4.409988,
+            54.232054
+          ],
+          [
+            -4.410254,
+            54.231979
+          ],
+          [
+            -4.410319,
+            54.232057
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596626739,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.410145,
+            54.232678
+          ],
+          [
+            -4.410008,
+            54.232772
+          ],
+          [
+            -4.409892,
+            54.232715
+          ],
+          [
+            -4.410029,
+            54.23262
+          ],
+          [
+            -4.410145,
+            54.232678
+          ]
+        ]
+      },
+      "properties": {
+        "building": "house",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
         "osm_version": 1
       }
     }

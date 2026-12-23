@@ -774,12 +774,13 @@
       },
       "properties": {
         "name": "Ballig",
+        "name:gv": "Ballig",
         "place": "farm",
         "postal_code": "IM4 5EU",
         "source": "Isle of Man Government 1:25000 map (2007)",
         "source:postal_code": "Isle of Man Government Planning Applications",
-        "osm_timestamp": "2023-03-16T22:58:40Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-22T14:36:00Z",
+        "osm_version": 5
       }
     },
     {
@@ -3304,6 +3305,26 @@
     },
     {
       "type": "Feature",
+      "id": 475394426,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.412526,
+          54.235409
+        ]
+      },
+      "properties": {
+        "name": "North Baldrine Farm",
+        "place": "farm",
+        "postal_code": "IM4 7QL",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "source:postal_code": "Isle of Man Government Planning Applications",
+        "osm_timestamp": "2026-12-22T13:02:23Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 475394453,
       "geometry": {
         "type": "Point",
@@ -5554,12 +5575,13 @@
       },
       "properties": {
         "name": "Ard Whallan",
+        "name:gv": "Ard Whallan",
         "place": "locality",
         "postal_code": "IM4 5EU",
         "source": "Isle of Man Government 1:25000 map (2007)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2023-03-16T22:58:40Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-22T14:36:00Z",
+        "osm_version": 2
       }
     },
     {
@@ -43196,10 +43218,11 @@
         "highway": "residential",
         "maxspeed": "30 mph",
         "name": "Rowan Avenue",
+        "name:gv": "Keyll Keirn",
         "postal_code": "IM7 5EN",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2024-10-01T22:40:39Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-22T13:20:41Z",
+        "osm_version": 4
       }
     },
     {
@@ -55429,9 +55452,10 @@
       "properties": {
         "highway": "residential",
         "name": "Grand Island",
+        "name:gv:signed": "no",
         "postal_code": "IM8 3UN",
-        "osm_timestamp": "2023-02-24T12:33:46Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-22T02:03:45Z",
+        "osm_version": 3
       }
     },
     {
@@ -57176,14 +57200,16 @@
         ]
       },
       "properties": {
+        "fixme": "maybe multiple terraces - Maitland at eastern end",
         "footway": "sidewalk",
         "highway": "footway",
         "name": "Maitland Terrace",
+        "name:gv:signed": "yes",
         "postal_code": "IM4 4AH",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "asphalt",
-        "osm_timestamp": "2026-01-23T23:03:21Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-22T02:32:56Z",
+        "osm_version": 4
       }
     },
     {
