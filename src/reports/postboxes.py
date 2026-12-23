@@ -26,9 +26,10 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man Postboxes"
-SHORT_TITLE = "Postboxes"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Postboxes"
+SHORT_TITLE = TITLE
 
 postboxes_file = "data/openstreetmap/outputs/postboxes/postboxes.geojson"
 

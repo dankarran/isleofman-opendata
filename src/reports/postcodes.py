@@ -24,9 +24,10 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man Postcodes"
-SHORT_TITLE = "Postcodes"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Postcodes"
+SHORT_TITLE = TITLE
 
 postcodes_dir = "data/openstreetmap/outputs/postcodes/"
 features_file = postcodes_dir + "postcodes.geojson"

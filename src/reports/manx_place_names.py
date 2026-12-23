@@ -30,7 +30,8 @@ update_dataset() makes the Wikidata Manx place names dataset (data/wikidata/outp
 places with a Wikidata item, and fetches the details that the report uses. It's run by update.py --wikidata.
 """
 
-# No separate short title: the same is used in the list of reports, headings and <title>
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
 TITLE = "Manx place names"
 SHORT_TITLE = TITLE
 

@@ -28,9 +28,10 @@ update.py --wikidata.
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man Registered Buildings"
-SHORT_TITLE = "Registered buildings"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Registered buildings"
+SHORT_TITLE = TITLE
 
 register_file = "data/gov.im/registered-buildings/outputs/register.csv"
 # only used for the details extracted from the registration PDFs, which aren't in the register itself

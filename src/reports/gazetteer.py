@@ -27,8 +27,10 @@ Each page also links to the mapping suggestions in the place, from the places.js
 suggestions report, which is built first (see reports in __init__.py).
 """
 
-TITLE = "Isle of Man gazetteer"
-SHORT_TITLE = "Gazetteer"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Gazetteer"
+SHORT_TITLE = TITLE
 
 # Where the published pages live, for the absolute og:image and og:url links share previews need
 SITE_URL = "https://dankarran.github.io/isleofman-opendata/reports/gazetteer/"

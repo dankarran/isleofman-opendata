@@ -29,8 +29,10 @@ Writes:
 """
 
 
-TITLE = "Isle of Man OpenStreetMap Notes"
-SHORT_TITLE = "OpenStreetMap notes"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "OpenStreetMap notes"
+SHORT_TITLE = TITLE
 
 notes_file = "data/openstreetmap/outputs/notes/notes.geojson"
 

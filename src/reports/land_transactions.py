@@ -45,9 +45,10 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man New Land Transactions"
-SHORT_TITLE = "New land transactions"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "New land transactions"
+SHORT_TITLE = TITLE
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
 # where the legend leaves it out to save room.
 MAP_NOTE = "Circle size: transactions at the postcode. Dashed: placed at a postcode area rather than an address. " \

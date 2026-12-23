@@ -35,9 +35,10 @@ Writes:
                   Manx street names reports use to link to them (improve.py)
 """
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man OpenStreetMap Mapping Suggestions"
-SHORT_TITLE = "Mapping suggestions"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Mapping suggestions"
+SHORT_TITLE = TITLE
 
 MODES = {"remote": "Remote", "survey": "In person"}
 MODE_TEXT = {"remote": "can be done from home (armchair mapping)",

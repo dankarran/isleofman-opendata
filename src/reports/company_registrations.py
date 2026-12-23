@@ -41,9 +41,10 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man New Company Registrations"
-SHORT_TITLE = "New company registrations"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "New company registrations"
+SHORT_TITLE = TITLE
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
 # where the legend leaves it out to save room.
 MAP_NOTE = "Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address. " \

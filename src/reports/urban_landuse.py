@@ -27,9 +27,10 @@ Writes:
 """
 
 
-# TITLE: page headings, for findability; SHORT_TITLE: <title>, the list of reports and breadcrumbs
-TITLE = "Isle of Man Urban Land Use"
-SHORT_TITLE = "Urban land use"
+# TITLE: page headings; SHORT_TITLE: <title>, the list of reports and breadcrumbs. They're the same unless a report needs
+# a longer heading.
+TITLE = "Urban land use"
+SHORT_TITLE = TITLE
 
 landuse_file = "data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson"
 
