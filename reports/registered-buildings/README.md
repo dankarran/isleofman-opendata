@@ -18,4 +18,4 @@ A map and table of the Isle of Man Government's Protected Buildings Register, sh
 
 ## How it's built
 
-Built by `src/reports/registered_buildings.py`. The buildings come from the dataset's `register.csv`, updated with `python update.py --registered-buildings`. Details such as architects and dates were extracted earlier from the registration documents, and come from its `index.csv`, so newer buildings may not have them. Wikidata answers are cached in `data/wikidata/registered-buildings.json` so the report can be rebuilt offline.
+Built by `src/reports/registered_buildings.py`. The buildings come from the dataset's `register.csv`, updated with `python update.py --registered-buildings`. Details such as architects and dates were extracted earlier from the registration documents, and come from its `index.csv`, so newer buildings may not have them. Details from Wikidata come from `data/wikidata/sources/registered-buildings.json`, updated with `python update.py --wikidata` along with a CSV [dataset](../../data/wikidata/).
