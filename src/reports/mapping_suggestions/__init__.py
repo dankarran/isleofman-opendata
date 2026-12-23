@@ -299,7 +299,8 @@ def photos_html(s):
         url = (f"https://www.mapillary.com/app/?lat={p['lat']}&lng={p['lon']}&z=18"
                f"&dateFrom={p['date']}&dateTo={p['date']}")
         items.append(f'<a href="{e(url)}">{e(p["text"])}</a> '
-                     f'<span class="muted">{p["when"]}{", 360°" if p["pano"] else ""}</span>')
+                     f'<span class="muted">{p["when"]}{", 360°" if p["pano"] else ""}'
+                     f'{", since the note was opened" if p.get("since") else ""}</span>')
     return "Mapillary photos:<br>" + "<br>".join(items) if items else ""
 
 

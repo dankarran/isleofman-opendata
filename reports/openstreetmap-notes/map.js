@@ -29,20 +29,30 @@ const map = L.map("map", {preferCanvas: true});
 L.control.scale({metric: true, imperial: true}).addTo(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+    'photo locations from <a href="https://www.mapillary.com">Mapillary</a>',
 }).addTo(map);
 map.setView([54.23, -4.55], 10);
+
+// Link to Mapillary's map where the latest photos near a note were taken, on the day they were
+function photoLink(p) {
+  if (!p) return "";
+  const url = `https://www.mapillary.com/app/?lat=${p.lat}&lng=${p.lon}&z=18&dateFrom=${p.date}&dateTo=${p.date}`;
+  const details = [p.when, p.pano && "360°", p.since && "since the note was opened"].filter(Boolean).join(", ");
+  return `<h4>Mapillary photos nearby</h4><ul class="ms-photos"><li><span aria-hidden="true">📷</span> ` +
+    `<span>${ext(url, p.text)} <span class="muted">${esc(details)}</span></span></li></ul>`;
+}
 
 function popup(n) {
   const events = n.events.map((r) => `<div class="on-reply"><span class="muted">` +
     `${DATA.actions[r.action] ? `${esc(DATA.actions[r.action])} ` : ""}${date(r.date)}</span>` +
     (r.text ? `<div class="on-text">${linkify(r.text)}</div>` : "") + `</div>`).join("");
-  return `<div class="status" style="color:${COLOURS[n.age]}">Opened ${date(n.opened)}</div>` +
+  return `<div class="ms-popup"><div class="status" style="color:${COLOURS[n.age]}">Opened ${date(n.opened)}</div>` +
     `<div class="muted">${esc(n.where)}</div>` +
-    // above the text, so they can be seen without scrolling past a long discussion
+    // the links and photos are above the text, so they can be seen without scrolling past a long discussion
     `<p class="links">${ext(`${OSM}/note/${n.id}`, "View or reply in OSM")} · ` +
-    `${ext(`${OSM}/edit#map=19/${n.lat}/${n.lon}`, "Edit the map here")}</p>` +
-    `<div class="on-reply on-text">${linkify(n.text)}</div>${events}`;
+    `${ext(`${OSM}/edit#map=19/${n.lat}/${n.lon}`, "Edit the map here")}</p>${photoLink(n.photos)}` +
+    `<div class="on-reply on-text">${linkify(n.text)}</div>${events}</div>`;
 }
 
 const byId = {};

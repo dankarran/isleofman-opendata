@@ -9,6 +9,7 @@ from src.helpers import log
 from src.reports import places as settlements
 from src.reports.updated import format_date
 from src.reports.page import breadcrumbs, map_header, page_footer, site_header
+from src.reports.mapping_suggestions.photos import NOTE_METRES, note_photos
 from src.reports.urban_landuse import SORT_SCRIPT, groups_in_order, group_key, read_place_areas, OUTSIDE, OUTSIDE_TYPE
 
 """
@@ -18,6 +19,9 @@ The notes open on the Isle of Man when they were last downloaded (src/osm_notes.
 how long ago they were opened. Each is listed under the city, town, village or hamlet it is in (see places.py), or
 the parish for one outside them. Who wrote them isn't in the dataset, so isn't shown; each links to its own page on
 openstreetmap.org, where it can be answered.
+
+A note with Mapillary photos taken near it has a link to the latest of them, which says if they were taken since the
+note was opened, as those are more likely to answer it (photos.py in mapping_suggestions).
 
 Writes:
   index.html  map of the notes, with a list that can be filtered by place, replies and text
@@ -103,6 +107,7 @@ def read_notes(source, places, parishes):
             "events": [{"date": r["date"][:10], "action": r["action"], "text": r["text"]} for r in p["replies"]],
             # closing or reopening a note without saying anything isn't a reply
             "replies": sum(1 for r in p["replies"] if r["text"]),
+            "photos": note_photos(lon, lat, p["opened"]),
             "group": place["name"] if place else group_key(parish),
             "where": place["name"] if place else f"{parish['name']} parish" if parish else "Offshore",
         })
@@ -214,6 +219,18 @@ def event_html(event):
     return f'<div class="on-reply"><span class="muted">{action}{format_date(event["date"])}</span>{text}</div>'
 
 
+def photos_html(photos):
+    """A link to Mapillary's map near a note (the same as photoLink in map.js)"""
+    if not photos:
+        return ""
+    url = (f"https://www.mapillary.com/app/?lat={photos['lat']}&lng={photos['lon']}&z=18"
+           f"&dateFrom={photos['date']}&dateTo={photos['date']}")
+    details = [photos["when"]] + (["360°"] if photos["pano"] else []) + \
+        (["since the note was opened"] if photos["since"] else [])
+    return (f'<a href="{html.escape(url)}">{html.escape(photos["text"])}</a> '
+            f'<span class="muted">{", ".join(details)}</span>')
+
+
 def list_html(summary, notes, updated):
     e = html.escape
     colours = {key: colour for key, _, colour, _ in AGES}
@@ -226,6 +243,7 @@ def list_html(summary, notes, updated):
         <td class="on-text">{linkify(n['text'])}{''.join(event_html(r) for r in n['events'])}</td>
         <td class="num">{n['replies']}</td>
         <td data-sort="{n['active']}">{format_date(n['active'])}</td>
+        <td data-sort="{n['photos']['date'] if n['photos'] else ''}">{photos_html(n['photos'])}</td>
       </tr>""")
 
     ages = Counter(n["age"] for n in notes)
@@ -242,10 +260,12 @@ def list_html(summary, notes, updated):
     <p class="pb-statuses">{legend}</p>
     <p class="muted">Source: the <a href="../../data/openstreetmap/outputs/notes/">open notes</a> dataset, from the
       OpenStreetMap API. Who wrote each note isn't included here, but is shown on its own page. The places are those in
-      the <a href="../gazetteer/index.html">gazetteer</a>.</p>
+      the <a href="../gazetteer/index.html">gazetteer</a>. The links to street-level photos are to the latest within
+      {NOTE_METRES} m of a note on <a href="https://www.mapillary.com">Mapillary</a>
+      (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
     <table class="cr-table on-table sortable">
       <thead><tr><th aria-sort="descending">Opened</th><th data-type="num">Note</th><th>Place</th><th>Text and replies</th>
-        <th class="num" data-type="num">Replies</th><th>Latest activity</th></tr></thead>
+        <th class="num" data-type="num">Replies</th><th>Latest activity</th><th>Mapillary photos</th></tr></thead>
       <tbody>
 {chr(10).join(rows)}
       </tbody>

@@ -210,8 +210,8 @@ TASKS = [
         "title": "Resolve a note",
         "mode": "remote",
         "colour": "#1b9e77",
-        "sources": ["osm"],
-        "datasets": ["osm:notes", "osm:fixme"],
+        "sources": ["osm", "mapillary"],
+        "datasets": ["osm:notes", "osm:fixme", "mapillary:sequences"],
         "summary": "Open notes left on OpenStreetMap by anyone who spotted something to check or fix (also in the "
                    "<a href=\"../openstreetmap-notes/index.html\">OpenStreetMap notes</a> report, with all their "
                    "replies), and nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag, left by a "
@@ -220,6 +220,8 @@ TASKS = [
                    "dealt with but not closed or removed.",
         "how": "Use imagery or other open data, or a visit when it needs one (a name, a sign, whether something is "
                "still there).",
+        "photo_tip": "The Mapillary photos may show the answer, more likely if they were taken since the note was "
+                     "opened.",
         "tips": {
             "note": "Read the whole note on OpenStreetMap, as it may have been answered or closed since. Make any "
                     "change to the map, then close the note, saying what you did. If it can't be resolved yet, reply "

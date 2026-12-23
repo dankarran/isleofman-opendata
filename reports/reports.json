@@ -200,11 +200,15 @@
     "slug": "openstreetmap-notes",
     "title": "Isle of Man OpenStreetMap Notes",
     "short_title": "OpenStreetMap notes",
-    "summary": "A map and sortable table of the open notes left on OpenStreetMap, such as places to check or mistakes to fix, with their replies, coloured by age.",
+    "summary": "A map and sortable table of the open notes left on OpenStreetMap, such as places to check or mistakes to fix, with their replies and links to nearby street-level photos, coloured by age.",
     "sources": [
       {
         "key": "osm",
         "label": "OpenStreetMap"
+      },
+      {
+        "key": "mapillary",
+        "label": "Mapillary"
       }
     ],
     "updated": "2026-12-23"

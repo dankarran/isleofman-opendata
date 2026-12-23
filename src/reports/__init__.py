@@ -161,10 +161,10 @@ REPORTS = [
         "slug": "openstreetmap-notes",
         "title": openstreetmap_notes.TITLE,
         "short_title": openstreetmap_notes.SHORT_TITLE,
-        "sources": ["osm"],
+        "sources": ["osm", "mapillary"],
         "description": "Open notes left on OpenStreetMap, such as places to check or mistakes to fix, by age and place.",
         "summary": "A map and sortable table of the open notes left on OpenStreetMap, such as places to check or "
-                   "mistakes to fix, with their replies, coloured by age.",
+                   "mistakes to fix, with their replies and links to nearby street-level photos, coloured by age.",
         "build": openstreetmap_notes.openstreetmap_notes,
     },
 ]

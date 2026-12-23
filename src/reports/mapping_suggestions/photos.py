@@ -4,7 +4,7 @@ from functools import lru_cache
 from shapely import STRtree
 from shapely.geometry import shape
 from shapely.ops import nearest_points, transform
-from src.reports.mapping_suggestions.metres import LAT_METRES, LON_METRES, metres
+from src.reports.mapping_suggestions.metres import LAT_METRES, LON_METRES, metres, to_metres
 
 """
 Mapillary photos near a place, from the image sequences in data/mapillary/
@@ -21,9 +21,14 @@ A suggestion's photos are a list of links, each made by link():
   when       the same day to show: "26 August 2026"
   pano       whether any of that day's photos are 360°
   lat, lon   where to open Mapillary's map
+  since      only for an open note's (note_photos): whether they were taken since it was opened
 """
 
 sequences_file = "data/mapillary/outputs/sequences/sequences.geojson"
+
+# How close to a note photos were taken: what it is about can be seen from further than a sign can be read, and the
+# note may not be exactly on it
+NOTE_METRES = 50
 
 
 class Sequences:
@@ -66,3 +71,16 @@ def link(text, point, near):
     return {"text": text, "date": day, "when": f"{taken.day} {taken:%B %Y}",
             "pano": any(p["is_pano"] for p, _ in near if p["captured_at"][:10] == day),
             "lat": round(point.y / LAT_METRES, 6), "lon": round(point.x / LON_METRES, 6)}
+
+
+def note_photos(lon, lat, opened):
+    """A link to where the latest photos near a note were taken, with whether that was since it was opened, or None"""
+    point = to_metres(lon, lat)
+    near = read_sequences().near(point, NOTE_METRES)
+    if not near:
+        return None
+    latest = max(near, key=lambda s: s[0]["captured_at"])
+    away = round(latest[1].distance(point))
+    # the day a note was opened isn't since, as the photos may be from earlier in it
+    photos = link(f"{away} m from the note" if away else "At the note", nearest_on(latest, point), near)
+    return {**photos, "since": photos["date"] > opened[:10]}
