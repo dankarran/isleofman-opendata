@@ -75,6 +75,8 @@ function askHtml(s, ask) {
     `and leave out personal details such as who lives there.</p></div>`;
 }
 
+// Whether its tags replace ones the feature has, rather than being new
+const changes = (s) => Object.keys(s.tags || {}).some((k) => k in (s.current || {}));
 // The task's tips that apply to a suggestion: those for its flags (or else its status), for all of them, and for its photos
 function tipsHtml(s) {
   const t = s.task;
@@ -96,7 +98,7 @@ function popup(s) {
   if (s.note) out += `<p>${esc(s.note)}</p>`;
   const tags = tagText(s.tags || {});
   if (tags.length) {
-    out += `<h4>Add</h4>` + tags.map((tag) =>
+    out += `<h4>${changes(s) ? "Change to" : "Add"}</h4>` + tags.map((tag) =>
       `<div class="ms-tag"><code>${esc(tag)}</code> <button type="button" data-copy="${esc(tag)}">Copy</button></div>`).join("");
     // all of them, one per line, as iD's text view of the tags takes them
     if (tags.length > 1) {
@@ -105,7 +107,7 @@ function popup(s) {
   }
   const current = Object.entries(s.current || {});
   if (current.length) {
-    out += `<table>` + current.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("") + `</table>`;
+    out += `${changes(s) ? "<h4>Now</h4>" : ""}<table>` + current.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("") + `</table>`;
   }
   if ((s.evidence || []).length) {
     out += `<h4>Seen in</h4><ul>` + s.evidence.map((e) =>
@@ -129,7 +131,7 @@ function popup(s) {
     : `${OSM}/edit?editor=id&${first.type}=${first.id}`;
   out += `<p class="links">View: ${features}<br>` +
     `${ext(editUrl, "Edit in iD")} · ` +
-    `<a href="${esc(josmUrl(s))}" class="josm">${tags.length ? "Add in JOSM" : "Open in JOSM"}</a></p></div>`;
+    `<a href="${esc(josmUrl(s))}" class="josm">${!tags.length ? "Open" : changes(s) ? "Change" : "Add"} in JOSM</a></p></div>`;
   return out;
 }
 
