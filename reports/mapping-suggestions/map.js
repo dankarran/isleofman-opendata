@@ -57,7 +57,7 @@ function photoLinks(photos) {
   return `<h4>Mapillary photos nearby</h4><ul class="ms-photos">` + photos.map((p) =>
     `<li><span aria-hidden="true">📷</span> <span>` +
     ext(`https://www.mapillary.com/app/?lat=${p.lat}&lng=${p.lon}&z=18&dateFrom=${p.date}&dateTo=${p.date}`, p.text) +
-    ` <span class="muted">${esc(p.when)}${p.pano ? ", 360°" : ""}</span></span></li>`).join("") + `</ul>`;
+    ` <span class="muted">${esc(p.when)}${p.pano ? ", 360°" : ""}${p.since ? ", since the note was opened" : ""}</span></span></li>`).join("") + `</ul>`;
 }
 
 // For someone who knows the answer but doesn't edit the map: a question, the start of a note to copy (OpenStreetMap's
