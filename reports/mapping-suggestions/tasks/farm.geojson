@@ -672,25 +672,6 @@
    "type": "Feature",
    "properties": {
     "task": "farm",
-    "title": "Ballaterson Farm",
-    "note": "The farm node Ballaterson Farm is inside this farmyard, which has no name.",
-    "osm": "way/112609001",
-    "status": "name-farmyard",
-    "tag:name": "Ballaterson Farm",
-    "current:landuse": "farmyard"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.548769,
-     54.312928
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "farm",
     "title": "Ballathoar",
     "note": "The farm node Ballathoar is 47 m from this farmyard, which has no name.",
     "osm": "way/1595934259",
@@ -906,6 +887,7 @@
     "osm": "way/922486065",
     "status": "name-farmyard",
     "tag:name": "Creg-na-molt",
+    "tag:name:gv": "Creg-na-molt",
     "current:landuse": "farmyard"
    },
    "geometry": {
@@ -2313,25 +2295,6 @@
     "coordinates": [
      -4.406575,
      54.364176
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "farm",
-    "title": "Ballaguinnea Mooar",
-    "note": "No farmyard (landuse=farmyard) around the farm node or within 100 m of it. 10 buildings mapped within 150 m.",
-    "osm": "node/475393746",
-    "status": "draw-farmyard",
-    "current:place": "farm",
-    "current:name": "Ballaguinnea Mooar"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.558448,
-     54.17201
     ]
    }
   },
@@ -5982,7 +5945,8 @@
     "osm": "node/475393671",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Berrag"
+    "current:name": "Berrag",
+    "current:name:gv": "Berrag"
    },
    "geometry": {
     "type": "Point",
@@ -7028,6 +6992,7 @@
     "status": "draw-farmyard",
     "current:place": "farm",
     "current:name": "Ballig",
+    "current:name:gv": "Ballig",
     "current:postal_code": "IM4 5EU"
    },
    "geometry": {
@@ -11372,7 +11337,8 @@
     "osm": "node/475393283",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Broughjairg Beg"
+    "current:name": "Broughjairg Beg",
+    "current:name:gv": "Broughjairg Beg"
    },
    "geometry": {
     "type": "Point",
@@ -11391,7 +11357,8 @@
     "osm": "node/475392801",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Broughjairg Mooar"
+    "current:name": "Broughjairg Mooar",
+    "current:name:gv": "Broughjairg Mooar"
    },
    "geometry": {
     "type": "Point",
@@ -11429,7 +11396,8 @@
     "osm": "node/475393612",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Cardle Veg"
+    "current:name": "Cardle Veg",
+    "current:name:gv": "Cardle Veg"
    },
    "geometry": {
     "type": "Point",
@@ -11586,7 +11554,8 @@
     "osm": "node/475394398",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Close-e-caley"
+    "current:name": "Close-e-caley",
+    "current:name:gv": "Close-e-caley"
    },
    "geometry": {
     "type": "Point",
@@ -11798,7 +11767,8 @@
     "osm": "node/475393418",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Croit-ny-phurt"
+    "current:name": "Croit-ny-phurt",
+    "current:name:gv": "Croit-ny-phurt"
    },
    "geometry": {
     "type": "Point",
@@ -13011,25 +12981,6 @@
    "type": "Feature",
    "properties": {
     "task": "farm",
-    "title": "North Baldrine Farm",
-    "note": "No farmyard (landuse=farmyard) around the farm node or within 100 m of it. No buildings mapped within 150 m either.",
-    "osm": "node/475394426",
-    "status": "draw-farmyard",
-    "current:place": "farm",
-    "current:name": "North Baldrine Farm"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.412526,
-     54.235409
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "farm",
     "title": "Northop",
     "note": "No farmyard (landuse=farmyard) around the farm node or within 100 m of it. No buildings mapped within 150 m either.",
     "osm": "node/475393237",
@@ -13488,7 +13439,8 @@
     "osm": "node/475395110",
     "status": "draw-farmyard",
     "current:place": "farm",
-    "current:name": "Shellagh Vane"
+    "current:name": "Shellagh Vane",
+    "current:name:gv": "Shellagh Vane"
    },
    "geometry": {
     "type": "Point",
@@ -14926,7 +14878,8 @@
     "tag:postal_code": "IM7 3BS",
     "tag:source:postal_code": "Isle of Man Government Land Registry Land Transactions",
     "current:place": "farm",
-    "current:name": "Berrag"
+    "current:name": "Berrag",
+    "current:name:gv": "Berrag"
    },
    "geometry": {
     "type": "Point",
@@ -15032,7 +14985,8 @@
     "tag:postal_code": "IM7 3BU",
     "tag:source:postal_code": "Isle of Man Government Land Registry Land Transactions",
     "current:place": "farm",
-    "current:name": "Close-e-caley"
+    "current:name": "Close-e-caley",
+    "current:name:gv": "Close-e-caley"
    },
    "geometry": {
     "type": "Point",
@@ -15421,27 +15375,6 @@
     "coordinates": [
      -4.682461,
      54.206202
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "farm",
-    "title": "North Baldrine Farm",
-    "note": "High confidence: 202 m from a feature with IM4 7QL.",
-    "osm": "node/475394426",
-    "status": "postcode",
-    "tag:postal_code": "IM4 7QL",
-    "tag:source:postal_code": "Isle of Man Government Planning Applications",
-    "current:place": "farm",
-    "current:name": "North Baldrine Farm"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.412526,
-     54.235409
     ]
    }
   },
@@ -20552,6 +20485,25 @@
     "coordinates": [
      -4.347368,
      54.262202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "farm",
+    "title": "North Baldrine Farm",
+    "note": "0.14 hectares, with no buildings mapped in it.",
+    "osm": "way/1596626728",
+    "status": "buildings",
+    "current:landuse": "farmyard",
+    "current:name": "North Baldrine Farm"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.41248,
+     54.235261
     ]
    }
   },
