@@ -18,6 +18,7 @@ on:
       - "src/page_layout.py"
       - ".github/scripts/sitemap.py"
       - ".github/scripts/share_tags.py"
+      - ".github/scripts/favicon_links.py"
   workflow_dispatch:
 
 permissions:
@@ -65,6 +66,9 @@ jobs:
 
       - name: Add tags for previews of shared links
         run: python3 main/.github/scripts/share_tags.py site
+
+      - name: Add links to the site's icon
+        run: python3 main/.github/scripts/favicon_links.py site
 
       - name: Version asset links
         # map.js -> map.js?v=<hash>, so browsers fetch changed scripts and styles straight away
