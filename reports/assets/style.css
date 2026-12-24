@@ -299,6 +299,13 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
   aside .cr-controls { flex-wrap: nowrap; padding: 0.4rem 0.75rem 0; }
   aside .cr-controls select { flex: 0 1 auto; min-width: 0; max-width: 30%; }
   aside .cr-controls #filter { flex: 1 1 6em; margin: 0; }
+  /* four of them take two rows of two */
+  aside .cr-controls:has(> :nth-child(4)) { flex-wrap: wrap; }
+  aside .cr-controls:has(> :nth-child(4)) > select, aside .cr-controls:has(> :nth-child(4)) > #filter { flex: 1 1 40%; max-width: none; }
+}
+/* Safari on iPhones and iPads zooms the page in when a field with text smaller than 16px is used, and leaves it zoomed */
+@media (max-width: 700px), (pointer: coarse) {
+  input[type="search"], select { font-size: 16px !important; }
 }
 .cr-count { margin: 0 1rem 0.3rem; }
 .cr-items li > span:last-child { flex: 1; min-width: 0; }
@@ -362,11 +369,6 @@ aside .cr-controls #filter { flex: 1 1 100%; min-width: 0; margin: 0 0 0.2rem; p
 #legend .dot.ad-suggested { box-sizing: border-box; border: 2px solid var(--link); background: var(--bg); }
 .ad-controls select { flex: 1 1 100%; min-width: 0; }
 .ad-table th { white-space: normal; vertical-align: bottom; }
-@media (max-width: 700px) {
-  /* two rows of two */
-  aside .ad-controls { flex-wrap: wrap; }
-  aside .ad-controls select, aside .ad-controls #filter { flex: 1 1 40%; max-width: none; }
-}
 
 /* Gazetteer */
 #streets.gz-streets li > span:first-child { flex: 1; min-width: 0; }
