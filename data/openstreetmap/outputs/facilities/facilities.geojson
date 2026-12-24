@@ -32708,7 +32708,9 @@
       "properties": {
         "addr:city": "Laxey",
         "addr:country": "IM",
+        "addr:housename": "White House Building",
         "addr:postcode": "IM4 7BE",
+        "addr:street": "Main Road",
         "brand": "Co-op Food",
         "brand:wikidata": "Q3277439",
         "building": "yes",
@@ -32725,8 +32727,8 @@
         "source": "Bing",
         "website": "https://www.coop.co.uk/store-finder/IM4-7BE/white-house-building",
         "@id": "way/184773188",
-        "@timestamp": "2025-05-14T22:27:53Z",
-        "@version": 9
+        "@timestamp": "2026-12-23T16:11:24Z",
+        "@version": 10
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -38518,12 +38520,13 @@
         "check_date": "2025-08-25",
         "check_date:compressed_air": "2025-08-25",
         "compressed_air": "yes",
+        "contact:facebook": "https://www.facebook.com/p/EVF-Todays-Express-Laxey-100063501133317",
         "mapillary": "3920623684717330",
         "name": "EVF",
         "source": "Bing",
         "@id": "way/233925089",
-        "@timestamp": "2025-10-13T14:01:58Z",
-        "@version": 5
+        "@timestamp": "2026-12-23T16:11:24Z",
+        "@version": 6
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -49065,6 +49068,9 @@
       "type": "Feature",
       "id": "way/233925088",
       "properties": {
+        "addr:city": "Laxey",
+        "addr:housenumber": "1",
+        "addr:street": "New Road",
         "building": "retail",
         "contact:facebook": "JjRibbons",
         "email": "jj-ribbons@manx.net",
@@ -49073,8 +49079,8 @@
         "phone": "+44 1624 679837",
         "shop": "craft",
         "@id": "way/233925088",
-        "@timestamp": "2023-08-24T23:23:01Z",
-        "@version": 5
+        "@timestamp": "2026-12-23T16:11:24Z",
+        "@version": 6
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -52737,52 +52743,6 @@
               [
                 -4.3985267,
                 54.2288389
-              ]
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/233925093",
-      "properties": {
-        "name": "Laxey Car Centre",
-        "phone": "+44 1624 860299;+44 1624 249353",
-        "shop": "car",
-        "source": "Bing",
-        "@id": "way/233925093",
-        "@timestamp": "2013-08-18T01:29:06Z",
-        "@version": 1
-      },
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -4.4064622,
-                54.2321573
-              ],
-              [
-                -4.4062931,
-                54.2321222
-              ],
-              [
-                -4.4062092,
-                54.2321072
-              ],
-              [
-                -4.4060697,
-                54.2323244
-              ],
-              [
-                -4.4061773,
-                54.2323475
-              ],
-              [
-                -4.4064622,
-                54.2321573
               ]
             ]
           ]
@@ -63562,6 +63522,98 @@
               [
                 -4.4534285,
                 54.1774216
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/58730910",
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housename": "Opul Centre",
+        "addr:postcode": "IM1 2EZ",
+        "addr:street": "Loch Promenade",
+        "building": "yes",
+        "name": "Opul Centre",
+        "old_name": "Tower House",
+        "shop": "mall",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "@id": "way/58730910",
+        "@timestamp": "2026-12-23T16:28:28Z",
+        "@version": 7
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -4.4789439,
+                54.1533437
+              ],
+              [
+                -4.4789271,
+                54.1533429
+              ],
+              [
+                -4.4789332,
+                54.1533141
+              ],
+              [
+                -4.4787172,
+                54.1533083
+              ],
+              [
+                -4.4786951,
+                54.1533077
+              ],
+              [
+                -4.4785067,
+                54.1533027
+              ],
+              [
+                -4.4785073,
+                54.1536971
+              ],
+              [
+                -4.4785187,
+                54.1537118
+              ],
+              [
+                -4.4788486,
+                54.1537189
+              ],
+              [
+                -4.4788797,
+                54.1537002
+              ],
+              [
+                -4.4789036,
+                54.1536035
+              ],
+              [
+                -4.4788891,
+                54.153603
+              ],
+              [
+                -4.4788937,
+                54.1535791
+              ],
+              [
+                -4.4789063,
+                54.1535796
+              ],
+              [
+                -4.4789202,
+                54.1534738
+              ],
+              [
+                -4.4789439,
+                54.1533437
               ]
             ]
           ]
@@ -80828,6 +80880,54 @@
     },
     {
       "type": "Feature",
+      "id": "way/233925093",
+      "properties": {
+        "name": "SkillanNaylor Car Company",
+        "old_name": "Laxey Car Centre",
+        "phone": "+44 1624 626200",
+        "shop": "car",
+        "source": "Bing",
+        "website": "https://sncc.im",
+        "@id": "way/233925093",
+        "@timestamp": "2026-12-23T16:11:24Z",
+        "@version": 2
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -4.4064622,
+                54.2321573
+              ],
+              [
+                -4.4062931,
+                54.2321222
+              ],
+              [
+                -4.4062092,
+                54.2321072
+              ],
+              [
+                -4.4060697,
+                54.2323244
+              ],
+              [
+                -4.4061773,
+                54.2323475
+              ],
+              [
+                -4.4064622,
+                54.2321573
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/920129876",
       "properties": {
         "leisure": "sports_centre",
@@ -81093,15 +81193,16 @@
         "addr:city": "Port Erin",
         "addr:country": "IM",
         "addr:housenumber": "36",
-        "addr:postcode": "IM9 6AE",
+        "addr:postcode": "IM9 6AQ",
         "addr:street": "Church Road",
         "building": "retail",
         "name": "Soaral",
         "shop": "perfumery",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "website": "https://soaral.im",
         "@id": "way/1152668733",
-        "@timestamp": "2023-09-04T14:59:24Z",
-        "@version": 4
+        "@timestamp": "2026-12-23T21:20:58Z",
+        "@version": 5
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -95282,14 +95383,15 @@
         "building:colour": "white",
         "building:levels": "1",
         "building:material": "plaster",
+        "contact:facebook": "https://www.facebook.com/p/EVF-Todays-Express-Laxey-100063501133317",
         "name": "Today's Express",
         "roof:orientation": "along",
         "roof:shape": "gabled",
         "shop": "convenience",
         "source": "Bing",
         "@id": "way/184773189",
-        "@timestamp": "2023-08-18T20:15:28Z",
-        "@version": 5
+        "@timestamp": "2026-12-23T16:11:24Z",
+        "@version": 6
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -95576,95 +95678,6 @@
               [
                 -4.4791452,
                 54.148384
-              ]
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "way/58730910",
-      "properties": {
-        "addr:city": "Douglas",
-        "addr:country": "IM",
-        "addr:housename": "Tower House",
-        "addr:street": "Castle Street",
-        "building": "yes",
-        "name": "Tower House",
-        "shop": "mall",
-        "@id": "way/58730910",
-        "@timestamp": "2022-10-26T16:28:30Z",
-        "@version": 6
-      },
-      "geometry": {
-        "type": "MultiPolygon",
-        "coordinates": [
-          [
-            [
-              [
-                -4.4789439,
-                54.1533437
-              ],
-              [
-                -4.4789271,
-                54.1533429
-              ],
-              [
-                -4.4789332,
-                54.1533141
-              ],
-              [
-                -4.4787172,
-                54.1533083
-              ],
-              [
-                -4.4786951,
-                54.1533077
-              ],
-              [
-                -4.4785067,
-                54.1533027
-              ],
-              [
-                -4.4785073,
-                54.1536971
-              ],
-              [
-                -4.4785187,
-                54.1537118
-              ],
-              [
-                -4.4788486,
-                54.1537189
-              ],
-              [
-                -4.4788797,
-                54.1537002
-              ],
-              [
-                -4.4789036,
-                54.1536035
-              ],
-              [
-                -4.4788891,
-                54.153603
-              ],
-              [
-                -4.4788937,
-                54.1535791
-              ],
-              [
-                -4.4789063,
-                54.1535796
-              ],
-              [
-                -4.4789202,
-                54.1534738
-              ],
-              [
-                -4.4789439,
-                54.1533437
               ]
             ]
           ]
@@ -100635,6 +100648,7 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "6",
+        "addr:postcode": "IM1 2BE",
         "addr:street": "Market Hill",
         "building": "yes",
         "building:colour": "cream",
@@ -100643,9 +100657,10 @@
         "name": "Ye Olde Toy & Model Shop",
         "shop": "model;toys",
         "source": "Bing;photograph",
+        "source:addr:postcode": "Isle of Man Government Planning Applications",
         "@id": "way/186415878",
-        "@timestamp": "2022-11-25T17:56:51Z",
-        "@version": 4
+        "@timestamp": "2026-12-23T01:05:15Z",
+        "@version": 5
       },
       "geometry": {
         "type": "MultiPolygon",

@@ -2090,11 +2090,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housename": "Laureston Manor",
+        "addr:postcode": "IM2 5DD",
         "addr:street": "Ballaquayle Road",
         "fixme": "check this is the actual manor",
-        "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2024-06-25T12:37:05Z",
-        "osm_version": 1
+        "source:addr:housename": "mapillary",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-23T00:58:30Z",
+        "osm_version": 2
       }
     },
     {
@@ -2724,12 +2726,16 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
         "addr:housenumber": "43",
+        "addr:postcode": "IM2 6ET",
         "addr:street": "Cronk Y Berry",
         "fixme": "check number",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2026-04-15T22:35:53Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-23T11:28:05Z",
+        "osm_version": 2
       }
     },
     {
@@ -20871,6 +20877,47 @@
     },
     {
       "type": "Feature",
+      "id": 1249659062,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.403909,
+            54.217013
+          ],
+          [
+            -4.403921,
+            54.217088
+          ],
+          [
+            -4.403743,
+            54.217098
+          ],
+          [
+            -4.40373,
+            54.217023
+          ],
+          [
+            -4.403909,
+            54.217013
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Laxey",
+        "addr:country": "IM",
+        "addr:housename": "Callow's Croft",
+        "addr:postcode": "IM4 7HG",
+        "addr:street": "Church Road",
+        "building": "house",
+        "fixme": "split into two and check naming",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-23T10:15:08Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1271586404,
       "geometry": {
         "type": "LineString",
@@ -24133,6 +24180,68 @@
         "fixme": "check connection",
         "highway": "footway",
         "osm_timestamp": "2026-12-04T15:05:32Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1596780557,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.637952,
+            54.179466
+          ],
+          [
+            -4.637823,
+            54.17949
+          ],
+          [
+            -4.637682,
+            54.179486
+          ],
+          [
+            -4.637263,
+            54.179369
+          ],
+          [
+            -4.636992,
+            54.179319
+          ],
+          [
+            -4.636704,
+            54.179291
+          ],
+          [
+            -4.636354,
+            54.179246
+          ],
+          [
+            -4.636134,
+            54.179168
+          ],
+          [
+            -4.635717,
+            54.179122
+          ],
+          [
+            -4.635116,
+            54.179089
+          ],
+          [
+            -4.634101,
+            54.179103
+          ]
+        ]
+      },
+      "properties": {
+        "designation": "public_footpath",
+        "fixme": "is path now separated from driveway on northern sie of hedge?",
+        "foot": "designated",
+        "highway": "track",
+        "source": "Isle of Man Government 1:25000 map",
+        "osm_timestamp": "2026-12-23T01:27:24Z",
         "osm_version": 1
       }
     }

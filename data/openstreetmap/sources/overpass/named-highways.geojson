@@ -19154,6 +19154,10 @@
             54.216288
           ],
           [
+            -4.404312,
+            54.216242
+          ],
+          [
             -4.404358,
             54.216195
           ],
@@ -19202,8 +19206,8 @@
         "name": "Lonan Church Road",
         "ref": "B12",
         "surface": "asphalt",
-        "osm_timestamp": "2024-10-08T19:23:23Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-23T10:15:08Z",
+        "osm_version": 9
       }
     },
     {
@@ -35986,6 +35990,10 @@
             54.231981
           ],
           [
+            -4.4069,
+            54.231942
+          ],
+          [
             -4.406859,
             54.231929
           ]
@@ -35998,8 +36006,8 @@
         "maxspeed": "30 mph",
         "name": "Stoney Road",
         "surface": "paved",
-        "osm_timestamp": "2024-10-08T12:52:33Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-23T16:11:24Z",
+        "osm_version": 5
       }
     },
     {
@@ -91552,6 +91560,10 @@
             54.178879
           ],
           [
+            -4.63407,
+            54.178845
+          ],
+          [
             -4.633936,
             54.178629
           ],
@@ -91607,8 +91619,8 @@
         "name": "Lhoobs Road",
         "psv": "no",
         "source:name": "Isle of Man Government 1:25000 map",
-        "osm_timestamp": "2026-06-16T10:52:58Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-23T01:27:24Z",
+        "osm_version": 8
       }
     },
     {
@@ -110477,6 +110489,10 @@
             54.098055
           ],
           [
+            -4.705781,
+            54.097883
+          ],
+          [
             -4.706159,
             54.097721
           ],
@@ -110491,8 +110507,8 @@
         "maxspeed": "20 mph",
         "name": "Croit ny Glionney",
         "name:gv": "Croit ny Glionney",
-        "osm_timestamp": "2023-06-29T18:54:14Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-23T15:03:06Z",
+        "osm_version": 10
       }
     },
     {
@@ -111505,6 +111521,10 @@
             54.231262
           ],
           [
+            -4.400833,
+            54.230891
+          ],
+          [
             -4.400794,
             54.230868
           ],
@@ -111576,8 +111596,8 @@
         "ref": "A2",
         "sidewalk:right": "separate",
         "surface": "asphalt",
-        "osm_timestamp": "2026-09-09T19:32:03Z",
-        "osm_version": 16
+        "osm_timestamp": "2026-12-23T11:07:41Z",
+        "osm_version": 17
       }
     },
     {
@@ -117471,8 +117491,16 @@
             54.232831
           ],
           [
+            -4.406927,
+            54.23278
+          ],
+          [
             -4.406897,
             54.232721
+          ],
+          [
+            -4.406864,
+            54.232565
           ],
           [
             -4.40685,
@@ -117514,8 +117542,8 @@
         "name:gv": "Bayr Vall Dowin",
         "ref": "D31",
         "surface": "paved",
-        "osm_timestamp": "2026-03-14T00:05:02Z",
-        "osm_version": 12
+        "osm_timestamp": "2026-12-23T16:11:24Z",
+        "osm_version": 13
       }
     },
     {
@@ -120870,8 +120898,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.4076,
-            54.238532
+            -4.407648,
+            54.23857
           ],
           [
             -4.407811,
@@ -136871,8 +136899,9 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Close Cairbre",
-        "osm_timestamp": "2025-10-31T14:59:59Z",
-        "osm_version": 9
+        "name:gv": "Close Cairbre",
+        "osm_timestamp": "2026-12-23T16:56:43Z",
+        "osm_version": 10
       }
     },
     {
@@ -147536,6 +147565,92 @@
         "surface": "paved",
         "osm_timestamp": "2025-02-12T00:06:24Z",
         "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38754245,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.406429,
+            54.231694
+          ],
+          [
+            -4.40637,
+            54.231786
+          ],
+          [
+            -4.406236,
+            54.231991
+          ],
+          [
+            -4.40622,
+            54.232017
+          ],
+          [
+            -4.406051,
+            54.232287
+          ],
+          [
+            -4.405996,
+            54.232409
+          ],
+          [
+            -4.405978,
+            54.232546
+          ],
+          [
+            -4.405975,
+            54.232633
+          ],
+          [
+            -4.405979,
+            54.232709
+          ],
+          [
+            -4.405991,
+            54.232812
+          ],
+          [
+            -4.405994,
+            54.232897
+          ],
+          [
+            -4.405998,
+            54.232957
+          ],
+          [
+            -4.406001,
+            54.232996
+          ],
+          [
+            -4.40601,
+            54.233042
+          ],
+          [
+            -4.406032,
+            54.233145
+          ],
+          [
+            -4.406063,
+            54.23328
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "trunk",
+        "lanes": "2",
+        "lit": "yes",
+        "loc_name": "Main Road",
+        "maxspeed": "20 mph",
+        "name": "New Road",
+        "ref": "A2",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-23T16:11:24Z",
+        "osm_version": 16
       }
     },
     {
@@ -186091,13 +186206,15 @@
         "highway": "primary",
         "lanes": "2",
         "name": "Sound Road",
+        "name:en": "Sound Road",
+        "name:gv": "Raad Cheyllys",
         "ref": "A31",
         "sidewalk": "no",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2023-08-22T19:59:37Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-22T21:57:32Z",
+        "osm_version": 10
       }
     },
     {
@@ -216051,16 +216168,20 @@
             54.212769
           ],
           [
-            -4.406605,
-            54.213012
+            -4.406585,
+            54.213
           ],
           [
-            -4.406368,
+            -4.406349,
             54.213572
           ],
           [
-            -4.406163,
-            54.213855
+            -4.406259,
+            54.213734
+          ],
+          [
+            -4.406142,
+            54.213898
           ],
           [
             -4.405811,
@@ -216080,13 +216201,13 @@
         "highway": "trunk",
         "lanes": "2",
         "maxspeed": "30 mph",
-        "name": "Laxey road",
+        "name": "Laxey Road",
         "ref": "A2",
         "sidewalk": "no",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "asphalt",
-        "osm_timestamp": "2026-09-09T19:32:09Z",
-        "osm_version": 12
+        "osm_timestamp": "2026-12-23T10:15:08Z",
+        "osm_version": 13
       }
     },
     {
@@ -232401,6 +232522,40 @@
         "name": "Lower Rencell",
         "osm_timestamp": "2026-03-14T00:04:41Z",
         "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 438325872,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.406063,
+            54.23328
+          ],
+          [
+            -4.406099,
+            54.233473
+          ],
+          [
+            -4.406099,
+            54.233508
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "trunk",
+        "lanes": "2",
+        "lit": "yes",
+        "loc_name": "Main Road",
+        "maxspeed": "20 mph",
+        "name": "New Road",
+        "ref": "A2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-23T16:11:24Z",
+        "osm_version": 6
       }
     },
     {
@@ -321560,6 +321715,10 @@
             54.231271
           ],
           [
+            -4.400868,
+            54.230878
+          ],
+          [
             -4.400838,
             54.230861
           ],
@@ -321625,8 +321784,8 @@
         "footway": "sidewalk",
         "highway": "footway",
         "name": "Ramsey Road",
-        "osm_timestamp": "2026-07-31T11:10:14Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-23T11:07:41Z",
+        "osm_version": 5
       }
     },
     {
@@ -358560,20 +358719,20 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.701057,
-            54.100849
+            -4.700988,
+            54.100899
           ],
           [
-            -4.701438,
-            54.100724
+            -4.701419,
+            54.100711
           ],
           [
-            -4.701653,
-            54.100637
+            -4.701639,
+            54.100624
           ],
           [
-            -4.702646,
-            54.100344
+            -4.702622,
+            54.100323
           ],
           [
             -4.702816,
