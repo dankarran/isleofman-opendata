@@ -1,4 +1,4 @@
-// The header and legend of a full-screen map page, shared by every map report (see map_header in src/reports/page.py).
+// The header, legend and locate button of a full-screen map page, shared by every map report (see map_header in src/reports/page.py).
 // Loaded straight after the header, before the rest of the page.
 
 // On narrow screens the report's intro is folded away behind the 'i' button
@@ -65,3 +65,65 @@ document.addEventListener("DOMContentLoaded", function () {
     check();
   });
 });
+
+// Adds a button under a map's zoom control that shows where you are: a dot, with a circle for how accurate it is. The
+// browser asks for permission the first time. Called by each map's own script once it has made its map, as Leaflet is
+// loaded after this.
+function addLocateControl(map) {
+  var ISLAND = L.latLngBounds([53.95, -5.0], [54.5, -4.2]);
+  var control = L.control({position: "topleft"});
+  var here = L.layerGroup().addTo(map);
+  var button, message, timer;
+
+  function say(text) {
+    clearTimeout(timer);
+    message.textContent = text;
+    if (text) timer = setTimeout(function () { say(""); }, 6000);
+  }
+  function busy(on) {
+    button.classList.toggle("locating", on);
+    button.setAttribute("aria-busy", on);
+  }
+
+  control.onAdd = function () {
+    var box = L.DomUtil.create("div", "leaflet-bar locate");
+    button = L.DomUtil.create("a", "", box);
+    button.href = "#";
+    button.title = "Show my location";
+    button.setAttribute("role", "button");
+    button.setAttribute("aria-label", "Show my location");
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/>' +
+      '<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>';
+    message = L.DomUtil.create("span", "locate-message", box);
+    message.setAttribute("role", "status");
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.on(button, "click", function (e) {
+      L.DomEvent.preventDefault(e);
+      if (button.classList.contains("locating")) return;
+      say("");
+      busy(true);
+      map.locate({enableHighAccuracy: true, timeout: 15000, maximumAge: 30000});
+    });
+    return box;
+  };
+  control.addTo(map);
+
+  map.on("locationfound", function (e) {
+    busy(false);
+    here.clearLayers();
+    if (!ISLAND.contains(e.latlng)) {
+      say("You don’t seem to be on the Isle of Man");
+      return;
+    }
+    L.circle(e.latlng, {radius: e.accuracy, color: "#1a73e8", weight: 1, fillOpacity: 0.12, interactive: false}).addTo(here);
+    L.circleMarker(e.latlng, {radius: 7, color: "#fff", weight: 2, fillColor: "#1a73e8", fillOpacity: 1, interactive: false}).addTo(here);
+    pageHash.keepOut(map, e.latlng);
+    // Close enough to see the streets around, or all of the circle if that's larger, without zooming out
+    map.setView(e.latlng, Math.max(map.getZoom(), Math.min(16, map.getBoundsZoom(e.bounds))));
+  });
+  map.on("locationerror", function (e) {
+    busy(false);
+    say(e.code === 1 ? "Location is blocked in your browser’s settings" : "Couldn’t find your location");
+  });
+}
