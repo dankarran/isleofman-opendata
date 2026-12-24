@@ -66,32 +66,71 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// Adds a button under a map's zoom control that shows where you are: a dot, with a circle for how accurate it is. The
-// browser asks for permission the first time. Called by each map's own script once it has made its map, as Leaflet is
-// loaded after this.
+// Adds a button under a map's zoom control that shows where you are: a dot, with a circle for how accurate it is, which
+// keeps up as you move until the button is pressed again. The map follows the dot until you drag it or go to something
+// else on it. The dot then still moves, and if it's out of view the button goes back to it instead of turning it off.
+// The browser asks for permission the first time. Called by each map's own script once it has made its map, as Leaflet
+// is loaded after this.
 function addLocateControl(map) {
   var ISLAND = L.latLngBounds([53.95, -5.0], [54.5, -4.2]);
   var control = L.control({position: "topleft"});
-  var here = L.layerGroup().addTo(map);
+  var here = L.layerGroup();
+  var circle = L.circle([0, 0], {radius: 0, color: "#1a73e8", weight: 1, fillOpacity: 0.12, interactive: false});
+  var dot = L.circleMarker([0, 0], {radius: 7, color: "#fff", weight: 2, fillColor: "#1a73e8", fillOpacity: 1, interactive: false});
   var button, message, timer;
+  var on = false;         // watching for the position
+  var position = null;    // the last one found since it was turned on
+  var following = false;  // the map moves with it
+  var ownMove = false;    // the map is being moved from here
 
   function say(text) {
     clearTimeout(timer);
     message.textContent = text;
     if (text) timer = setTimeout(function () { say(""); }, 6000);
   }
-  function busy(on) {
-    button.classList.toggle("locating", on);
-    button.setAttribute("aria-busy", on);
+  function outOfView() {
+    return !!position && !map.getBounds().contains(position);
+  }
+  function show() {
+    var label = !on ? "Show my location" : outOfView() ? "Go back to my location" : "Stop showing my location";
+    button.classList.toggle("locating", on && !position);
+    button.classList.toggle("on", on && !!position);
+    button.classList.toggle("following", on && !!position && following);
+    button.setAttribute("aria-busy", on && !position);
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+  function start() {
+    on = following = true;
+    position = null;
+    say("");
+    show();
+    map.locate({watch: true, enableHighAccuracy: true, timeout: 15000, maximumAge: 5000});
+  }
+  function stop(why) {
+    map.stopLocate();
+    on = following = false;
+    position = null;
+    here.clearLayers().remove();
+    say(why || "");
+    show();
+  }
+  function unfollow() {
+    if (!following || !position) return;
+    following = false;
+    show();
+  }
+  function goTo(latlng, zoom) {
+    ownMove = true;
+    map.setView(latlng, zoom);
+    ownMove = false;
   }
 
   control.onAdd = function () {
     var box = L.DomUtil.create("div", "leaflet-bar locate");
     button = L.DomUtil.create("a", "", box);
     button.href = "#";
-    button.title = "Show my location";
     button.setAttribute("role", "button");
-    button.setAttribute("aria-label", "Show my location");
     button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
       'stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/>' +
       '<circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>';
@@ -100,30 +139,51 @@ function addLocateControl(map) {
     L.DomEvent.disableClickPropagation(box);
     L.DomEvent.on(button, "click", function (e) {
       L.DomEvent.preventDefault(e);
-      if (button.classList.contains("locating")) return;
-      say("");
-      busy(true);
-      map.locate({enableHighAccuracy: true, timeout: 15000, maximumAge: 30000});
+      if (!on) start();
+      else if (outOfView()) {
+        following = true;
+        goTo(position, map.getZoom());
+        show();
+      } else stop();
     });
+    show();
     return box;
   };
   control.addTo(map);
 
   map.on("locationfound", function (e) {
-    busy(false);
-    here.clearLayers();
+    if (!on) return;
     if (!ISLAND.contains(e.latlng)) {
-      say("You don’t seem to be on the Isle of Man");
+      stop("You don’t seem to be on the Isle of Man");
       return;
     }
-    L.circle(e.latlng, {radius: e.accuracy, color: "#1a73e8", weight: 1, fillOpacity: 0.12, interactive: false}).addTo(here);
-    L.circleMarker(e.latlng, {radius: 7, color: "#fff", weight: 2, fillColor: "#1a73e8", fillOpacity: 1, interactive: false}).addTo(here);
-    pageHash.keepOut(map, e.latlng);
-    // Close enough to see the streets around, or all of the circle if that's larger, without zooming out
-    map.setView(e.latlng, Math.max(map.getZoom(), Math.min(16, map.getBoundsZoom(e.bounds))));
+    var first = !position;
+    position = e.latlng;
+    circle.setLatLng(position).setRadius(e.accuracy);
+    dot.setLatLng(position);
+    if (first) here.addLayer(circle).addLayer(dot).addTo(map);
+    pageHash.keepOut(map, position);
+    // At first, close enough to see the streets around, or all of the circle if that's larger, without zooming out.
+    // After that at whatever zoom you choose, and not for the small shifts there are while standing still.
+    if (first) goTo(position, Math.max(map.getZoom(), Math.min(16, map.getBoundsZoom(e.bounds))));
+    else if (following && map.latLngToContainerPoint(position).distanceTo(map.getSize().divideBy(2)) > 20) {
+      goTo(position, map.getZoom());
+    }
+    show();
   });
   map.on("locationerror", function (e) {
-    busy(false);
-    say(e.code === 1 ? "Location is blocked in your browser’s settings" : "Couldn’t find your location");
+    if (!on) return;
+    // Once found, a gap in the signal is waited out
+    if (e.code === 1) stop("Location is blocked in your browser’s settings");
+    else if (!position) stop("Couldn’t find your location");
+  });
+
+  // Leave the map alone once you drag it, open something or go somewhere else, such as by choosing from the list
+  map.on("dragstart popupopen", unfollow);
+  map.on("moveend", function () {
+    if (!position || ownMove) return;
+    var size = map.getSize();
+    if (map.latLngToContainerPoint(position).distanceTo(size.divideBy(2)) > Math.min(size.x, size.y) / 4) unfollow();
+    show();
   });
 }
