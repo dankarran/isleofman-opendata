@@ -101,6 +101,15 @@ li.none .dot { background: #d7191c; }
 .leaflet-popup-content th { color: var(--muted); font-weight: normal; padding-right: 0.8em; }
 .leaflet-popup-content .status { font-weight: 600; }
 .leaflet-popup-content .links { margin: 0.5em 0 0; }
+/* the button under the zoom control that shows where you are, with any problem beside it */
+.locate { position: relative; }
+.locate a { display: flex; align-items: center; justify-content: center; }
+.locate a.locating { animation: locating 1s ease-in-out infinite alternate; }
+@keyframes locating { to { color: #1a73e8; background: #d6e6fd; } }
+.locate-message { position: absolute; left: calc(100% + 0.6rem); top: 0; width: max-content; max-width: 12rem;
+  padding: 0.3em 0.6em; border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.8rem;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4); }
+.locate-message:empty { display: none; }
 .place-label { font-weight: 600; color: var(--link); }
 .place-dot a { display: block; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
   background: #0b5cad; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0, 0, 0, 0.4); }

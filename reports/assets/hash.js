@@ -127,10 +127,20 @@ const pageHash = (() => {
         else api.track(map);
       }, 0));
     },
+    // Leaves the map view out of the address while this position (where the reader is) is in view, so a copied link
+    // doesn't give it away. Not only for the move to it, as zooming in or out afterwards keeps it in the centre.
+    keepOut(map, latlng) {
+      map._pageHashPrivate = latlng;
+      if (map.getBounds().contains(latlng)) api.set("map", "");
+    },
     track(map) {
       if (map._pageHashTracked) return;
       map._pageHashTracked = true;
       map.on("moveend", () => {
+        if (map._pageHashPrivate && map.getBounds().contains(map._pageHashPrivate)) {
+          api.set("map", "");
+          return;
+        }
         const c = map.getCenter();
         const zoom = Math.round(map.getZoom() * 100) / 100;
         const digits = zoom >= 15 ? 5 : zoom >= 10 ? 4 : 3;

@@ -9,6 +9,7 @@ const MAX_LISTED = 300;
 
 const map = L.map("map", {preferCanvas: true});
 L.control.scale({metric: true, imperial: true}).addTo(map);
+addLocateControl(map);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
