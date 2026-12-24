@@ -106,9 +106,12 @@ li.none .dot { background: #d7191c; }
 .leaflet-popup-content th { color: var(--muted); font-weight: normal; padding-right: 0.8em; }
 .leaflet-popup-content .status { font-weight: 600; }
 .leaflet-popup-content .links { margin: 0.5em 0 0; }
-/* the button under the zoom control that shows where you are, with any problem beside it */
+/* the button under the zoom control that shows where you are, filled in while the map follows you, with any problem
+   beside it */
 .locate { position: relative; }
 .locate a { display: flex; align-items: center; justify-content: center; }
+.locate a.on { color: #1a73e8; }
+.locate a.following { background: #1a73e8; color: #fff; }
 .locate a.locating { animation: locating 1s ease-in-out infinite alternate; }
 @keyframes locating { to { color: #1a73e8; background: #d6e6fd; } }
 .locate-message { position: absolute; left: calc(100% + 0.6rem); top: 0; width: max-content; max-width: 12rem;
