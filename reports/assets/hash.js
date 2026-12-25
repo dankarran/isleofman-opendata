@@ -11,6 +11,7 @@
 //   q=<text>                 the filter box
 //   map=<zoom>/<lat>/<lon>   the map view, as in openstreetmap.org links
 //   hide=<key>,<key>         entries unticked in the legend
+//   locate=on                shows where the reader is, as the button under the zoom control does (see header.js)
 //   and the report's own: its selects and tabs by name (sort=, type=, status=, group= ...)
 //
 // Values are encoded as in a URL, except "/" and ",". A setting left at its default is left out, so links stay
@@ -131,21 +132,31 @@ const pageHash = (() => {
     // doesn't give it away. Not only for the move to it, as zooming in or out afterwards keeps it in the centre.
     keepOut(map, latlng) {
       map._pageHashPrivate = latlng;
+      map._pageHashReleased = false;
       if (map.getBounds().contains(latlng)) api.set("map", "");
     },
+    // Once the position is no longer shown, the view goes in the address again as soon as the map is moved. Zooming
+    // alone doesn't count, as that leaves the position exactly in the centre.
+    release(map) { map._pageHashReleased = true; },
     track(map) {
       if (map._pageHashTracked) return;
       map._pageHashTracked = true;
       map.on("moveend", () => {
-        if (map._pageHashPrivate && map.getBounds().contains(map._pageHashPrivate)) {
-          api.set("map", "");
-          return;
+        const own = map._pageHashPrivate;
+        if (own) {
+          const centred = () => map.latLngToContainerPoint(own).distanceTo(map.getSize().divideBy(2)) < 10;
+          if (map._pageHashReleased ? centred() : map.getBounds().contains(own)) {
+            api.set("map", "");
+            return;
+          }
+          if (map._pageHashReleased) map._pageHashPrivate = null;
         }
         const c = map.getCenter();
         const zoom = Math.round(map.getZoom() * 100) / 100;
         const digits = zoom >= 15 ? 5 : zoom >= 10 ? 4 : 3;
         api.set("map", `${zoom}/${c.lat.toFixed(digits)}/${c.lng.toFixed(digits)}`);
       });
+      map.fire("pagehashready");  // showing the view the page opens with
     },
   };
   return api;

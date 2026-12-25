@@ -30,11 +30,12 @@ The options can be in any order:
 | --- | --- |
 | `q=` | the filter text |
 | `map=<zoom>/<lat>/<lon>` | the map view |
+| `locate=on` | shows where the reader is, once they allow it, and follows them as they move |
 | `open=` | the suggestion whose popup is open, in the mapping suggestions |
 | `hide=` | legend entries unticked, separated by commas |
 | `type=`, `sort=`, `status=`, `group=` and so on | the report's own dropdowns and tabs, by name |
 
-Settings left as they were aren't added to the address. Nor is the map view while it shows where you are, after using the 'Show my location' button, so a link you share doesn't give your location away.
+Settings left as they were aren't added to the address. Nor is the map view while it shows where you are, with the 'Show my location' button on, so a link you share doesn't give your location away. A link copied then has `locate=on`, which shows whoever opens it their own location. Turn the button off and move the map to have the view in the address again.
 
 ### Files
 
