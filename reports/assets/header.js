@@ -69,7 +69,8 @@ document.addEventListener("DOMContentLoaded", function () {
 // Adds a button under a map's zoom control that shows where you are: a dot, with a circle for how accurate it is, which
 // keeps up as you move until the button is pressed again. The map follows the dot until you drag it or go to something
 // else on it. The dot then still moves, and if it's out of view the button goes back to it instead of turning it off.
-// The browser asks for permission the first time. Called by each map's own script once it has made its map, as Leaflet
+// The browser asks for permission the first time. While it's on, the page's address has locate=on, and a page opened
+// with that turns it on. If the address has a view or an open popup too, the map stays there. Called by each map's own script once it has made its map, as Leaflet
 // is loaded after this.
 function addLocateControl(map) {
   var ISLAND = L.latLngBounds([53.95, -5.0], [54.5, -4.2]);
@@ -100,15 +101,19 @@ function addLocateControl(map) {
     button.setAttribute("aria-label", label);
     button.title = label;
   }
-  function start() {
-    on = following = true;
+  function start(stay) {
+    on = true;
+    following = !stay;
     position = null;
+    pageHash.set("locate", "on");
     say("");
     show();
     map.locate({watch: true, enableHighAccuracy: true, timeout: 15000, maximumAge: 5000});
   }
   function stop(why) {
     map.stopLocate();
+    pageHash.release(map);
+    pageHash.set("locate", "");
     on = following = false;
     position = null;
     here.clearLayers().remove();
@@ -165,7 +170,7 @@ function addLocateControl(map) {
     pageHash.keepOut(map, position);
     // At first, close enough to see the streets around, or all of the circle if that's larger, without zooming out.
     // After that at whatever zoom you choose, and not for the small shifts there are while standing still.
-    if (first) goTo(position, Math.max(map.getZoom(), Math.min(16, map.getBoundsZoom(e.bounds))));
+    if (first && following) goTo(position, Math.max(map.getZoom(), Math.min(16, map.getBoundsZoom(e.bounds))));
     else if (following && map.latLngToContainerPoint(position).distanceTo(map.getSize().divideBy(2)) > 20) {
       goTo(position, map.getZoom());
     }
@@ -176,6 +181,11 @@ function addLocateControl(map) {
     // Once found, a gap in the signal is waited out
     if (e.code === 1) stop("Location is blocked in your browser’s settings");
     else if (!position) stop("Couldn’t find your location");
+  });
+
+  map.once("pagehashready", function () {
+    if (on || pageHash.get("locate") !== "on") return;
+    start(!!pageHash.view() || pageHash.has("open") || !!(map._popup && map._popup.isOpen()));
   });
 
   // Leave the map alone once you drag it, open something or go somewhere else, such as by choosing from the list
