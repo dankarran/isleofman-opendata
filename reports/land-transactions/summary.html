@@ -18,7 +18,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">New land transactions</a></p>
     <h1>New land transactions</h1>
-    <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 3,528 are on the map at their postcode; 2,297 have a postcode not yet in OpenStreetMap, 2,295 of them shown at an approximate location in the postcode&#x27;s sector, and 353 have no postcode.</p>
+    <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 1,388 are on the map at their address, 3,893 on its street, 277 at its postcode and 417 at an approximate location in the postcode&#x27;s sector; 201 have no postcode and couldn&#x27;t be matched, so aren&#x27;t on it.</p>
     <p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All transactions</a> ·
       <a href="summary.html">Summary by year and district</a></p>
     <p class="muted">Sources: the <a href="../../data/gov.im/land-transactions/">land transactions
@@ -26,8 +26,8 @@
       Registry transaction report</a>, published monthly, by the date each transaction was completed at the Land
       Registry), and the OpenStreetMap <a href="../../data/openstreetmap/outputs/postcodes/">postcodes</a> and
       <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Transactions are
-      placed at their postcode. Contains public sector information licensed under the Isle of Man Open Government
-      Licence.</p>
+      placed at their address or on its street where that can be found in OpenStreetMap, or else at their postcode.
+      Contains public sector information licensed under the Isle of Man Open Government Licence.</p>
 
     <h2>By year</h2>
     <table class="cr-summary">
@@ -107,25 +107,25 @@
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 30 Nov</span></th><th class="num">Total</th></tr></thead>
+      <thead><tr><th>Land use</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 30 Nov</span></th><th class="num">Total</th></tr></thead>
       <tbody>
-      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">915</td><td class="num">909</td><td class="num">1,005</td><td class="num"><strong>2,829</strong></td></tr>
-      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">12</td><td class="num">13</td><td class="num">10</td><td class="num"><strong>35</strong></td></tr>
-      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">38</td><td class="num">51</td><td class="num">36</td><td class="num"><strong>125</strong></td></tr>
-      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">13</td><td class="num">6</td><td class="num">14</td><td class="num"><strong>33</strong></td></tr>
-      <tr><td><span class="dot lu-construction"></span>Construction</td><td class="num">4</td><td class="num">15</td><td class="num">39</td><td class="num"><strong>58</strong></td></tr>
-      <tr><td><span class="dot lu-brownfield"></span>Brownfield</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num"><strong>2</strong></td></tr>
-      <tr><td><span class="dot lu-other"></span>Other urban land use</td><td class="num">0</td><td class="num">2</td><td class="num">2</td><td class="num"><strong>4</strong></td></tr>
-      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">121</td><td class="num">150</td><td class="num">171</td><td class="num"><strong>442</strong></td></tr>
-      <tr><td><span class="dot lu-approx"></span>Approximate location</td><td class="num">711</td><td class="num">725</td><td class="num">859</td><td class="num"><strong>2,295</strong></td></tr>
+      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">1,460</td><td class="num">1,477</td><td class="num">1,596</td><td class="num"><strong>4,533</strong></td></tr>
+      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">12</td><td class="num">17</td><td class="num">16</td><td class="num"><strong>45</strong></td></tr>
+      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">33</td><td class="num">42</td><td class="num">33</td><td class="num"><strong>108</strong></td></tr>
+      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">13</td><td class="num">14</td><td class="num">18</td><td class="num"><strong>45</strong></td></tr>
+      <tr><td><span class="dot lu-construction"></span>Construction</td><td class="num">2</td><td class="num">14</td><td class="num">57</td><td class="num"><strong>73</strong></td></tr>
+      <tr><td><span class="dot lu-brownfield"></span>Brownfield</td><td class="num">5</td><td class="num">1</td><td class="num">3</td><td class="num"><strong>9</strong></td></tr>
+      <tr><td><span class="dot lu-other"></span>Other urban land use</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>4</strong></td></tr>
+      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">219</td><td class="num">243</td><td class="num">279</td><td class="num"><strong>741</strong></td></tr>
+      <tr><td><span class="dot lu-approx"></span>Approximate location</td><td class="num">119</td><td class="num">121</td><td class="num">177</td><td class="num"><strong>417</strong></td></tr>
       </tbody>
     </table>
-    <p class="muted">For the 5,823 transactions on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within 10 m of
+    <p class="muted">For the 5,975 transactions on the map: the OpenStreetMap urban land use area
+      (<code>landuse=*</code>) that their point on the map falls in, or is within 10 m of
       (such as on a road beside it). Only urban land use is included, so
       transactions in the countryside, and in towns where no land use area is mapped yet, are counted as no urban
-      land use mapped. Approximate location: postcode not in OpenStreetMap, placed in its sector, where the land
-      use says little.</p>
+      land use mapped. Approximate location: neither the address nor its postcode found in OpenStreetMap, so placed
+      in the postcode's sector, where the land use says little.</p>
 
     <h2>By month</h2>
     <table class="cr-summary cr-months">
@@ -171,8 +171,9 @@
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>982 postcodes used by 2,297 transactions
-      since 2024 have no address or area in OpenStreetMap, so those transactions are shown on the map only
-      at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      since 2024 have no address or area in OpenStreetMap, so where the address or its street can't be
+      found either, those transactions are shown on the map only at an approximate location, inside the nearest
+      mapped boundary below (unless that's the whole district).
       Some are new or rural addresses still to be mapped, others typing mistakes. Nearest mapped links to the
       smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a> has a
       boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>

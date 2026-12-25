@@ -12,8 +12,8 @@ from src.reports.page import breadcrumbs, map_header, page_footer, page_title, s
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
     LANDUSE_BUFFER_M, LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
-    locate, approximate, address_postcode, district_sort_key, year_cells, year_headers, closest_link,
-    json_script, plural, landuse_file,
+    locate, approximate, place, postcode_unmatched, location_data, place_column, address_postcode, district_sort_key,
+    year_cells, year_headers, closest_link, json_script, plural, landuse_file,
 )
 
 """
@@ -21,10 +21,10 @@ New planning applications report
 
 Planning applications received since the start of FIRST_YEAR, from the weekly lists, broken down by year,
 postcode district, type of application and the land use where they are. Like the New company registrations
-report (whose postcode and land use lookups this uses), an application is put on the map at the postcode at
-the end of its address where that postcode is in the OpenStreetMap postcodes data, with the urban land use
-area (residential, commercial, industrial ...) the point falls in. Where the postcode isn't in OpenStreetMap,
-it goes at an approximate location instead: a point in the boundary of its postcode's sector plus alpha
+report (whose postcode and land use lookups this uses), an application is put on the map at its address or on
+its street where that can be found in OpenStreetMap, or else at the postcode at the end of its
+address where that postcode is in the OpenStreetMap postcodes data, with the urban land use area (residential,
+commercial, industrial ...) the point falls in. Where the postcode isn't in OpenStreetMap either, it goes at an approximate location instead: a point in the boundary of its postcode's sector plus alpha
 (IM2 4D for IM2 4DF) or sector (IM2 4) from the Postcodes report, where there is one.
 
 The weekly output joins each application's proposal and address into one Details field, so the proposal and
@@ -35,7 +35,7 @@ Writes:
   data.js       what the map and the table (map.js and list.js) share: years, counts, labels and the names of
                 the yearly data files
   data-<year>.js
-                the applications received in that year and the locations of their postcodes, which the pages
+                the applications received in that year and their locations, which the pages
                 load when that year is opened (years.js), so each page only loads the years it shows
   index.html    map of applications, with a list that can be filtered and sorted
   list.html     table of every application, sortable by date, reference and the other columns
@@ -50,8 +50,9 @@ TITLE = "New planning applications"
 SHORT_TITLE = TITLE
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
 # where the legend leaves it out to save room.
-MAP_NOTE = "Circle size: applications at the postcode. Dashed: placed at a postcode area rather than an address. " \
-           "Rings: postcode not in OpenStreetMap, placed in its sector."
+MAP_NOTE = "Circle size: applications there. Dashed: on the street in the address, or at its postcode, rather than at " \
+           "the address itself. Rings: neither the address nor its postcode is in OpenStreetMap, placed in the " \
+           "postcode's sector."
 
 # Applications from the start of this year onwards
 FIRST_YEAR = 2025
@@ -89,11 +90,12 @@ def planning_applications(output_dir):
 
     located = locate(applications, locations, landuse)
     approx = approximate(applications, located, boundaries)
+    place(applications, located, landuse)
     summary = summarise(applications, located, approx, places, boundaries)
     log(f"New planning applications: {summary['total']} since {FIRST_YEAR}, "
-        f"{summary['mapped']} on the map ({summary['mapped_point']} at an address, "
-        f"{summary['mapped_area']} at a postcode area), {summary['unmatched']} postcodes not in OpenStreetMap "
-        f"({summary['approximate']} at an approximate location), {summary['no_postcode']} with no postcode")
+        f"{summary['mapped_address']} at their address, {summary['mapped_street']} on its street, "
+        f"{summary['mapped_postcode']} at their postcode, {summary['approximate']} at an approximate location, "
+        f"{summary['no_postcode']} with no postcode and not found")
 
     # planning lists and OpenStreetMap together, so dated when generated
     updated = generated()
@@ -178,12 +180,11 @@ def read_applications():
 
 
 def location_status(application, located):
-    """Where an application sits: point / area (on the map), non-geographic, unmatched or no postcode."""
-    code = application["postcode"]
-    if not code:
+    """Where an application sits: address / street / point / area (on the map), non-geographic, unmatched or no postcode."""
+    if application["place"] in located:
+        return located[application["place"]]["precision"]
+    if not application["postcode"]:
         return "no-postcode"
-    if code in located:
-        return located[code]["precision"]
     if application["district"] in NON_GEOGRAPHIC_DISTRICTS:
         return "non-geographic"
     return "unmatched"
@@ -213,11 +214,11 @@ def summarise(applications, located, approx, places, boundaries):
         by_district[a["district"]][year] += 1
         by_type[a["type"]][year] += 1
         by_month[a["date"].strftime("%Y-%m")] += 1
-        if a["postcode"] in located:
-            by_landuse[located[a["postcode"]]["landuse"]][year] += 1
-        elif a["postcode"] in approx:
+        if a["place"] in located:
+            by_landuse[located[a["place"]]["landuse"]][year] += 1
+        elif a["place"] in approx:
             by_landuse[APPROX][year] += 1
-        if status == "unmatched":
+        if postcode_unmatched(a, located):
             unmatched[a["postcode"]].append(a)
 
     def row(counts):
@@ -255,13 +256,13 @@ def summarise(applications, located, approx, places, boundaries):
         "latest": latest.isoformat(),
         "recent_from": recent_from.isoformat(),
         "recent": sum(a["date"] >= recent_from for a in applications),
-        "mapped": statuses["point"] + statuses["area"],
-        "mapped_point": statuses["point"],
-        "mapped_area": statuses["area"],
+        "mapped_address": statuses["address"],
+        "mapped_street": statuses["street"],
+        "mapped_postcode": statuses["point"] + statuses["area"],
         "non_geographic": statuses["non-geographic"],
-        "unmatched": statuses["unmatched"],
+        "unmatched": sum(len(items) for items in unmatched.values()),
         "unmatched_postcodes": len(unmatched),
-        "approximate": sum(a["postcode"] in approx for a in applications),
+        "approximate": sum(a["place"] in approx for a in applications),
         "no_postcode": statuses["no-postcode"],
         "districts": districts,
         "types": types,
@@ -280,7 +281,8 @@ SOURCES = """<p class="muted">Sources: the <a href="../../data/gov.im/planning-a
       of applications validated each week, by the date each application was validated), and the OpenStreetMap
       <a href="../../data/openstreetmap/outputs/postcodes/">postcodes</a> and
       <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Applications are
-      placed at the postcode at the end of their address. Contains public sector information licensed under the
+      placed at their address or on its street where that can be found in OpenStreetMap, or else at the postcode at the
+      end of the address. Contains public sector information licensed under the
       Isle of Man Open Government Licence.</p>"""
 
 NAV = """<p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All applications</a> ·
@@ -299,10 +301,10 @@ def stats_text(summary):
 
 
 def map_stats_text(summary):
-    return (f"{summary['mapped']:,} are on the map at the postcode of their address; "
-            f"{summary['unmatched']:,} have a postcode not yet in OpenStreetMap, {summary['approximate']:,} of them "
-            f"shown at an approximate location in the postcode's sector, and "
-            f"{summary['no_postcode']:,} have no postcode in their address.")
+    return (f"{summary['mapped_address']:,} are on the map at their address, {summary['mapped_street']:,} on its "
+            f"street, {summary['mapped_postcode']:,} at its postcode and {summary['approximate']:,} at an approximate "
+            f"location in the postcode's sector; {summary['no_postcode']:,} have no postcode in their address and "
+            f"couldn't be matched, so aren't on it.")
 
 
 def write_data(output_dir, summary, applications, located, approx):
@@ -313,26 +315,14 @@ def write_data(output_dir, summary, applications, located, approx):
     files = {}
     for year in summary["years"]:
         items = [a for a in applications if a["date"].year == year]
-        codes = {a["postcode"] for a in items}
-        locations = {
-            code: [located[code]["lat"], located[code]["lon"], located[code]["precision"],
-                   located[code]["landuse"], located[code]["landuse_label"]]
-            for code in sorted(codes & set(located))
-        }
-        # approximate ones add the boundary they're placed in, which their markers are grouped by
-        locations.update({
-            code: [approx[code]["lat"], approx[code]["lon"], approx[code]["precision"], APPROX, approx[code]["label"],
-                   approx[code]["code"]]
-            for code in sorted(codes & set(approx))
-        })
         data = {
-            # postcode: [lat, lon, precision, land use key, land use label, (approximate only) boundary code]
-            "locations": locations,
-            # [reference, ISO date, type index, postcode, Idox key or URL, proposal, address, local authority]
+            "locations": location_data(items, located, approx),
+            # [reference, ISO date, type index, postcode, Idox key or URL, proposal, address, local authority,
+            #  place if not the postcode]
             "applications": [
                 [a["ref"], a["date"].isoformat(), type_index[a["type"]], a["postcode"],
                  a["url"][len(IDOX_URL):] if a["url"].startswith(IDOX_URL) else a["url"],
-                 a["proposal"], a["address"], a["authority"]]
+                 a["proposal"], a["address"], a["authority"], *place_column(a)]
                 for a in items
             ],
         }
@@ -429,7 +419,7 @@ def list_html(summary, updated):
       <thead><tr><th data-key="date" aria-sort="descending">Received</th><th data-key="ref">Reference</th>
         <th data-key="type">Type</th><th data-key="proposal">Proposal</th><th data-key="address">Address</th>
         <th data-key="postcode">Postcode</th><th data-key="district">District</th>
-        <th data-key="authority">Local authority</th><th data-key="landuse">Land use at postcode</th></tr></thead>
+        <th data-key="authority">Local authority</th><th data-key="landuse">Land use</th></tr></thead>
       <tbody></tbody>
     </table>
   </main>
@@ -509,17 +499,17 @@ def summary_html(summary, updated):
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th>{years_head}</tr></thead>
+      <thead><tr><th>Land use</th>{years_head}</tr></thead>
       <tbody>
 {landuse_rows}
       </tbody>
     </table>
     <p class="muted">For the {with_landuse:,} applications on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within {LANDUSE_BUFFER_M} m of
+      (<code>landuse=*</code>) that their point on the map falls in, or is within {LANDUSE_BUFFER_M} m of
       (such as on a road beside it). Only urban land use is included, so
       applications in the countryside, and in towns where no land use area is mapped yet, are counted as no urban
-      land use mapped. Approximate location: postcode not in OpenStreetMap, placed in its sector, where the land
-      use says little.</p>
+      land use mapped. Approximate location: neither the address nor its postcode found in OpenStreetMap, so placed
+      in the postcode's sector, where the land use says little.</p>
 
     <h2>By month</h2>
     <table class="cr-summary cr-months">
@@ -531,8 +521,9 @@ def summary_html(summary, updated):
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>{plural(summary['unmatched_postcodes'], 'postcode')} used by {plural(summary['unmatched'], 'application')}
-      since {FIRST_YEAR} have no address or area in OpenStreetMap, so those applications are shown on the map only
-      at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      since {FIRST_YEAR} have no address or area in OpenStreetMap, so where the address or its street can't be
+      found either, those applications are shown on the map only at an approximate location, inside the nearest
+      mapped boundary below (unless that's the whole district).
       Some are new or rural addresses still to be mapped, others typing mistakes. Nearest mapped links to the
       smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a> has a
       boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>

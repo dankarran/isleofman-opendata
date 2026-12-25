@@ -13,6 +13,7 @@ from shapely.geometry import shape, Point
 from shapely.ops import transform
 from shapely.strtree import STRtree
 from src.helpers import log
+from src.reports.address_locations import address_locator
 from src.reports.updated import generated, format_date
 from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
 
@@ -21,17 +22,18 @@ New company registrations report
 
 Companies, business names, foundations and partnerships incorporated or registered since the start of
 FIRST_YEAR that are still live in the Companies Registry index, broken down by year and by postcode
-district of their registered address. Where the postcode is in the OpenStreetMap postcodes data, the
-company is put on the map at that postcode, with the urban land use area (residential, commercial,
-industrial ...) the point falls in. Where the postcode isn't in OpenStreetMap, the company goes at an
-approximate location instead: a point in the boundary of its postcode's sector plus alpha (IM2 4D for
-IM2 4DF) or sector (IM2 4) from the Postcodes report, where there is one.
+district of their registered address. A company is put on the map at that address where it can be matched
+to one in OpenStreetMap, or failing that on its street (see address_locations.py). Otherwise it goes at its
+postcode, where that's in the OpenStreetMap postcodes data. Each has the urban land use area (residential,
+commercial, industrial ...) the point falls in. Where the postcode isn't in OpenStreetMap either, the company
+goes at an approximate location instead: a point in the boundary of its postcode's sector plus alpha (IM2 4D
+for IM2 4DF) or sector (IM2 4) from the Postcodes report, where there is one.
 
 Writes:
   data.js       what the map and the table (map.js and list.js) share: years, counts, labels and the names of
                 the yearly data files
   data-<year>.js
-                the companies registered in that year and the locations of their postcodes, which the pages
+                the companies registered in that year and their locations, which the pages
                 load when that year is opened (years.js), so each page only loads the years it shows
   index.html    map of registered addresses, with a list of the companies that can be filtered and sorted
   list.html     table of every company, sortable by date, name and the other columns
@@ -47,8 +49,9 @@ TITLE = "New company registrations"
 SHORT_TITLE = TITLE
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
 # where the legend leaves it out to save room.
-MAP_NOTE = "Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address. " \
-           "Rings: postcode not in OpenStreetMap, placed in its sector."
+MAP_NOTE = "Circle size: companies there. Dashed: on the street in the address, or at its postcode, rather than at " \
+           "the address itself. Rings: neither the address nor its postcode is in OpenStreetMap, placed in the " \
+           "postcode's sector."
 
 # Registrations from the start of this year onwards
 FIRST_YEAR = 2024
@@ -92,10 +95,12 @@ LANDUSE = {
     "none": "No urban land use mapped",
 }
 
-# Where a company's postcode was found: on OSM address points, only as a postcode area, or (for an
-# approximate location) only its sector plus alpha or sector
+# Where a company was placed: at its address, on its street, or where its postcode was found: on OSM address points,
+# only as a postcode area, or (for an approximate location) only its sector plus alpha or sector
 PRECISION = {
-    "point": "On an OpenStreetMap address",
+    "address": "Matched to this address in OpenStreetMap",
+    "street": "On the street in the address, as the address itself wasn't found in OpenStreetMap",
+    "point": "On an OpenStreetMap address with the postcode",
     "area": "Centre of an OpenStreetMap postcode area",
     "sector_alpha": "Postcode not in OpenStreetMap: placed in its sector plus alpha",
     "sector": "Postcode not in OpenStreetMap: placed in its sector",
@@ -127,12 +132,13 @@ def company_registrations(output_dir):
 
     located = locate(companies, locations, landuse)
     approx = approximate(companies, located, boundaries)
+    place(companies, located, landuse)
     summary = summarise(companies, located, approx, places, boundaries)
     summary["non_geographic_groups"] = non_geographic_groups(companies, locations)
     log(f"New company registrations: {summary['total']} since {FIRST_YEAR}, "
-        f"{summary['mapped']} on the map ({summary['mapped_point']} at an address, "
-        f"{summary['mapped_area']} at a postcode area), {summary['non_geographic']} non-geographic postcodes, "
-        f"{summary['unmatched']} postcodes not in OpenStreetMap ({summary['approximate']} at an approximate location)")
+        f"{summary['mapped_address']} at their address, {summary['mapped_street']} on its street, "
+        f"{summary['mapped_postcode']} at their postcode, {summary['approximate']} at an approximate location, "
+        f"{summary['non_geographic']} non-geographic postcodes")
 
     # companies index and OpenStreetMap together, so dated when generated
     updated = generated()
@@ -383,6 +389,57 @@ def approximate(companies, located, boundaries):
     return approx
 
 
+def place(items, located, landuse):
+    """Sets each item's place, its key in the locations: its address or street where that's found in OpenStreetMap,
+    adding it to located, or else its postcode. Those with no postcode are found by the town or village they name."""
+    locator = address_locator()
+    for item in items:
+        code = item["place"] = item["postcode"]
+        if code.split(" ")[0] in NON_GEOGRAPHIC_DISTRICTS and code not in located:
+            continue
+        found = locator.find(item["address"], code)
+        if not found:
+            continue
+        item["place"] = found["key"]
+        if found["key"] not in located:
+            area = landuse.find(found["lon"], found["lat"])
+            located[found["key"]] = {
+                "lat": round(found["lat"], COORD_PRECISION),
+                "lon": round(found["lon"], COORD_PRECISION),
+                "precision": found["precision"],
+                "landuse": area["key"] if area else "none",
+                "landuse_label": landuse_label(area),
+                "name": found["name"],
+            }
+
+
+def postcode_unmatched(item, located):
+    """Whether an item has a postcode that should be in OpenStreetMap but isn't, wherever the item is placed."""
+    return bool(item["postcode"]) and item["postcode"] not in located and \
+        item["district"] not in NON_GEOGRAPHIC_DISTRICTS
+
+
+def location_data(items, located, approx):
+    """The locations of the items, for the pages, as {place: [lat, lon, precision, land use key, land use label, and
+    the name of the address or street, or for an approximate location the code of the boundary it's in]}."""
+    places = {item["place"] for item in items}
+    data = {}
+    for key in sorted(places & set(located)):
+        l = located[key]
+        data[key] = [l["lat"], l["lon"], l["precision"], l["landuse"], l["landuse_label"]]
+        if l.get("name"):
+            data[key].append(l["name"])
+    for key in sorted(places & set(approx)):
+        l = approx[key]
+        data[key] = [l["lat"], l["lon"], l["precision"], APPROX, l["label"], l["code"]]
+    return data
+
+
+def place_column(item):
+    """The end of an item's row in the data files: its place, left out where that's its postcode."""
+    return [item["place"]] if item["place"] != item["postcode"] else []
+
+
 def landuse_label(area):
     if not area:
         return LANDUSE["none"]
@@ -391,12 +448,11 @@ def landuse_label(area):
 
 
 def location_status(company, located):
-    """Where a company sits: point / area (on the map), non-geographic, unmatched or no postcode."""
-    code = company["postcode"]
-    if not code:
+    """Where a company sits: address / street / point / area (on the map), non-geographic, unmatched or no postcode."""
+    if company["place"] in located:
+        return located[company["place"]]["precision"]
+    if not company["postcode"]:
         return "no-postcode"
-    if code in located:
-        return located[code]["precision"]
     if company["district"] in NON_GEOGRAPHIC_DISTRICTS:
         return "non-geographic"
     return "unmatched"
@@ -434,10 +490,11 @@ def summarise(companies, located, approx, places, boundaries):
         by_district[c["district"]][year] += 1
         by_type[c["type"]][year] += 1
         by_month[c["date"].strftime("%Y-%m")] += 1
+        if c["place"] in located:
+            by_landuse[located[c["place"]]["landuse"]][year] += 1
         if c["postcode"] in located:
-            by_landuse[located[c["postcode"]]["landuse"]][year] += 1
             postcodes[c["postcode"]].append(c)
-        if status == "unmatched":
+        if postcode_unmatched(c, located):
             unmatched[c["postcode"]].append(c)
 
     def row(counts):
@@ -478,13 +535,13 @@ def summarise(companies, located, approx, places, boundaries):
         "latest": latest.isoformat(),
         "recent_from": recent_from.isoformat(),
         "recent": sum(c["date"] >= recent_from for c in companies),
-        "mapped": statuses["point"] + statuses["area"],
-        "mapped_point": statuses["point"],
-        "mapped_area": statuses["area"],
+        "mapped_address": statuses["address"],
+        "mapped_street": statuses["street"],
+        "mapped_postcode": statuses["point"] + statuses["area"],
         "non_geographic": statuses["non-geographic"],
-        "unmatched": statuses["unmatched"],
+        "unmatched": sum(len(items) for items in unmatched.values()),
         "unmatched_postcodes": len(unmatched),
-        "approximate": sum(c["postcode"] in approx for c in companies),
+        "approximate": sum(c["place"] in approx for c in companies),
         "no_postcode": statuses["no-postcode"],
         "districts": districts,
         "types": types,
@@ -513,8 +570,8 @@ SOURCES = f"""<p class="muted">Sources: the <a href="../../data/gov.im/companies
       those since dissolved or struck off are not included, and the index is built by searching the registry, so
       a few may be missing), and the OpenStreetMap <a href="../../data/openstreetmap/outputs/postcodes/">postcodes</a>
       and <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Companies are placed
-      at the postcode of their registered address, which is often a corporate service provider's office rather
-      than where the business operates.</p>"""
+      at their registered address or on its street where that can be found in OpenStreetMap, or else at its postcode.
+      The registered address is often a corporate service provider's office rather than where the business operates.</p>"""
 
 NAV = """<p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All companies</a> ·
       <a href="summary.html">Summary by year and district</a></p>"""
@@ -538,10 +595,10 @@ def stats_text(summary):
 
 
 def map_stats_text(summary):
-    return (f"{summary['mapped']:,} are on the map at the postcode of their registered address; "
-            f"{summary['non_geographic']:,} have a non-geographic postcode and "
-            f"{summary['unmatched']:,} a postcode not yet in OpenStreetMap, {summary['approximate']:,} of them "
-            f"shown at an approximate location in the postcode's sector.")
+    return (f"{summary['mapped_address']:,} are on the map at their registered address, "
+            f"{summary['mapped_street']:,} on its street, {summary['mapped_postcode']:,} at its postcode and "
+            f"{summary['approximate']:,} at an approximate location in the postcode's sector; "
+            f"{summary['non_geographic']:,} have a non-geographic postcode, so aren't on it.")
 
 
 def json_script(data):
@@ -556,25 +613,13 @@ def write_data(output_dir, summary, companies, located, approx):
     files = {}
     for year in summary["years"]:
         items = [c for c in companies if c["date"].year == year]
-        codes = {c["postcode"] for c in items}
-        locations = {
-            code: [located[code]["lat"], located[code]["lon"], located[code]["precision"],
-                   located[code]["landuse"], located[code]["landuse_label"]]
-            for code in sorted(codes & set(located))
-        }
-        # approximate ones add the boundary they're placed in, which their markers are grouped by
-        locations.update({
-            code: [approx[code]["lat"], approx[code]["lon"], approx[code]["precision"], APPROX, approx[code]["label"],
-                   approx[code]["code"]]
-            for code in sorted(codes & set(approx))
-        })
         data = {
-            # postcode: [lat, lon, precision, land use key, land use label, (approximate only) boundary code]
-            "locations": locations,
-            # [name, number, ISO date, type index, postcode, registry id or URL, address]
+            "locations": location_data(items, located, approx),
+            # [name, number, ISO date, type index, postcode, registry id or URL, address, place if not the postcode]
             "companies": [
                 [c["name"], c["number"], c["date"].isoformat(), type_index[c["type"]], c["postcode"],
-                 c["url"][len(COMPANY_URL):] if c["url"].startswith(COMPANY_URL) else c["url"], c["address"]]
+                 c["url"][len(COMPANY_URL):] if c["url"].startswith(COMPANY_URL) else c["url"], c["address"],
+                 *place_column(c)]
                 for c in items
             ],
         }
@@ -602,6 +647,7 @@ def write_data(output_dir, summary, companies, located, approx):
         "types": types,
         "company_url": COMPANY_URL,
         "non_geographic_districts": sorted(NON_GEOGRAPHIC_DISTRICTS),
+        "map_note": MAP_NOTE,
         "files": files,
     }
     with open(os.path.join(output_dir, "data.js"), "w") as fp:
@@ -671,7 +717,7 @@ def list_html(summary, updated):
     <table class="cr-table sortable" id="companies">
       <thead><tr><th data-key="date" aria-sort="descending">Registered</th><th data-key="name">Name</th>
         <th data-key="number">Number</th><th data-key="type">Type</th><th data-key="postcode">Postcode</th>
-        <th data-key="district">District</th><th data-key="landuse">Land use at postcode</th>
+        <th data-key="district">District</th><th data-key="landuse">Land use</th>
         <th data-key="address">Registered address</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -915,13 +961,13 @@ def summary_html(summary, updated):
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th>{years_head}</tr></thead>
+      <thead><tr><th>Land use</th>{years_head}</tr></thead>
       <tbody>
 {landuse_rows}
       </tbody>
     </table>
     <p class="muted">For the {mapped_landuse:,} companies on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within {LANDUSE_BUFFER_M} m of
+      (<code>landuse=*</code>) that their point on the map falls in, or is within {LANDUSE_BUFFER_M} m of
       (such as on a road beside it).</p>
 
     <h2>By month</h2>
@@ -945,8 +991,9 @@ def summary_html(summary, updated):
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>{plural(summary['unmatched_postcodes'], 'postcode')} used by {plural(summary['unmatched'], 'company')}
-      registered since {FIRST_YEAR} have no address or area in OpenStreetMap, so those companies are shown on the
-      map only at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      registered since {FIRST_YEAR} have no address or area in OpenStreetMap, so where the
+      address or its street can't be found either, those companies are shown on the map only at an approximate
+      location, inside the nearest mapped boundary below (unless that's the whole district).
       Some are typing mistakes in the registered address; others are addresses still to be mapped. Nearest mapped
       links to the smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a>
       has a boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>

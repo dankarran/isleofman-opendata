@@ -66,9 +66,9 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
 
 **Activity across the Island**
 
-  * [New company registrations](https://dankarran.github.io/isleofman-opendata/reports/company-registrations/): companies and business names registered since 2024, mapped at their registered postcode. ([more](reports/company-registrations/))
-  * [New planning applications](https://dankarran.github.io/isleofman-opendata/reports/planning-applications/): planning applications received since 2025, mapped at their postcode. ([more](reports/planning-applications/))
-  * [New land transactions](https://dankarran.github.io/isleofman-opendata/reports/land-transactions/): property sales completed since 2024, with prices, mapped at their postcode. ([more](reports/land-transactions/))
+  * [New company registrations](https://dankarran.github.io/isleofman-opendata/reports/company-registrations/): companies and business names registered since 2024, mapped at their registered address. ([more](reports/company-registrations/))
+  * [New planning applications](https://dankarran.github.io/isleofman-opendata/reports/planning-applications/): planning applications received since 2025, mapped at their address. ([more](reports/planning-applications/))
+  * [New land transactions](https://dankarran.github.io/isleofman-opendata/reports/land-transactions/): property sales completed since 2024, with prices, mapped at their address. ([more](reports/land-transactions/))
 
 **Improving OpenStreetMap**
 

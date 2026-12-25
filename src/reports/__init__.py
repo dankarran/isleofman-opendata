@@ -100,9 +100,10 @@ REPORTS = [
         "title": company_registrations.TITLE,
         "short_title": company_registrations.SHORT_TITLE,
         "sources": ["govim", "osm"],
-        "description": "Companies and business names registered since 2024, by year and postcode district, mapped at their registered postcode with its land use.",
+        "description": "Companies and business names registered since 2024, by year and postcode district, mapped at their registered address with its land use.",
         "summary": "A map and sortable list of companies and business names registered since 2024, by year and "
-                   "postcode district, placed at the postcode of their registered address with the land use there.",
+                   "postcode district, placed at their registered address, or as near as can be found, with the land "
+                   "use there.",
         "build": company_registrations.company_registrations,
     },
     {
@@ -110,10 +111,10 @@ REPORTS = [
         "title": planning_applications.TITLE,
         "short_title": planning_applications.SHORT_TITLE,
         "sources": ["govim", "osm"],
-        "description": "Planning applications received since 2025, by year, postcode district and type, mapped at their postcode with its land use.",
+        "description": "Planning applications received since 2025, by year, postcode district and type, mapped at their address with its land use.",
         "summary": "A map and sortable list of planning applications received since 2025, for the latest 30 days and "
-                   "each year, by postcode district and type of application, placed at their postcode with the land "
-                   "use there.",
+                   "each year, by postcode district and type of application, placed at their address, or as "
+                   "near as can be found, with the land use there.",
         "build": planning_applications.planning_applications,
     },
     {
@@ -121,10 +122,10 @@ REPORTS = [
         "title": land_transactions.TITLE,
         "short_title": land_transactions.SHORT_TITLE,
         "sources": ["govim", "osm"],
-        "description": "Land transactions completed since 2024, by year, postcode district, parish and price, mapped at their postcode with its land use.",
+        "description": "Land transactions completed since 2024, by year, postcode district, parish and price, mapped at their address with its land use.",
         "summary": "A map and sortable list of land transactions completed since 2024, for the latest 60 days and "
-                   "each year, by postcode district, parish and price, placed at their postcode with the land use "
-                   "there.",
+                   "each year, by postcode district, parish and price, placed at their address, or as near as "
+                   "can be found, with the land use there.",
         "build": land_transactions.land_transactions,
     },
     {

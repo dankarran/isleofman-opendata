@@ -12,8 +12,8 @@ from src.reports.page import breadcrumbs, map_header, page_footer, page_title, s
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
     LANDUSE_BUFFER_M, LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
-    locate, approximate, address_postcode, district_sort_key, year_cells, year_headers, closest_link,
-    json_script, plural, landuse_file,
+    locate, approximate, place, postcode_unmatched, location_data, place_column, address_postcode, district_sort_key,
+    year_cells, year_headers, closest_link, json_script, plural, landuse_file,
 )
 
 """
@@ -22,9 +22,10 @@ New land transactions report
 Land transactions completed since the start of FIRST_YEAR, from the monthly Land Registry transaction report,
 broken down by year, postcode district, parish, price and the land use where they are. Like the New company
 registrations and New planning applications reports (whose postcode and land use lookups this uses), a
-transaction is put on the map at its postcode where that postcode is in the OpenStreetMap postcodes data, with
-the urban land use area (residential, commercial, industrial ...) the point falls in. Where the postcode isn't in
-OpenStreetMap, it goes at an approximate location instead: a point in the boundary of its postcode's sector plus
+transaction is put on the map at its address or on its street where that can be found in OpenStreetMap, or else at its
+postcode where that postcode is in the OpenStreetMap postcodes data, with the urban
+land use area (residential, commercial, industrial ...) the point falls in. Where the postcode isn't in OpenStreetMap
+either, it goes at an approximate location instead: a point in the boundary of its postcode's sector plus
 alpha (IM2 4D for IM2 4DF) or sector (IM2 4) from the Postcodes report, where there is one.
 
 Transactions are dated by their completion date (MinCompletionDate, when the transaction was completed at the
@@ -36,7 +37,7 @@ Writes:
   data.js       what the map and the table (map.js and list.js) share: years, counts, labels and the names of
                 the yearly data files
   data-<year>.js
-                the transactions completed in that year and the locations of their postcodes, which the pages
+                the transactions completed in that year and their locations, which the pages
                 load when that year is opened (years.js), so each page only loads the years it shows
   index.html    map of transactions, with a list that can be filtered and sorted
   list.html     table of every transaction, sortable by date, price, address and the other columns
@@ -51,8 +52,9 @@ TITLE = "New land transactions"
 SHORT_TITLE = TITLE
 # How to read the map. Also shown under the legend by map.js; repeated in the intro for narrow screens,
 # where the legend leaves it out to save room.
-MAP_NOTE = "Circle size: transactions at the postcode. Dashed: placed at a postcode area rather than an address. " \
-           "Rings: postcode not in OpenStreetMap, placed in its sector."
+MAP_NOTE = "Circle size: transactions there. Dashed: on the street in the address, or at its postcode, rather than at " \
+           "the address itself. Rings: neither the address nor its postcode is in OpenStreetMap, placed in the " \
+           "postcode's sector."
 
 # Transactions completed from the start of this year onwards
 FIRST_YEAR = 2024
@@ -85,11 +87,12 @@ def land_transactions(output_dir):
 
     located = locate(transactions, locations, landuse)
     approx = approximate(transactions, located, boundaries)
+    place(transactions, located, landuse)
     summary = summarise(transactions, located, approx, places, boundaries)
     log(f"New land transactions: {summary['total']} since {FIRST_YEAR}, "
-        f"{summary['mapped']} on the map ({summary['mapped_point']} at an address, "
-        f"{summary['mapped_area']} at a postcode area), {summary['unmatched']} postcodes not in OpenStreetMap "
-        f"({summary['approximate']} at an approximate location), {summary['no_postcode']} with no postcode")
+        f"{summary['mapped_address']} at their address, {summary['mapped_street']} on its street, "
+        f"{summary['mapped_postcode']} at their postcode, {summary['approximate']} at an approximate location, "
+        f"{summary['no_postcode']} with no postcode and not found")
 
     # land transactions and OpenStreetMap together, so dated when generated
     updated = generated()
@@ -171,12 +174,11 @@ def read_transactions():
 
 
 def location_status(transaction, located):
-    """Where a transaction sits: point / area (on the map), non-geographic, unmatched or no postcode."""
-    code = transaction["postcode"]
-    if not code:
+    """Where a transaction sits: address / street / point / area (on the map), non-geographic, unmatched or no postcode."""
+    if transaction["place"] in located:
+        return located[transaction["place"]]["precision"]
+    if not transaction["postcode"]:
         return "no-postcode"
-    if code in located:
-        return located[code]["precision"]
     if transaction["district"] in NON_GEOGRAPHIC_DISTRICTS:
         return "non-geographic"
     return "unmatched"
@@ -213,11 +215,11 @@ def summarise(transactions, located, approx, places, boundaries):
         if t["price"]:
             prices[year].append(t["price"])
             district_prices[t["district"]].append(t["price"])
-        if t["postcode"] in located:
-            by_landuse[located[t["postcode"]]["landuse"]][year] += 1
-        elif t["postcode"] in approx:
+        if t["place"] in located:
+            by_landuse[located[t["place"]]["landuse"]][year] += 1
+        elif t["place"] in approx:
             by_landuse[APPROX][year] += 1
-        if status == "unmatched":
+        if postcode_unmatched(t, located):
             unmatched[t["postcode"]].append(t)
 
     def row(counts):
@@ -261,13 +263,13 @@ def summarise(transactions, located, approx, places, boundaries):
         "latest": latest.isoformat(),
         "recent_from": recent_from.isoformat(),
         "recent": sum(t["date"] >= recent_from for t in transactions),
-        "mapped": statuses["point"] + statuses["area"],
-        "mapped_point": statuses["point"],
-        "mapped_area": statuses["area"],
+        "mapped_address": statuses["address"],
+        "mapped_street": statuses["street"],
+        "mapped_postcode": statuses["point"] + statuses["area"],
         "non_geographic": statuses["non-geographic"],
-        "unmatched": statuses["unmatched"],
+        "unmatched": sum(len(items) for items in unmatched.values()),
         "unmatched_postcodes": len(unmatched),
-        "approximate": sum(t["postcode"] in approx for t in transactions),
+        "approximate": sum(t["place"] in approx for t in transactions),
         "no_postcode": statuses["no-postcode"],
         "districts": districts,
         "parishes": parishes,
@@ -287,8 +289,8 @@ SOURCES = """<p class="muted">Sources: the <a href="../../data/gov.im/land-trans
       Registry transaction report</a>, published monthly, by the date each transaction was completed at the Land
       Registry), and the OpenStreetMap <a href="../../data/openstreetmap/outputs/postcodes/">postcodes</a> and
       <a href="../../data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Transactions are
-      placed at their postcode. Contains public sector information licensed under the Isle of Man Open Government
-      Licence.</p>"""
+      placed at their address or on its street where that can be found in OpenStreetMap, or else at their postcode.
+      Contains public sector information licensed under the Isle of Man Open Government Licence.</p>"""
 
 NAV = """<p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All transactions</a> ·
       <a href="summary.html">Summary by year and district</a></p>"""
@@ -310,10 +312,10 @@ def stats_text(summary):
 
 
 def map_stats_text(summary):
-    return (f"{summary['mapped']:,} are on the map at their postcode; "
-            f"{summary['unmatched']:,} have a postcode not yet in OpenStreetMap, {summary['approximate']:,} of them "
-            f"shown at an approximate location in the postcode's sector, and "
-            f"{summary['no_postcode']:,} have no postcode.")
+    return (f"{summary['mapped_address']:,} are on the map at their address, {summary['mapped_street']:,} on its "
+            f"street, {summary['mapped_postcode']:,} at its postcode and {summary['approximate']:,} at an approximate "
+            f"location in the postcode's sector; {summary['no_postcode']:,} have no postcode and couldn't be matched, "
+            f"so aren't on it.")
 
 
 def write_data(output_dir, summary, transactions, located, approx):
@@ -323,27 +325,15 @@ def write_data(output_dir, summary, transactions, located, approx):
     files = {}
     for year in summary["years"]:
         items = [t for t in transactions if t["date"].year == year]
-        codes = {t["postcode"] for t in items}
-        locations = {
-            code: [located[code]["lat"], located[code]["lon"], located[code]["precision"],
-                   located[code]["landuse"], located[code]["landuse_label"]]
-            for code in sorted(codes & set(located))
-        }
-        # approximate ones add the boundary they're placed in, which their markers are grouped by
-        locations.update({
-            code: [approx[code]["lat"], approx[code]["lon"], approx[code]["precision"], APPROX, approx[code]["label"],
-                   approx[code]["code"]]
-            for code in sorted(codes & set(approx))
-        })
         data = {
-            # postcode: [lat, lon, precision, land use key, land use label, (approximate only) boundary code]
-            "locations": locations,
+            "locations": location_data(items, located, approx),
             # [completion ISO date, acquisition ISO date, price band index, postcode, consideration,
-            #  market value, address, parish]
+            #  market value, address, parish, place if not the postcode]
             "transactions": [
                 [t["date"].isoformat(), t["acquired"].isoformat() if t["acquired"] else "",
                  band_index_of[t["band"]], t["postcode"], round(t["price"]),
-                 round(t["value"]) if t["value"] is not None else None, t["address"], t["parish"]]
+                 round(t["value"]) if t["value"] is not None else None, t["address"], t["parish"],
+                 *place_column(t)]
                 for t in items
             ],
         }
@@ -446,7 +436,7 @@ def list_html(summary, updated):
         <th data-key="price" class="num">Price</th><th data-key="value" class="num">Market value</th>
         <th data-key="address">Address</th><th data-key="postcode">Postcode</th>
         <th data-key="district">District</th><th data-key="parish">Parish</th>
-        <th data-key="landuse">Land use at postcode</th></tr></thead>
+        <th data-key="landuse">Land use</th></tr></thead>
       <tbody></tbody>
     </table>
   </main>
@@ -551,17 +541,17 @@ def summary_html(summary, updated):
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th>{years_head}</tr></thead>
+      <thead><tr><th>Land use</th>{years_head}</tr></thead>
       <tbody>
 {landuse_rows}
       </tbody>
     </table>
     <p class="muted">For the {with_landuse:,} transactions on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within {LANDUSE_BUFFER_M} m of
+      (<code>landuse=*</code>) that their point on the map falls in, or is within {LANDUSE_BUFFER_M} m of
       (such as on a road beside it). Only urban land use is included, so
       transactions in the countryside, and in towns where no land use area is mapped yet, are counted as no urban
-      land use mapped. Approximate location: postcode not in OpenStreetMap, placed in its sector, where the land
-      use says little.</p>
+      land use mapped. Approximate location: neither the address nor its postcode found in OpenStreetMap, so placed
+      in the postcode's sector, where the land use says little.</p>
 
     <h2>By month</h2>
     <table class="cr-summary cr-months">
@@ -573,8 +563,9 @@ def summary_html(summary, updated):
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>{plural(summary['unmatched_postcodes'], 'postcode')} used by {plural(summary['unmatched'], 'transaction')}
-      since {FIRST_YEAR} have no address or area in OpenStreetMap, so those transactions are shown on the map only
-      at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      since {FIRST_YEAR} have no address or area in OpenStreetMap, so where the address or its street can't be
+      found either, those transactions are shown on the map only at an approximate location, inside the nearest
+      mapped boundary below (unless that's the whole district).
       Some are new or rural addresses still to be mapped, others typing mistakes. Nearest mapped links to the
       smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a> has a
       boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>
