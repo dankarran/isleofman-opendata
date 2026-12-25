@@ -88,13 +88,13 @@ python update.py --openstreetmap --openstreetmap-notes --generate-postcode-bound
 weekly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --wikidata --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --wikidata --reports
 ```
 
 monthly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --wikidata --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --wikidata --reports
 ```
 
 
