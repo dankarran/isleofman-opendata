@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isle of Man open data">
   <meta property="og:title" content="New planning applications: summary - Isle of Man open data">
-  <meta property="og:description" content="A map and sortable list of planning applications received since 2025, for the latest 30 days and each year, by postcode district and type of application, placed at their postcode with the land use there.">
+  <meta property="og:description" content="A map and sortable list of planning applications received since 2025, for the latest 30 days and each year, by postcode district and type of application, placed at their address, or as near as can be found, with the land use there.">
   <meta property="og:url" content="https://dankarran.github.io/isleofman-opendata/reports/planning-applications/summary.html">
   <meta property="og:image" content="https://dankarran.github.io/isleofman-opendata/reports/assets/hero/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">New planning applications</a></p>
     <h1>New planning applications</h1>
-    <p>2,287 planning applications received since 2025 (1,202 in 2025 and 1,085 in 2026, to 18 December 2026); 85 in the latest 30 days. 1,428 are on the map at the postcode of their address; 688 have a postcode not yet in OpenStreetMap, 680 of them shown at an approximate location in the postcode&#x27;s sector, and 169 have no postcode in their address.</p>
+    <p>2,287 planning applications received since 2025 (1,202 in 2025 and 1,085 in 2026, to 18 December 2026); 85 in the latest 30 days. 499 are on the map at their address, 1,255 on its street, 278 at its postcode and 168 at an approximate location in the postcode&#x27;s sector; 77 have no postcode in their address and couldn&#x27;t be matched, so aren&#x27;t on it.</p>
     <p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All applications</a> ·
       <a href="summary.html">Summary by year and district</a></p>
     <p class="muted">Sources: the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/planning-applications/">planning applications
@@ -39,7 +39,8 @@
       of applications validated each week, by the date each application was validated), and the OpenStreetMap
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/postcodes/">postcodes</a> and
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Applications are
-      placed at the postcode at the end of their address. Contains public sector information licensed under the
+      placed at their address or on its street where that can be found in OpenStreetMap, or else at the postcode at the
+      end of the address. Contains public sector information licensed under the
       Isle of Man Open Government Licence.</p>
 
     <h2>By postcode district</h2>
@@ -88,23 +89,24 @@
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 18 Dec</span></th><th class="num">Total</th></tr></thead>
+      <thead><tr><th>Land use</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 18 Dec</span></th><th class="num">Total</th></tr></thead>
       <tbody>
-      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">377</td><td class="num">348</td><td class="num"><strong>725</strong></td></tr>
-      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">32</td><td class="num">22</td><td class="num"><strong>54</strong></td></tr>
-      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">58</td><td class="num">54</td><td class="num"><strong>112</strong></td></tr>
-      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">30</td><td class="num">22</td><td class="num"><strong>52</strong></td></tr>
+      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">590</td><td class="num">481</td><td class="num"><strong>1,071</strong></td></tr>
+      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">37</td><td class="num">38</td><td class="num"><strong>75</strong></td></tr>
+      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">58</td><td class="num">48</td><td class="num"><strong>106</strong></td></tr>
+      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">32</td><td class="num">23</td><td class="num"><strong>55</strong></td></tr>
       <tr><td><span class="dot lu-construction"></span>Construction</td><td class="num">3</td><td class="num">2</td><td class="num"><strong>5</strong></td></tr>
-      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">246</td><td class="num">234</td><td class="num"><strong>480</strong></td></tr>
-      <tr><td><span class="dot lu-approx"></span>Approximate location</td><td class="num">362</td><td class="num">318</td><td class="num"><strong>680</strong></td></tr>
+      <tr><td><span class="dot lu-brownfield"></span>Brownfield</td><td class="num">1</td><td class="num">2</td><td class="num"><strong>3</strong></td></tr>
+      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">360</td><td class="num">357</td><td class="num"><strong>717</strong></td></tr>
+      <tr><td><span class="dot lu-approx"></span>Approximate location</td><td class="num">80</td><td class="num">88</td><td class="num"><strong>168</strong></td></tr>
       </tbody>
     </table>
-    <p class="muted">For the 2,108 applications on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within 10 m of
+    <p class="muted">For the 2,200 applications on the map: the OpenStreetMap urban land use area
+      (<code>landuse=*</code>) that their point on the map falls in, or is within 10 m of
       (such as on a road beside it). Only urban land use is included, so
       applications in the countryside, and in towns where no land use area is mapped yet, are counted as no urban
-      land use mapped. Approximate location: postcode not in OpenStreetMap, placed in its sector, where the land
-      use says little.</p>
+      land use mapped. Approximate location: neither the address nor its postcode found in OpenStreetMap, so placed
+      in the postcode's sector, where the land use says little.</p>
 
     <h2>By month</h2>
     <table class="cr-summary cr-months">
@@ -139,8 +141,9 @@
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>436 postcodes used by 688 applications
-      since 2025 have no address or area in OpenStreetMap, so those applications are shown on the map only
-      at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      since 2025 have no address or area in OpenStreetMap, so where the address or its street can't be
+      found either, those applications are shown on the map only at an approximate location, inside the nearest
+      mapped boundary below (unless that's the whole district).
       Some are new or rural addresses still to be mapped, others typing mistakes. Nearest mapped links to the
       smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a> has a
       boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>

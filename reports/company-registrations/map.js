@@ -74,11 +74,11 @@ function companyLine(c, highlight) {
 function popup(l, highlight) {
   const here = filtered.filter((c) => c.location && c.location.key === l.key).sort(SORTS[els.sort.value]);
   const n = here.length.toLocaleString() + (here.length === 1 ? " company" : " companies");
-  let out = `<div class="cr-popup"><strong>${esc(l.key)}</strong>` +
+  let out = `<div class="cr-popup"><strong>${esc(l.label)}</strong>` +
     `<div class="status" style="color:${LANDUSE_COLOURS[l.landuse]}">${esc(l.approx ? DATA.landuse.approx : l.landuseLabel)}</div>` +
     `<div class="muted">${esc(DATA.precision[l.precision])}</div>`;
   if (l.approx) {
-    out += `<p>${n} registered at postcodes in ${esc(l.approx)} that aren't in OpenStreetMap yet. ` +
+    out += `<p>${n} registered at postcodes in ${esc(l.approx)} that aren't in OpenStreetMap yet, nor their addresses. ` +
       `<a href="../postcodes/index.html#${encodeURIComponent(l.approx)}">${esc(l.approx)} in the Postcodes report</a></p><ul>`;
   } else {
     out += `<p>${n} registered here</p><ul>`;
@@ -110,10 +110,10 @@ function drawMarkers() {
     // approximate locations as dashed rings, so they read as less certain
     const style = l.approx
       ? {radius, color: LANDUSE_COLOURS.approx, weight: 2, dashArray: "4 3", fillColor: LANDUSE_COLOURS.approx, fillOpacity: 0.2}
-      : {radius, color: "#fff", weight: 1.2, dashArray: l.precision === "area" ? "3 3" : null,
+      : {radius, color: "#fff", weight: 1.2, dashArray: l.precision === "address" ? null : "3 3",
         fillColor: LANDUSE_COLOURS[l.landuse], fillOpacity: 0.75};
     L.circleMarker([l.lat, l.lon], style)
-      .bindTooltip(`${esc(l.approx ? "Around " + l.approx : l.postcode)}: ${n}`, {direction: "top"})
+      .bindTooltip(`${esc(l.approx ? "Around " + l.approx : l.label)}: ${n}`, {direction: "top"})
       .on("click", () => openLocation(l))
       .addTo(markers);
   });
@@ -124,14 +124,14 @@ function drawLegend() {
   matching.forEach((c) => { if (c.location) counts[c.location.landuse] = (counts[c.location.landuse] || 0) + 1; });
   const unmapped = matching.filter((c) => !c.location).length;
   const checkbox = (k) => `<input type="checkbox" data-landuse="${k}"${hiddenLanduse.has(k) ? "" : " checked"}>`;
-  els.legend.innerHTML = `<div class="muted">Land use at the registered postcode</div>` +
+  els.legend.innerHTML = `<div class="muted">Land use at the registered address</div>` +
     Object.entries(DATA.landuse).filter(([k]) => counts[k]).map(([k, label]) =>
       `<label>${checkbox(k)}` +
       `<span class="dot" style="background:${LANDUSE_COLOURS[k]}"></span> ${esc(label)}` +
       `<span class="muted">${counts[k].toLocaleString()}</span></label>`).join("") +
     (unmapped ? `<label>${checkbox("unmapped")}<span class="dot cr-unmapped"></span> Not on the map` +
       `<span class="muted">${unmapped.toLocaleString()}</span></label>` : "") +
-    `<div class="muted cr-note">Circle size: companies at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</div>`;
+    `<div class="muted cr-note">${esc(DATA.map_note)}</div>`;
 }
 els.legend.addEventListener("change", (e) => {
   const k = e.target.dataset.landuse;
@@ -143,7 +143,7 @@ els.legend.addEventListener("change", (e) => {
 function drawList() {
   const items = filtered.slice(0, shownCount).map((c, i) => {
     const l = c.location;
-    const where = l ? `${esc(c.postcode)} · ${esc(l.landuseLabel)}` :
+    const where = l ? `${esc(c.postcode || "no postcode")} · ${esc(l.landuseLabel)}` :
       c.postcode ? `${esc(c.postcode)} · not on the map` : "no postcode";
     return `<li data-i="${i}"${l ? "" : ' class="no-location"'}>` +
       `<span class="dot${l ? "" : " cr-unmapped"}" style="background:${l ? LANDUSE_COLOURS[l.landuse] : "transparent"}"></span>` +
@@ -166,7 +166,7 @@ els.list.addEventListener("click", (e) => {
     L.popup({maxWidth: 320}).setLatLng(map.getCenter()).setContent(
       `<div class="cr-popup"><strong>${ext(c.url, c.name)}</strong><div class="muted">${esc(c.number)} · ${esc(formatDate(c.date))} · ${esc(c.type)}</div>` +
       `<p>${esc(c.address || "No registered address")}</p><p class="muted">Not on the map: ` +
-      (c.postcode ? `${esc(c.postcode)} is not in OpenStreetMap or is non-geographic.` : "no postcode in the address.") + `</p></div>`).openOn(map);
+      (c.postcode ? `${esc(c.postcode)} is not in OpenStreetMap or is non-geographic.` : "no postcode in the address, and it wasn’t found.") + `</p></div>`).openOn(map);
     return;
   }
   // not animated, as that would get in the way of the popup moving the map to fit itself in

@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isle of Man open data">
   <meta property="og:title" content="New planning applications - Isle of Man open data">
-  <meta property="og:description" content="A map and sortable list of planning applications received since 2025, for the latest 30 days and each year, by postcode district and type of application, placed at their postcode with the land use there.">
+  <meta property="og:description" content="A map and sortable list of planning applications received since 2025, for the latest 30 days and each year, by postcode district and type of application, placed at their address, or as near as can be found, with the land use there.">
   <meta property="og:url" content="https://dankarran.github.io/isleofman-opendata/reports/planning-applications/">
   <meta property="og:image" content="https://dankarran.github.io/isleofman-opendata/reports/assets/hero/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@
               title="About this report" aria-label="About this report">i</button>
     </div>
     <div class="intro" id="intro">
-      <p>2,287 planning applications received since 2025 (1,202 in 2025 and 1,085 in 2026, to 18 December 2026); 85 in the latest 30 days. 1,428 are on the map at the postcode of their address; 688 have a postcode not yet in OpenStreetMap, 680 of them shown at an approximate location in the postcode&#x27;s sector, and 169 have no postcode in their address.</p>
-      <p class="narrow-only muted">Circle size: applications at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</p>
+      <p>2,287 planning applications received since 2025 (1,202 in 2025 and 1,085 in 2026, to 18 December 2026); 85 in the latest 30 days. 499 are on the map at their address, 1,255 on its street, 278 at its postcode and 168 at an approximate location in the postcode&#x27;s sector; 77 have no postcode in their address and couldn&#x27;t be matched, so aren&#x27;t on it.</p>
+      <p class="narrow-only muted">Circle size: applications there. Dashed: on the street in the address, or at its postcode, rather than at the address itself. Rings: neither the address nor its postcode is in OpenStreetMap, placed in the postcode&#x27;s sector.</p>
       <p><a href="list.html">Table of all applications</a> · <a href="summary.html">Summary by year and district</a></p>
     </div>
   </div>
@@ -69,8 +69,8 @@
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=397abe714d"></script>
-  <script src="years.js?v=cdec351493"></script>
-  <script src="map.js?v=cd5529e00a"></script>
+  <script src="data.js?v=15df64d64e"></script>
+  <script src="years.js?v=e05ef55c94"></script>
+  <script src="map.js?v=302f8e468e"></script>
 </body>
 </html>

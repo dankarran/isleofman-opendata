@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isle of Man open data">
   <meta property="og:title" content="New land transactions - Isle of Man open data">
-  <meta property="og:description" content="A map and sortable list of land transactions completed since 2024, for the latest 60 days and each year, by postcode district, parish and price, placed at their postcode with the land use there.">
+  <meta property="og:description" content="A map and sortable list of land transactions completed since 2024, for the latest 60 days and each year, by postcode district, parish and price, placed at their address, or as near as can be found, with the land use there.">
   <meta property="og:url" content="https://dankarran.github.io/isleofman-opendata/reports/land-transactions/">
   <meta property="og:image" content="https://dankarran.github.io/isleofman-opendata/reports/assets/hero/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@
               title="About this report" aria-label="About this report">i</button>
     </div>
     <div class="intro" id="intro">
-      <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 3,528 are on the map at their postcode; 2,297 have a postcode not yet in OpenStreetMap, 2,295 of them shown at an approximate location in the postcode&#x27;s sector, and 353 have no postcode.</p>
-      <p class="narrow-only muted">Circle size: transactions at the postcode. Dashed: placed at a postcode area rather than an address. Rings: postcode not in OpenStreetMap, placed in its sector.</p>
+      <p>6,178 land transactions completed since 2024 (1,921 in 2024, 2,000 in 2025 and 2,257 in 2026, to 30 November 2026); 430 in the latest 60 days. 1,388 are on the map at their address, 3,893 on its street, 277 at its postcode and 417 at an approximate location in the postcode&#x27;s sector; 201 have no postcode and couldn&#x27;t be matched, so aren&#x27;t on it.</p>
+      <p class="narrow-only muted">Circle size: transactions there. Dashed: on the street in the address, or at its postcode, rather than at the address itself. Rings: neither the address nor its postcode is in OpenStreetMap, placed in the postcode&#x27;s sector.</p>
       <p><a href="list.html">Table of all transactions</a> · <a href="summary.html">Summary by year and district</a></p>
     </div>
   </div>
@@ -71,8 +71,8 @@
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js?v=5e916c117b"></script>
-  <script src="years.js?v=433a7d3d92"></script>
-  <script src="map.js?v=08a051089f"></script>
+  <script src="data.js?v=6b88e5c3e6"></script>
+  <script src="years.js?v=a95b0168f5"></script>
+  <script src="map.js?v=fdbe9615a4"></script>
 </body>
 </html>

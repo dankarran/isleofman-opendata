@@ -74,11 +74,11 @@ function applicationLine(a, highlight) {
 function popup(l, highlight) {
   const here = filtered.filter((a) => a.location && a.location.key === l.key).sort(SORTS[els.sort.value]);
   const n = here.length.toLocaleString() + (here.length === 1 ? " application" : " applications");
-  let out = `<div class="cr-popup"><strong>${esc(l.key)}</strong>` +
+  let out = `<div class="cr-popup"><strong>${esc(l.label)}</strong>` +
     `<div class="status" style="color:${LANDUSE_COLOURS[l.landuse]}">${esc(l.approx ? DATA.landuse.approx : l.landuseLabel)}</div>` +
     `<div class="muted">${esc(DATA.precision[l.precision])}</div>`;
   if (l.approx) {
-    out += `<p>${n} at postcodes in ${esc(l.approx)} that aren't in OpenStreetMap yet. ` +
+    out += `<p>${n} at postcodes in ${esc(l.approx)} that aren't in OpenStreetMap yet, nor their addresses. ` +
       `<a href="../postcodes/index.html#${encodeURIComponent(l.approx)}">${esc(l.approx)} in the Postcodes report</a></p><ul>`;
   } else {
     out += `<p>${n} here</p><ul>`;
@@ -109,10 +109,10 @@ function drawMarkers() {
     // approximate locations as dashed rings, so they read as less certain
     const style = l.approx
       ? {radius, color: LANDUSE_COLOURS.approx, weight: 2, dashArray: "4 3", fillColor: LANDUSE_COLOURS.approx, fillOpacity: 0.2}
-      : {radius, color: "#fff", weight: 1.2, dashArray: l.precision === "area" ? "3 3" : null,
+      : {radius, color: "#fff", weight: 1.2, dashArray: l.precision === "address" ? null : "3 3",
         fillColor: LANDUSE_COLOURS[l.landuse], fillOpacity: 0.75};
     L.circleMarker([l.lat, l.lon], style)
-      .bindTooltip(`${esc(l.approx ? "Around " + l.approx : l.postcode)}: ${n}`, {direction: "top"})
+      .bindTooltip(`${esc(l.approx ? "Around " + l.approx : l.label)}: ${n}`, {direction: "top"})
       .on("click", () => openLocation(l))
       .addTo(markers);
   });
@@ -123,7 +123,7 @@ function drawLegend() {
   matching.forEach((a) => { if (a.location) counts[a.location.landuse] = (counts[a.location.landuse] || 0) + 1; });
   const unmapped = matching.filter((a) => !a.location).length;
   const checkbox = (k) => `<input type="checkbox" data-landuse="${k}"${hiddenLanduse.has(k) ? "" : " checked"}>`;
-  els.legend.innerHTML = `<div class="muted">Land use at the application's postcode</div>` +
+  els.legend.innerHTML = `<div class="muted">Land use at the application's address</div>` +
     Object.entries(DATA.landuse).filter(([k]) => counts[k]).map(([k, label]) =>
       `<label>${checkbox(k)}` +
       `<span class="dot" style="background:${LANDUSE_COLOURS[k]}"></span> ${esc(label)}` +
@@ -142,7 +142,7 @@ els.legend.addEventListener("change", (e) => {
 function drawList() {
   const items = filtered.slice(0, shownCount).map((a, i) => {
     const l = a.location;
-    const where = l ? `${esc(a.postcode)} · ${esc(l.approx ? DATA.landuse.approx : l.landuseLabel)}` :
+    const where = l ? `${esc(a.postcode || "no postcode")} · ${esc(l.approx ? DATA.landuse.approx : l.landuseLabel)}` :
       a.postcode ? `${esc(a.postcode)} · not on the map` : "no postcode";
     return `<li data-i="${i}"${l ? "" : ' class="no-location"'}>` +
       `<span class="dot${l ? "" : " cr-unmapped"}" style="background:${l ? LANDUSE_COLOURS[l.landuse] : "transparent"}"></span>` +
@@ -166,7 +166,7 @@ els.list.addEventListener("click", (e) => {
     L.popup({maxWidth: 340}).setLatLng(map.getCenter()).setContent(
       `<div class="cr-popup"><strong>${ext(a.url, a.ref)}</strong><div class="muted">${esc(formatDate(a.date))} · ${esc(a.type)}</div>` +
       `<p>${esc(a.proposal)}</p>${a.address ? `<p>${esc(a.address)}</p>` : ""}<p class="muted">Not on the map: ` +
-      (a.postcode ? `${esc(a.postcode)} is not in OpenStreetMap and has no mapped sector.` : "no postcode in the address.") +
+      (a.postcode ? `${esc(a.postcode)} is not in OpenStreetMap and has no mapped sector.` : "no postcode in the address, and it wasn’t found.") +
       `</p></div>`).openOn(map);
     return;
   }

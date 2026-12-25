@@ -1,7 +1,8 @@
 // Year tabs for the new planning applications map and table, loading each year's data file when it's opened.
 // Expects DATA and YEAR_DATA from data.js, written by src/reports/planning_applications.py; each
-// data-<year>.js adds YEAR_DATA[year] = {locations: {postcode: [...]}, applications: [[...], ...]}.
-// Locations in an approximate place (postcode not in OpenStreetMap) carry the sector code they're placed in.
+// data-<year>.js adds YEAR_DATA[year] = {locations: {place: [...]}, applications: [[...], ...]}.
+// A place is an address or street in OpenStreetMap, or else a postcode. Locations at an address or street carry its
+// name, and those in an approximate place (postcode not in OpenStreetMap) the sector code they're placed in.
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const formatDate = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
@@ -38,15 +39,15 @@ async function loadPeriod(key) {
   const period = PERIODS.find((p) => p.key === key);
   const years = await Promise.all(period.years.map(loadYear));
   const applications = [];
-  years.forEach((data) => data.applications.forEach(([ref, date, type, postcode, id, proposal, address, authority]) => {
+  years.forEach((data) => data.applications.forEach(([ref, date, type, postcode, id, proposal, address, authority, place = postcode]) => {
     if (period.from && date < period.from) return;
-    const l = data.locations[postcode];
+    const l = data.locations[place];
     applications.push({
       ref, date, type: DATA.types[type], postcode, proposal, address, authority,
       url: id.startsWith("http") ? id : DATA.application_url + id,
-      // key: what the map groups by, the postcode or (approximate locations) the boundary it's placed in
-      location: l ? {postcode, lat: l[0], lon: l[1], precision: l[2], landuse: l[3], landuseLabel: l[4],
-        approx: l[5] || null, key: l[5] || postcode} : null,
+      // key: what the map groups by, the address, street or postcode or (approximate locations) the boundary it's placed in
+      location: l ? {lat: l[0], lon: l[1], precision: l[2], landuse: l[3], landuseLabel: l[4],
+        approx: l[3] === "approx" ? l[5] : null, key: l[3] === "approx" ? l[5] : place, label: l[5] || postcode} : null,
       search: [ref, proposal, postcode, address, authority].join(" ").toLowerCase(),
     });
   }));

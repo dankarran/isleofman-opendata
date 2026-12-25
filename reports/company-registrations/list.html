@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isle of Man open data">
   <meta property="og:title" content="New company registrations: all companies - Isle of Man open data">
-  <meta property="og:description" content="A map and sortable list of companies and business names registered since 2024, by year and postcode district, placed at the postcode of their registered address with the land use there.">
+  <meta property="og:description" content="A map and sortable list of companies and business names registered since 2024, by year and postcode district, placed at their registered address, or as near as can be found, with the land use there.">
   <meta property="og:url" content="https://dankarran.github.io/isleofman-opendata/reports/company-registrations/list.html">
   <meta property="og:image" content="https://dankarran.github.io/isleofman-opendata/reports/assets/hero/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -39,8 +39,8 @@
       those since dissolved or struck off are not included, and the index is built by searching the registry, so
       a few may be missing), and the OpenStreetMap <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/postcodes/">postcodes</a>
       and <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Companies are placed
-      at the postcode of their registered address, which is often a corporate service provider's office rather
-      than where the business operates.</p>
+      at their registered address or on its street where that can be found in OpenStreetMap, or else at its postcode.
+      The registered address is often a corporate service provider's office rather than where the business operates.</p>
 
     <div class="tabs cr-tabs cr-page-tabs" id="periods" role="tablist" aria-label="Registered"></div>
     <div class="cr-controls cr-table-controls">
@@ -52,7 +52,7 @@
     <table class="cr-table sortable" id="companies">
       <thead><tr><th data-key="date" aria-sort="descending">Registered</th><th data-key="name">Name</th>
         <th data-key="number">Number</th><th data-key="type">Type</th><th data-key="postcode">Postcode</th>
-        <th data-key="district">District</th><th data-key="landuse">Land use at postcode</th>
+        <th data-key="district">District</th><th data-key="landuse">Land use</th>
         <th data-key="address">Registered address</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -61,9 +61,9 @@
     <span>Last updated 25 December 2026 <span class="wide">(date the page was generated)</span></span>
     <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
   </footer>
-  <script src="data.js?v=fb6bfa94b9"></script>
+  <script src="data.js?v=6f794a9014"></script>
   <script src="../assets/hash.js?v=413d8d7af7"></script>
-  <script src="years.js?v=5d608e0905"></script>
+  <script src="years.js?v=de524a246a"></script>
   <script src="list.js?v=c3b6ae2e0c"></script>
 </body>
 </html>

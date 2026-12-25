@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Isle of Man open data">
   <meta property="og:title" content="New company registrations: summary - Isle of Man open data">
-  <meta property="og:description" content="A map and sortable list of companies and business names registered since 2024, by year and postcode district, placed at the postcode of their registered address with the land use there.">
+  <meta property="og:description" content="A map and sortable list of companies and business names registered since 2024, by year and postcode district, placed at their registered address, or as near as can be found, with the land use there.">
   <meta property="og:url" content="https://dankarran.github.io/isleofman-opendata/reports/company-registrations/summary.html">
   <meta property="og:image" content="https://dankarran.github.io/isleofman-opendata/reports/assets/hero/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">New company registrations</a></p>
     <h1>New company registrations</h1>
-    <p>6,622 live companies and business names registered since 2024 (2,232 in 2024, 2,173 in 2025 and 2,217 in 2026, to 24 December 2026); 170 in the latest 30 days. 5,097 are on the map at the postcode of their registered address; 115 have a non-geographic postcode and 1,397 a postcode not yet in OpenStreetMap, 1,396 of them shown at an approximate location in the postcode&#x27;s sector.</p>
+    <p>6,622 live companies and business names registered since 2024 (2,232 in 2024, 2,173 in 2025 and 2,217 in 2026, to 24 December 2026); 170 in the latest 30 days. 2,867 are on the map at their registered address, 2,936 on its street, 366 at its postcode and 331 at an approximate location in the postcode&#x27;s sector; 115 have a non-geographic postcode, so aren&#x27;t on it.</p>
     <p class="tabs-links"><a href="index.html">Map</a> · <a href="list.html">All companies</a> ·
       <a href="summary.html">Summary by year and district</a></p>
     <p class="muted">Sources: the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/companies/">Companies Registry dataset</a>
@@ -39,8 +39,8 @@
       those since dissolved or struck off are not included, and the index is built by searching the registry, so
       a few may be missing), and the OpenStreetMap <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/postcodes/">postcodes</a>
       and <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/urban-landuse/">urban land use</a> datasets. Companies are placed
-      at the postcode of their registered address, which is often a corporate service provider's office rather
-      than where the business operates.</p>
+      at their registered address or on its street where that can be found in OpenStreetMap, or else at its postcode.
+      The registered address is often a corporate service provider's office rather than where the business operates.</p>
 
     <h2>By postcode district</h2>
     <table class="cr-summary">
@@ -80,20 +80,19 @@
 
     <h2>By land use</h2>
     <table class="cr-summary">
-      <thead><tr><th>Land use at the postcode</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 24 Dec</span></th><th class="num">Total</th></tr></thead>
+      <thead><tr><th>Land use</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026 <span class="muted">to 24 Dec</span></th><th class="num">Total</th></tr></thead>
       <tbody>
-      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">584</td><td class="num">574</td><td class="num">598</td><td class="num"><strong>1,756</strong></td></tr>
-      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">575</td><td class="num">535</td><td class="num">566</td><td class="num"><strong>1,676</strong></td></tr>
-      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">234</td><td class="num">181</td><td class="num">227</td><td class="num"><strong>642</strong></td></tr>
-      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">46</td><td class="num">41</td><td class="num">42</td><td class="num"><strong>129</strong></td></tr>
-      <tr><td><span class="dot lu-construction"></span>Construction</td><td class="num">2</td><td class="num">1</td><td class="num">3</td><td class="num"><strong>6</strong></td></tr>
-      <tr><td><span class="dot lu-brownfield"></span>Brownfield</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td class="num"><strong>4</strong></td></tr>
-      <tr><td><span class="dot lu-other"></span>Other urban land use</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num"><strong>3</strong></td></tr>
-      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">283</td><td class="num">319</td><td class="num">279</td><td class="num"><strong>881</strong></td></tr>
+      <tr><td><span class="dot lu-residential"></span>Residential</td><td class="num">863</td><td class="num">841</td><td class="num">880</td><td class="num"><strong>2,584</strong></td></tr>
+      <tr><td><span class="dot lu-commercial"></span>Commercial</td><td class="num">574</td><td class="num">554</td><td class="num">578</td><td class="num"><strong>1,706</strong></td></tr>
+      <tr><td><span class="dot lu-retail"></span>Retail</td><td class="num">234</td><td class="num">184</td><td class="num">217</td><td class="num"><strong>635</strong></td></tr>
+      <tr><td><span class="dot lu-industrial"></span>Industrial</td><td class="num">66</td><td class="num">43</td><td class="num">46</td><td class="num"><strong>155</strong></td></tr>
+      <tr><td><span class="dot lu-construction"></span>Construction</td><td class="num">3</td><td class="num">2</td><td class="num">4</td><td class="num"><strong>9</strong></td></tr>
+      <tr><td><span class="dot lu-other"></span>Other urban land use</td><td class="num">3</td><td class="num">0</td><td class="num">1</td><td class="num"><strong>4</strong></td></tr>
+      <tr><td><span class="dot lu-none"></span>No urban land use mapped</td><td class="num">346</td><td class="num">383</td><td class="num">347</td><td class="num"><strong>1,076</strong></td></tr>
       </tbody>
     </table>
-    <p class="muted">For the 5,097 companies on the map: the OpenStreetMap urban land use area
-      (<code>landuse=*</code>) that their postcode's point falls in, or is within 10 m of
+    <p class="muted">For the 6,169 companies on the map: the OpenStreetMap urban land use area
+      (<code>landuse=*</code>) that their point on the map falls in, or is within 10 m of
       (such as on a road beside it).</p>
 
     <h2>By month</h2>
@@ -176,8 +175,9 @@
 
     <h2>Postcodes not in OpenStreetMap</h2>
     <p>720 postcodes used by 1,397 companies
-      registered since 2024 have no address or area in OpenStreetMap, so those companies are shown on the
-      map only at an approximate location, inside the nearest mapped boundary below (unless that's the whole district).
+      registered since 2024 have no address or area in OpenStreetMap, so where the
+      address or its street can't be found either, those companies are shown on the map only at an approximate
+      location, inside the nearest mapped boundary below (unless that's the whole district).
       Some are typing mistakes in the registered address; others are addresses still to be mapped. Nearest mapped
       links to the smallest area around the postcode that the <a href="../postcodes/index.html">Postcodes report</a>
       has a boundary for: its sector plus alpha (IM2 4D for IM2 4DF), sector (IM2 4) or district (IM2).</p>
