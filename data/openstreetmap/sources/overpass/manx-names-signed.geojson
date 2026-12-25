@@ -2763,6 +2763,47 @@
     },
     {
       "type": "Feature",
+      "id": 25987337,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.508032,
+            54.142561
+          ],
+          [
+            -4.508033,
+            54.142473
+          ],
+          [
+            -4.507995,
+            54.142156
+          ],
+          [
+            -4.50887,
+            54.141311
+          ],
+          [
+            -4.508997,
+            54.141358
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "unclassified",
+        "maxspeed": "40 mph",
+        "name": "Ellenbrook Drive",
+        "name:gv:signed": "no",
+        "postal_code": "IM2 1QQ",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "surface": "paved",
+        "osm_timestamp": "2026-12-24T15:56:14Z",
+        "osm_version": 6
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25987427,
       "geometry": {
         "type": "LineString",
@@ -3221,10 +3262,11 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Carrick Mews",
-        "name:gv:signed": "no",
+        "name:gv": "Close ny Carrickey",
+        "name:gv:signed": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-12-21T21:55:44Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-24T17:47:56Z",
+        "osm_version": 10
       }
     },
     {
@@ -4676,6 +4718,50 @@
     },
     {
       "type": "Feature",
+      "id": 25988278,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.654025,
+            54.07723
+          ],
+          [
+            -4.65344,
+            54.077824
+          ],
+          [
+            -4.653418,
+            54.077847
+          ],
+          [
+            -4.653348,
+            54.077918
+          ],
+          [
+            -4.653318,
+            54.077948
+          ],
+          [
+            -4.653289,
+            54.077975
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Milner Terrace",
+        "name:gv:signed": "no",
+        "postal_code": "IM9 1AJ",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-24T15:56:29Z",
+        "osm_version": 10
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25988370,
       "geometry": {
         "type": "LineString",
@@ -6031,6 +6117,51 @@
         "surface": "asphalt",
         "osm_timestamp": "2026-12-21T14:56:26Z",
         "osm_version": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38719209,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.480053,
+            54.154348
+          ],
+          [
+            -4.479955,
+            54.154328
+          ],
+          [
+            -4.479849,
+            54.154309
+          ],
+          [
+            -4.479347,
+            54.154216
+          ],
+          [
+            -4.479237,
+            54.154196
+          ],
+          [
+            -4.478802,
+            54.15412
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "service",
+        "maxspeed": "20 mph",
+        "name": "Saint Thomas' Walk",
+        "name:gv:signed": "no",
+        "sidewalk": "no",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:name": "1866 Ordnance Survey map",
+        "surface": "asphalt",
+        "osm_timestamp": "2026-12-24T15:55:52Z",
+        "osm_version": 10
       }
     },
     {
@@ -7924,6 +8055,102 @@
     },
     {
       "type": "Feature",
+      "id": 1181502216,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742796,
+            54.085635
+          ],
+          [
+            -4.742917,
+            54.085543
+          ],
+          [
+            -4.743061,
+            54.085394
+          ],
+          [
+            -4.743237,
+            54.085192
+          ],
+          [
+            -4.743322,
+            54.085096
+          ],
+          [
+            -4.743441,
+            54.08495
+          ],
+          [
+            -4.74362,
+            54.084728
+          ],
+          [
+            -4.743961,
+            54.084338
+          ],
+          [
+            -4.743991,
+            54.08431
+          ]
+        ]
+      },
+      "properties": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "maxspeed": "30 mph",
+        "maxspeed:conditional": "20 mph @ ((Mo-Fr 08:20-09:15, 15:10-16:30; SH off) AND signal)",
+        "name": "Church Road",
+        "name:gv:signed": "no",
+        "ref": "A29",
+        "sidewalk:both": "separate",
+        "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
+        "surface": "paved",
+        "osm_timestamp": "2026-12-24T15:56:14Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1192641865,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.62336,
+            54.099962
+          ],
+          [
+            -4.62332,
+            54.099939
+          ],
+          [
+            -4.623281,
+            54.099915
+          ],
+          [
+            -4.622736,
+            54.099588
+          ]
+        ]
+      },
+      "properties": {
+        "abutters": "residential",
+        "highway": "unclassified",
+        "maxspeed": "30 mph",
+        "name": "Ballabridson Park",
+        "name:gv:signed": "no",
+        "postal_code": "IM9 2ES",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-24T15:56:29Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1192967735,
       "geometry": {
         "type": "LineString",
@@ -8829,6 +9056,31 @@
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
         "osm_timestamp": "2026-12-21T19:11:05Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1597339923,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739421,
+            54.072252
+          ],
+          [
+            -4.738983,
+            54.07197
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "Check connections",
+        "highway": "path",
+        "name": "The Paddocks",
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-24T17:47:56Z",
         "osm_version": 1
       }
     }

@@ -33677,13 +33677,14 @@
       "properties": {
         "highway": "service",
         "maxspeed": "20 mph",
-        "name": "Senna Road",
+        "name": "Senna Slip",
+        "name:gv": "Bayr Traie Senna",
         "oneway": "yes",
         "sidewalk": "both",
         "source:oneway": "http://www.flickr.com/photos/brighton/3881137470",
         "surface": "asphalt",
-        "osm_timestamp": "2026-06-12T22:20:31Z",
-        "osm_version": 13
+        "osm_timestamp": "2026-12-24T15:55:52Z",
+        "osm_version": 14
       }
     },
     {
@@ -49823,11 +49824,12 @@
         "highway": "unclassified",
         "maxspeed": "40 mph",
         "name": "Ellenbrook Drive",
+        "name:gv:signed": "no",
         "postal_code": "IM2 1QQ",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
         "surface": "paved",
-        "osm_timestamp": "2023-03-14T11:36:51Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-24T15:56:14Z",
+        "osm_version": 6
       }
     },
     {
@@ -59321,10 +59323,11 @@
         "highway": "residential",
         "maxspeed": "20 mph",
         "name": "Carrick Mews",
-        "name:gv:signed": "no",
+        "name:gv": "Close ny Carrickey",
+        "name:gv:signed": "yes",
         "surface": "paved",
-        "osm_timestamp": "2026-12-21T21:55:44Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-24T17:47:56Z",
+        "osm_version": 10
       }
     },
     {
@@ -82500,11 +82503,12 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Milner Terrace",
+        "name:gv:signed": "no",
         "postal_code": "IM9 1AJ",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2023-09-07T15:49:50Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-24T15:56:29Z",
+        "osm_version": 10
       }
     },
     {
@@ -97030,8 +97034,9 @@
         "maxspeed": "30 mph",
         "name": "Walpole Drive",
         "oneway": "no",
-        "osm_timestamp": "2026-06-12T23:14:16Z",
-        "osm_version": 8
+        "sidewalk:both": "no",
+        "osm_timestamp": "2026-12-24T16:40:07Z",
+        "osm_version": 9
       }
     },
     {
@@ -112009,8 +112014,9 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Howard Street",
-        "osm_timestamp": "2026-06-12T22:28:51Z",
-        "osm_version": 10
+        "name:gv": "Straid Howard",
+        "osm_timestamp": "2026-12-24T16:54:49Z",
+        "osm_version": 11
       }
     },
     {
@@ -142515,10 +142521,11 @@
         "motor_vehicle:loading": "Mo-Sa 10:00-17:00",
         "name": "Drumgold Street",
         "name:en": "Drumgold Street",
+        "name:gv": "Straid Drumgold",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-09-09T19:31:22Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-24T15:55:52Z",
+        "osm_version": 9
       }
     },
     {
@@ -143910,9 +143917,10 @@
         "highway": "footway",
         "name": "Guttery Gable",
         "name:en": "Guttery Gable",
+        "name:gv": "Lhoan Scoltee",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-08-04T13:04:43Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-24T16:54:49Z",
+        "osm_version": 10
       }
     },
     {
@@ -146062,12 +146070,13 @@
         "highway": "service",
         "maxspeed": "20 mph",
         "name": "Saint Thomas' Walk",
+        "name:gv:signed": "no",
         "sidewalk": "no",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:name": "1866 Ordnance Survey map",
         "surface": "asphalt",
-        "osm_timestamp": "2026-06-12T22:20:31Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-24T15:55:52Z",
+        "osm_version": 10
       }
     },
     {
@@ -160123,9 +160132,10 @@
         "highway": "pedestrian",
         "motor_vehicle:loading": "Mo-Sa 10:00-17:00",
         "name": "Castle Street",
+        "name:gv": "Straid Y Chashtal",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-08-04T13:04:47Z",
-        "osm_version": 9
+        "osm_timestamp": "2026-12-24T16:54:49Z",
+        "osm_version": 10
       }
     },
     {
@@ -167016,13 +167026,13 @@
       },
       "properties": {
         "designation": "public_footpath",
-        "foot": "designated",
+        "foot": "yes",
         "highway": "track",
         "name": "Raad Ny Follan",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "grass_paver",
-        "osm_timestamp": "2022-12-23T09:23:29Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-24T16:52:55Z",
+        "osm_version": 5
       }
     },
     {
@@ -207245,11 +207255,12 @@
       },
       "properties": {
         "designation": "public_footpath",
-        "foot": "designated",
+        "foot": "yes",
         "highway": "footway",
         "name": "PROW 329",
-        "osm_timestamp": "2026-06-05T05:40:45Z",
-        "osm_version": 7
+        "surface": "unpaved",
+        "osm_timestamp": "2026-12-24T16:55:25Z",
+        "osm_version": 9
       }
     },
     {
@@ -230112,10 +230123,11 @@
         "highway": "footway",
         "name": "Guttery Gable",
         "name:en": "Guttery Gable",
+        "name:gv": "Lhoan Scoltee",
         "surface": "paving_stones",
         "tunnel": "building_passage",
-        "osm_timestamp": "2024-08-04T13:04:44Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-24T16:54:49Z",
+        "osm_version": 3
       }
     },
     {
@@ -281038,12 +281050,13 @@
         "maxspeed": "30 mph",
         "maxspeed:conditional": "20 mph @ ((Mo-Fr 08:20-09:15, 15:10-16:30; SH off) AND signal)",
         "name": "Church Road",
+        "name:gv:signed": "no",
         "ref": "A29",
         "sidewalk:both": "separate",
         "source": "Isle of Man Government 1:25000 map (2007);Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2023-07-26T14:06:22Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-24T15:56:14Z",
+        "osm_version": 4
       }
     },
     {
@@ -298751,11 +298764,12 @@
         "highway": "unclassified",
         "maxspeed": "30 mph",
         "name": "Ballabridson Park",
+        "name:gv:signed": "no",
         "postal_code": "IM9 2ES",
         "source": "Isle of Man Government aerial imagery (2001)",
         "source:postal_code": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2023-07-27T12:03:15Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-24T15:56:29Z",
+        "osm_version": 2
       }
     },
     {
@@ -359311,6 +359325,31 @@
         "highway": "footway",
         "name": "Bradda Road",
         "osm_timestamp": "2026-12-22T01:58:22Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1597339923,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739421,
+            54.072252
+          ],
+          [
+            -4.738983,
+            54.07197
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "Check connections",
+        "highway": "path",
+        "name": "The Paddocks",
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-24T17:47:56Z",
         "osm_version": 1
       }
     }

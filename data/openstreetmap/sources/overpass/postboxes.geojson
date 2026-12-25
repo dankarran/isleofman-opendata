@@ -2828,14 +2828,17 @@
       },
       "properties": {
         "amenity": "post_box",
-        "fixme": "Should be upgraded if Royal Cypher, and Cypher listing corrected (ER not a valid Cypher and either EIIR (most likely), EVIR, or EVIIIR). Requires local inspection to determine.",
+        "collection_times": "Mo 06:00,16:45;Tu-Fr 16:45",
         "mapillary": "4725303060824711",
+        "name": "Port St Mary PO",
+        "operator": "Isle of Man Post Office",
         "post_box:mounting": "pier",
         "post_box:type": "lamp",
-        "royal_cypher": "ER",
-        "survey:date": "2021-09-23",
-        "osm_timestamp": "2025-12-20T15:02:30Z",
-        "osm_version": 5
+        "ref": "140",
+        "royal_cypher": "EIIR",
+        "survey:date": "2026-12-24",
+        "osm_timestamp": "2026-12-24T17:47:56Z",
+        "osm_version": 6
       }
     },
     {
@@ -4211,8 +4214,9 @@
       "properties": {
         "amenity": "post_box",
         "post_box:type": "lamp",
-        "osm_timestamp": "2023-03-08T10:51:27Z",
-        "osm_version": 1
+        "royal_cypher": "EIIR",
+        "osm_timestamp": "2026-12-24T15:56:14Z",
+        "osm_version": 2
       }
     },
     {
@@ -4400,9 +4404,13 @@
       },
       "properties": {
         "amenity": "post_box",
+        "collection_times": "Mo-Fr 06:00,16:45",
+        "name": "Southern Delivery Office",
+        "operator": "Isle of Man Post Office",
         "post_box:type": "lamp",
-        "osm_timestamp": "2023-09-02T12:07:00Z",
-        "osm_version": 1
+        "royal_cypher": "no",
+        "osm_timestamp": "2026-12-24T12:10:53Z",
+        "osm_version": 2
       }
     },
     {

@@ -641,28 +641,6 @@
     },
     {
       "type": "Feature",
-      "id": 3964723822,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.739026,
-          54.077121
-        ]
-      },
-      "properties": {
-        "amenity": "post_box",
-        "fixme": "Should be upgraded if Royal Cypher, and Cypher listing corrected (ER not a valid Cypher and either EIIR (most likely), EVIR, or EVIIIR). Requires local inspection to determine.",
-        "mapillary": "4725303060824711",
-        "post_box:mounting": "pier",
-        "post_box:type": "lamp",
-        "royal_cypher": "ER",
-        "survey:date": "2021-09-23",
-        "osm_timestamp": "2025-12-20T15:02:30Z",
-        "osm_version": 5
-      }
-    },
-    {
-      "type": "Feature",
       "id": 4897707824,
       "geometry": {
         "type": "Point",
@@ -8615,6 +8593,69 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-22T01:19:54Z",
         "osm_version": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954609,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739261,
+            54.075992
+          ],
+          [
+            -4.739421,
+            54.076096
+          ],
+          [
+            -4.739479,
+            54.076135
+          ],
+          [
+            -4.739578,
+            54.076084
+          ],
+          [
+            -4.739606,
+            54.076103
+          ],
+          [
+            -4.739659,
+            54.076076
+          ],
+          [
+            -4.739482,
+            54.075958
+          ],
+          [
+            -4.739531,
+            54.075933
+          ],
+          [
+            -4.739474,
+            54.075895
+          ],
+          [
+            -4.739389,
+            54.075939
+          ],
+          [
+            -4.739379,
+            54.075932
+          ],
+          [
+            -4.739261,
+            54.075992
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "fixme": "Missing building",
+        "osm_timestamp": "2026-12-24T17:47:56Z",
+        "osm_version": 2
       }
     },
     {
@@ -24242,6 +24283,31 @@
         "highway": "track",
         "source": "Isle of Man Government 1:25000 map",
         "osm_timestamp": "2026-12-23T01:27:24Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1597339923,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739421,
+            54.072252
+          ],
+          [
+            -4.738983,
+            54.07197
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "Check connections",
+        "highway": "path",
+        "name": "The Paddocks",
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-24T17:47:56Z",
         "osm_version": 1
       }
     }
