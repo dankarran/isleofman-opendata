@@ -1102,6 +1102,27 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
+    "title": "Daisy Bank, Cronk Road, Port Saint Mary",
+    "note": "Matched on house name. IM9 5AS isn't in OpenStreetMap yet; 63 m from one in IM9 5A.",
+    "osm": "node/14519261002",
+    "status": "high",
+    "flags": "new-postcode",
+    "tag:addr:postcode": "IM9 5AS",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.739087,
+     54.075783
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
     "title": "Figtree Cottage, Glen Road",
     "note": "Matched on house name. IM4 7AJ isn't in OpenStreetMap yet; 81 m from one in IM4 7A.",
     "osm": "way/1199533733",
@@ -35577,6 +35598,26 @@
     "coordinates": [
      -4.651575,
      54.075855
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
+    "title": "Thie Meanagh, 2, Gellings Avenue, Port Saint Mary",
+    "note": "Matched on house number. 16 m from a feature with IM9 5BG.",
+    "osm": "way/101812252",
+    "status": "high",
+    "tag:addr:postcode": "IM9 5BG",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.739443,
+     54.076749
     ]
    }
   },
