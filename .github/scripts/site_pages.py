@@ -15,7 +15,8 @@ datasets.json:
   readme       optional: the provider's README, relative to the file, linked above its tiles
   datasets     each with a slug (its address is datasets/#datasets-<provider key>-<slug>),
                a title, optional group and summary, an optional readme of its own (linked from its name), files: a path
-               (relative to the datasets.json file) and an optional label, such as "2011-2023",
+               (relative to the datasets.json file), an optional label, such as "2011-2023", and hidden: true
+               to leave it off the page (one that's more for working on the data than using it),
                and optional reports: the slugs (from reports/reports.json) of reports built
                closely on the dataset, linked from its tile, and projects: the name and url of
                other sites and apps that show what can be done with the data, also linked from it
@@ -89,7 +90,8 @@ def dataset_tile(main, provider, dataset, reports, tasks):
         title = f"<strong>{title}</strong>"
 
     links = []
-    for f in dataset["files"]:
+    files = [f for f in dataset["files"] if not f.get("hidden")]
+    for f in files:
         local = os.path.join(main, base, f["path"])
         fmt = FORMATS.get(os.path.splitext(f["path"])[1], os.path.splitext(f["path"])[1][1:].upper())
         text = html.escape(f"{f['label']} {fmt}" if f.get("label") else fmt)
@@ -112,7 +114,7 @@ def dataset_tile(main, provider, dataset, reports, tasks):
     if dataset.get("summary"):
         lines.append(f"          <p>{html.escape(dataset['summary'])}</p>")
     # the usual pair, a CSV and a GeoJSON of the same data, share a line; any other set is one file to a line
-    stems = {os.path.splitext(f["path"]) for f in dataset["files"]}
+    stems = {os.path.splitext(f["path"]) for f in files}
     pair = len(stems) == 2 and {e for _, e in stems} == {".csv", ".geojson"} and len({p for p, _ in stems}) == 1
     if pair or len(links) == 1:
         lines.append(f'          <p class="files">{" · ".join(links)}</p>')

@@ -33,7 +33,8 @@
         {"label": "Localities", "path": "companies/outputs/addressing/localities.csv"},
         {"label": "Towns", "path": "companies/outputs/addressing/towns.csv"},
         {"label": "Postcodes", "path": "companies/outputs/addressing/postcodes.csv"},
-        {"label": "Parishes", "path": "companies/outputs/addressing/parishes.csv"}
+        {"label": "Parishes", "path": "companies/outputs/addressing/parishes.csv"},
+        {"label": "Issues", "path": "companies/outputs/addressing/issues.csv", "hidden": true}
       ]
     },
     {
@@ -46,7 +47,7 @@
       "projects": [{"name": "Manx Property Prices", "url": "https://propertyprices.im"}],
       "files": [
         {"path": "land-transactions/outputs/land-transactions.csv"},
-        {"label": "Issues", "path": "land-transactions/outputs/issues.csv"}
+        {"label": "Issues", "path": "land-transactions/outputs/issues.csv", "hidden": true}
       ]
     },
     {
@@ -108,7 +109,8 @@
         {"label": "Localities", "path": "planning-applications/outputs/addressing/localities.csv"},
         {"label": "Towns", "path": "planning-applications/outputs/addressing/towns.csv"},
         {"label": "Postcodes", "path": "planning-applications/outputs/addressing/postcodes.csv"},
-        {"label": "Parishes", "path": "planning-applications/outputs/addressing/parishes.csv"}
+        {"label": "Parishes", "path": "planning-applications/outputs/addressing/parishes.csv"},
+        {"label": "Issues", "path": "planning-applications/outputs/addressing/issues.csv", "hidden": true}
       ]
     },
     {

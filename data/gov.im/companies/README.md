@@ -15,6 +15,7 @@ Information about companies registered on the Isle of Man.
     * Towns :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/towns.csv)
     * Postcodes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/postcodes.csv)
     * Parishes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/parishes.csv)
+    * Issues (names that aren't known) :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/issues.csv)
 
 ## Open data provider
 
@@ -36,9 +37,12 @@ places and streets in OpenStreetMap and the land transactions. It also has:
   * `Street_Source` - where the street's name is known from, or blank if it was only worked out from the address, which 
     includes many misspelt ones
 
-It's done automatically, so some will be wrong, house names most often. Misspelt names aren't corrected, and a parish is
-only given where the address names one that isn't also a town or village. Where an address has two streets, `Street_Name` 
+It's done automatically, so some will be wrong, house names most often. A parish is only given where the address names one that isn't also a town or village. Where an address has two streets, `Street_Name` 
 is the one with the house number, and the other is in `Locality`.
+
+Misspelt towns and streets are corrected where they're in [addressing/corrections](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/addressing/README.md), and
+`outputs/addressing/issues.csv` lists the names that still aren't known, with the known name each is probably meant to be
+where there's one like it. Many are right, but not in OpenStreetMap yet.
 
 It's updated along with the rest of the data. To redo it with the latest names from OpenStreetMap, run 
 `python update.py --addressing`.

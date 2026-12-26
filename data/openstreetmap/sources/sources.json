@@ -161,11 +161,11 @@
     {
       "label": "named-places",
       "title": "Named places",
-      "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx names where known.",
+      "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx and other names where known.",
       "reports": ["manx-place-names"],
       "query": "nw['place']['name'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
-      "csv_columns": ["name", "name:en", "name:gv", "place", "wikidata"],
+      "csv_columns": ["name", "name:en", "name:gv", "alt_name", "loc_name", "place", "wikidata"],
       "sort_columns": ["name", "osm_id"]
     },
     {

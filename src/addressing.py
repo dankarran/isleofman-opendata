@@ -3,6 +3,7 @@ import csv
 import glob
 import json
 from collections import Counter, defaultdict
+from difflib import SequenceMatcher
 from functools import lru_cache
 
 from src.helpers import log
@@ -29,13 +30,18 @@ Reading an address, which works back from the end as that's the most predictable
   5. What's left is the sub-unit (Flat 4, First Floor) and the house name.
 
 Names of places and streets are written as they are in the source of the name, so they are the same however an address
-was typed. Nothing is guessed from the postcode, and misspelt names aren't corrected.
+was typed. Nothing is guessed from the postcode. Misspelt names are only corrected where they're in the corrections files
+(data/gov.im/addressing/corrections), and names that still aren't known are listed in each dataset's addressing/issues.csv,
+with the known name each is probably meant to be.
 """
 
 companies_dir = "data/gov.im/companies/outputs/"
 planning_dir = "data/gov.im/planning-applications/"
 land_addresses_file = "data/gov.im/land-transactions/outputs/addressing/addresses.csv"
 osm_outputs = "data/openstreetmap/outputs/"
+# Misspelt names, as From and To, and those of towns in the land transactions
+corrections_dir = "data/gov.im/addressing/corrections/"
+land_towns_corrections_file = "data/gov.im/land-transactions/sources/corrections/towns.csv"
 
 """
 Text
@@ -103,6 +109,16 @@ NOT_A_NAME_RE = re.compile(r"\d|[&()]|\b(?:and|abutting|adjacent|adjoining|at|al
                            r"parcel|part|pathway|plot|private|rear|isle of man)\b", re.I)
 
 
+# Tags with the names of roads and places, which can have several separated by ";". The first is the main one.
+NAME_TAGS = ("name", "name:en", "alt_name", "alt_name:en", "loc_name", "loc_name:en")
+
+
+def osm_names(p):
+    """The names something has in OpenStreetMap, its main one first"""
+    names = [name.strip() for k in NAME_TAGS for name in (p.get(k) or "").split(";")]
+    return list(dict.fromkeys(name for name in names if name))
+
+
 class Names:
     """The names of places and streets, by name_key."""
 
@@ -115,12 +131,32 @@ class Names:
         # somewhere that's also a street is taken as the street, unless it's a settlement or the only place in the address
         self.also_streets = {k: v for k, v in self.localities.items() if k not in self.towns and k in self.streets}
         self.localities = {k: v for k, v in self.localities.items() if k not in self.towns and k not in self.streets}
+        self.add_corrections()
         self.places = {**self.parishes, **self.localities, **self.towns}
+
+    def add_corrections(self):
+        """Misspelt names, as other keys for the names they should be. A name that's in OpenStreetMap isn't a mistake."""
+        for path in (land_towns_corrections_file, corrections_dir + "towns.csv"):
+            for wrong, right in read_corrections(path):
+                if wrong in self.in_openstreetmap:
+                    continue
+                kinds = [names for names in (self.towns, self.localities, self.parishes) if right in names]
+                if kinds:
+                    kinds[0][wrong] = kinds[0][right]
+                elif path != land_towns_corrections_file:
+                    log("    ", "WARNING: town correction to a name that isn't known:", right)
+        for wrong, right in read_corrections(corrections_dir + "streets.csv"):
+            if wrong in self.in_openstreetmap:
+                continue
+            if right in self.streets:
+                self.streets[wrong] = self.streets[right]
+            else:
+                log("    ", "WARNING: street correction to a name that isn't known:", right)
 
     def add_openstreetmap(self):
         roads, address_streets = Counter(), Counter()
         for p in read_properties("named-highways"):
-            roads.update({name.strip() for k in ("name", "name:en", "alt_name") for name in (p.get(k) or "").split(";")})
+            roads.update(osm_names(p))
         for p in read_properties("addresses"):
             address_streets.update({p[k] for k in ("addr:street", "addr:substreet") if p.get(k)})
         # the most common spelling, those of roads first
@@ -128,12 +164,21 @@ class Names:
             for name, _ in sorted(names.items(), key=lambda n: (-n[1], n[0])):
                 if len(name_key(name)) > 2:
                     self.streets.setdefault(name_key(name), (name, "OpenStreetMap"))
-        for p in sorted(read_properties("named-places"), key=lambda p: (p["name"], p["osm_id"])):
-            if p["place"] in SETTLEMENTS:
-                self.towns.setdefault(name_key(p["name"]), p["name"])
-                self.towns.setdefault(name_key(p["name"] + " Village"), p["name"])
-            elif p["place"] in SMALLER_PLACES:
-                self.localities.setdefault(name_key(p["name"]), p["name"])
+        # some estates are only in the land use areas, as the named places don't have relations
+        places = read_properties("named-places") + [p for p in read_properties("urban-landuse")
+                                                    if p.get("place") and p.get("name")]
+        places.sort(key=lambda p: p["name"])
+        # other names (Glenmaye, Tromode Industrial Estate) are written as the main one, and give way to a place that
+        # has one as its main name
+        for main in (True, False):
+            for p in places:
+                known = self.towns if p["place"] in SETTLEMENTS else self.localities if p["place"] in SMALLER_PLACES else None
+                if known is not None:
+                    for name in osm_names(p)[:1] if main else osm_names(p)[1:]:
+                        known.setdefault(name_key(name), p["name"])
+                        if known is self.towns:
+                            known.setdefault(name_key(name + " Village"), p["name"])
+        self.in_openstreetmap = {*self.streets, *self.towns, *self.localities}
 
     def add_land_transactions(self):
         towns, localities, streets = Counter(), Counter(), Counter()
@@ -157,6 +202,13 @@ class Names:
                 self.streets.setdefault("".join(words), (name, "Land transactions"))
 
 
+def read_corrections(path):
+    """[(From, To)] by name_key, without any that are only spaced or abbreviated differently, or are of two places
+    (Tromode, Douglas), which are split anyway"""
+    pairs = [(name_key(row["From"]), name_key(row["To"])) for row in read_rows(path) if "," not in row["From"]]
+    return [(wrong, right) for wrong, right in pairs if wrong != right]
+
+
 def read_properties(dataset):
     with open(f"{osm_outputs}{dataset}/{dataset}.geojson") as fp:
         return [f["properties"] for f in json.load(fp)["features"]]
@@ -176,7 +228,7 @@ EXTRA_FIELDS = ["PO_Box", "Street_Source"]
 
 # What's left of a postcode at the end that isn't complete or valid: IM3, 1M9 2AX, IM2 3A2
 BAD_POSTCODE_RE = re.compile(r"[\s,]+[I1]M\s*(?:\d\w*(?:\s+\w{2,4})?)?[\s,.]*$", re.I)
-COUNTRY_RE = re.compile(r"[\s,]*\bIsle\s+of\s+Man\b[\s,.]*$", re.I)
+COUNTRY_RE = re.compile(r"(?:[\s,]*\b(?:Isle\s+of\s+Mans?|IOM)\b[\s,.]*)+$", re.I)
 PO_BOX_RE = re.compile(r"\b(?:P\.?\s*O\.?\s*)BOX\s*,?\s*(?:NO\.?\s*)?(\d+\w*)", re.I)
 ORDINAL = r"(?:ground|first|second|third|fourth|fifth|sixth|seventh|top|upper|lower|\d+(?:st|nd|rd|th))"
 UNIT_VALUE = r"(?:\w*\d[\w./-]*|[a-z]|one|two|three|four|five|six)\b"
@@ -519,10 +571,62 @@ def write_addressing(outputs_dir, rows, extra):
     write_csv(folder + "postcodes.csv", ["Postcode"],
               [{"Postcode": code} for code in sorted({r["Postcode"] for r in rows if r["Postcode"]})])
 
+    issues = address_issues(rows)
+    write_csv(folder + "issues.csv", ["Type", "Name", "Suggestion", "Addresses", "Example"], issues)
+
     known = sum(1 for r in rows if r["Street_Source"])
     log("    ", len(rows), "addresses written:", known, "on a known street,",
         sum(1 for r in rows if r["Street_Name"]) - known, "on another,",
         sum(1 for r in rows if r["Town"] or r["Parish"]), "with a town or parish")
+    log("    ", len(issues), "names that aren't known,", sum(1 for i in issues if i["Suggestion"]), "with a suggestion")
+
+
+# How alike a name has to be to a known one to suggest it, and to one that's in another address with the same postcode
+SIMILAR_NAME = 0.88
+SIMILAR_NAME_NEARBY = 0.8
+
+
+def closest_name(key, names, nearby):
+    """The known name most like one that isn't known, those nearby first, or blank"""
+    for keys, similar in ((nearby & names.keys(), SIMILAR_NAME_NEARBY), (names, SIMILAR_NAME)):
+        # sorted, so a tie always gives the same one
+        alike = [(SequenceMatcher(None, key, k).ratio(), k) for k in sorted(keys) if abs(len(k) - len(key)) <= 3]
+        best = max(alike, key=lambda a: a[0], default=(0, ""))
+        if best[0] >= similar:
+            return names[best[1]]
+    return ""
+
+
+def address_issues(rows):
+    """The names in addresses that aren't known: a street with a blank Street_Source, and what's in the locality where
+    there's no town. Many are only missing from OpenStreetMap, but a misspelt one usually has a Suggestion, to add to the
+    corrections."""
+    names = known_names()
+    streets = {k: name for k, (name, _) in names.streets.items()}
+    street_nearby, town_nearby = defaultdict(set), defaultdict(set)
+    for r in rows:
+        if r["Postcode"] and r["Street_Source"]:
+            street_nearby[r["Postcode"]].add(name_key(r["Street_Name"]))
+        if r["Postcode"] and r["Town"]:
+            town_nearby[r["Postcode"][:-2]].add(name_key(r["Town"]))
+
+    found = defaultdict(list)  # (type, name) -> rows
+    for r in rows:
+        if r["Street_Name"] and not r["Street_Source"]:
+            found["Street", r["Street_Name"]].append(r)
+        place = r["Locality"].split(",")[-1].strip()
+        if place and not r["Town"] and not r["Parish"] and name_key(place) not in {**names.places, **names.also_streets}:
+            found["Town", place].append(r)
+
+    issues = []
+    for (kind, name), among in found.items():
+        near = set()
+        for r in among:
+            near |= street_nearby[r["Postcode"]] if kind == "Street" else town_nearby[r["Postcode"][:-2]]
+        issues.append({"Type": kind, "Name": name, "Addresses": len(among),
+                       "Suggestion": closest_name(name_key(name), streets if kind == "Street" else names.places, near),
+                       "Example": among[0]["Address"]})
+    return sorted(issues, key=lambda i: (i["Type"], not i["Suggestion"], i["Name"]))
 
 
 def write_csv(path, fields, rows):
