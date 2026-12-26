@@ -45,7 +45,7 @@ Misspelt towns and streets are corrected where they're in [addressing/correction
 where there's one like it. Many are right, but not in OpenStreetMap yet. It also has streets only known from the land
 transactions (`Source`) that are nearly the same as one in OpenStreetMap, as either could be misspelt.
 
-`localities.csv` leaves out any with a road, flat, floor, office or box in them, or ending in something like a postcode from
+`localities.csv` leaves out any with a road, street, promenade, flat, floor, level number, office or box in them, or ending in something like a postcode from
 elsewhere. They're still in `addresses.csv`.
 
 It's updated along with the rest of the data. To redo it with the latest names from OpenStreetMap, run 

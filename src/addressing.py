@@ -561,8 +561,9 @@ def planning_addressing():
 
 
 # Localities left out of the list of them, though still in the addresses: the second street of an address, parts of
-# buildings, and anything ending like a postcode, as an Isle of Man one has been taken off (Amersham, Bucks, HP7 9FB)
-NOT_LOCALITY_RE = re.compile(r"\b(?:roads?|rd|flats?|floors?|offices?|box)\b|\b\d(?!st|nd|rd|th)[a-z]{2}\W*$", re.I)
+# buildings (but not The Level, which is a place), and anything ending like a postcode, as an Isle of Man one has been
+# taken off (Amersham, Bucks, HP7 9FB)
+NOT_LOCALITY_RE = re.compile(r"\b(?:roads?|rd|streets?|prom\w*|flats?|floors?|level \d+|offices?|box)\b|\b\d(?!st|nd|rd|th)[a-z]{2}\W*$", re.I)
 
 
 def write_addressing(outputs_dir, rows, extra):
