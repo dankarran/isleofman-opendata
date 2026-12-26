@@ -21,6 +21,7 @@ takes every relation (and, optionally, every closed way) with the given tags as 
                     any of those values)
     any_tags        instead of tags, in the same form: areas with at least one of them
     ways            true to include closed ways as well as multipolygon relations (default: relations only)
+    skip_contained  true to leave out areas that are entirely within another one in the dataset
     bbox            [south, west, north, east]: areas with a point of their polygon outside this are left out
     output_formats  "geojson" and/or "csv"
     csv_columns     tags to include in the CSV
@@ -172,7 +173,20 @@ def sort_key(f, source):
     return (int(level) if level.isdigit() else 99, p.get("name", ""), f["id"])
 
 
+def without_contained(features):
+    """Features whose areas aren't entirely within another's (of two the same, the first is kept)"""
+    shapes = [shape(f["geometry"]) for f in features]
+    order = sorted(range(len(features)), key=lambda i: -shapes[i].area)
+    kept = []
+    for i in order:
+        if not any(shapes[k].covers(shapes[i]) for k in kept):
+            kept.append(i)
+    return [features[i] for i in sorted(kept)]
+
+
 def feature_collection(features, source):
+    if source.get("skip_contained"):
+        features = without_contained(features)
     return {"type": "FeatureCollection", "features": sorted(features, key=lambda f: sort_key(f, source))}
 
 

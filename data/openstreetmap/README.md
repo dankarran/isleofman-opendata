@@ -42,10 +42,20 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
   * Open notes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/notes/notes.geojson)
   * Boundaries
     * Administrative boundaries :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/admin-boundaries/admin-boundaries.geojson)
+    * Coastline :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/coastline/coastline.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/coastline/coastline.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/coastline/coastline.geojson)
 
 ## Administrative boundaries
 
 The `admin-boundaries` dataset is built from the boundary relations (`boundary=administrative`) rather than a tag query: each relation's ways are joined into a `MultiPolygon`, with the relation's tags and `@id` (such as `relation/1061138`). It holds the island (`admin_level=2`), the sheadings (`6`) and the parishes, with the towns and the villages that have their own commissioners as separate areas (`8`). Boundary datasets are listed under `boundaries` in `sources/sources.json`.
+
+## Coastline
+
+The `coastline` dataset is the land itself: the island as one area (`relation/6041206`), and the Calf of Man, Kitterland, Chicken Rock and each smaller islet or rock around the coast as its own area. It's made from closed `natural=coastline` ways, and islands and islets (`place=island` or `place=islet`), including a few mapped without a coastline. Many of the smaller ones have no name. To get:
+
+  * only the main island, use the area with the `@id` `relation/6041206` (it includes a few tiny rocks that are part of that relation)
+  * only land above high water, leave out the areas with `tidal=yes`
+
+Coastline in OpenStreetMap is drawn at the high water mark. St Patrick's Isle and St Michael's Isle are joined to the island by their causeways, so are part of its area rather than separate ones. Other tidal rocks and reefs aren't included unless they're mapped as islets.
 
 ## Urban land use areas
 

@@ -261,6 +261,22 @@
   ],
   "areas": [
     {
+      "label": "coastline",
+      "title": "Coastline",
+      "summary": "The outline of the Island, with the Calf of Man, Kitterland, Chicken Rock and the smaller islets and rocks around the coast as separate areas.",
+      "group": "Boundaries",
+      "any_tags": {
+        "natural": ["coastline"],
+        "place": ["island", "islet"]
+      },
+      "ways": true,
+      "skip_contained": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:en", "name:gv", "place", "natural", "tidal", "wikidata"],
+      "sort_columns": ["name"]
+    },
+    {
       "label": "facilities",
       "title": "Facilities and sites",
       "summary": "The grounds of schools, hospitals, shops, sports centres, campsites, quarries, sewage works and other sites, with any names.",
