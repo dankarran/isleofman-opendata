@@ -25,7 +25,8 @@
 .dv-count { display: flex; align-items: baseline; justify-content: space-between; margin: 0 1rem 0.5rem; font-size: 0.85rem; }
 .dv-count button, .dv-values button { font: inherit; font-size: 0.8rem; cursor: pointer; }
 #find-field { margin: 0 1rem 0.5rem; padding: 0.3em 0.4em; font: inherit; font-size: 0.85rem; }
-#fields { flex: 1; overflow-y: auto; border-top: 1px solid var(--line-soft); font-size: 0.9rem; }
+/* viewer.js keeps a ticked value in place itself */
+#fields { flex: 1; overflow-y: auto; overflow-anchor: none; border-top: 1px solid var(--line-soft); font-size: 0.9rem; }
 #fields details { border-bottom: 1px solid var(--line-soft); }
 #fields summary { padding: 0.35em 1rem; cursor: pointer; overflow-wrap: anywhere; }
 #fields summary:hover { background: var(--hover); }
