@@ -139967,6 +139967,48 @@
     },
     {
       "type": "Feature",
+      "id": 112577117,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.581278,
+            54.289896
+          ],
+          [
+            -4.581392,
+            54.289791
+          ],
+          [
+            -4.581248,
+            54.289738
+          ],
+          [
+            -4.581134,
+            54.289843
+          ],
+          [
+            -4.581278,
+            54.289896
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Kirk Michael",
+        "addr:housename": "The Old Vicarage",
+        "addr:postcode": "IM6 2HD",
+        "addr:street": "Main Road",
+        "addrLcountry": "IM",
+        "building": "house",
+        "name": "The Old Vicarage",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "tourism": "museum",
+        "osm_timestamp": "2026-12-25T17:25:28Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 112577391,
       "geometry": {
         "type": "LineString",
@@ -170583,13 +170625,13 @@
         "addr:housename": "Lighthouse Keepers Cottage",
         "addr:postcode": "IM1 5BP",
         "addr:street": "Douglas Head",
-        "building": "yes",
+        "building": "house",
         "building:colour": "white",
         "building:levels": "1",
         "roof:colour": "grey",
         "roof:shape": "hipped",
-        "osm_timestamp": "2025-09-09T15:28:12Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-25T19:58:26Z",
+        "osm_version": 6
       }
     },
     {
@@ -349429,11 +349471,13 @@
         "addr:city": "Onchan",
         "addr:country": "IM",
         "addr:housename": "The Old Vicarage",
+        "addr:postcode": "IM3 1BF",
         "addr:street": "Church Road",
         "building": "yes",
         "source": "microsoft/BuildingFootprints",
-        "osm_timestamp": "2024-04-10T23:49:45Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-25T17:22:57Z",
+        "osm_version": 3
       }
     },
     {

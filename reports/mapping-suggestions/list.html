@@ -18,7 +18,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,316 suggestions for improving OpenStreetMap from 13 tasks: 4,189 can be done from home (armchair mapping) and 3,127 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,315 suggestions for improving OpenStreetMap from 13 tasks: 4,188 can be done from home (armchair mapping) and 3,127 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -33,7 +33,7 @@
       <thead><tr><th>Task</th><th>Where</th><th class="num">Suggestions</th><th>What it finds</th><th></th></tr></thead>
       <tbody>
       <tr><td><a href="#address-postcode">Add the postcode to an address</a></td><td>Remote</td>
-        <td class="num">1,928</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
+        <td class="num">1,927</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
         <td><a href="index.html#address-postcode">Map</a> · <a href="tasks/address-postcode.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#address-postcode-check">Check the postcode of an address</a></td><td>Remote</td>
         <td class="num">55</td><td>Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning applications or companies' registered addresses, where neighbours on the street have the datasets' postcode too.</td>
@@ -77,9 +77,9 @@
     <h2 id="address-postcode">Add the postcode to an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</p>
     <ul class="muted"><li>New postcode: This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The confidence is from how close others in the same sector are, and whether neighbours are matched to it too.</li><li>High confidence: Other features with this postcode, or neighbours matched to it too, are close by, so it's likely to be right.</li><li>Conflicting postcodes: The datasets disagree about this postcode, so check another source before adding one.</li></ul><p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset. <code>addr:city</code> and <code>addr:country</code> are included where it doesn't have them: the town is the one its neighbours have, or failing that the one in the dataset.</p>
-    <p>1,928 suggestions · <a href="index.html#address-postcode">Map</a> ·
+    <p>1,927 suggestions · <a href="index.html#address-postcode">Map</a> ·
       <a href="tasks/address-postcode.geojson">GeoJSON</a></p>
-    <p>High confidence: 1,833 (59 new postcode) · Medium confidence: 29 (19 new postcode) · Low confidence: 18 (13 new postcode) · Conflicting postcodes: 48</p>
+    <p>High confidence: 1,832 (59 new postcode) · Medium confidence: 29 (19 new postcode) · Low confidence: 18 (13 new postcode) · Conflicting postcodes: 48</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -8975,11 +8975,6 @@
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=YzFRapleGUOHG70QvrtPlA%3d%3d">IDEAL NUTRITION</a> <span class="muted">THE OLD THATCH, 63 BRUNSWICK ROAD, DOUGLAS, IM2 3NW</span></td><td><a href="https://www.openstreetmap.org/way/1146832495">way 1146832495</a></td>
       </tr>
       <tr>
-        <td>The Old Vicarage, Church Road, Onchan</td><td>High confidence</td><td><code>addr:postcode=IM3 1BF</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 91 m from a feature with IM3 1BF.</td>
-        <td>Land transaction: Completed 22 Mar 2017 <span class="muted">The Old Vicarage, Church Road, Onchan, IM3 1BF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XcEasAZM9G%2fIxvjpQsoSyg%3d%3d">Currency Me Limited</a> <span class="muted">THE OLD VICARAGE, CHURCH ROAD, ONCHAN, IM3 1BF</span></td><td><a href="https://www.openstreetmap.org/way/1250927118">way 1250927118</a></td>
-      </tr>
-      <tr>
         <td>The Old Vicarage, Church Road, Santon</td><td>High confidence</td><td><code>addr:postcode=IM4 1EZ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. 121 m from a feature with IM4 1EZ.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XNho2UHGBLBCY%2bAU3Zcfcw%3d%3d">IRIDESCENT-ANGEL</a> <span class="muted">THE OLD VICARAGE, CHURCH ROAD, SANTON, IM4 1EZ</span></td><td><a href="https://www.openstreetmap.org/way/1098901465">way 1098901465</a></td>
@@ -10179,7 +10174,7 @@
       </tr>
       <tr>
         <td>Residential area by Jurby Road</td><td>Over 1 hectare</td><td></td>
-        <td>1.81 hectares, with no buildings mapped. Nearest street: Jurby Road, 4 m away. Last edited 2024-09-27, 2 years 2 months ago.<br><code>landuse=residential</code></td>
+        <td>1.81 hectares, with no buildings mapped. Nearest street: Jurby Road, 4 m away. Last edited 2024-09-27, 2 years 3 months ago.<br><code>landuse=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1318890765">way 1318890765</a></td>
       </tr>
       <tr>
@@ -15578,7 +15573,7 @@
       </tr>
       <tr>
         <td>Due to close at some point ~this year when Summerhill View is open?…</td><td>Open note</td><td></td>
-        <td>“Due to close at some point ~this year when Summerhill View is open? https://www.bbc.co.uk/news/world-europe-isle-of-man-68069321” Opened 2024-05-30, 2 years 6 months ago. Reply on 2024-10-14: “Move to Summerhill View due to happen November 2024 https://www.gov.im/about-the-government/statutory-boards/manx-care/summerhill-view-reayrt-ny-baie-faqs/”</td>
+        <td>“Due to close at some point ~this year when Summerhill View is open? https://www.bbc.co.uk/news/world-europe-isle-of-man-68069321” Opened 2024-05-30, 2 years 7 months ago. Reply on 2024-10-14: “Move to Summerhill View due to happen November 2024 https://www.gov.im/about-the-government/statutory-boards/manx-care/summerhill-view-reayrt-ny-baie-faqs/”</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.154668&amp;lng=-4.482262&amp;z=18&amp;dateFrom=2025-08-28&amp;dateTo=2025-08-28">50 m from the note</a> <span class="muted">28 August 2025, since the note was opened</span></td><td><a href="https://www.openstreetmap.org/note/4271663">note 4271663</a></td>
       </tr>
       <tr>
@@ -16118,27 +16113,27 @@
       </tr>
       <tr>
         <td>Cave</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 2 months ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10135859526">node 10135859526</a></td>
       </tr>
       <tr>
         <td>Cave</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 2 months ago (version 1).<br><code>fixme=check location</code><br><code>name=Cave</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10135859527">node 10135859527</a></td>
       </tr>
       <tr>
         <td>Costa</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.</code><br><code>name=Costa</code><br><code>amenity=cafe</code><br><code>shop=coffee</code><br><code>source=survey</code></td>
+        <td>Fixme: “Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.”. Last edited 2022-10-28, 4 years 2 months ago (version 1).<br><code>fixme=Costa Website says it&#x27;s on 14 West Quay in IM18 1JT which I find suspicious. This needs to be fixed.</code><br><code>name=Costa</code><br><code>amenity=cafe</code><br><code>shop=coffee</code><br><code>source=survey</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1107791004">way 1107791004</a></td>
       </tr>
       <tr>
         <td>Cronk ny Arrey Laa</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “location unclear from 1:25,000 map”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=location unclear from 1:25,000 map</code><br><code>name=Cronk ny Arrey Laa</code><br><code>natural=peak</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td>Fixme: “location unclear from 1:25,000 map”. Last edited 2022-10-28, 4 years 2 months ago (version 1).<br><code>fixme=location unclear from 1:25,000 map</code><br><code>name=Cronk ny Arrey Laa</code><br><code>natural=peak</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10135755273">node 10135755273</a></td>
       </tr>
       <tr>
         <td>Natural Arch</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 1 month ago (version 1).<br><code>fixme=check location</code><br><code>name=Natural Arch</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
+        <td>Fixme: “check location”. Last edited 2022-10-28, 4 years 2 months ago (version 1).<br><code>fixme=check location</code><br><code>name=Natural Arch</code><br><code>tourism=attraction</code><br><code>source=Isle of Man Government 1:25000 map</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10135859524">node 10135859524</a></td>
       </tr>
       <tr>
@@ -16358,17 +16353,17 @@
       </tr>
       <tr>
         <td>Ayre United AFC</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check location”. Last edited 2023-05-01, 3 years 7 months ago (version 2).<br><code>fixme=check location</code><br><code>name=Ayre United AFC</code><br><code>addr:street=Andreas Main Road</code></td>
+        <td>Fixme: “check location”. Last edited 2023-05-01, 3 years 8 months ago (version 2).<br><code>fixme=check location</code><br><code>name=Ayre United AFC</code><br><code>addr:street=Andreas Main Road</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10771051250">node 10771051250</a></td>
       </tr>
       <tr>
         <td>Ballacorlett Farm</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check this is in the right place ... Cronk Aashen signed up this way”. Last edited 2023-05-01, 3 years 7 months ago (version 4).<br><code>fixme=check this is in the right place ... Cronk Aashen signed up this way</code><br><code>name=Ballacorlett Farm</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
+        <td>Fixme: “check this is in the right place ... Cronk Aashen signed up this way”. Last edited 2023-05-01, 3 years 8 months ago (version 4).<br><code>fixme=check this is in the right place ... Cronk Aashen signed up this way</code><br><code>name=Ballacorlett Farm</code><br><code>place=farm</code><br><code>source=Isle of Man Government 1:25000 map (2007)</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475394008">node 475394008</a></td>
       </tr>
       <tr>
         <td>Wall</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “gate along here somewhere?”. Last edited 2023-05-01, 3 years 7 months ago (version 1).<br><code>fixme=gate along here somewhere?</code><br><code>barrier=wall</code></td>
+        <td>Fixme: “gate along here somewhere?”. Last edited 2023-05-01, 3 years 8 months ago (version 1).<br><code>fixme=gate along here somewhere?</code><br><code>barrier=wall</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1167777895">way 1167777895</a></td>
       </tr>
       <tr>
@@ -16408,7 +16403,7 @@
       </tr>
       <tr>
         <td>Footway</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “is there really a separate footbridge here, or just sharing the service road?”. Last edited 2023-06-30, 3 years 5 months ago (version 4).<br><code>fixme=is there really a separate footbridge here, or just sharing the service road?</code><br><code>highway=footway</code></td>
+        <td>Fixme: “is there really a separate footbridge here, or just sharing the service road?”. Last edited 2023-06-30, 3 years 6 months ago (version 4).<br><code>fixme=is there really a separate footbridge here, or just sharing the service road?</code><br><code>highway=footway</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25988156">way 25988156</a></td>
       </tr>
       <tr>
@@ -16468,7 +16463,7 @@
       </tr>
       <tr>
         <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check connections here”. Last edited 2023-07-30, 3 years 4 months ago (version 1).<br><code>fixme=check connections here</code></td>
+        <td>Fixme: “check connections here”. Last edited 2023-07-30, 3 years 5 months ago (version 1).<br><code>fixme=check connections here</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/11076671543">node 11076671543</a></td>
       </tr>
       <tr>
@@ -16498,12 +16493,12 @@
       </tr>
       <tr>
         <td>Footway</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “determine route”. Last edited 2023-08-29, 3 years 3 months ago (version 1).<br><code>fixme=determine route</code><br><code>highway=footway</code></td>
+        <td>Fixme: “determine route”. Last edited 2023-08-29, 3 years 4 months ago (version 1).<br><code>fixme=determine route</code><br><code>highway=footway</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1203123464">way 1203123464</a></td>
       </tr>
       <tr>
         <td>Primary</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “find name”. Last edited 2023-08-29, 3 years 3 months ago (version 9).<br><code>fixme=find name</code><br><code>highway=primary</code></td>
+        <td>Fixme: “find name”. Last edited 2023-08-29, 3 years 4 months ago (version 9).<br><code>fixme=find name</code><br><code>highway=primary</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986212">way 25986212</a></td>
       </tr>
       <tr>
@@ -16583,7 +16578,7 @@
       </tr>
       <tr>
         <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “separate plaque here?”. Last edited 2023-09-28, 3 years 2 months ago (version 3).<br><code>fixme=separate plaque here?</code></td>
+        <td>Fixme: “separate plaque here?”. Last edited 2023-09-28, 3 years 3 months ago (version 3).<br><code>fixme=separate plaque here?</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/5115156457">node 5115156457</a></td>
       </tr>
       <tr>
@@ -17058,22 +17053,22 @@
       </tr>
       <tr>
         <td>Apartments</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Check name”. Last edited 2024-12-31, 1 year 11 months ago (version 3).<br><code>fixme=Check name</code><br><code>building=apartments</code><br><code>addr:housenumber=10</code><br><code>addr:housename=Carrick Bay Apartments</code><br><code>addr:street=Primrose Terrace</code></td>
+        <td>Fixme: “Check name”. Last edited 2024-12-31, 1 year 12 months ago (version 3).<br><code>fixme=Check name</code><br><code>building=apartments</code><br><code>addr:housenumber=10</code><br><code>addr:housename=Carrick Bay Apartments</code><br><code>addr:street=Primrose Terrace</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/101954720">way 101954720</a></td>
       </tr>
       <tr>
         <td>Building</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “? Court”. Last edited 2024-12-31, 1 year 11 months ago (version 2).<br><code>fixme=? Court</code><br><code>building=yes</code></td>
+        <td>Fixme: “? Court”. Last edited 2024-12-31, 1 year 12 months ago (version 2).<br><code>fixme=? Court</code><br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/101799722">way 101799722</a></td>
       </tr>
       <tr>
         <td>Post box</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check existence; maybe replaced/moved around corner to Glencrutchery Road”. Last edited 2024-12-31, 1 year 11 months ago (version 3).<br><code>fixme=check existence; maybe replaced/moved around corner to Glencrutchery Road</code><br><code>amenity=post_box</code></td>
+        <td>Fixme: “check existence; maybe replaced/moved around corner to Glencrutchery Road”. Last edited 2024-12-31, 1 year 12 months ago (version 3).<br><code>fixme=check existence; maybe replaced/moved around corner to Glencrutchery Road</code><br><code>amenity=post_box</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/283520673">node 283520673</a></td>
       </tr>
       <tr>
         <td>Shop</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check what this is, no signage”. Last edited 2024-12-31, 1 year 11 months ago (version 1).<br><code>fixme=check what this is, no signage</code><br><code>shop=yes</code></td>
+        <td>Fixme: “check what this is, no signage”. Last edited 2024-12-31, 1 year 12 months ago (version 1).<br><code>fixme=check what this is, no signage</code><br><code>shop=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/12465463028">node 12465463028</a></td>
       </tr>
       <tr>
@@ -17118,7 +17113,7 @@
       </tr>
       <tr>
         <td>The Matrix Arena</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “find more appropriate tag to combine all activities”. Last edited 2025-07-29, 1 year 4 months ago (version 5).<br><code>fixme=find more appropriate tag to combine all activities</code><br><code>name=The Matrix Arena</code><br><code>shop=video_games</code><br><code>building=yes</code><br><code>addr:housename=Strand Shopping Centre</code><br><code>addr:street=Strand Street</code></td>
+        <td>Fixme: “find more appropriate tag to combine all activities”. Last edited 2025-07-29, 1 year 5 months ago (version 5).<br><code>fixme=find more appropriate tag to combine all activities</code><br><code>name=The Matrix Arena</code><br><code>shop=video_games</code><br><code>building=yes</code><br><code>addr:housename=Strand Shopping Centre</code><br><code>addr:street=Strand Street</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/415157479">way 415157479</a></td>
       </tr>
       <tr>
@@ -17468,7 +17463,7 @@
       </tr>
       <tr>
         <td>Foxdale Road</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.”. Last edited 2026-03-31, 8 months ago (version 14).<br><code>fixme=Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.</code><br><code>name=Foxdale Road</code><br><code>highway=primary</code></td>
+        <td>Fixme: “Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.”. Last edited 2026-03-31, 9 months ago (version 14).<br><code>fixme=Addresses refer to this as Foxdale Road rather than Hope Road, needs review. Looks like it may have come from original address for the sawmill.</code><br><code>name=Foxdale Road</code><br><code>highway=primary</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/38777433">way 38777433</a></td>
       </tr>
       <tr>
@@ -36812,7 +36807,7 @@
     </table>
   </main>
   <footer class="site-footer">
-    <span>Last updated 25 December 2026 <span class="wide">(date the page was generated)</span></span>
+    <span>Last updated 26 December 2026 <span class="wide">(date the page was generated)</span></span>
     <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
   </footer>
 </body>
