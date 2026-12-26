@@ -8,6 +8,13 @@ Information about companies registered on the Isle of Man.
   * Non-live companies index :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/companies-non-live.csv)
   * Old company names index :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/old-names.csv)
   * Registries :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/registries.csv)
+  * Addressing (split from the whole addresses, see [below](#addressing))
+    * Registered addresses, with how many companies have each :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/addresses.csv)
+    * Streets :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/streets.csv)
+    * Localities :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/localities.csv)
+    * Towns :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/towns.csv)
+    * Postcodes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/postcodes.csv)
+    * Parishes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/parishes.csv)
 
 ## Open data provider
 
@@ -17,6 +24,24 @@ Information about companies registered on the Isle of Man.
 ## Known issues
 
   * *Incomplete data* - there isn't a consolidated published list, so the list here is based on searching using common terms and then any companies missing from the sequence. Some companies may fall through the net.
+
+## Addressing
+
+Registered addresses only come as whole addresses. `outputs/addressing/addresses.csv` has each different one (`Address`) split into the
+same columns as the [land transaction addresses](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/land-transactions/README.md), using the names of
+places and streets in OpenStreetMap and the land transactions. It also has:
+
+  * `Companies` - how many companies have the address
+  * `PO_Box` - the number of a PO Box
+  * `Street_Source` - where the street's name is known from, or blank if it was only worked out from the address, which 
+    includes many misspelt ones
+
+It's done automatically, so some will be wrong, house names most often. Misspelt names aren't corrected, and a parish is
+only given where the address names one that isn't also a town or village. Where an address has two streets, `Street_Name` 
+is the one with the house number, and the other is in `Locality`.
+
+It's updated along with the rest of the data. To redo it with the latest names from OpenStreetMap, run 
+`python update.py --addressing`.
 
 ## Data retrieval
 

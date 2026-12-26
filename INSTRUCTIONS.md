@@ -42,6 +42,7 @@ To run specific updates without interactive prompts, you can use command-line ar
 
 *   `--land-transactions`: Run the Land Transactions update. Finds the current CSV link on the gov.im page and updates `sources.json` if it has changed; if not, the update is skipped.
 *   `--planning-applications`: Run the full Planning Applications update.
+*   `--addressing`: Split the addresses in companies and planning applications into their parts (house number, street, town ...), in each one's `outputs/addressing` folder. This is also done whenever those are updated, so is only needed to use the latest street and place names after an OpenStreetMap or land transactions update.
 *   `--registered-buildings`: Download the Protected Buildings Register from its [gov.im page](https://pabc.gov.im/rbc/registered-buildings-and-conservation/protected-buildings-register/), and the list of [de-registered buildings](https://pabc.gov.im/rbc/registered-buildings-and-conservation/de-registered/), to `register.csv`, logging any buildings added, changed or removed since the last run. The other registered buildings files (`index.csv`, where the report gets details such as architects, and the text extracted from the registration documents) aren't updated by this. Follow it with `--reports` to update the report.
 *   `--openstreetmap`: Run the full OpenStreetMap update. Downloads the daily [Geofabrik Isle of Man extract](https://download.geofabrik.de/europe/isle-of-man.html) and runs the queries in `data/openstreetmap/sources/sources.json` against it locally. Datasets under `relations` in that file are built from a single relation instead (such as the TT course): its members in order, with its roads joined into one line. Datasets under `boundaries` are boundary relations (such as the parishes) with their ways joined into polygons. Datasets under `areas` are polygons in the same way, from closed ways as well as relations (such as urban land use). Every feature records when it was last edited in OpenStreetMap and its version (`osm_timestamp` and `osm_version` in the CSV files and the tag query GeoJSON files, `@timestamp` and `@version` in the relation and area GeoJSON files). For a way or relation this is when the way or relation itself was last changed, which moving its nodes doesn't change.
 *   `--global-ml-building-footprints`: Run the Global ML Building Footprints update.
@@ -59,8 +60,8 @@ To run specific updates without interactive prompts, you can use command-line ar
   * `--companies-details-non-live`: Run the company details lookup for non-live companies.
   * `--companies-details-new`: Run the company details lookup for new companies not previously fetched.
 * Planning
-  * `--update-weekly-planning`: Run only the weekly planning application list update.
-  * `--update-annual-planning`: Run only the annual planning application list update.
+  * `--update-weekly-planning`: Download only the weekly planning application lists, and update the outputs from them.
+  * `--update-annual-planning`: Download any annual planning application files not already saved, and update the outputs from them.
 * OpenStreetMap
   * `--openstreetmap-overpass`: Run the OpenStreetMap update by querying the Overpass API instead of using the Geofabrik extract (slower, but up to the minute rather than daily).
   * `--generate-postcode-boundaries`: Run only the postcode boundary generation from OpenStreetMap data.
@@ -82,19 +83,19 @@ You can combine multiple arguments. Some examples:
 daily update:
 
 ```bash
-python update.py --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --reports
+python update.py --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --addressing --reports
 ```
 
 weekly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --wikidata --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --wikidata --addressing --reports
 ```
 
 monthly update:
 
 ```bash
-python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --wikidata --reports
+python update.py --companies-latest --companies-unindexed --companies-latest-details --update-weekly-planning --openstreetmap --openstreetmap-notes --generate-postcode-boundaries --land-transactions --wikidata --addressing --reports
 ```
 
 

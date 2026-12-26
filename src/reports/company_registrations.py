@@ -13,6 +13,7 @@ from shapely.geometry import shape, Point
 from shapely.ops import transform
 from shapely.strtree import STRtree
 from src.helpers import log
+from src.addressing import POSTCODE_RE, parse_postcode
 from src.reports.address_locations import address_locator
 from src.reports.updated import generated, format_date
 from src.reports.page import breadcrumbs, map_header, page_footer, page_title, site_header
@@ -67,8 +68,6 @@ landuse_file = "data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson"
 
 COMPANY_URL = "https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id="
 
-# A postcode at the end of a registered address. The sector digit is sometimes typed as I or O.
-ADDRESS_POSTCODE_RE = re.compile(r"\bIM\s*([0-9]{1,2})\s*([0-9IO])\s*([A-Z]{2})\b", re.I)
 # Districts used for PO boxes and large users, which have no location
 NON_GEOGRAPHIC_DISTRICTS = {"IM86", "IM87", "IM99"}
 
@@ -169,7 +168,7 @@ def read_companies():
             if date.year < FIRST_YEAR:
                 continue
             address = (row["Registered Address"] or "").strip()
-            postcode = address_postcode(address)
+            postcode = parse_postcode(address)
             companies.append({
                 "name": row["Name"].strip(),
                 "number": row["Number"],
@@ -184,15 +183,6 @@ def read_companies():
     return companies
 
 
-def address_postcode(address):
-    matches = ADDRESS_POSTCODE_RE.findall(address)
-    if not matches:
-        return ""
-    district, sector, unit = matches[-1]
-    sector = sector.upper().replace("I", "1").replace("O", "0")
-    return f"IM{district} {sector}{unit.upper()}"
-
-
 # A PO Box anywhere in an address: "PO Box 665", "P.O. BOX 1", "P O Box, 23", "Box 192"
 PO_BOX_RE = re.compile(r"\b(?:P\.?\s*O\.?\s*)?BOX\s*,?\s*(?:NO\.?\s*)?\d+\w*", re.I)
 # Parts of an address that name a floor or unit within a building, left out when matching addresses
@@ -203,7 +193,7 @@ UNIT_PART_RE = re.compile(r"^(?:(?:ground|first|second|third|fourth|fifth|sixth|
 def building_address(address):
     """A registered address without its PO Box, postcode or country, e.g. "BRIDGE CHAMBERS, WEST QUAY, RAMSEY"
     for "PO Box 665, BRIDGE CHAMBERS, WEST QUAY, RAMSEY, IM99 4PD, Isle of Man"."""
-    address = re.sub(r",?\s*" + ADDRESS_POSTCODE_RE.pattern, "", tidy_address(address), flags=re.I)
+    address = re.sub(r",?\s*" + POSTCODE_RE.pattern, "", tidy_address(address), flags=re.I)
     address = PO_BOX_RE.sub("", address)
     parts = [p.strip() for p in address.split(",")]
     # a PO Box number written apart from "PO Box" ("PO Box, 227, ...") is left as a bare number at the start
@@ -766,7 +756,7 @@ def non_geographic_groups(companies, locations):
         with open(path, newline="") as fp:
             for row in csv.DictReader(fp):
                 address = (row["Registered Address"] or "").strip()
-                postcode = address_postcode(address)
+                postcode = parse_postcode(address)
                 if not postcode:
                     continue
                 building = building_address(address)
@@ -798,7 +788,9 @@ def non_geographic_groups(companies, locations):
         found = Counter()
         for key in g["keys"]:
             found.update(geographic.get(key, Counter()))
-        candidates = [(code, n) for code, n in found.most_common() if code not in mistyped]
+        # most companies first, then alphabetically, so a tie always gives the same one
+        candidates = sorted(((code, n) for code, n in found.items() if code not in mistyped),
+                            key=lambda c: (-c[1], c[0]))
         suggestion = None
         if candidates:
             code, n = candidates[0]

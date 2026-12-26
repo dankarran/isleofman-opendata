@@ -6,6 +6,7 @@ import math
 from datetime import datetime
 from functools import lru_cache
 from collections import defaultdict
+from src.addressing import FIELDS, parse_address, parse_postcode, read_rows, tokens
 from src.helpers import log
 
 """
@@ -17,13 +18,13 @@ no addr:postcode yet, the postcode can be added to it, with a source:addr:postco
 
 Matching an address:
 
-  1. The address text is split into words, with common abbreviations spelled out (Rd -> road) and street,
-     saint and St treated as the same word, so 'ST GEORGES ST' matches 'St George's Street'.
-  2. Every addr:street, addr:substreet and addr:place in OpenStreetMap that appears in the text is a
-     possible street. A number just before it is the house number (unless it follows Flat, Unit and the
-     like); otherwise the words before it may hold a house name.
-  3. OpenStreetMap addresses without a postcode on that street with the same house number, or with a house
-     name found in those words, are candidates.
+  1. Addresses are already split into house number, house name, street, locality and so on: the land transactions
+     come that way, and the others are split by src/addressing.py, in their outputs/addressing folders.
+  2. The street, and failing that the locality, town and parish, are compared with each addr:street, addr:substreet
+     and addr:place in OpenStreetMap, with common abbreviations spelled out (Rd -> road) and street, saint and St
+     treated as the same word, so 'ST GEORGES ST' matches 'St George's Street'.
+  3. OpenStreetMap addresses without a postcode there with the same house number, or with a house name that's in the
+     address's house name or sub-unit, are candidates.
   4. A candidate is only kept near where the postcode is: near OpenStreetMap features that already have
      that postcode, or failing that near ones in the same sector plus alpha (IM2 4D for IM2 4DF) or sector
      (IM2 4). This rules out a street of the same name in another town. How near sets the confidence.
@@ -50,12 +51,11 @@ postcode_files = [
 ]
 non_geographic_file = "data/openstreetmap/sources/corrections/non-geographic-postcodes.csv"
 
-# A postcode in an address. The sector digit is sometimes typed as I or O.
-POSTCODE_RE = re.compile(r"\bIM\s*([0-9]{1,2})\s*([0-9IO])\s*([A-Z]{2})\b", re.I)
 # Districts used for PO boxes and large users, which have no location
 NON_GEOGRAPHIC_DISTRICTS = {"IM86", "IM87", "IM99"}
 
 COMPANIES_DIR = "data/gov.im/companies/outputs/"
+PLANNING_DIR = "data/gov.im/planning-applications/outputs/"
 IDOX_DIR = "data/gov.im/planning-applications/sources/weekly-idox/"
 IDOX_URL = "https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&keyVal="
 LAND_TRANSACTIONS_FILE = "data/gov.im/land-transactions/outputs/land-transactions.csv"
@@ -80,23 +80,6 @@ NEIGHBOUR_METRES = 75
 STREET_METRES = 500
 RAISED = {"low": "medium", "medium": "high"}
 
-# Words spelled out before matching. Street, saint and st all become "st".
-ABBREVIATIONS = {
-    "street": "st", "saint": "st", "str": "st",
-    "rd": "road", "ave": "avenue", "av": "avenue", "tce": "terrace", "terr": "terrace",
-    "cres": "crescent", "cresc": "crescent", "sq": "square", "prom": "promenade", "dr": "drive",
-    "ln": "lane", "cl": "close", "ct": "court", "gdns": "gardens", "gdn": "garden", "pk": "park",
-    "pl": "place", "mt": "mount", "est": "estate", "hts": "heights", "bldgs": "buildings",
-    "upr": "upper", "lwr": "lower", "nth": "north", "sth": "south", "mkt": "market", "qy": "quay",
-}
-# A number after one of these is a flat or unit, not the house number
-UNIT_WORDS = {"flat", "flats", "unit", "units", "apartment", "apartments", "apt", "suite", "room", "floor",
-              "office", "offices", "box", "po", "plot", "plots", "field", "fields", "no"}
-# A street match followed by one of these is part of a longer street (2 Berkeley Street Lane)
-# (not "st", which is as often the start of the next word: Douglas Road, St Johns)
-STREET_TYPES = {"road", "lane", "avenue", "terrace", "crescent", "square", "promenade", "drive", "close",
-                "court", "gardens", "place", "way", "walk", "row", "grove", "mews", "quay", "parade", "rise",
-                "brow", "meadows", "heights"}
 # Shortest house name (in characters) looked for in an address, so short words don't match by chance
 HOUSENAME_MIN_CHARS = 4
 # Records listed as evidence for each suggestion (planning applications first, then companies)
@@ -105,28 +88,9 @@ MAX_EVIDENCE = 6
 # at least this many times as often as all the others together; otherwise the address is a conflict
 MAJORITY = 2
 
-TOKEN_RE = re.compile(r"\d+[a-z]?(?:-\d+[a-z]?)?|[a-z0-9]+")
-NUMBER_RE = re.compile(r"^\d+[a-z]?(?:-\d+[a-z]?)?$")
-MAX_STREET_WORDS = 8
-
-
-def tokens(text):
-    text = (text or "").lower().replace("&", " and ").replace("'", "").replace("\u2019", "")
-    text = re.sub(r"(\d)\s*[\u2013/]\s*(\d)", r"\1-\2", text)  # 5–7, 5/7 -> 5-7
-    return [ABBREVIATIONS.get(t, t) for t in TOKEN_RE.findall(text)]
-
 
 def norm_number(value):
     return "".join(tokens(value))
-
-
-def parse_postcode(text):
-    matches = POSTCODE_RE.findall(text or "")
-    if not matches:
-        return ""
-    district, sector, unit = matches[-1]
-    sector = sector.upper().replace("I", "1").replace("O", "0")
-    return f"IM{district} {sector}{unit.upper()}"
 
 
 def postcode_parts(postcode):
@@ -143,6 +107,35 @@ def distance(a, b):
 """
 Datasets with addresses
 """
+
+
+@lru_cache(maxsize=None)
+def split_addresses(outputs_dir):
+    """A dataset's addresses split into their parts, by the text of the address"""
+    return {row["Address"]: {k: row[k] for k in FIELDS} for row in read_rows(outputs_dir + "addressing/addresses.csv")}
+
+
+def address_parts(address, outputs_dir):
+    """The parts of an address, split now if it isn't in the dataset yet"""
+    address = " ".join(address.split())
+    return street_number_only(split_addresses(outputs_dir).get(address) or parse_address(address), address)
+
+
+def street_number_only(parts, address):
+    """The parts with a number that was before the house name rather than the street as part of the name, as it may be a
+    flat's: 5 Ellan Veen, College Green isn't 5 College Green"""
+    before_name = f" {' '.join(tokens(parts['House_Number'] + ' ' + parts['House_Name']))} "
+    if parts["House_Number"] and parts["House_Name"] and before_name in f" {' '.join(tokens(address))} ":
+        return {**parts, "House_Number": "", "House_Name": f"{parts['House_Number']} {parts['House_Name']}"}
+    return parts
+
+
+def land_transaction_parts(row, address):
+    """The parts of a land transaction's address. Some have the number in with the house name or street (1 Glen Roy
+    Cottages, Old Laxey Hill), so are split again from the whole address."""
+    if not row["House_Number"] and any(re.match(r"\d", row[k]) for k in ("House_Name", "Street_Name")):
+        return street_number_only(parse_address(address), address)
+    return {**{k: row[k] for k in FIELDS}, "Postcode": parse_postcode(row["Postcode"])}
 
 
 def read_land_transactions():
@@ -166,7 +159,8 @@ def read_land_transactions():
             key = address.lower()
             if key not in records or (when and (not records[key]["date"] or when > records[key]["date"])):
                 records[key] = {"text": f"Completed {when:%d %b %Y}" if when else "Land transaction",
-                                "date": when, "url": "", "address": address}
+                                "date": when, "url": "", "address": address,
+                                "parts": land_transaction_parts(row, address)}
     return list(records.values())
 
 
@@ -182,6 +176,7 @@ def read_companies(filename):
                 "date": row["Inc/Reg Date"],
                 "url": row["URL"],
                 "address": re.sub(r",?\s*Isle of Man\s*$", "", address, flags=re.I),
+                "parts": address_parts(address, COMPANIES_DIR),
             })
     return records
 
@@ -200,6 +195,7 @@ def read_planning_idox():
                     "date": row["Received"],
                     "url": IDOX_URL + row["Key Val"] if row.get("Key Val") else "",
                     "address": address.replace(" Isle Of Man", "").replace(" Isle of Man", ""),
+                    "parts": address_parts(address, PLANNING_DIR),
                 }
     return list(records.values())
 
@@ -207,7 +203,8 @@ def read_planning_idox():
 # Datasets with addresses, which a task picks from in its options:
 #   label   what each record is, in the list of evidence
 #   tag     source:addr:postcode for a postcode from this dataset
-#   read    function returning its records, each {text, url, address, date}: text and url say what the record is
+#   read    function returning its records, each {text, url, address, date, parts}: text and url say what the record
+#           is, and parts is the address split into the land transactions' columns
 SOURCES = {
     "land-transactions": {
         "label": "Land transaction",
@@ -276,7 +273,7 @@ def street_index(addresses):
             continue
         for key in ("addr:street", "addr:substreet", "addr:place"):
             words = tuple(tokens(p.get(key)))
-            if words and len(words) <= MAX_STREET_WORDS:
+            if words:
                 numbered = key == "addr:substreet" or not p.get("addr:substreet")
                 index[words].append((p, numbered))
     return index
@@ -287,34 +284,36 @@ Matching
 """
 
 
-def find_candidates(address, index):
-    """OpenStreetMap addresses (without a postcode) that the address text could be."""
-    words = tokens(POSTCODE_RE.sub(" ", address))
+def house_numbers(text):
+    """The house numbers in an address: 6 & 8 -> 6, 8. A range is only itself (6-8), as its ends often have a
+    postcode of their own."""
+    return {norm_number(n) for n in re.split(r",|&|\band\b", text, flags=re.I) if n.strip()}
+
+
+def find_candidates(parts, index):
+    """OpenStreetMap addresses (without a postcode) that an address, split into its parts, could be."""
+    numbers = house_numbers(parts["House_Number"])
+    names = [parts["SubUnit_Name"], parts["House_Name"]]
+    # what's the street here may be the name of a building on another one (1 Brewery Court, Bridge Street)
+    street_names = names + [f"{parts['House_Number']} {parts['Street_Name']}"]
+    places = [p for k in ("Locality", "Town", "Parish") for p in parts[k].split(",")]
     found = {}
-    for start in range(len(words)):
-        for length in range(1, MAX_STREET_WORDS + 1):
-            street = tuple(words[start:start + length])
-            if len(street) < length or street not in index:
-                continue
-            if start + length < len(words) and words[start + length] in STREET_TYPES:
-                continue
-            before = words[:start]
-            number = before[-1] if before and NUMBER_RE.match(before[-1]) else ""
-            if number and len(before) > 1 and before[-2] in UNIT_WORDS:
-                number = ""
-            prefix = " " + " ".join(before[:-1] if number else before) + " "
-            for p, numbered in index[street]:
-                osm_number = norm_number(p.get("addr:housenumber"))
-                name = " ".join(tokens(p.get("addr:housename")))
-                if number and osm_number:
-                    if number != osm_number or not numbered:
-                        continue
-                    how = "house number"
-                elif not osm_number and len(name) >= HOUSENAME_MIN_CHARS and f" {name} " in prefix:
-                    how = "house name"
-                else:
+    for i, name in enumerate([parts["Street_Name"], *places]):
+        # the house number goes with the street, or with a place if there isn't one (5 Abbeylands)
+        has_number = i == 0 or not parts["Street_Name"]
+        text = " | ".join(" ".join(tokens(n)) for n in (names if i == 0 else street_names))
+        for p, numbered in index.get(tuple(tokens(name)), []):
+            osm_number = norm_number(p.get("addr:housenumber"))
+            osm_name = " ".join(tokens(p.get("addr:housename")))
+            if osm_number:
+                if not (has_number and numbered and osm_number in numbers):
                     continue
-                found[(p["osm_type"], p["osm_id"])] = (p, how)
+                how = "house number"
+            elif len(osm_name) >= HOUSENAME_MIN_CHARS and f" {osm_name} " in f" {text} ":
+                how = "house name"
+            else:
+                continue
+            found[(p["osm_type"], p["osm_id"])] = (p, how)
     return list(found.values())
 
 
@@ -407,11 +406,11 @@ def match_records(datasets, index, locations):
     matches, osm = defaultdict(list), {}
     checked = 0
     for record in (r for dataset in datasets for r in read_records(dataset)):
-        postcode = parse_postcode(record["address"])
+        postcode = record["parts"]["Postcode"]
         if not postcode or postcode.split(" ")[0] in NON_GEOGRAPHIC_DISTRICTS or postcode in non_geographic:
             continue
         checked += 1
-        for p, how in find_candidates(record["address"], index):
+        for p, how in find_candidates(record["parts"], index):
             conf = confidence((float(p["lat"]), float(p["lon"])), postcode, locations)
             if not conf:
                 continue

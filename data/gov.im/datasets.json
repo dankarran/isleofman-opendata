@@ -22,6 +22,21 @@
       ]
     },
     {
+      "slug": "company-addresses",
+      "title": "Company addresses",
+      "group": "Companies Registry",
+      "summary": "The registered addresses of companies split into their parts, with the streets, localities, towns, postcodes and parishes in them.",
+      "readme": "companies/README.md",
+      "files": [
+        {"label": "Addresses", "path": "companies/outputs/addressing/addresses.csv"},
+        {"label": "Streets", "path": "companies/outputs/addressing/streets.csv"},
+        {"label": "Localities", "path": "companies/outputs/addressing/localities.csv"},
+        {"label": "Towns", "path": "companies/outputs/addressing/towns.csv"},
+        {"label": "Postcodes", "path": "companies/outputs/addressing/postcodes.csv"},
+        {"label": "Parishes", "path": "companies/outputs/addressing/parishes.csv"}
+      ]
+    },
+    {
       "slug": "land-transactions",
       "title": "Land transactions",
       "group": "Land Registry",
@@ -82,13 +97,18 @@
       ]
     },
     {
-      "slug": "planning-postcodes",
-      "title": "Planning application postcodes",
+      "slug": "planning-addresses",
+      "title": "Planning application addresses",
       "group": "Planning",
-      "summary": "The postcodes that appear in planning application addresses.",
+      "summary": "The addresses in planning applications split into their parts, with the streets, localities, towns, postcodes and parishes in them.",
       "readme": "planning-applications/README.md",
       "files": [
-        {"path": "planning-applications/outputs/addressing/postcodes.csv"}
+        {"label": "Addresses", "path": "planning-applications/outputs/addressing/addresses.csv"},
+        {"label": "Streets", "path": "planning-applications/outputs/addressing/streets.csv"},
+        {"label": "Localities", "path": "planning-applications/outputs/addressing/localities.csv"},
+        {"label": "Towns", "path": "planning-applications/outputs/addressing/towns.csv"},
+        {"label": "Postcodes", "path": "planning-applications/outputs/addressing/postcodes.csv"},
+        {"label": "Parishes", "path": "planning-applications/outputs/addressing/parishes.csv"}
       ]
     },
     {

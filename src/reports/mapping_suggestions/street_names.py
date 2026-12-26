@@ -3,7 +3,7 @@ from collections import defaultdict
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.reports.mapping_suggestions import tag_checks
-from src.reports.mapping_suggestions.address_postcodes import tokens
+from src.addressing import tokens
 from src.reports.mapping_suggestions.buildings import OTHER_NAME_TAGS, street_names
 
 """

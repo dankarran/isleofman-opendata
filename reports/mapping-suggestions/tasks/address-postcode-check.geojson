@@ -323,11 +323,11 @@
    "properties": {
     "task": "address-postcode-check",
     "title": "6-8, Michael Street, Peel",
-    "note": "The datasets give IM5 1HA, as they do for 3 neighbours on Michael Street. They don't have IM5 1HE for any address on this part of the street.",
+    "note": "The datasets give IM5 1HA, as they do for 4 neighbours on Michael Street. They don't have IM5 1HE for any address on this part of the street.",
     "osm": "way/146972138",
     "status": "unused",
     "tag:addr:postcode": "IM5 1HA",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "tag:source:addr:postcode": "Isle of Man Government Companies Registry",
     "current:addr:postcode": "IM5 1HE"
    },
    "geometry": {
@@ -966,6 +966,111 @@
     "coordinates": [
      -4.444311,
      54.174962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode-check",
+    "title": "2, Hutchinson Square, Douglas",
+    "note": "The datasets give IM2 4HU, as they do for 6 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.",
+    "osm": "way/362352394",
+    "status": "used",
+    "tag:addr:postcode": "IM2 4HU",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "current:addr:postcode": "IM2 4HT",
+    "current:source": "bing"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.480046,
+     54.159827
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode-check",
+    "title": "3, Hutchinson Square, Douglas",
+    "note": "The datasets give IM2 4HU, as they do for 6 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.",
+    "osm": "way/1241477850",
+    "status": "used",
+    "tag:addr:postcode": "IM2 4HU",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "current:addr:postcode": "IM2 4HT",
+    "current:source": "bing"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.480128,
+     54.159875
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode-check",
+    "title": "4, Hutchinson Square, Douglas",
+    "note": "The datasets give IM2 4HU, as they do for 6 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.",
+    "osm": "way/1241477851",
+    "status": "used",
+    "tag:addr:postcode": "IM2 4HU",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "current:addr:postcode": "IM2 4HT",
+    "current:source": "bing"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.480189,
+     54.159911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode-check",
+    "title": "5, Hutchinson Square, Douglas",
+    "note": "The datasets give IM2 4HU, as they do for 6 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.",
+    "osm": "way/1241477852",
+    "status": "used",
+    "tag:addr:postcode": "IM2 4HU",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "current:addr:postcode": "IM2 4HT",
+    "current:source": "bing"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.480262,
+     54.159954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode-check",
+    "title": "6, Hutchinson Square, Douglas",
+    "note": "The datasets give IM2 4HU, as they do for 6 neighbours on Hutchinson Square. They have IM2 4HT for other addresses on the street, so it may change near here.",
+    "osm": "way/1241477853",
+    "status": "used",
+    "tag:addr:postcode": "IM2 4HU",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+    "current:addr:postcode": "IM2 4HT",
+    "current:source": "bing"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.480324,
+     54.15999
     ]
    }
   },

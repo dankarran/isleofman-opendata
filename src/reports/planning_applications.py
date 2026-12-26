@@ -12,7 +12,7 @@ from src.reports.page import breadcrumbs, map_header, page_footer, page_title, s
 from src.reports.company_registrations import (
     LANDUSE, PRECISION, APPROX, APPROX_LABEL, NON_GEOGRAPHIC_DISTRICTS, HEAD,
     LANDUSE_BUFFER_M, LanduseLookup, read_postcode_locations, read_postcode_boundaries, closest_boundary, district_places,
-    locate, approximate, place, postcode_unmatched, location_data, place_column, address_postcode, district_sort_key,
+    locate, approximate, place, postcode_unmatched, location_data, place_column, parse_postcode, district_sort_key,
     year_cells, year_headers, closest_link, json_script, plural, landuse_file,
 )
 
@@ -163,7 +163,7 @@ def read_applications():
         known = idox.get(ref)
         proposal, address = (known["proposal"], known["address"]) if known else (details, "")
         authority = (row["Local Authority"] or "").strip() or (known["authority"] if known else "")
-        postcode = address_postcode(address or details)
+        postcode = parse_postcode(address or details)
         applications.append({
             "ref": ref,
             "date": date,

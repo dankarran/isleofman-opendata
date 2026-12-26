@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import datetime
 from shapely.strtree import STRtree
 from src.helpers import log
+from src.addressing import POSTCODE_RE, STREET_TYPES, parse_postcode, tokens
 from src.reports.mapping_suggestions import address_postcodes as ap
 from src.reports.mapping_suggestions import tag_checks
 from src.reports.mapping_suggestions.buildings import street_names
@@ -58,7 +59,7 @@ BUILDINGS_METRES = 150
 # A land transaction's street is addr:street if a road with that name is this close to the farmyard (metres)
 STREET_METRES = 500
 # A land transaction's street ending in one of these words is a road (even one further away, or not yet named)
-ROAD_WORDS = ap.STREET_TYPES | {"hill", "straight", "street", "st", "highway", "bypass", "mount"}
+ROAD_WORDS = STREET_TYPES | {"hill", "straight", "street", "st", "highway", "bypass", "mount"}
 
 # How close a postcode must be to the farm for a match to count: (confidence, level, metres), the first that
 # applies. Level: features with the same postcode, sector plus alpha or sector.
@@ -86,7 +87,7 @@ ADDRESS_KEYS = ["addr:housename", "addr:housenumber", "addr:street", "addr:place
 
 
 def name_key(text):
-    words = ap.tokens(text)
+    words = tokens(text)
     while words and words[-1] in FARM_WORDS:
         words = words[:-1]
     if words and words[0] == "the":
@@ -139,7 +140,7 @@ def text_keys(address, first_part=True):
     keys = set()
     if first_part and "," in address:
         keys.add(name_key(address.split(",")[0]))
-    words = ap.tokens(ap.POSTCODE_RE.sub(" ", address))
+    words = tokens(POSTCODE_RE.sub(" ", address))
     for i, word in enumerate(words):
         if word in FARM_WORDS:
             for n in range(1, MAX_NAME_WORDS + 1):
@@ -161,7 +162,7 @@ def read_records(datasets):
             for r in records:
                 r["keys"] = text_keys(r["address"])
         for r in records:
-            postcode = ap.parse_postcode(r["address"])
+            postcode = parse_postcode(r["address"])
             if not postcode or postcode.split(" ")[0] in ap.NON_GEOGRAPHIC_DISTRICTS or postcode in non_geographic:
                 continue
             r = {**r, "dataset": dataset, "source": ap.SOURCES[dataset]["label"], "postcode": postcode}
@@ -237,7 +238,7 @@ def find(task):
     street_tree = STRtree([g for _, g in streets])
 
     def is_street(name, geometry):
-        words = tuple(ap.tokens(name))
+        words = tuple(tokens(name))
         if words and words[-1] in ROAD_WORDS:
             return True
         return any(words in street_names([streets[i][0]])

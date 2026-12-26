@@ -8,6 +8,7 @@ import bs4
 import csv
 import json
 import re
+from src.addressing import addressing
 from src.helpers import get_url, log, prompt
 
 """
@@ -199,6 +200,7 @@ def load_process_write_data(sources):
     data = load_data(sources)
     data = process_data(data)
     write_data(data)
+    addressing(planning=False)
 
 
 def company_list(count, suffix):

@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import csv
 import json
+from src.addressing import addressing
 from src.helpers import get_url, log, prompt
 from src.planning_applications_idox import update_idox_weekly_files, read_idox_weekly_files
 
@@ -44,8 +45,8 @@ def planning_applications(interactive=True, update_weekly=False, update_annual=F
         with open(data_dir + "sources/defaults.json") as fp:
             default_options = json.load(fp)
         data = load_data(sources, default_options, interactive)
-        data = process_data(data)
         write_data(data)
+        addressing(companies=False)
 
 
 def load_data(sources, default_options, interactive=True):
@@ -200,52 +201,6 @@ def read_annual_files(sources, default_options, record_type, data):
                 log("    ", "ERROR: UnicodeDecodeError", error)
         else:
             log("      ", "WARNING: File missing for", record_type, "for", year)
-
-    return data
-
-
-def process_data(data):
-    log(" - Processing Planning Applications")
-
-    data = process_addresses(data)
-
-    return data
-
-
-def process_addresses(data):
-    # Addresses
-    log(" - Addresses")
-
-    # extract all addresses
-    addresses_df = pd.DataFrame()
-    messy_df = pd.DataFrame()
-    for record_type in record_types:
-        addresses_df = pd.concat([addresses_df, data[record_type]["annual"]["Property Address"]])
-
-        if "weekly" in data[record_type]:
-            messy_df = pd.concat([messy_df, data[record_type]["weekly"]["Details"]])
-
-    # find valid postcodes
-    im_postcode_regex = '(IM[0-9]9? [0-9][A-Z]{2})'
-
-    postcodes_df = pd.DataFrame()
-
-    # add postcodes from annual
-    postcodes_annual = addresses_df["Property Address"].str.extract(im_postcode_regex, expand=True)
-    postcodes_df["Postcode"] = postcodes_annual
-
-    # add postcodes from weekly
-    postcodes_weekly = pd.DataFrame()
-    postcodes_weekly["Postcode"] = messy_df["Details"].str.extract(im_postcode_regex, expand=True)
-    postcodes_df = pd.concat([postcodes_df, postcodes_weekly])
-
-    postcodes_df = postcodes_df.sort_values(by=["Postcode"])
-    postcodes_df = postcodes_df[["Postcode"]]
-    postcodes_df = postcodes_df.drop_duplicates()
-
-    log("    ", len(postcodes_df), "postcodes added")
-
-    postcodes_df.to_csv(data_dir + 'outputs/addressing/postcodes.csv', index=False, quoting=csv.QUOTE_ALL)
 
     return data
 

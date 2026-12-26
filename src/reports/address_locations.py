@@ -6,9 +6,9 @@ from pyproj import Transformer
 from shapely.geometry import shape, MultiPoint, Point
 from shapely.ops import nearest_points, transform, unary_union
 from src.reports.places import read_places
+from src.addressing import MAX_STREET_WORDS, NUMBER_RE, POSTCODE_RE, STREET_TYPES, UNIT_WORDS, tokens
 from src.reports.mapping_suggestions.address_postcodes import (
-    NUMBER_RE, POSTCODE_RE, UNIT_WORDS, STREET_TYPES, HOUSENAME_MIN_CHARS,
-    postcode_locations, postcode_parts, read_osm_addresses, tokens,
+    HOUSENAME_MIN_CHARS, postcode_locations, postcode_parts, read_osm_addresses,
 )
 
 """
@@ -60,7 +60,6 @@ SET_BACK_METRES = 100
 # How far apart two house numbers can be for one to show whereabouts on the street the other is
 NEARBY_NUMBERS = 10
 
-MAX_STREET_WORDS = 8
 # Places that are a single property, so can be matched by name
 PROPERTY_PLACES = {"farm", "isolated_dwelling"}
 # Places an address can end with, so what comes before one can be a whole house name

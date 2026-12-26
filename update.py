@@ -1,5 +1,6 @@
 import argparse
 
+from src.addressing import addressing
 from src.companies import companies, companies_unindexed, update_company_details
 from src.land_transactions import land_transactions
 from src.planning_applications import planning_applications
@@ -49,9 +50,12 @@ if __name__ == '__main__':
 
     parser.add_argument('--planning-applications', action='store_true', help='Run the Planning Applications update')
     parser.add_argument('--update-weekly-planning', action='store_true',
-                        help='Run only the weekly planning application files update')
+                        help='Download only the weekly planning application files, and update the outputs')
     parser.add_argument('--update-annual-planning', action='store_true',
-                        help='Run only the annual planning application files update')
+                        help='Download only the annual planning application files, and update the outputs')
+
+    parser.add_argument('--addressing', action='store_true',
+                        help='Split company and planning application addresses into their parts, from the local files')
 
     parser.add_argument('--registered-buildings', action='store_true',
                         help='Download the Protected Buildings Register and the de-registered buildings list')
@@ -131,13 +135,10 @@ if __name__ == '__main__':
         log('Updating Planning Applications data...')
         planning_applications(interactive=interactive, update_weekly=True, update_annual=True, process=True)
 
-    if args.update_weekly_planning:
-        log('Updating weekly planning application files...')
-        planning_applications(interactive=interactive, update_weekly=True)
-
-    if args.update_annual_planning:
-        log('Updating annual planning application files...')
-        planning_applications(interactive=interactive, update_annual=True)
+    # just the weekly or annual files, then the outputs, which the reports are built from
+    if args.update_weekly_planning or args.update_annual_planning:
+        planning_applications(interactive=interactive, update_weekly=args.update_weekly_planning,
+                              update_annual=args.update_annual_planning, process=True)
 
     # Registered Buildings
     if args.registered_buildings or run_all:
@@ -176,6 +177,11 @@ if __name__ == '__main__':
     if args.wikidata or run_all:
         log('Updating Wikidata datasets...')
         wikidata(interactive=interactive)
+
+    # Addresses in companies and planning applications: after OpenStreetMap, for its latest street and place names
+    if args.addressing or run_all:
+        log('Splitting addresses...')
+        addressing()
 
     # Reports
     if args.reports or run_all:

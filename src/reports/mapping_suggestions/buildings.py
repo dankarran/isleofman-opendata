@@ -4,7 +4,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.helpers import log
 from src.reports.mapping_suggestions import tag_checks
-from src.reports.mapping_suggestions.address_postcodes import tokens
+from src.addressing import tokens
 from src.reports.mapping_suggestions.photos import link, nearest_on, read_sequences
 from src.reports.mapping_suggestions.street_ends import direction
 
