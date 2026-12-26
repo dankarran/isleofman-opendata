@@ -996,27 +996,6 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
-    "title": "5, Windsor Road, Douglas",
-    "note": "Matched on house number. IM1 3LD isn't in OpenStreetMap yet; 30 m from one in IM1 3L.",
-    "osm": "way/1128012511",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM1 3LD",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.483633,
-     54.154847
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
     "title": "6, Parr Street",
     "note": "Matched on house number. IM1 1BN isn't in OpenStreetMap yet; 13 m from one in IM1 1B.",
     "osm": "way/1465654419",
@@ -9794,7 +9773,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "19-21, Circular Road, Douglas",
-    "note": "Matched on house number. 36 m from a feature with IM1 1AF. Also given: IM1 5AF (1), against 509 for IM1 1AF.",
+    "note": "Matched on house number. 36 m from a feature with IM1 1AF. Also given: IM1 5AF (1), against 511 for IM1 1AF.",
     "osm": "way/1139492304",
     "status": "high",
     "tag:addr:postcode": "IM1 1AF",
@@ -10364,6 +10343,27 @@
     "coordinates": [
      -4.48857,
      54.162928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
+    "title": "2, Howstrake Drive",
+    "note": "Matched on house number. 15 m from a feature with IM3 1BR.",
+    "osm": "way/1252637924",
+    "status": "high",
+    "tag:addr:postcode": "IM3 1BR",
+    "tag:addr:city": "Onchan",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Companies Registry"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.45211,
+     54.170687
     ]
    }
   },
@@ -25687,7 +25687,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "64, Duke Street, Douglas",
-    "note": "Matched on house number. 17 m from a feature with IM1 2AR. Also given: IM1 2EA (2), against 14 for IM1 2AR.",
+    "note": "Matched on house number. 17 m from a feature with IM1 2AR. Also given: IM1 2EA (2), against 16 for IM1 2AR.",
     "osm": "way/418111627",
     "status": "high",
     "tag:addr:postcode": "IM1 2AR",
@@ -31663,7 +31663,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Clarendon House, Victoria Street, Douglas",
-    "note": "Matched on house name. 35 m from a feature with IM1 2LN. Also given: IM1 2HN (1), against 272 for IM1 2LN.",
+    "note": "Matched on house name. 35 m from a feature with IM1 2LN. Also given: IM1 2HN (1), against 273 for IM1 2LN.",
     "osm": "way/80249679",
     "status": "high",
     "tag:addr:postcode": "IM1 2LN",
@@ -32691,7 +32691,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Harbour Court, Lord Street, Douglas",
-    "note": "Matched on house name. 38 m from a feature with IM1 4LN. Also given: IM1 4LM (1), against 16 for IM1 4LN.",
+    "note": "Matched on house name. 38 m from a feature with IM1 4LN. Also given: IM1 4LM (1), against 17 for IM1 4LN.",
     "osm": "node/14504661136",
     "status": "high",
     "tag:addr:postcode": "IM1 4LN",
@@ -36652,6 +36652,27 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
+    "title": "5, Windsor Road, Douglas",
+    "note": "Matched on house number. IM1 3LD isn't in OpenStreetMap yet; 30 m from one in IM1 3L. Also given: IM1 4LD (1), against 3 for IM1 3LD.",
+    "osm": "way/1128012511",
+    "status": "medium",
+    "flags": "new-postcode",
+    "tag:addr:postcode": "IM1 3LD",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.483633,
+     54.154847
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
     "title": "6, Cronk Elfin",
     "note": "Matched on house number. IM8 2EX isn't in OpenStreetMap yet; 223 m from one in IM8 2E.",
     "osm": "way/1443939961",
@@ -38012,6 +38033,23 @@
     "coordinates": [
      -4.481805,
      54.160937
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
+    "title": "9-10 Clinch's Court, North Quay, Douglas",
+    "note": "Datasets give different postcodes: IM1 4LJ (1), IM1 4LH (1)",
+    "osm": "way/414251745",
+    "status": "conflict"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.48405,
+     54.147642
     ]
    }
   },
