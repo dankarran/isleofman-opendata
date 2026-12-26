@@ -14,6 +14,7 @@
     {
       "label": "archaeological-sites",
       "title": "Archaeological sites",
+      "group": "History",
       "summary": "Archaeological sites such as burial mounds, cairns, keeills, earthworks and forts, with links to the Isle of Man Historic Environment Record where known.",
       "query": "nw['historic'='archaeological_site'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -23,6 +24,7 @@
     {
       "label": "buildings",
       "title": "Buildings",
+      "group": "Land use",
       "summary": "Every mapped building, with its type and any name or address.",
       "query": "nw['building'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -32,6 +34,7 @@
     {
       "label": "bus-stops",
       "title": "Bus stops",
+      "group": "Transport",
       "summary": "Bus stops, with their names in English and Manx and their stop numbers.",
       "query": "node['highway'='bus_stop'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -41,6 +44,7 @@
     {
       "label": "charging-stations",
       "title": "Charging stations",
+      "group": "Transport",
       "summary": "Electric vehicle charging points, with who runs them and how many vehicles each can charge at once.",
       "query": "nw['amenity'='charging_station'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -50,6 +54,7 @@
     {
       "label": "charities",
       "title": "Charities",
+      "group": "Community",
       "summary": "Charity shops, lifeboat stations and other places run by charities, with their registered charity number and contact details where known.",
       "query": "nw['charity'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -59,6 +64,7 @@
     {
       "label": "construction",
       "title": "Construction areas",
+      "group": "Land use",
       "summary": "Building sites and other land under construction, with what's being built and when it's due to open where known.",
       "query": "nw['landuse'='construction'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -68,6 +74,7 @@
     {
       "label": "defibrillators",
       "title": "Defibrillators",
+      "group": "Community",
       "summary": "Public access defibrillators, with where to find them, who can use them and when.",
       "query": "node['emergency'='defibrillator'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -77,6 +84,7 @@
     {
       "label": "fixme",
       "title": "Fixme notes",
+      "group": "Mapping",
       "summary": "Features that mappers have marked as needing to be checked or fixed, with the note they left.",
       "query": "(nw['fixme'](54,-5,54.5,-4);nw['FIXME'](54,-5,54.5,-4););",
       "output_formats": ["geojson", "csv"],
@@ -86,6 +94,7 @@
     {
       "label": "food-and-drink",
       "title": "Food and drink",
+      "group": "Places to visit",
       "summary": "Pubs, bars, cafés, restaurants and takeaways, with addresses and contact details.",
       "query": "nw['amenity'~'^(pub|bar|cafe|restaurant|fast_food)$'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -95,6 +104,7 @@
     {
       "label": "fuel",
       "title": "Petrol stations",
+      "group": "Transport",
       "summary": "Petrol stations, with their brand and who runs them.",
       "query": "nw['amenity'='fuel'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -104,6 +114,7 @@
     {
       "label": "healthcare",
       "title": "Healthcare",
+      "group": "Community",
       "summary": "Pharmacies, dentists, GP surgeries, clinics, hospitals and other healthcare, with addresses, contact details and opening hours.",
       "query": "nw['healthcare'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -113,6 +124,7 @@
     {
       "label": "main-roads",
       "title": "Main roads",
+      "group": "Transport",
       "summary": "Trunk, primary and secondary roads and their link roads, whether or not they have a name, with their road numbers. A road is split into many pieces.",
       "reports": ["gazetteer"],
       "query": "way['highway'~'^(trunk|primary|secondary)(_link)?$'](54,-5,54.5,-4);",
@@ -123,6 +135,7 @@
     {
       "label": "manx-names",
       "title": "Manx names",
+      "group": "Names",
       "summary": "Streets, places, natural features and anything else with a name in Manx Gaelic, alongside its English name.",
       "query": "nw['name:gv'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -132,6 +145,7 @@
     {
       "label": "manx-names-signed",
       "title": "Manx names on signs",
+      "group": "Names",
       "summary": "Streets and other features recorded as having, or not having, their Manx name on their signs.",
       "query": "nw['name:gv:signed'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -141,6 +155,7 @@
     {
       "label": "named-highways",
       "title": "Named roads and paths",
+      "group": "Names",
       "summary": "Every named road, street, lane and path, with its other names and road number. A long street can be split into several pieces.",
       "reports": ["gazetteer", "manx-street-names"],
       "query": "way['highway']['name'](54,-5,54.5,-4);",
@@ -151,6 +166,7 @@
     {
       "label": "named-natural",
       "title": "Named natural features",
+      "group": "Names",
       "summary": "Named bays, hills, headlands, beaches, lakes, woods and other natural features, with heights where known.",
       "reports": ["manx-place-names"],
       "query": "nw['natural']['name'](54,-5,54.5,-4);",
@@ -161,6 +177,7 @@
     {
       "label": "named-places",
       "title": "Named places",
+      "group": "Names",
       "summary": "Towns, villages, hamlets, localities, farms and islands, with their Manx and other names where known.",
       "reports": ["manx-place-names"],
       "query": "nw['place']['name'](54,-5,54.5,-4);",
@@ -171,6 +188,7 @@
     {
       "label": "offices",
       "title": "Offices",
+      "group": "Community",
       "summary": "Offices of companies, lawyers, government, estate agents and other organisations, with addresses and contact details.",
       "query": "nw['office'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -180,6 +198,7 @@
     {
       "label": "places-of-worship",
       "title": "Places of worship",
+      "group": "Community",
       "summary": "Churches, chapels and other places of worship, with their religion, denomination, service times and contact details.",
       "query": "nw['amenity'='place_of_worship'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -189,6 +208,7 @@
     {
       "label": "postboxes",
       "title": "Postboxes",
+      "group": "Community",
       "summary": "Postboxes, with their box numbers, collection times, type and royal cypher.",
       "reports": ["postboxes"],
       "query": "node['amenity'='post_box'](54,-5,54.5,-4);",
@@ -221,6 +241,7 @@
     {
       "label": "registered-buildings",
       "title": "Registered buildings",
+      "group": "History",
       "summary": "Mapped buildings that are on the Protected Buildings Register, with their register number and links to the register and Wikidata.",
       "reports": ["registered-buildings"],
       "query": "nw['listed_status'='Registered'](54,-5,54.5,-4);",
@@ -231,6 +252,7 @@
     {
       "label": "shops",
       "title": "Shops",
+      "group": "Places to visit",
       "summary": "Shops of every kind, with addresses and contact details.",
       "query": "nw['shop'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -240,6 +262,7 @@
     {
       "label": "tourism",
       "title": "Tourism",
+      "group": "Places to visit",
       "summary": "Attractions, hotels, guest houses, holiday chalets, museums, viewpoints, campsites and other places for visitors.",
       "query": "nw['tourism'](54,-5,54.5,-4);",
       "output_formats": ["geojson", "csv"],
@@ -279,6 +302,7 @@
     {
       "label": "facilities",
       "title": "Facilities and sites",
+      "group": "Land use",
       "summary": "The grounds of schools, hospitals, shops, sports centres, campsites, quarries, sewage works and other sites, with any names.",
       "any_tags": {
         "amenity": ["school", "kindergarten", "college", "university", "hospital", "clinic", "prison", "police", "fire_station", "place_of_worship", "grave_yard", "community_centre", "fuel", "recycling", "restaurant", "pub", "cafe"],
@@ -301,6 +325,7 @@
     {
       "label": "farmyards",
       "title": "Farmyards",
+      "group": "Land use",
       "summary": "The yards around farm buildings, with the farm's name, address and postcode where known.",
       "tags": {"landuse": ["farmyard"]},
       "ways": true,
@@ -312,6 +337,7 @@
     {
       "label": "urban-landuse",
       "title": "Urban land use areas",
+      "group": "Land use",
       "summary": "Residential, commercial, retail, industrial and other built-up areas, with any names. Fields, woods and other rural land are left out.",
       "reports": ["urban-landuse"],
       "tags": {"landuse": ["residential", "commercial", "retail", "industrial", "construction", "brownfield", "garages", "depot", "railway", "religious", "education", "institutional", "healthcare"]},
@@ -326,6 +352,7 @@
     {
       "label": "tt-course",
       "title": "Isle of Man TT Mountain Course",
+      "group": "Transport",
       "summary": "The TT Mountain Course as one line from the start line, with its roads, corners, milestones and other features in order and how far along the course each one is.",
       "reports": ["tt-course"],
       "relation_id": 188240,
@@ -341,6 +368,7 @@
     {
       "label": "notes",
       "title": "Open notes",
+      "group": "Mapping",
       "summary": "Messages left on the map that are still open, such as places to check or mistakes to fix, with any replies and when each was left.",
       "reports": ["openstreetmap-notes"],
       "bbox": [54, -5, 54.5, -4],
