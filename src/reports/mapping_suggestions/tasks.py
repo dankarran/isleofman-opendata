@@ -387,23 +387,30 @@ TASKS = [
     },
     {
         "id": "urban-house-numbers",
-        "title": "Add house numbers along a street",
+        "title": "Add house numbers or names along a street",
         "mode": "survey",
         "colour": "#a6761d",
-        "sources": ["osm"],
-        "datasets": ["osm:buildings", "osm:named-highways", "osm:addresses", "osm:urban-landuse"],
+        "sources": ["osm", "govim"],
+        "datasets": ["osm:buildings", "osm:named-highways", "osm:addresses", "osm:urban-landuse",
+                     "govim:land-transactions", "govim:planning-applications", "govim:companies"],
         "summary": "Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, "
                    "but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> "
                    "or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its "
-                   "<code>alt_name</code>), those with the most buildings first.",
-        "how": "Walk the street noting the numbers on the doors, then add <code>addr:housenumber</code> and "
-               "<code>addr:street</code> to each building (or an address point for each flat or unit). Numbers "
-               "usually run odd on one side and even on the other, so a few readings can fill in the rest.",
+                   "<code>alt_name</code>), those with the most buildings first. Each says how far the numbers go at least, "
+                   "from the addresses of companies, planning applications and land transactions. Where those only have house "
+                   "names, it's to check the names instead, and streets with neither are left out.",
+        "how": "Walk the street noting the number or name on each door or gate, then add <code>addr:housenumber</code> or "
+               "<code>addr:housename</code>, and <code>addr:street</code>, to each building (or an address point for "
+               "each flat or unit). Numbers usually run odd on one side and even on the other, so a few readings can "
+               "fill in the rest. The ones known are only those in the records, so there may be more.",
+        "tips": {"names": "Check whether the houses have numbers at all, or only names."},
         "ask": {"question": "Do you know how the houses on {title} are numbered?",
                 "note": "House numbers on {title} (where they start and end, and which side is odd or even): "},
-        "statuses": {"none": "No addresses", "few": "1 or 2 addresses"},
+        "asks": {"names": {"question": "Do the houses on {title} have numbers, or only names?",
+                           "note": "Houses on {title} (whether they have numbers, and the names of any that don't): "}},
+        "statuses": {"none": "No addresses", "few": "1 or 2 addresses", "names": "House names only"},
         "find": buildings.urban_numbers,
-        "options": {"building_metres": 50, "min_buildings": 3, "max_addresses": 2, "urban_share": 0.5,
+        "options": {"building_metres": 50, "min_buildings": 3, "max_addresses": 2, "urban_share": 0.5, "min_names": 3,
                     "ignore_buildings": MINOR_BUILDINGS},
     },
     {

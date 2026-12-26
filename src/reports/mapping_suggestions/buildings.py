@@ -3,7 +3,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 from src.helpers import log
-from src.reports.mapping_suggestions import tag_checks
+from src.reports.mapping_suggestions import house_numbers, tag_checks
 from src.addressing import tokens
 from src.reports.mapping_suggestions.photos import link, nearest_on, read_sequences
 from src.reports.mapping_suggestions.street_ends import direction
@@ -22,6 +22,9 @@ datasets
   urban_numbers   streets mostly in urban land use areas with buildings along them, but fewer than a few
                   addresses mapped (with a house number or house name, and addr:street set to the street's
                   name, or another name of it such as its alt_name): walking the street gives the numbers.
+                  Each says how far the numbers are known to go, from the addresses in other datasets
+                  (house_numbers.py). Where they have no numbers but several house names, it's to check the
+                  names instead, and a street with neither is left out.
 
 Small buildings and those that don't usually have an address of their own (garages, sheds, barns ..., in the
 ignore_buildings option) are left out. Distances are in metres, from the buildings' and streets' outlines and lines.
@@ -215,6 +218,7 @@ def urban_numbers(task):
     min_buildings = options.get("min_buildings", 3)
     max_addresses = options.get("max_addresses", 2)
     urban_share = options.get("urban_share", 0.5)
+    min_names = options.get("min_names", 3)
     buildings, streets, addresses, urban = load(options.get("ignore_buildings", ()))
 
     building_tree = STRtree([g for _, g in buildings])
@@ -230,17 +234,20 @@ def urban_numbers(task):
             if p.get(key):
                 by_street[tuple(tokens(p[key]))].append((label, point))
 
-    suggestions = []
-    for group in tag_checks.group(streets, "name"):
+    groups = [(group, street_names(p for p, _ in group), unary_union([g for _, g in group]))
+              for group in tag_checks.group(streets, "name")]
+    known = house_numbers.known_on_streets([(names, line) for _, names, line in groups])
+
+    suggestions, skipped = [], 0
+    for i, (group, street_words, line) in enumerate(groups):
         group.sort(key=lambda f: int(f[0]["osm_id"]))
-        line = unary_union([g for _, g in group])
         if urban.share(line) < urban_share:
             continue
         near = set(int(i) for i in building_tree.query(line, predicate="dwithin", distance=building_metres))
         if len(near) < min_buildings:
             continue
         name = group[0][0]["name"]
-        found = {label for words in street_names(p for p, _ in group) for label, point in by_street.get(words, [])
+        found = {label for words in street_words for label, point in by_street.get(words, [])
                  if line.distance(point) <= 150}
         if len(found) > max_addresses:
             continue
@@ -248,20 +255,38 @@ def urban_numbers(task):
         names = sorted(v for kind, v in found if kind == "name")
         mapped = ([f"house numbers {', '.join(numbers)}"] if numbers else []) + \
                  ([f"house names {', '.join(names)}"] if names else [])
+        known_numbers, known_names = house_numbers.summarise(known[i], numbers, len(near))
+        if known_numbers:
+            status = "few" if found else "none"
+            text = house_numbers.numbers_text(known_numbers)
+            if len(known_names) >= min_names:
+                text += f" {len(known_names)} house names are known without a number too."
+        elif len(known_names) >= min_names:
+            status = "names"
+            text = f"No house numbers known, but {len(known_names)} house names, such as {', '.join(known_names[:3])}."
+        else:
+            skipped += 1
+            continue
+        spelling = house_numbers.usual_spelling(known[i], street_words)
+        if spelling:
+            text += f" Most records have {spelling}, so check the name on the sign."
         props = [p for p, _ in group]
         suggestions.append({
             "elements": [{"type": p["osm_type"], "id": p["osm_id"]} for p in props],
             "lat": sum(float(p["lat"]) for p in props) / len(props),
             "lon": sum(float(p["lon"]) for p in props) / len(props),
             "title": name,
-            "status": "few" if found else "none",
-            "note": f"{len(near)} buildings within {building_metres} m; "
+            "status": status,
+            "note": f"{text} {len(near)} buildings within {building_metres} m; "
                     + (f"mapped: {'; '.join(mapped)}." if mapped else "no addresses mapped."),
             "current": {"highway": props[0].get("highway", "")},
             "tags": {},
+            **(house_numbers.highest_evidence(known_numbers) if known_numbers else {}),
             "buildings": len(near),
         })
-    suggestions.sort(key=lambda s: (s["status"] != "none", -s["buildings"], s["title"].lower()))
+    log(f"  House numbers: {skipped} streets left out, with no house numbers and few or no names known")
+    order = ["none", "few", "names"]
+    suggestions.sort(key=lambda s: (order.index(s["status"]), -s["buildings"], s["title"].lower()))
     for s in suggestions:
         del s["buildings"]
     return suggestions

@@ -138,15 +138,18 @@
   },
   {
     "id": "urban-house-numbers",
-    "title": "Add house numbers along a street",
+    "title": "Add house numbers or names along a street",
     "mode": "survey",
     "ask": true,
-    "suggestions": 872,
+    "suggestions": 764,
     "datasets": [
       "osm:buildings",
       "osm:named-highways",
       "osm:addresses",
-      "osm:urban-landuse"
+      "osm:urban-landuse",
+      "govim:land-transactions",
+      "govim:planning-applications",
+      "govim:companies"
     ]
   },
   {
