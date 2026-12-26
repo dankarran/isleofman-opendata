@@ -345,7 +345,7 @@ def viewer_html():
     <div class="layout" id="viewer" hidden>
       <aside>
         <input type="search" id="filter" placeholder="Filter by any text" aria-label="Filter by any text">
-        <div class="dv-count"><span id="count" role="status"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+        <div class="dv-count"><span id="count" role="status"></span><button type="button" id="clear">Clear filters</button></div>
         <input type="search" id="find-field" placeholder="Find a column" aria-label="Find a column" hidden>
         <div id="fields"></div>
       </aside>

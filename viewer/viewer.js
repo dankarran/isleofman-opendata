@@ -314,7 +314,17 @@ function showFile(path, size, {fields, records}) {
     ["has", "from", "to"].forEach((k) => pageHash.set(`${k}.${f.name}`, f.filter[k]));
   }
 
-  // Each column opens to its filters: a range or text to find, and its values to tick, commonest first
+  // A column's values, commonest in the whole file first
+  function valueOrder(f) {
+    if (!f.order) {
+      const counts = new Map();
+      records.forEach((r) => { const v = valueOf(r, f); counts.set(v, (counts.get(v) || 0) + 1); });
+      f.order = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", {numeric: true})).map(([v]) => v);
+    }
+    return f.order;
+  }
+  // Each column opens to its filters: a range or text to find, and its values to tick. The values are always in the same
+  // order, so they don't move as they're ticked: ones that no longer match the other filters are only left out.
   function drawValues(f) {
     const counts = new Map();
     matching(f).forEach((r) => {
@@ -323,13 +333,17 @@ function showFile(path, size, {fields, records}) {
     });
     f.filter.in.forEach((v) => { if (!counts.has(v)) counts.set(v, 0); });
     const box = f.element.querySelector(".dv-values");
-    const values = [...counts].sort((a, b) => f.filter.in.has(b[0]) - f.filter.in.has(a[0]) || b[1] - a[1] || a[0].localeCompare(b[0], "en", {numeric: true}));
+    const values = valueOrder(f).filter((v) => counts.has(v));
+    // a value in the address that isn't in the file, so that it can be unticked
+    values.push(...[...f.filter.in].filter((v) => !f.order.includes(v)));
     const limit = f.limit || VALUES_AT_A_TIME;
-    f.shownValues = values.slice(0, limit).map(([v]) => v);
+    // one that has been ticked stays in the list, even if it's further down than the list goes
+    f.kept = new Set([...(f.kept || []), ...f.filter.in]);
+    f.shownValues = values.filter((v, i) => i < limit || f.kept.has(v));
     box.innerHTML = `<p class="muted">${number(counts.size)} different value${counts.size === 1 ? "" : "s"}</p>` +
       f.shownValues.map((v, i) => `<label><input type="checkbox" data-value="${i}"${f.filter.in.has(v) ? " checked" : ""}>` +
         `<span>${v ? esc(v) : `<em>${EMPTY}</em>`}</span><span class="muted">${number(counts.get(v))}</span></label>`).join("") +
-      (values.length > limit ? `<button type="button" data-more>Show more</button>` : "");
+      (values.length > f.shownValues.length ? `<button type="button" data-more>Show more</button>` : "");
   }
 
   $("fields").innerHTML = fields.map((f, i) => {
@@ -357,7 +371,13 @@ function showFile(path, size, {fields, records}) {
       const value = f.shownValues[e.target.dataset.value];
       if (e.target.checked) f.filter.in.add(value); else f.filter.in.delete(value);
       saveFilter(f);
+      // keep it under the pointer, as columns above may get longer or shorter, and in focus, as it's drawn again
+      const top = e.target.getBoundingClientRect().top;
       update();
+      const box = el.querySelector(`[data-value="${f.shownValues.indexOf(value)}"]`);
+      if (!box) return;
+      $("fields").scrollTop += box.getBoundingClientRect().top - top;
+      box.focus({preventScroll: true});
     });
     el.addEventListener("click", (e) => {
       if (!e.target.closest("[data-more]")) return;
@@ -545,7 +565,8 @@ function showFile(path, size, {fields, records}) {
     limit = ROWS_AT_A_TIME;
     const all = current.length === records.length;
     $("count").textContent = all ? `All ${number(records.length)}` : `${number(current.length)} of ${number(records.length)}`;
-    $("clear").hidden = !$("filter").value && !fields.some(isFiltered);
+    // keeps its space, so the columns don't move down when it appears
+    $("clear").style.visibility = $("filter").value || fields.some(isFiltered) ? "" : "hidden";
     fields.forEach((f) => {
       f.element.classList.toggle("filtered", Boolean(isFiltered(f)));
       if (f.element.open) drawValues(f);
