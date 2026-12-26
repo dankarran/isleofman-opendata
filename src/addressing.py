@@ -152,6 +152,10 @@ class Names:
                 self.streets[wrong] = self.streets[right]
             else:
                 log("    ", "WARNING: street correction to a name that isn't known:", right)
+        # streets whose right spelling isn't certain, which are kept as they are, with no source
+        for row in read_rows(corrections_dir + "streets.csv"):
+            if not row["To"]:
+                self.streets.setdefault(name_key(row["From"]), (row["From"], ""))
 
     def add_openstreetmap(self):
         roads, address_streets = Counter(), Counter()
@@ -205,7 +209,8 @@ class Names:
 def read_corrections(path):
     """[(From, To)] by name_key, without any that are only spaced or abbreviated differently, or are of two places
     (Tromode, Douglas), which are split anyway"""
-    pairs = [(name_key(row["From"]), name_key(row["To"])) for row in read_rows(path) if "," not in row["From"]]
+    pairs = [(name_key(row["From"]), name_key(row["To"])) for row in read_rows(path)
+             if row["To"] and "," not in row["From"]]
     return [(wrong, right) for wrong, right in pairs if wrong != right]
 
 
@@ -387,7 +392,8 @@ def take_street(words, found, names):
         count = number_at_end(before)
         # a terrace or the like on a longer street, but not a house (Mountain View, Beaumont Road) that has the name of
         # a street somewhere else
-        if count or not streets or rest[-1].tokens[-1] in STREET_TYPES - BUILDING_WORDS:
+        # (going by the known name, as the one typed may be misspelt: Lezayre Riad)
+        if count or not streets or tokens(street[0])[-1] in STREET_TYPES - BUILDING_WORDS:
             streets.append((street, before, count))
         if count:
             break
@@ -554,6 +560,11 @@ def planning_addressing():
     ], ["Applications", "PA_Refs", "Address_Start_Inferred"])
 
 
+# Localities left out of the list of them, though still in the addresses: the second street of an address, parts of
+# buildings, and anything ending like a postcode, as an Isle of Man one has been taken off (Amersham, Bucks, HP7 9FB)
+NOT_LOCALITY_RE = re.compile(r"\b(?:roads?|rd|flats?|floors?|offices?|box)\b|\b\d(?!st|nd|rd|th)[a-z]{2}\W*$", re.I)
+
+
 def write_addressing(outputs_dir, rows, extra):
     """The addresses, and lists of the names and postcodes in them, as for the land transactions"""
     folder = outputs_dir + "addressing/"
@@ -565,20 +576,20 @@ def write_addressing(outputs_dir, rows, extra):
     write_csv(folder + "streets.csv", ["Name", "Town", "Source", "Addresses"],
               [dict(zip(("Name", "Town", "Source", "Addresses"), (*key, n))) for key, n in sorted(streets.items())])
     for field, filename in (("Locality", "localities"), ("Town", "towns"), ("Parish", "parishes")):
-        values = Counter(r[field] for r in rows if r[field])
+        values = Counter(r[field] for r in rows if r[field] and not (field == "Locality" and NOT_LOCALITY_RE.search(r[field])))
         write_csv(f"{folder}{filename}.csv", ["Name", "Addresses"],
                   [{"Name": name, "Addresses": n} for name, n in sorted(values.items())])
     write_csv(folder + "postcodes.csv", ["Postcode"],
               [{"Postcode": code} for code in sorted({r["Postcode"] for r in rows if r["Postcode"]})])
 
     issues = address_issues(rows)
-    write_csv(folder + "issues.csv", ["Type", "Name", "Suggestion", "Addresses", "Example"], issues)
+    write_csv(folder + "issues.csv", ["Type", "Name", "Source", "Suggestion", "Addresses", "Example"], issues)
 
     known = sum(1 for r in rows if r["Street_Source"])
     log("    ", len(rows), "addresses written:", known, "on a known street,",
         sum(1 for r in rows if r["Street_Name"]) - known, "on another,",
         sum(1 for r in rows if r["Town"] or r["Parish"]), "with a town or parish")
-    log("    ", len(issues), "names that aren't known,", sum(1 for i in issues if i["Suggestion"]), "with a suggestion")
+    log("    ", len(issues), "names that aren't known or may be misspelt,", sum(1 for i in issues if i["Suggestion"]), "with a suggestion")
 
 
 # How alike a name has to be to a known one to suggest it, and to one that's in another address with the same postcode
@@ -590,7 +601,9 @@ def closest_name(key, names, nearby):
     """The known name most like one that isn't known, those nearby first, or blank"""
     for keys, similar in ((nearby & names.keys(), SIMILAR_NAME_NEARBY), (names, SIMILAR_NAME)):
         # sorted, so a tie always gives the same one
-        alike = [(SequenceMatcher(None, key, k).ratio(), k) for k in sorted(keys) if abs(len(k) - len(key)) <= 3]
+        matchers = [(SequenceMatcher(None, key, k), k) for k in sorted(keys) if abs(len(k) - len(key)) <= 3]
+        # quick_ratio is never less than ratio, and much faster
+        alike = [(m.ratio(), k) for m, k in matchers if m.quick_ratio() >= similar]
         best = max(alike, key=lambda a: a[0], default=(0, ""))
         if best[0] >= similar:
             return names[best[1]]
@@ -600,9 +613,11 @@ def closest_name(key, names, nearby):
 def address_issues(rows):
     """The names in addresses that aren't known: a street with a blank Street_Source, and what's in the locality where
     there's no town. Many are only missing from OpenStreetMap, but a misspelt one usually has a Suggestion, to add to the
-    corrections."""
+    corrections. Streets only known from the land transactions (the Source) are included if one in OpenStreetMap has nearly
+    the same name, as either could be misspelt, or both could be right."""
     names = known_names()
-    streets = {k: name for k, (name, _) in names.streets.items()}
+    streets = {k: name for k, (name, source) in names.streets.items() if source}
+    osm_streets = {k: name for k, (name, source) in names.streets.items() if source == "OpenStreetMap"}
     street_nearby, town_nearby = defaultdict(set), defaultdict(set)
     for r in rows:
         if r["Postcode"] and r["Street_Source"]:
@@ -610,22 +625,24 @@ def address_issues(rows):
         if r["Postcode"] and r["Town"]:
             town_nearby[r["Postcode"][:-2]].add(name_key(r["Town"]))
 
-    found = defaultdict(list)  # (type, name) -> rows
+    found = defaultdict(list)  # (type, name, source) -> rows
     for r in rows:
-        if r["Street_Name"] and not r["Street_Source"]:
-            found["Street", r["Street_Name"]].append(r)
+        if r["Street_Name"] and r["Street_Source"] != "OpenStreetMap":
+            found["Street", r["Street_Name"], r["Street_Source"]].append(r)
         place = r["Locality"].split(",")[-1].strip()
         if place and not r["Town"] and not r["Parish"] and name_key(place) not in {**names.places, **names.also_streets}:
-            found["Town", place].append(r)
+            found["Town", place, ""].append(r)
 
     issues = []
-    for (kind, name), among in found.items():
+    for (kind, name, source), among in found.items():
         near = set()
         for r in among:
             near |= street_nearby[r["Postcode"]] if kind == "Street" else town_nearby[r["Postcode"][:-2]]
-        issues.append({"Type": kind, "Name": name, "Addresses": len(among),
-                       "Suggestion": closest_name(name_key(name), streets if kind == "Street" else names.places, near),
-                       "Example": among[0]["Address"]})
+        known = names.places if kind == "Town" else osm_streets if source else streets
+        suggestion = closest_name(name_key(name), known, near)
+        if suggestion or not source:
+            issues.append({"Type": kind, "Name": name, "Source": source, "Suggestion": suggestion, "Addresses": len(among),
+                           "Example": among[0]["Address"]})
     return sorted(issues, key=lambda i: (i["Type"], not i["Suggestion"], i["Name"]))
 
 

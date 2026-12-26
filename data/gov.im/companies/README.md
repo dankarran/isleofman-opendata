@@ -15,7 +15,7 @@ Information about companies registered on the Isle of Man.
     * Towns :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/towns.csv)
     * Postcodes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/postcodes.csv)
     * Parishes :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/parishes.csv)
-    * Issues (names that aren't known) :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/issues.csv)
+    * Issues (names that aren't known, or may be misspelt) :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/companies/outputs/addressing/issues.csv)
 
 ## Open data provider
 
@@ -42,7 +42,11 @@ is the one with the house number, and the other is in `Locality`.
 
 Misspelt towns and streets are corrected where they're in [addressing/corrections](https://github.com/dankarran/isleofman-opendata/blob/main/data/gov.im/addressing/README.md), and
 `outputs/addressing/issues.csv` lists the names that still aren't known, with the known name each is probably meant to be
-where there's one like it. Many are right, but not in OpenStreetMap yet.
+where there's one like it. Many are right, but not in OpenStreetMap yet. It also has streets only known from the land
+transactions (`Source`) that are nearly the same as one in OpenStreetMap, as either could be misspelt.
+
+`localities.csv` leaves out any with a road, flat, floor, office or box in them, or ending in something like a postcode from
+elsewhere. They're still in `addresses.csv`.
 
 It's updated along with the rest of the data. To redo it with the latest names from OpenStreetMap, run 
 `python update.py --addressing`.
