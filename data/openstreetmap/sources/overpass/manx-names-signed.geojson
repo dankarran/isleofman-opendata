@@ -3484,6 +3484,73 @@
     },
     {
       "type": "Feature",
+      "id": 25987708,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736281,
+            54.071401
+          ],
+          [
+            -4.736337,
+            54.071397
+          ],
+          [
+            -4.736511,
+            54.071384
+          ],
+          [
+            -4.736694,
+            54.071385
+          ],
+          [
+            -4.736845,
+            54.071396
+          ],
+          [
+            -4.737018,
+            54.071421
+          ],
+          [
+            -4.737036,
+            54.071425
+          ],
+          [
+            -4.737263,
+            54.071469
+          ],
+          [
+            -4.737331,
+            54.071478
+          ],
+          [
+            -4.737358,
+            54.071474
+          ],
+          [
+            -4.737394,
+            54.071469
+          ],
+          [
+            -4.737458,
+            54.07145
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Loch Road",
+        "name:gv:signed": "no",
+        "source": "Isle of Man Government aerial imagery (2001)",
+        "surface": "paved",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 11
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25987752,
       "geometry": {
         "type": "LineString",
@@ -7734,6 +7801,40 @@
     },
     {
       "type": "Feature",
+      "id": 1017013630,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.738417,
+            54.071773
+          ],
+          [
+            -4.738534,
+            54.07167
+          ],
+          [
+            -4.738579,
+            54.071643
+          ],
+          [
+            -4.738637,
+            54.071606
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "service",
+        "name": "Queens Court",
+        "name:en": "Queens Court",
+        "name:gv:signed": "no",
+        "service": "driveway",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
       "id": 1099499021,
       "geometry": {
         "type": "LineString",
@@ -9079,9 +9180,10 @@
         "fixme": "Check connections",
         "highway": "path",
         "name": "The Paddocks",
+        "name:gv": "Ny Faaieghyn",
         "name:gv:signed": "yes",
-        "osm_timestamp": "2026-12-24T17:47:56Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     }
   ]

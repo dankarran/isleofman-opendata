@@ -3002,15 +3002,14 @@
         "addr:housename": "Tower House Shopping Centre",
         "addr:postcode": "IM1 2HE",
         "addr:street": "Castle Street",
-        "brand": "Millets",
-        "brand:wikidata": "Q64822903",
-        "name": "Millets",
+        "brand": "Go Outdoors",
+        "brand:wikidata": "Q75293941",
+        "dog": "yes",
+        "name": "Go Outdoors",
         "opening_hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
         "shop": "outdoor",
-        "source": "photo",
-        "website": "https://www.millets.co.uk/stores/isle-of-man-store",
-        "osm_timestamp": "2025-05-14T22:28:59Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 8
       }
     },
     {
@@ -25164,6 +25163,189 @@
       "properties": {
         "addr:housename": "Orell Cottage",
         "osm_timestamp": "2026-12-24T17:47:56Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14521630435,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.479359,
+          54.153497
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housename": "Cumbrae House",
+        "addr:street": "Market Street",
+        "fixme": "Check which building",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523394698,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.739923,
+          54.0722
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "6",
+        "addr:street": "Fistard Road",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523394699,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.736608,
+          54.069806
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "1",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523394700,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.739785,
+          54.072464
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "1",
+        "addr:street": "Fistard Road",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408301,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.740859,
+          54.072028
+        ]
+      },
+      "properties": {
+        "addr:housename": "Seaward",
+        "addr:street": "Fistard Road",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408302,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.73776,
+          54.071406
+        ]
+      },
+      "properties": {
+        "addr:housename": "Anchorage",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408303,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.74094,
+          54.072048
+        ]
+      },
+      "properties": {
+        "addr:housename": "Tresco",
+        "addr:street": "Fistard Road",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408304,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.737871,
+          54.071343
+        ]
+      },
+      "properties": {
+        "addr:housename": "Davenport",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408306,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.736698,
+          54.069756
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "2",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408307,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.737114,
+          54.069519
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "6",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408308,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.737005,
+          54.069571
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "5",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
         "osm_version": 1
       }
     },
@@ -101088,9 +101270,10 @@
         "addr:postcode": "IM9 5EU",
         "addr:street": "Queens Road",
         "building": "house",
+        "fixme": "Split between Anchorage and Davenport",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2023-02-16T20:07:56Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 8
       }
     },
     {
@@ -107668,8 +107851,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.736782,
-            54.071502
+            -4.7368,
+            54.071501
           ],
           [
             -4.73672,
@@ -107680,12 +107863,12 @@
             54.071425
           ],
           [
-            -4.736805,
-            54.071425
+            -4.736809,
+            54.071427
           ],
           [
-            -4.736782,
-            54.071502
+            -4.7368,
+            54.071501
           ]
         ]
       },
@@ -108664,6 +108847,14 @@
             54.071559
           ],
           [
+            -4.7368,
+            54.071501
+          ],
+          [
+            -4.736809,
+            54.071427
+          ],
+          [
             -4.736809,
             54.071427
           ],
@@ -108693,8 +108884,8 @@
         "addr:housenumber": "1",
         "addr:street": "Loch Road",
         "building": "yes",
-        "osm_timestamp": "2024-08-12T21:30:03Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 4
       }
     },
     {
@@ -109223,6 +109414,368 @@
     },
     {
       "type": "Feature",
+      "id": 101881714,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736838,
+            54.070324
+          ],
+          [
+            -4.736691,
+            54.070235
+          ],
+          [
+            -4.736816,
+            54.070164
+          ],
+          [
+            -4.73688,
+            54.070203
+          ],
+          [
+            -4.736894,
+            54.070195
+          ],
+          [
+            -4.736927,
+            54.070215
+          ],
+          [
+            -4.736877,
+            54.070243
+          ],
+          [
+            -4.736926,
+            54.070273
+          ],
+          [
+            -4.736838,
+            54.070324
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Brandwood",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881715,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737218,
+            54.069983
+          ],
+          [
+            -4.737048,
+            54.069882
+          ],
+          [
+            -4.737138,
+            54.06983
+          ],
+          [
+            -4.737226,
+            54.069882
+          ],
+          [
+            -4.737293,
+            54.069843
+          ],
+          [
+            -4.737392,
+            54.069902
+          ],
+          [
+            -4.737336,
+            54.069934
+          ],
+          [
+            -4.73732,
+            54.069924
+          ],
+          [
+            -4.737218,
+            54.069983
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Brookgreen",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881718,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737127,
+            54.070495
+          ],
+          [
+            -4.737028,
+            54.070432
+          ],
+          [
+            -4.737186,
+            54.070346
+          ],
+          [
+            -4.737258,
+            54.070392
+          ],
+          [
+            -4.737229,
+            54.070408
+          ],
+          [
+            -4.737256,
+            54.070425
+          ],
+          [
+            -4.737127,
+            54.070495
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Oriana",
+        "addr:street": "Linden Avenue",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881721,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737337,
+            54.069752
+          ],
+          [
+            -4.737446,
+            54.069691
+          ],
+          [
+            -4.73753,
+            54.069742
+          ],
+          [
+            -4.737554,
+            54.069728
+          ],
+          [
+            -4.737646,
+            54.069785
+          ],
+          [
+            -4.737497,
+            54.069868
+          ],
+          [
+            -4.737559,
+            54.069906
+          ],
+          [
+            -4.737487,
+            54.069946
+          ],
+          [
+            -4.737345,
+            54.069859
+          ],
+          [
+            -4.737432,
+            54.069811
+          ],
+          [
+            -4.737337,
+            54.069752
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "7",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881723,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737795,
+            54.070065
+          ],
+          [
+            -4.737713,
+            54.070013
+          ],
+          [
+            -4.737747,
+            54.069995
+          ],
+          [
+            -4.737768,
+            54.070009
+          ],
+          [
+            -4.737873,
+            54.069952
+          ],
+          [
+            -4.737857,
+            54.069942
+          ],
+          [
+            -4.737932,
+            54.069902
+          ],
+          [
+            -4.737993,
+            54.069941
+          ],
+          [
+            -4.737973,
+            54.069952
+          ],
+          [
+            -4.738022,
+            54.069983
+          ],
+          [
+            -4.737857,
+            54.070073
+          ],
+          [
+            -4.737822,
+            54.070051
+          ],
+          [
+            -4.737795,
+            54.070065
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Linden Lea",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881724,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737594,
+            54.07022
+          ],
+          [
+            -4.737492,
+            54.070154
+          ],
+          [
+            -4.7376,
+            54.070096
+          ],
+          [
+            -4.737574,
+            54.070079
+          ],
+          [
+            -4.737612,
+            54.070062
+          ],
+          [
+            -4.737716,
+            54.070129
+          ],
+          [
+            -4.737734,
+            54.070146
+          ],
+          [
+            -4.737594,
+            54.07022
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Pargys",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101881725,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736974,
+            54.070085
+          ],
+          [
+            -4.73681,
+            54.069983
+          ],
+          [
+            -4.736905,
+            54.06993
+          ],
+          [
+            -4.736988,
+            54.069981
+          ],
+          [
+            -4.737057,
+            54.069943
+          ],
+          [
+            -4.737139,
+            54.069993
+          ],
+          [
+            -4.736974,
+            54.070085
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Mylvoirrey",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954546,
       "geometry": {
         "type": "LineString",
@@ -109306,6 +109859,109 @@
         "addr:street": "Primrose Terrace",
         "building": "yes",
         "osm_timestamp": "2024-12-31T12:11:27Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954556,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737642,
+            54.070806
+          ],
+          [
+            -4.737536,
+            54.070742
+          ],
+          [
+            -4.737594,
+            54.070709
+          ],
+          [
+            -4.737565,
+            54.070691
+          ],
+          [
+            -4.737637,
+            54.07065
+          ],
+          [
+            -4.737703,
+            54.070691
+          ],
+          [
+            -4.737755,
+            54.070661
+          ],
+          [
+            -4.737824,
+            54.070703
+          ],
+          [
+            -4.737642,
+            54.070806
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Handley Cross",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954558,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742349,
+            54.072117
+          ],
+          [
+            -4.74229,
+            54.072134
+          ],
+          [
+            -4.742275,
+            54.072117
+          ],
+          [
+            -4.742217,
+            54.072135
+          ],
+          [
+            -4.742136,
+            54.072041
+          ],
+          [
+            -4.742276,
+            54.072001
+          ],
+          [
+            -4.742322,
+            54.072058
+          ],
+          [
+            -4.742302,
+            54.072063
+          ],
+          [
+            -4.742349,
+            54.072117
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Inistree",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
         "osm_version": 3
       }
     },
@@ -109408,6 +110064,134 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-18T19:56:08Z",
         "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954563,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742276,
+            54.072001
+          ],
+          [
+            -4.742405,
+            54.071965
+          ],
+          [
+            -4.742477,
+            54.072055
+          ],
+          [
+            -4.742432,
+            54.072068
+          ],
+          [
+            -4.742445,
+            54.072085
+          ],
+          [
+            -4.742403,
+            54.072096
+          ],
+          [
+            -4.742387,
+            54.072077
+          ],
+          [
+            -4.742362,
+            54.072083
+          ],
+          [
+            -4.742339,
+            54.072054
+          ],
+          [
+            -4.742322,
+            54.072058
+          ],
+          [
+            -4.742276,
+            54.072001
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Lunna",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954568,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737438,
+            54.070687
+          ],
+          [
+            -4.737359,
+            54.070638
+          ],
+          [
+            -4.73754,
+            54.070538
+          ],
+          [
+            -4.737572,
+            54.070558
+          ],
+          [
+            -4.737597,
+            54.070545
+          ],
+          [
+            -4.737633,
+            54.070567
+          ],
+          [
+            -4.737613,
+            54.070578
+          ],
+          [
+            -4.737633,
+            54.070591
+          ],
+          [
+            -4.737533,
+            54.070646
+          ],
+          [
+            -4.737553,
+            54.070659
+          ],
+          [
+            -4.737489,
+            54.070694
+          ],
+          [
+            -4.73746,
+            54.070676
+          ],
+          [
+            -4.737438,
+            54.070687
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Dreswick",
+        "addr:street": "Linden Avenue",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -109552,6 +110336,50 @@
         "addr:street": "Queens Road",
         "building": "house",
         "osm_timestamp": "2022-11-28T20:48:49Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954579,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.740101,
+            54.072083
+          ],
+          [
+            -4.739981,
+            54.072046
+          ],
+          [
+            -4.740054,
+            54.071965
+          ],
+          [
+            -4.74019,
+            54.072007
+          ],
+          [
+            -4.740158,
+            54.072042
+          ],
+          [
+            -4.740142,
+            54.072037
+          ],
+          [
+            -4.740101,
+            54.072083
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Haven",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
         "osm_version": 3
       }
     },
@@ -109778,6 +110606,54 @@
     },
     {
       "type": "Feature",
+      "id": 101954610,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742534,
+            54.071937
+          ],
+          [
+            -4.742447,
+            54.071962
+          ],
+          [
+            -4.742509,
+            54.072036
+          ],
+          [
+            -4.742546,
+            54.072026
+          ],
+          [
+            -4.742565,
+            54.072049
+          ],
+          [
+            -4.742615,
+            54.072035
+          ],
+          [
+            -4.742597,
+            54.072012
+          ],
+          [
+            -4.742534,
+            54.071937
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Radleigh",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954617,
       "geometry": {
         "type": "LineString",
@@ -109824,6 +110700,41 @@
         "building": "yes",
         "osm_timestamp": "2024-12-31T12:11:27Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954618,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.741978,
+            54.072234
+          ],
+          [
+            -4.741859,
+            54.072306
+          ],
+          [
+            -4.741739,
+            54.072239
+          ],
+          [
+            -4.741859,
+            54.072166
+          ],
+          [
+            -4.741978,
+            54.072234
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Highfield",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -110491,6 +111402,42 @@
     },
     {
       "type": "Feature",
+      "id": 101954695,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.740709,
+            54.072036
+          ],
+          [
+            -4.740552,
+            54.071999
+          ],
+          [
+            -4.740601,
+            54.071927
+          ],
+          [
+            -4.740758,
+            54.071964
+          ],
+          [
+            -4.740709,
+            54.072036
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Avia",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954696,
       "geometry": {
         "type": "LineString",
@@ -110668,6 +111615,117 @@
         "building": "house",
         "osm_timestamp": "2022-11-17T14:09:05Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954704,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737854,
+            54.07045
+          ],
+          [
+            -4.737768,
+            54.070392
+          ],
+          [
+            -4.737978,
+            54.070283
+          ],
+          [
+            -4.738064,
+            54.070341
+          ],
+          [
+            -4.737854,
+            54.07045
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Sunrise",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954717,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742134,
+            54.071586
+          ],
+          [
+            -4.742189,
+            54.071523
+          ],
+          [
+            -4.741876,
+            54.071428
+          ],
+          [
+            -4.741895,
+            54.071406
+          ],
+          [
+            -4.741834,
+            54.071388
+          ],
+          [
+            -4.741883,
+            54.071333
+          ],
+          [
+            -4.741848,
+            54.071322
+          ],
+          [
+            -4.741862,
+            54.071306
+          ],
+          [
+            -4.741734,
+            54.071267
+          ],
+          [
+            -4.741603,
+            54.071416
+          ],
+          [
+            -4.741704,
+            54.071447
+          ],
+          [
+            -4.741734,
+            54.071413
+          ],
+          [
+            -4.741823,
+            54.07144
+          ],
+          [
+            -4.741787,
+            54.071481
+          ],
+          [
+            -4.742134,
+            54.071586
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Applegate",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
       }
     },
     {
@@ -111291,6 +112349,50 @@
     },
     {
       "type": "Feature",
+      "id": 101954760,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742803,
+            54.071966
+          ],
+          [
+            -4.742695,
+            54.071996
+          ],
+          [
+            -4.742625,
+            54.071911
+          ],
+          [
+            -4.742709,
+            54.071886
+          ],
+          [
+            -4.742766,
+            54.071957
+          ],
+          [
+            -4.74279,
+            54.07195
+          ],
+          [
+            -4.742803,
+            54.071966
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Beulah",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954764,
       "geometry": {
         "type": "LineString",
@@ -111469,6 +112571,194 @@
         "building": "house",
         "osm_timestamp": "2022-11-17T14:09:05Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954789,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.741573,
+            54.071939
+          ],
+          [
+            -4.741514,
+            54.071925
+          ],
+          [
+            -4.741504,
+            54.071936
+          ],
+          [
+            -4.741478,
+            54.071927
+          ],
+          [
+            -4.741456,
+            54.071935
+          ],
+          [
+            -4.741418,
+            54.071924
+          ],
+          [
+            -4.741413,
+            54.07191
+          ],
+          [
+            -4.741372,
+            54.071898
+          ],
+          [
+            -4.741342,
+            54.071906
+          ],
+          [
+            -4.741311,
+            54.071897
+          ],
+          [
+            -4.741303,
+            54.071875
+          ],
+          [
+            -4.74127,
+            54.071866
+          ],
+          [
+            -4.741304,
+            54.071824
+          ],
+          [
+            -4.741282,
+            54.071818
+          ],
+          [
+            -4.741276,
+            54.071792
+          ],
+          [
+            -4.741306,
+            54.071759
+          ],
+          [
+            -4.741357,
+            54.071751
+          ],
+          [
+            -4.741378,
+            54.071758
+          ],
+          [
+            -4.741425,
+            54.071708
+          ],
+          [
+            -4.741404,
+            54.0717
+          ],
+          [
+            -4.741387,
+            54.071704
+          ],
+          [
+            -4.74136,
+            54.0717
+          ],
+          [
+            -4.74135,
+            54.071681
+          ],
+          [
+            -4.741365,
+            54.071666
+          ],
+          [
+            -4.741384,
+            54.071663
+          ],
+          [
+            -4.741411,
+            54.071632
+          ],
+          [
+            -4.741397,
+            54.071626
+          ],
+          [
+            -4.741442,
+            54.071581
+          ],
+          [
+            -4.741563,
+            54.071614
+          ],
+          [
+            -4.741664,
+            54.071505
+          ],
+          [
+            -4.741686,
+            54.071512
+          ],
+          [
+            -4.741716,
+            54.07147
+          ],
+          [
+            -4.741803,
+            54.071491
+          ],
+          [
+            -4.741676,
+            54.07164
+          ],
+          [
+            -4.741614,
+            54.071704
+          ],
+          [
+            -4.741675,
+            54.071724
+          ],
+          [
+            -4.7416,
+            54.071801
+          ],
+          [
+            -4.74155,
+            54.071785
+          ],
+          [
+            -4.74149,
+            54.071848
+          ],
+          [
+            -4.741533,
+            54.071861
+          ],
+          [
+            -4.741544,
+            54.071849
+          ],
+          [
+            -4.741632,
+            54.071874
+          ],
+          [
+            -4.741573,
+            54.071939
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Willoughby",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 4
       }
     },
     {
@@ -111708,6 +112998,50 @@
         "building": "yes",
         "osm_timestamp": "2022-11-17T14:05:47Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954806,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.740059,
+            54.072201
+          ],
+          [
+            -4.739882,
+            54.072144
+          ],
+          [
+            -4.739935,
+            54.072088
+          ],
+          [
+            -4.740059,
+            54.072128
+          ],
+          [
+            -4.74003,
+            54.072158
+          ],
+          [
+            -4.740083,
+            54.072175
+          ],
+          [
+            -4.740059,
+            54.072201
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "7",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 3
       }
     },
     {
@@ -112854,6 +114188,101 @@
     },
     {
       "type": "Feature",
+      "id": 102153808,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749062,
+            54.072677
+          ],
+          [
+            -4.749119,
+            54.072724
+          ],
+          [
+            -4.749079,
+            54.072741
+          ],
+          [
+            -4.749116,
+            54.072771
+          ],
+          [
+            -4.74899,
+            54.072824
+          ],
+          [
+            -4.748896,
+            54.072747
+          ],
+          [
+            -4.749062,
+            54.072677
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Sea Mount",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102153810,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749402,
+            54.072847
+          ],
+          [
+            -4.749538,
+            54.072785
+          ],
+          [
+            -4.749426,
+            54.0727
+          ],
+          [
+            -4.749285,
+            54.072764
+          ],
+          [
+            -4.749358,
+            54.07282
+          ],
+          [
+            -4.749313,
+            54.07284
+          ],
+          [
+            -4.749334,
+            54.072856
+          ],
+          [
+            -4.749384,
+            54.072833
+          ],
+          [
+            -4.749402,
+            54.072847
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Cronk Cunney",
+        "building": "yes",
+        "fixme": "Geometry",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 102226972,
       "geometry": {
         "type": "LineString",
@@ -113408,6 +114837,89 @@
     },
     {
       "type": "Feature",
+      "id": 102227024,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749184,
+            54.071125
+          ],
+          [
+            -4.749099,
+            54.071127
+          ],
+          [
+            -4.749097,
+            54.071117
+          ],
+          [
+            -4.748947,
+            54.07112
+          ],
+          [
+            -4.748948,
+            54.071135
+          ],
+          [
+            -4.748887,
+            54.071137
+          ],
+          [
+            -4.748887,
+            54.071126
+          ],
+          [
+            -4.748725,
+            54.071129
+          ],
+          [
+            -4.748734,
+            54.071157
+          ],
+          [
+            -4.748573,
+            54.071162
+          ],
+          [
+            -4.748518,
+            54.070977
+          ],
+          [
+            -4.748763,
+            54.070969
+          ],
+          [
+            -4.748759,
+            54.070956
+          ],
+          [
+            -4.748925,
+            54.070949
+          ],
+          [
+            -4.748926,
+            54.070966
+          ],
+          [
+            -4.749135,
+            54.07096
+          ],
+          [
+            -4.749184,
+            54.071125
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Perwick House",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 102227031,
       "geometry": {
         "type": "LineString",
@@ -113737,6 +115249,124 @@
     },
     {
       "type": "Feature",
+      "id": 102227732,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749309,
+            54.071546
+          ],
+          [
+            -4.749168,
+            54.071607
+          ],
+          [
+            -4.749119,
+            54.071568
+          ],
+          [
+            -4.749151,
+            54.071554
+          ],
+          [
+            -4.749104,
+            54.071517
+          ],
+          [
+            -4.749129,
+            54.071506
+          ],
+          [
+            -4.749066,
+            54.071456
+          ],
+          [
+            -4.749154,
+            54.071418
+          ],
+          [
+            -4.749225,
+            54.071475
+          ],
+          [
+            -4.749246,
+            54.071466
+          ],
+          [
+            -4.749291,
+            54.071502
+          ],
+          [
+            -4.749267,
+            54.071513
+          ],
+          [
+            -4.749309,
+            54.071546
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "2",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227733,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.748624,
+            54.072961
+          ],
+          [
+            -4.748433,
+            54.073048
+          ],
+          [
+            -4.748402,
+            54.073025
+          ],
+          [
+            -4.748434,
+            54.07301
+          ],
+          [
+            -4.74841,
+            54.072992
+          ],
+          [
+            -4.748501,
+            54.07295
+          ],
+          [
+            -4.74844,
+            54.072904
+          ],
+          [
+            -4.748507,
+            54.072873
+          ],
+          [
+            -4.748624,
+            54.072961
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Sea Breezes",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 102227736,
       "geometry": {
         "type": "LineString",
@@ -113781,6 +115411,347 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-18T20:00:23Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227739,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.74952,
+            54.071421
+          ],
+          [
+            -4.749597,
+            54.071451
+          ],
+          [
+            -4.749655,
+            54.0714
+          ],
+          [
+            -4.749575,
+            54.071369
+          ],
+          [
+            -4.749609,
+            54.071339
+          ],
+          [
+            -4.749508,
+            54.0713
+          ],
+          [
+            -4.749531,
+            54.07128
+          ],
+          [
+            -4.749448,
+            54.071247
+          ],
+          [
+            -4.749332,
+            54.071349
+          ],
+          [
+            -4.749425,
+            54.071385
+          ],
+          [
+            -4.749411,
+            54.071398
+          ],
+          [
+            -4.749505,
+            54.071435
+          ],
+          [
+            -4.74952,
+            54.071421
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "High Peak",
+        "addr:postcode": "IM9 5QA",
+        "addr:street": "Perwick Rise",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227740,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.746022,
+            54.073408
+          ],
+          [
+            -4.74597,
+            54.073386
+          ],
+          [
+            -4.745988,
+            54.073372
+          ],
+          [
+            -4.74594,
+            54.073351
+          ],
+          [
+            -4.745885,
+            54.073394
+          ],
+          [
+            -4.745775,
+            54.073346
+          ],
+          [
+            -4.745925,
+            54.073228
+          ],
+          [
+            -4.746038,
+            54.073278
+          ],
+          [
+            -4.74601,
+            54.0733
+          ],
+          [
+            -4.746067,
+            54.073325
+          ],
+          [
+            -4.746037,
+            54.073348
+          ],
+          [
+            -4.746077,
+            54.073365
+          ],
+          [
+            -4.746022,
+            54.073408
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Cronk Aalin",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227748,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747206,
+            54.07328
+          ],
+          [
+            -4.747154,
+            54.073312
+          ],
+          [
+            -4.747053,
+            54.073255
+          ],
+          [
+            -4.747114,
+            54.073218
+          ],
+          [
+            -4.747143,
+            54.073234
+          ],
+          [
+            -4.747165,
+            54.073221
+          ],
+          [
+            -4.747204,
+            54.073243
+          ],
+          [
+            -4.747174,
+            54.073262
+          ],
+          [
+            -4.747206,
+            54.07328
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "May Cottage",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227749,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.746874,
+            54.073314
+          ],
+          [
+            -4.746813,
+            54.073279
+          ],
+          [
+            -4.746682,
+            54.073205
+          ],
+          [
+            -4.746732,
+            54.073174
+          ],
+          [
+            -4.746754,
+            54.073186
+          ],
+          [
+            -4.746783,
+            54.073169
+          ],
+          [
+            -4.746894,
+            54.073231
+          ],
+          [
+            -4.746931,
+            54.073209
+          ],
+          [
+            -4.746991,
+            54.073243
+          ],
+          [
+            -4.746874,
+            54.073314
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Fistard House",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227753,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.74887,
+            54.072507
+          ],
+          [
+            -4.74864,
+            54.07257
+          ],
+          [
+            -4.748629,
+            54.072556
+          ],
+          [
+            -4.748584,
+            54.072568
+          ],
+          [
+            -4.748563,
+            54.072541
+          ],
+          [
+            -4.74861,
+            54.072528
+          ],
+          [
+            -4.748592,
+            54.072505
+          ],
+          [
+            -4.74882,
+            54.072443
+          ],
+          [
+            -4.74887,
+            54.072507
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Ballavane",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227754,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747368,
+            54.07342
+          ],
+          [
+            -4.747248,
+            54.07348
+          ],
+          [
+            -4.747319,
+            54.073529
+          ],
+          [
+            -4.747391,
+            54.073492
+          ],
+          [
+            -4.747433,
+            54.07347
+          ],
+          [
+            -4.747439,
+            54.073469
+          ],
+          [
+            -4.747405,
+            54.073446
+          ],
+          [
+            -4.747368,
+            54.07342
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Kesaby Cottage",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -113842,6 +115813,73 @@
     },
     {
       "type": "Feature",
+      "id": 102227769,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747424,
+            54.073153
+          ],
+          [
+            -4.747383,
+            54.073128
+          ],
+          [
+            -4.747443,
+            54.073093
+          ],
+          [
+            -4.747473,
+            54.073111
+          ],
+          [
+            -4.747502,
+            54.073094
+          ],
+          [
+            -4.747565,
+            54.073132
+          ],
+          [
+            -4.74754,
+            54.073147
+          ],
+          [
+            -4.747564,
+            54.073161
+          ],
+          [
+            -4.747539,
+            54.073175
+          ],
+          [
+            -4.747562,
+            54.073189
+          ],
+          [
+            -4.747489,
+            54.073231
+          ],
+          [
+            -4.747391,
+            54.073172
+          ],
+          [
+            -4.747424,
+            54.073153
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Fois Fraon",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 102227770,
       "geometry": {
         "type": "LineString",
@@ -113892,6 +115930,398 @@
         "source:addr:housenumber": "mapillary",
         "osm_timestamp": "2024-09-11T16:10:54Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227772,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.746294,
+            54.073492
+          ],
+          [
+            -4.746208,
+            54.073529
+          ],
+          [
+            -4.746071,
+            54.073422
+          ],
+          [
+            -4.746175,
+            54.073376
+          ],
+          [
+            -4.746285,
+            54.073463
+          ],
+          [
+            -4.746268,
+            54.073471
+          ],
+          [
+            -4.746294,
+            54.073492
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Thie Noa",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227775,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.745963,
+            54.073146
+          ],
+          [
+            -4.746031,
+            54.073061
+          ],
+          [
+            -4.74616,
+            54.073096
+          ],
+          [
+            -4.746171,
+            54.073081
+          ],
+          [
+            -4.746118,
+            54.073067
+          ],
+          [
+            -4.746142,
+            54.073037
+          ],
+          [
+            -4.746183,
+            54.073048
+          ],
+          [
+            -4.746212,
+            54.073011
+          ],
+          [
+            -4.746344,
+            54.073046
+          ],
+          [
+            -4.7463,
+            54.073103
+          ],
+          [
+            -4.746394,
+            54.073129
+          ],
+          [
+            -4.746348,
+            54.073187
+          ],
+          [
+            -4.746273,
+            54.073167
+          ],
+          [
+            -4.746232,
+            54.073219
+          ],
+          [
+            -4.745963,
+            54.073146
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "The Quoins",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227777,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749511,
+            54.072537
+          ],
+          [
+            -4.749442,
+            54.072571
+          ],
+          [
+            -4.749499,
+            54.072611
+          ],
+          [
+            -4.749381,
+            54.072669
+          ],
+          [
+            -4.749263,
+            54.072586
+          ],
+          [
+            -4.74945,
+            54.072494
+          ],
+          [
+            -4.749511,
+            54.072537
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Crofton",
+        "building": "house",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227778,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747723,
+            54.073298
+          ],
+          [
+            -4.747613,
+            54.073357
+          ],
+          [
+            -4.747648,
+            54.07338
+          ],
+          [
+            -4.747607,
+            54.073402
+          ],
+          [
+            -4.747572,
+            54.07338
+          ],
+          [
+            -4.747539,
+            54.0734
+          ],
+          [
+            -4.747446,
+            54.07334
+          ],
+          [
+            -4.747593,
+            54.073263
+          ],
+          [
+            -4.74762,
+            54.07328
+          ],
+          [
+            -4.747661,
+            54.073258
+          ],
+          [
+            -4.747723,
+            54.073298
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Roslyn",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227779,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749346,
+            54.071301
+          ],
+          [
+            -4.749242,
+            54.071265
+          ],
+          [
+            -4.749287,
+            54.071221
+          ],
+          [
+            -4.749269,
+            54.071215
+          ],
+          [
+            -4.749287,
+            54.071197
+          ],
+          [
+            -4.749222,
+            54.071174
+          ],
+          [
+            -4.749314,
+            54.071082
+          ],
+          [
+            -4.749403,
+            54.071114
+          ],
+          [
+            -4.749384,
+            54.071128
+          ],
+          [
+            -4.749485,
+            54.071164
+          ],
+          [
+            -4.749346,
+            54.071301
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "Ridgewood",
+        "addr:postcode": "IM9 5QA",
+        "addr:street": "Perwick Rise",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227780,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749781,
+            54.071967
+          ],
+          [
+            -4.749763,
+            54.071981
+          ],
+          [
+            -4.749838,
+            54.072013
+          ],
+          [
+            -4.749791,
+            54.072051
+          ],
+          [
+            -4.749794,
+            54.072063
+          ],
+          [
+            -4.749704,
+            54.072134
+          ],
+          [
+            -4.749665,
+            54.072117
+          ],
+          [
+            -4.749718,
+            54.072075
+          ],
+          [
+            -4.749682,
+            54.072059
+          ],
+          [
+            -4.749726,
+            54.072024
+          ],
+          [
+            -4.749612,
+            54.071975
+          ],
+          [
+            -4.749679,
+            54.071922
+          ],
+          [
+            -4.749781,
+            54.071967
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "The Whitehouse Bungalow",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227783,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747635,
+            54.073071
+          ],
+          [
+            -4.747564,
+            54.073119
+          ],
+          [
+            -4.747513,
+            54.073093
+          ],
+          [
+            -4.74753,
+            54.073082
+          ],
+          [
+            -4.747464,
+            54.073048
+          ],
+          [
+            -4.747519,
+            54.073011
+          ],
+          [
+            -4.747635,
+            54.073071
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Hessle Bank",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -114017,10 +116447,12 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housenumber": "8",
+        "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2025-09-25T09:59:46Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
       }
     },
     {
@@ -114134,11 +116566,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housename": "Shearwater",
         "addr:housenumber": "5",
+        "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2025-09-25T09:59:46Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 4
       }
     },
     {
@@ -114240,10 +116674,12 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housenumber": "7",
+        "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2025-09-25T09:59:46Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
       }
     },
     {
@@ -114307,9 +116743,80 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "Seahorse",
         "addr:housenumber": "10",
+        "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2025-09-25T09:59:46Z",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102283100,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.747715,
+            54.071689
+          ],
+          [
+            -4.747497,
+            54.071603
+          ],
+          [
+            -4.747571,
+            54.071538
+          ],
+          [
+            -4.747501,
+            54.071511
+          ],
+          [
+            -4.747556,
+            54.071463
+          ],
+          [
+            -4.747622,
+            54.071489
+          ],
+          [
+            -4.747669,
+            54.071447
+          ],
+          [
+            -4.747798,
+            54.071498
+          ],
+          [
+            -4.747728,
+            54.071559
+          ],
+          [
+            -4.747766,
+            54.071574
+          ],
+          [
+            -4.747712,
+            54.071621
+          ],
+          [
+            -4.747767,
+            54.071643
+          ],
+          [
+            -4.747715,
+            54.071689
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "16",
+        "addr:street": "Perwick Bay",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
         "osm_version": 3
       }
     },
@@ -114375,12 +116882,13 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:housename": "Sherina",
         "addr:housenumber": "18",
         "addr:street": "Perwick Bay",
         "building": "house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-09-11T15:35:37Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
       }
     },
     {
@@ -114421,12 +116929,13 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:housename": "Geay Varrey",
         "addr:housenumber": "21",
         "addr:street": "Perwick Bay",
         "building": "house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2024-09-11T15:35:37Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
       }
     },
     {
@@ -114719,12 +117228,13 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:housename": "Langwell",
         "addr:housenumber": "17",
         "addr:street": "Perwick Bay",
         "building": "house",
         "source:addr:housenumber": "interpolation",
-        "osm_timestamp": "2024-09-11T15:35:37Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
       }
     },
     {
@@ -114842,10 +117352,12 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housenumber": "6",
+        "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2025-09-25T09:59:46Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
       }
     },
     {
@@ -207428,21 +209940,13 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM1 2HD",
         "addr:street": "Marina Road",
-        "amenity": "fast_food",
-        "building": "yes",
-        "building:colour": "cream",
-        "building:levels": "3",
-        "building:material": "plaster",
-        "contact:facebook": "https://www.facebook.com/bestkebabhouseIOM/",
-        "cuisine": "kebab;pizza;burger",
-        "name": "Best Kebab",
+        "landuse": "construction",
         "note": "No 2 _is_ duplicated.",
         "source": "Isle of Man Government aerial imagery (2001);photo;Bing",
-        "takeaway": "yes",
-        "website": "https://bestkebabiom.com",
-        "osm_timestamp": "2024-01-04T23:31:20Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -207643,19 +210147,11 @@
         "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "1",
+        "addr:postcode": "IM1 2HD",
         "addr:street": "Marina Road",
-        "building": "yes",
-        "building:colour": "cream",
-        "building:levels": "3",
-        "building:material": "plaster",
-        "contact:facebook": "https://www.facebook.com/mann3.im/",
-        "contact:phone": "+441624616560",
-        "contact:website": "www.mann3.im",
-        "name": "Mann3",
-        "shop": "clothes",
-        "source": "photo;Bing;survey",
-        "osm_timestamp": "2023-12-06T21:03:55Z",
-        "osm_version": 4
+        "landuse": "construction",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -208211,16 +210707,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Douglas",
         "addr:country": "IM",
         "addr:housenumber": "2",
+        "addr:postcode": "IM1 2HB",
         "addr:street": "Senna Road",
         "building": "yes",
         "business": "aerial_installation",
         "name": "ClearVu",
-        "postal_code": "IM1 2HB",
         "website": "https://www.cleervu.com/",
-        "osm_timestamp": "2023-11-14T16:56:32Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 4
       }
     },
     {
@@ -209392,6 +211889,56 @@
         "source:addr:housenumber": "interpolation",
         "osm_timestamp": "2023-03-13T14:41:24Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 416526330,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.479377,
+            54.153563
+          ],
+          [
+            -4.47934,
+            54.153675
+          ],
+          [
+            -4.479214,
+            54.153645
+          ],
+          [
+            -4.479194,
+            54.15364
+          ],
+          [
+            -4.479217,
+            54.153602
+          ],
+          [
+            -4.479272,
+            54.153607
+          ],
+          [
+            -4.479295,
+            54.153556
+          ],
+          [
+            -4.479377,
+            54.153563
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housename": "St James House",
+        "addr:street": "Market Street",
+        "building": "yes",
+        "source": "Bing",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 3
       }
     },
     {
@@ -212668,14 +215215,12 @@
         "addr:postcode": "IM1 2ER",
         "addr:street": "Strand Street",
         "addr:unit": "1A",
-        "brand": "Leonidas",
-        "brand:wikidata": "Q80335",
-        "check_date": "2024-09-29",
-        "name": "Leonidas",
-        "shop": "chocolate",
+        "check_date": "2026-12-24",
+        "old_name": "Leonidas",
         "source": "Isle of Man Government Companies Registry;social media",
-        "osm_timestamp": "2024-10-13T20:47:31Z",
-        "osm_version": 3
+        "was:shop": "chocolate",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 4
       }
     },
     {
@@ -225711,6 +228256,45 @@
         "source": "Isle of Man Government 1:25000 map (2007);streetside",
         "source:addr": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2023-02-22T10:33:45Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 825180594,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736214,
+            54.071238
+          ],
+          [
+            -4.736167,
+            54.07119
+          ],
+          [
+            -4.736275,
+            54.0711
+          ],
+          [
+            -4.736363,
+            54.071193
+          ],
+          [
+            -4.736334,
+            54.071201
+          ],
+          [
+            -4.736214,
+            54.071238
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Huntersfold",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
         "osm_version": 2
       }
     },
@@ -379485,12 +382069,13 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:housename": "Whispers",
         "addr:housenumber": "3",
         "addr:street": "Perwick Bay",
         "building": "house",
         "source:addr:housenumber": "mapillary",
-        "osm_timestamp": "2024-09-11T15:35:37Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {

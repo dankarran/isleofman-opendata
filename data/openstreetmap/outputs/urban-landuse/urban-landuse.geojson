@@ -5782,6 +5782,100 @@
     },
     {
       "type": "Feature",
+      "id": "way/415157472",
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM1 2HD",
+        "addr:street": "Marina Road",
+        "landuse": "construction",
+        "note": "No 2 _is_ duplicated.",
+        "source": "Isle of Man Government aerial imagery (2001);photo;Bing",
+        "@id": "way/415157472",
+        "@timestamp": "2026-12-25T21:28:05Z",
+        "@version": 5
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -4.479115,
+                54.1539069
+              ],
+              [
+                -4.4789482,
+                54.1538732
+              ],
+              [
+                -4.4789273,
+                54.1539339
+              ],
+              [
+                -4.4790882,
+                54.1539598
+              ],
+              [
+                -4.479115,
+                54.1539069
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/415157484",
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM1 2HD",
+        "addr:street": "Marina Road",
+        "landuse": "construction",
+        "@id": "way/415157484",
+        "@timestamp": "2026-12-25T21:28:05Z",
+        "@version": 5
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -4.4791504,
+                54.1538414
+              ],
+              [
+                -4.4789655,
+                54.1537999
+              ],
+              [
+                -4.4789482,
+                54.1538732
+              ],
+              [
+                -4.479115,
+                54.1539069
+              ],
+              [
+                -4.4791369,
+                54.1538635
+              ],
+              [
+                -4.4791504,
+                54.1538414
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/835050628",
       "properties": {
         "landuse": "construction",
@@ -20742,6 +20836,10 @@
               [
                 -4.7385334,
                 54.0701596
+              ],
+              [
+                -4.7374289,
+                54.0696
               ],
               [
                 -4.7372241,

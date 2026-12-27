@@ -27625,6 +27625,10 @@
             54.167959
           ],
           [
+            -4.608804,
+            54.167914
+          ],
+          [
             -4.608728,
             54.167893
           ],
@@ -27817,8 +27821,8 @@
         "ref": "A24",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2025-07-28T19:51:27Z",
-        "osm_version": 11
+        "osm_timestamp": "2026-12-26T16:20:03Z",
+        "osm_version": 12
       }
     },
     {
@@ -52102,6 +52106,10 @@
             54.171549
           ],
           [
+            -4.605135,
+            54.169589
+          ],
+          [
             -4.605083,
             54.169556
           ],
@@ -52123,8 +52131,8 @@
         "name": "Ballavagher Road",
         "source:name": "Isle of Man Government 1:25000 map",
         "surface": "asphalt",
-        "osm_timestamp": "2026-12-05T01:35:26Z",
-        "osm_version": 11
+        "osm_timestamp": "2026-12-26T16:20:03Z",
+        "osm_version": 12
       }
     },
     {
@@ -61747,10 +61755,11 @@
         "highway": "unclassified",
         "maxspeed": "20 mph",
         "name": "Loch Road",
+        "name:gv:signed": "no",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-06-11T23:05:26Z",
-        "osm_version": 10
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 11
       }
     },
     {
@@ -63388,8 +63397,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.74831,
-            54.071702
+            -4.748324,
+            54.071686
           ],
           [
             -4.748022,
@@ -79388,10 +79397,11 @@
         "lane_markings": "no",
         "maxspeed": "20 mph",
         "name": "Granville Street",
+        "name:gv": "Straid Granville",
         "sidewalk:both": "yes",
         "surface": "paving_stones",
-        "osm_timestamp": "2026-12-12T11:40:44Z",
-        "osm_version": 13
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 14
       }
     },
     {
@@ -85729,15 +85739,16 @@
       "properties": {
         "abutters": "residential",
         "access": "destination",
+        "foot": "designated",
         "highway": "residential",
         "maxspeed": "20 mph",
-        "name": "Perwick Bay",
-        "name:en": "Perwick Bay",
-        "name:gv": "Baie Pherwick",
+        "name": "Perwick Rise",
+        "name:en": "Perwick Rise",
+        "name:gv": "Goll Dys Ughtagh Pherwick",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-06-11T23:05:26Z",
-        "osm_version": 5
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 6
       }
     },
     {
@@ -160158,9 +160169,10 @@
         "highway": "pedestrian",
         "motor_vehicle:loading": "Mo-Sa 10:00-17:00",
         "name": "Granville Street",
+        "name:gv": "Straid Granville",
         "surface": "paving_stones",
-        "osm_timestamp": "2024-08-04T13:04:47Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -165585,6 +165597,57 @@
         "track": "greenway",
         "osm_timestamp": "2020-05-13T09:37:06Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 68570749,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.750733,
+            54.073055
+          ],
+          [
+            -4.750591,
+            54.07308
+          ],
+          [
+            -4.750184,
+            54.073018
+          ],
+          [
+            -4.749793,
+            54.072957
+          ],
+          [
+            -4.749331,
+            54.0729
+          ],
+          [
+            -4.749067,
+            54.072866
+          ],
+          [
+            -4.74892,
+            54.072832
+          ],
+          [
+            -4.748827,
+            54.072773
+          ]
+        ]
+      },
+      "properties": {
+        "designation": "public_footpath",
+        "foot": "designated",
+        "highway": "footway",
+        "name": "Ned Maddrell Path",
+        "name:gv": "Cassan Ned Maddrell",
+        "source": "Isle of Man Government 1:25000 map",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 6
       }
     },
     {
@@ -230073,9 +230136,10 @@
         "highway": "pedestrian",
         "maxspeed": "30 mph",
         "name": "Howard Street",
+        "name:gv": "Straid Howard",
         "surface": "paving_stones",
-        "osm_timestamp": "2023-04-26T11:13:49Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 3
       }
     },
     {
@@ -245196,6 +245260,41 @@
     },
     {
       "type": "Feature",
+      "id": 825180599,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.735836,
+            54.070979
+          ],
+          [
+            -4.735868,
+            54.070956
+          ],
+          [
+            -4.735903,
+            54.07093
+          ],
+          [
+            -4.736029,
+            54.07083
+          ],
+          [
+            -4.73615,
+            54.070732
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "service",
+        "name": "Hudson's Yard",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 825219771,
       "geometry": {
         "type": "LineString",
@@ -252063,9 +252162,10 @@
         "highway": "service",
         "name": "Queens Court",
         "name:en": "Queens Court",
+        "name:gv:signed": "no",
         "service": "driveway",
-        "osm_timestamp": "2023-07-24T15:37:41Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-26T17:36:56Z",
+        "osm_version": 5
       }
     },
     {
@@ -252736,90 +252836,6 @@
         "name": "Royal Park",
         "surface": "paving_stones",
         "osm_timestamp": "2026-03-08T21:41:20Z",
-        "osm_version": 3
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 1029109894,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.452884,
-            54.174484
-          ],
-          [
-            -4.452808,
-            54.174551
-          ],
-          [
-            -4.452664,
-            54.174641
-          ],
-          [
-            -4.452651,
-            54.174652
-          ],
-          [
-            -4.452548,
-            54.174703
-          ],
-          [
-            -4.452494,
-            54.174744
-          ],
-          [
-            -4.452428,
-            54.174786
-          ],
-          [
-            -4.452293,
-            54.174906
-          ],
-          [
-            -4.452191,
-            54.174943
-          ],
-          [
-            -4.452112,
-            54.174991
-          ],
-          [
-            -4.451932,
-            54.175083
-          ],
-          [
-            -4.451807,
-            54.175074
-          ],
-          [
-            -4.451623,
-            54.175026
-          ],
-          [
-            -4.451494,
-            54.175011
-          ],
-          [
-            -4.45138,
-            54.175076
-          ],
-          [
-            -4.451274,
-            54.175145
-          ],
-          [
-            -4.451193,
-            54.175186
-          ]
-        ]
-      },
-      "properties": {
-        "highway": "footway",
-        "name": "Onchan Wetlands",
-        "surface": "paved",
-        "osm_timestamp": "2026-05-03T19:22:40Z",
         "osm_version": 3
       }
     },
@@ -359348,9 +359364,10 @@
         "fixme": "Check connections",
         "highway": "path",
         "name": "The Paddocks",
+        "name:gv": "Ny Faaieghyn",
         "name:gv:signed": "yes",
-        "osm_timestamp": "2026-12-24T17:47:56Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     }
   ]

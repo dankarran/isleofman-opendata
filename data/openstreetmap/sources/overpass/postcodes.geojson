@@ -2044,15 +2044,14 @@
         "addr:housename": "Tower House Shopping Centre",
         "addr:postcode": "IM1 2HE",
         "addr:street": "Castle Street",
-        "brand": "Millets",
-        "brand:wikidata": "Q64822903",
-        "name": "Millets",
+        "brand": "Go Outdoors",
+        "brand:wikidata": "Q75293941",
+        "dog": "yes",
+        "name": "Go Outdoors",
         "opening_hours": "Mo-Sa 09:00-17:30; Su 10:00-16:00",
         "shop": "outdoor",
-        "source": "photo",
-        "website": "https://www.millets.co.uk/stores/isle-of-man-store",
-        "osm_timestamp": "2025-05-14T22:28:59Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 8
       }
     },
     {
@@ -60549,9 +60548,10 @@
         "addr:postcode": "IM9 5EU",
         "addr:street": "Queens Road",
         "building": "house",
+        "fixme": "Split between Anchorage and Davenport",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2023-02-16T20:07:56Z",
-        "osm_version": 7
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 8
       }
     },
     {
@@ -65467,6 +65467,76 @@
     },
     {
       "type": "Feature",
+      "id": 102227739,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.74952,
+            54.071421
+          ],
+          [
+            -4.749597,
+            54.071451
+          ],
+          [
+            -4.749655,
+            54.0714
+          ],
+          [
+            -4.749575,
+            54.071369
+          ],
+          [
+            -4.749609,
+            54.071339
+          ],
+          [
+            -4.749508,
+            54.0713
+          ],
+          [
+            -4.749531,
+            54.07128
+          ],
+          [
+            -4.749448,
+            54.071247
+          ],
+          [
+            -4.749332,
+            54.071349
+          ],
+          [
+            -4.749425,
+            54.071385
+          ],
+          [
+            -4.749411,
+            54.071398
+          ],
+          [
+            -4.749505,
+            54.071435
+          ],
+          [
+            -4.74952,
+            54.071421
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "High Peak",
+        "addr:postcode": "IM9 5QA",
+        "addr:street": "Perwick Rise",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 102227768,
       "geometry": {
         "type": "LineString",
@@ -65520,6 +65590,68 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-19T21:41:35Z",
         "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102227779,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749346,
+            54.071301
+          ],
+          [
+            -4.749242,
+            54.071265
+          ],
+          [
+            -4.749287,
+            54.071221
+          ],
+          [
+            -4.749269,
+            54.071215
+          ],
+          [
+            -4.749287,
+            54.071197
+          ],
+          [
+            -4.749222,
+            54.071174
+          ],
+          [
+            -4.749314,
+            54.071082
+          ],
+          [
+            -4.749403,
+            54.071114
+          ],
+          [
+            -4.749384,
+            54.071128
+          ],
+          [
+            -4.749485,
+            54.071164
+          ],
+          [
+            -4.749346,
+            54.071301
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "Ridgewood",
+        "addr:postcode": "IM9 5QA",
+        "addr:street": "Perwick Rise",
+        "building": "yes",
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 3
       }
     },
     {
@@ -119871,6 +120003,47 @@
     },
     {
       "type": "Feature",
+      "id": 415157472,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.478948,
+            54.153873
+          ],
+          [
+            -4.478927,
+            54.153934
+          ],
+          [
+            -4.479088,
+            54.15396
+          ],
+          [
+            -4.479115,
+            54.153907
+          ],
+          [
+            -4.478948,
+            54.153873
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM1 2HD",
+        "addr:street": "Marina Road",
+        "landuse": "construction",
+        "note": "No 2 _is_ duplicated.",
+        "source": "Isle of Man Government aerial imagery (2001);photo;Bing",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
       "id": 415157475,
       "geometry": {
         "type": "LineString",
@@ -119985,6 +120158,49 @@
         "wheelchair": "limited",
         "osm_timestamp": "2025-05-14T22:28:59Z",
         "osm_version": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 415157484,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.479115,
+            54.153907
+          ],
+          [
+            -4.479137,
+            54.153863
+          ],
+          [
+            -4.47915,
+            54.153841
+          ],
+          [
+            -4.478966,
+            54.1538
+          ],
+          [
+            -4.478948,
+            54.153873
+          ],
+          [
+            -4.479115,
+            54.153907
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM1 2HD",
+        "addr:street": "Marina Road",
+        "landuse": "construction",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5
       }
     },
     {
@@ -120160,6 +120376,48 @@
         "website": "https://www.hendersonandglass.com",
         "osm_timestamp": "2025-08-04T00:55:13Z",
         "osm_version": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 415157514,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.479164,
+            54.153789
+          ],
+          [
+            -4.479295,
+            54.153821
+          ],
+          [
+            -4.479317,
+            54.153792
+          ],
+          [
+            -4.479184,
+            54.15376
+          ],
+          [
+            -4.479164,
+            54.153789
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM1 2HB",
+        "addr:street": "Senna Road",
+        "building": "yes",
+        "business": "aerial_installation",
+        "name": "ClearVu",
+        "website": "https://www.cleervu.com/",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 4
       }
     },
     {
@@ -123038,14 +123296,12 @@
         "addr:postcode": "IM1 2ER",
         "addr:street": "Strand Street",
         "addr:unit": "1A",
-        "brand": "Leonidas",
-        "brand:wikidata": "Q80335",
-        "check_date": "2024-09-29",
-        "name": "Leonidas",
-        "shop": "chocolate",
+        "check_date": "2026-12-24",
+        "old_name": "Leonidas",
         "source": "Isle of Man Government Companies Registry;social media",
-        "osm_timestamp": "2024-10-13T20:47:31Z",
-        "osm_version": 3
+        "was:shop": "chocolate",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 4
       }
     },
     {

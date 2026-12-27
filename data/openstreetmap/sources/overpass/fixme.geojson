@@ -1726,6 +1726,22 @@
     },
     {
       "type": "Feature",
+      "id": 11065340020,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.741158,
+          54.072004
+        ]
+      },
+      "properties": {
+        "fixme": "Continues",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 11076671543,
       "geometry": {
         "type": "Point",
@@ -2798,6 +2814,25 @@
       "properties": {
         "fixme": "Connection",
         "osm_timestamp": "2026-08-08T15:42:34Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14521630435,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.479359,
+          54.153497
+        ]
+      },
+      "properties": {
+        "addr:city": "Douglas",
+        "addr:housename": "Cumbrae House",
+        "addr:street": "Market Street",
+        "fixme": "Check which building",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
         "osm_version": 1
       }
     },
@@ -8432,6 +8467,79 @@
     },
     {
       "type": "Feature",
+      "id": 101784748,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737761,
+            54.071458
+          ],
+          [
+            -4.737666,
+            54.071399
+          ],
+          [
+            -4.737797,
+            54.071327
+          ],
+          [
+            -4.737762,
+            54.071305
+          ],
+          [
+            -4.737814,
+            54.071276
+          ],
+          [
+            -4.737849,
+            54.071298
+          ],
+          [
+            -4.737881,
+            54.071281
+          ],
+          [
+            -4.737976,
+            54.07134
+          ],
+          [
+            -4.73783,
+            54.071421
+          ],
+          [
+            -4.737855,
+            54.071437
+          ],
+          [
+            -4.737805,
+            54.071464
+          ],
+          [
+            -4.73778,
+            54.071448
+          ],
+          [
+            -4.737761,
+            54.071458
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Davenport",
+        "addr:postcode": "IM9 5EU",
+        "addr:street": "Queens Road",
+        "building": "house",
+        "fixme": "Split between Anchorage and Davenport",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 8
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101799722,
       "geometry": {
         "type": "LineString",
@@ -8660,6 +8768,57 @@
     },
     {
       "type": "Feature",
+      "id": 101954636,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.740292,
+            54.07191
+          ],
+          [
+            -4.740207,
+            54.07196
+          ],
+          [
+            -4.740232,
+            54.071974
+          ],
+          [
+            -4.740212,
+            54.071986
+          ],
+          [
+            -4.740182,
+            54.071969
+          ],
+          [
+            -4.740163,
+            54.07198
+          ],
+          [
+            -4.740074,
+            54.071928
+          ],
+          [
+            -4.740198,
+            54.071855
+          ],
+          [
+            -4.740292,
+            54.07191
+          ]
+        ]
+      },
+      "properties": {
+        "building": "yes",
+        "fixme": "Name Al\u2026.",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954720,
       "geometry": {
         "type": "LineString",
@@ -8703,6 +8862,58 @@
         "fixme": "Check name",
         "osm_timestamp": "2024-12-31T12:11:27Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 102153810,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.749402,
+            54.072847
+          ],
+          [
+            -4.749538,
+            54.072785
+          ],
+          [
+            -4.749426,
+            54.0727
+          ],
+          [
+            -4.749285,
+            54.072764
+          ],
+          [
+            -4.749358,
+            54.07282
+          ],
+          [
+            -4.749313,
+            54.07284
+          ],
+          [
+            -4.749334,
+            54.072856
+          ],
+          [
+            -4.749384,
+            54.072833
+          ],
+          [
+            -4.749402,
+            54.072847
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Cronk Cunney",
+        "building": "yes",
+        "fixme": "Geometry",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     },
     {
@@ -24306,9 +24517,10 @@
         "fixme": "Check connections",
         "highway": "path",
         "name": "The Paddocks",
+        "name:gv": "Ny Faaieghyn",
         "name:gv:signed": "yes",
-        "osm_timestamp": "2026-12-24T17:47:56Z",
-        "osm_version": 1
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2
       }
     }
   ]

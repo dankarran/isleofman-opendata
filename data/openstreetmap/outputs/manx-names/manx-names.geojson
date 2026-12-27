@@ -114,13 +114,14 @@
         ]
       },
       "properties": {
+        "alt_name": "The Braaid",
         "name": "Braaid",
         "name:gv": "Braaid",
         "place": "hamlet",
         "wikidata": "Q3756667",
         "wikipedia": "en:Braaid",
-        "osm_timestamp": "2026-12-22T16:47:46Z",
-        "osm_version": 10,
+        "osm_timestamp": "2026-12-26T13:24:20Z",
+        "osm_version": 11,
         "osm_id": 283490552,
         "lon": -4.573602,
         "lat": 54.154726,
@@ -2556,6 +2557,30 @@
         "lat": 54.174726,
         "osm_type": "node",
         "osm_url": "https://osm.org/node/475393891"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 475393898,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.570094,
+          54.289366
+        ]
+      },
+      "properties": {
+        "name": "Barnagh",
+        "name:gv": "Barnagh",
+        "place": "farm",
+        "source": "Isle of Man Government 1:25000 map (2007)",
+        "osm_timestamp": "2026-12-25T22:45:16Z",
+        "osm_version": 4,
+        "osm_id": 475393898,
+        "lon": -4.570094,
+        "lat": 54.289366,
+        "osm_type": "node",
+        "osm_url": "https://osm.org/node/475393898"
       }
     },
     {
@@ -32373,8 +32398,8 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.74831,
-            54.071702
+            -4.748324,
+            54.071686
           ],
           [
             -4.748022,
@@ -32408,8 +32433,8 @@
         "osm_timestamp": "2026-06-11T23:05:26Z",
         "osm_version": 7,
         "osm_id": 25987760,
-        "lon": -4.748101980781957,
-        "lat": 54.07151893471095,
+        "lon": -4.748106704450702,
+        "lat": 54.07151405939551,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/25987760"
       }
@@ -36423,6 +36448,44 @@
     },
     {
       "type": "Feature",
+      "id": 25988190,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.47882,
+            54.152648
+          ],
+          [
+            -4.478786,
+            54.152648
+          ],
+          [
+            -4.478667,
+            54.152645
+          ]
+        ]
+      },
+      "properties": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "maxspeed": "20 mph",
+        "name": "Granville Street",
+        "name:gv": "Straid Granville",
+        "sidewalk:both": "yes",
+        "surface": "paving_stones",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 14,
+        "osm_id": 25988190,
+        "lon": -4.478743495800025,
+        "lat": 54.152646833250984,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/25988190"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 25988191,
       "geometry": {
         "type": "LineString",
@@ -38212,15 +38275,16 @@
       "properties": {
         "abutters": "residential",
         "access": "destination",
+        "foot": "designated",
         "highway": "residential",
         "maxspeed": "20 mph",
-        "name": "Perwick Bay",
-        "name:en": "Perwick Bay",
-        "name:gv": "Baie Pherwick",
+        "name": "Perwick Rise",
+        "name:en": "Perwick Rise",
+        "name:gv": "Goll Dys Ughtagh Pherwick",
         "source": "Isle of Man Government aerial imagery (2001)",
         "surface": "paved",
-        "osm_timestamp": "2026-06-11T23:05:26Z",
-        "osm_version": 5,
+        "osm_timestamp": "2026-12-26T17:58:46Z",
+        "osm_version": 6,
         "osm_id": 25988390,
         "lon": -4.748959068665626,
         "lat": 54.071286088667144,
@@ -66936,6 +67000,37 @@
     },
     {
       "type": "Feature",
+      "id": 58730913,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.47882,
+            54.152648
+          ],
+          [
+            -4.479172,
+            54.152654
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "pedestrian",
+        "motor_vehicle:loading": "Mo-Sa 10:00-17:00",
+        "name": "Granville Street",
+        "name:gv": "Straid Granville",
+        "surface": "paving_stones",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 5,
+        "osm_id": 58730913,
+        "lon": -4.478996,
+        "lat": 54.152651,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/58730913"
+      }
+    },
+    {
+      "type": "Feature",
       "id": 58730914,
       "geometry": {
         "type": "LineString",
@@ -73440,6 +73535,62 @@
         "lat": 54.16882774957918,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/67525079"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 68570749,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.750733,
+            54.073055
+          ],
+          [
+            -4.750591,
+            54.07308
+          ],
+          [
+            -4.750184,
+            54.073018
+          ],
+          [
+            -4.749793,
+            54.072957
+          ],
+          [
+            -4.749331,
+            54.0729
+          ],
+          [
+            -4.749067,
+            54.072866
+          ],
+          [
+            -4.74892,
+            54.072832
+          ],
+          [
+            -4.748827,
+            54.072773
+          ]
+        ]
+      },
+      "properties": {
+        "designation": "public_footpath",
+        "foot": "designated",
+        "highway": "footway",
+        "name": "Ned Maddrell Path",
+        "name:gv": "Cassan Ned Maddrell",
+        "source": "Isle of Man Government 1:25000 map",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 6,
+        "osm_id": 68570749,
+        "lon": -4.749772361316501,
+        "lat": 54.07295679565214,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/68570749"
       }
     },
     {
@@ -107260,6 +107411,45 @@
         "lat": 54.231556027707825,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/415097786"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 417401598,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.478475,
+            54.151255
+          ],
+          [
+            -4.478526,
+            54.151252
+          ],
+          [
+            -4.478606,
+            54.151245
+          ],
+          [
+            -4.47905,
+            54.151207
+          ]
+        ]
+      },
+      "properties": {
+        "highway": "pedestrian",
+        "maxspeed": "30 mph",
+        "name": "Howard Street",
+        "name:gv": "Straid Howard",
+        "surface": "paving_stones",
+        "osm_timestamp": "2026-12-25T21:28:05Z",
+        "osm_version": 3,
+        "osm_id": 417401598,
+        "lon": -4.478762540130298,
+        "lat": 54.151231566217206,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/417401598"
       }
     },
     {
@@ -145664,6 +145854,37 @@
         "lat": 54.2914905,
         "osm_type": "way",
         "osm_url": "https://osm.org/way/1596852869"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1597339923,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739421,
+            54.072252
+          ],
+          [
+            -4.738983,
+            54.07197
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "Check connections",
+        "highway": "path",
+        "name": "The Paddocks",
+        "name:gv": "Ny Faaieghyn",
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-26T16:34:09Z",
+        "osm_version": 2,
+        "osm_id": 1597339923,
+        "lon": -4.739202000000001,
+        "lat": 54.072111,
+        "osm_type": "way",
+        "osm_url": "https://osm.org/way/1597339923"
       }
     }
   ]

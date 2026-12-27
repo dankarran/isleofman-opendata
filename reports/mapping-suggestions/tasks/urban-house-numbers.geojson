@@ -10031,24 +10031,6 @@
    "type": "Feature",
    "properties": {
     "task": "urban-house-numbers",
-    "title": "Perwick Rise",
-    "note": "Numbered up to at least 3: 2 and 3 are known. 10 buildings within 50 m; no addresses mapped.",
-    "osm": "way/25987760",
-    "status": "none",
-    "current:highway": "residential"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.748082,
-     54.071528
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "urban-house-numbers",
     "title": "Pinehurst Close",
     "note": "Numbered up to at least 16: 10 numbers known, 2 odd (3 to 7) and 8 even (2 to 16). 10 buildings within 50 m; no addresses mapped.",
     "osm": "way/25987282",
@@ -12083,24 +12065,6 @@
    "type": "Feature",
    "properties": {
     "task": "urban-house-numbers",
-    "title": "Frederick Street",
-    "note": "Numbered up to at least 3: 1 and 3 are known. 38 buildings within 50 m; mapped: house numbers 1-3.",
-    "osm": "way/59326201;way/1305553082",
-    "status": "few",
-    "current:highway": "residential"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.479107,
-     54.153636
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "urban-house-numbers",
     "title": "Fairways Crescent",
     "note": "Numbered up to at least 156: 11 numbers known, 5 odd (147 to 155) and 6 even (146 to 156). 37 buildings within 50 m; mapped: house numbers 154.",
     "osm": "way/160058076",
@@ -12184,6 +12148,24 @@
     "coordinates": [
      -4.382667,
      54.322163
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "urban-house-numbers",
+    "title": "Frederick Street",
+    "note": "Numbered up to at least 3: 1 and 3 are known. 36 buildings within 50 m; mapped: house numbers 1-3.",
+    "osm": "way/59326201;way/1305553082",
+    "status": "few",
+    "current:highway": "residential"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.479107,
+     54.153636
     ]
    }
   },
@@ -12803,6 +12785,24 @@
    "type": "Feature",
    "properties": {
     "task": "urban-house-numbers",
+    "title": "Perwick Rise",
+    "note": "Numbered up to at least 3: 2 and 3 are known. 17 buildings within 50 m; mapped: house names High Peak, Ridgewood.",
+    "osm": "way/25987760;way/25988390",
+    "status": "few",
+    "current:highway": "residential"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.748462,
+     54.071235
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "urban-house-numbers",
     "title": "Little Switzerland",
     "note": "Number 46 is the only one known. 20 house names are known without a number too. 16 buildings within 50 m; mapped: house names Ivydene.",
     "osm": "way/25986505;way/25988519",
@@ -13254,7 +13254,7 @@
    "properties": {
     "task": "urban-house-numbers",
     "title": "Linden Avenue",
-    "note": "No house numbers known, but 9 house names, such as Linden Cottage, Dreswick, Keelham. 39 buildings within 50 m; no addresses mapped.",
+    "note": "No house numbers known, but 9 house names, such as Linden Cottage, Dreswick, Keelham. 39 buildings within 50 m; mapped: house names Dreswick, Oriana.",
     "osm": "way/25986380;way/25988529",
     "status": "names",
     "current:highway": "residential"

@@ -221,17 +221,17 @@
    "type": "Feature",
    "properties": {
     "task": "address-street",
-    "title": "5 addresses near Perwick Bay with no street",
-    "note": "House number but no addr:street or addr:place. Nearest street: Perwick Bay.",
-    "osm": "way/102283084;way/102283086;way/102283096;way/102283097;way/102283188",
+    "title": "5 addresses near Endfield Avenue with no street",
+    "note": "House number but no addr:street or addr:place. Nearest street: Endfield Avenue.",
+    "osm": "node/14523394699;node/14523408306;node/14523408307;node/14523408308;way/101881721",
     "status": "missing",
-    "current:addr:housenumber": "10, 5, 6, 7, 8"
+    "current:addr:housenumber": "1, 2, 5, 6, 7"
    },
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -4.746045,
-     54.071609
+     -4.73698,
+     54.069693
     ]
    }
   },
@@ -340,6 +340,24 @@
     "coordinates": [
      -4.396419,
      54.230512
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-street",
+    "title": "Address near Perwick Rise with no street",
+    "note": "House number but no addr:street or addr:place. Nearest street: Perwick Rise.",
+    "osm": "way/102227732",
+    "status": "missing",
+    "current:addr:housenumber": "2"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.749183,
+     54.071512
     ]
    }
   },
