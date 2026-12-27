@@ -434,9 +434,10 @@ h2 .badge { vertical-align: middle; }
 .hero svg path { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
 .hero .building { stroke: #ff1f7d; }
 .hero .building .fill { fill: rgba(255, 31, 125, 0.25); stroke: none; }
-.hero .coast { stroke: #0c95ff; }
-.hero .footpath { stroke: #ff3020; stroke-dasharray: 22 18; stroke-linecap: butt; }
+.hero .coast { fill: #0c95ff; }
+.hero .footpath { fill: #ff3020; }
 .hero mask path { stroke: #fff; stroke-width: 24; }
+.hero #hero-coast path { stroke-width: 12; }
 /* the footpath leads to the building, which goes up from its base, and the coast is traced alongside */
 @media (prefers-reduced-motion: no-preference) {
   .hero .draw { stroke-dasharray: 1 1; animation: hero-draw 1.6s 0.4s ease-in-out backwards; }
@@ -444,7 +445,7 @@ h2 .badge { vertical-align: middle; }
   .hero .building .walls { animation-delay: 2.3s; }
   .hero .building .roof { animation-delay: 2.8s; }
   .hero .building .fill { animation: hero-fade 0.8s 3.2s backwards; }
-  .hero .coast .draw { animation-duration: 3s; }
+  .hero #hero-coast .draw { animation-duration: 3.4s; }
 }
 /* hidden at the start, as a line of no length still shows its round end */
 @keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
