@@ -349,9 +349,9 @@ def stats_text(s):
             f"Cities, towns and villages: {settlements['manx']} of {settlements['total']}.")
 
 
-def improve_html(summary):
+def improve_html():
     """The panel linking to the mapping suggestions task for the possible Manx names"""
-    count = summary["by_status"]["possible"]
+    count = improve.task_count(POSSIBLE_TASK)
     if not count:
         return ""
     return improve.panel("Help add Manx names", count, f"""
@@ -371,7 +371,7 @@ def map_html(summary, data, updated):
                f'<p>{html.escape(stats_text(summary))} <a href="list.html">Table of places</a></p>')}
   <div class="layout">
     <aside>
-      <div class="legend" id="legend"></div>{improve_html(summary)}
+      <div class="legend" id="legend"></div>{improve_html()}
       <div class="tabs" id="groups">
         <button data-group="all" class="active">All</button>
         <button data-group="settlement">Towns &amp; villages</button>

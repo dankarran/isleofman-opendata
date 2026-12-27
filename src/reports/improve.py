@@ -27,6 +27,12 @@ def read_places():
             for p in places]
 
 
+def task_count(task_id):
+    """The number of a task's suggestions, in all"""
+    with open(tasks_file) as fp:
+        return next((t["suggestions"] for t in json.load(fp) if t["id"] == task_id), 0)
+
+
 def task_list(tasks, place_slug):
     """A list of tasks, each linked to its suggestions in the place on the map."""
     items = "".join(

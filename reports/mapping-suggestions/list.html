@@ -18,7 +18,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,236 suggestions for improving OpenStreetMap from 13 tasks: 4,217 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,241 suggestions for improving OpenStreetMap from 13 tasks: 4,222 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -60,7 +60,7 @@
         <td class="num">1,217</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
         <td><a href="index.html#manx-name-unknown">Map</a> · <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-possible">Check a possible Manx place name</a></td><td>Remote</td>
-        <td class="num">655</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report.</td>
+        <td class="num">660</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part.</td>
         <td><a href="index.html#manx-name-possible">Map</a> · <a href="tasks/manx-name-possible.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#rural-building">Find the name of a rural building</a></td><td>In person</td>
         <td class="num">953</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>), or in the grounds of a school, shop, sports centre, campsite, quarry or other such site.</td>
@@ -24268,15 +24268,130 @@
       </tbody>
     </table>
     <h2 id="manx-name-possible">Check a possible Manx place name <span class="badge ms-mode-remote">Remote</span></h2>
-    <p>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report.</p>
-    <p class="muted">If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are English names that happen to contain a Manx element: leave those as they are.</p>
-    <p>655 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
+    <p>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part.</p>
+    <ul class="muted"><li>In the Manx name of a road nearby: The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of <em>Balley</em> Cross.</li></ul><p class="muted">If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are English names that happen to contain a Manx element: leave those as they are.</p>
+    <p>660 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
       <a href="tasks/manx-name-possible.geojson">GeoJSON</a></p>
-    <p>Same name has a Manx name elsewhere: 46 · Several Manx elements: 140 · One Manx element: 469</p>
+    <p>In the Manx name of a road nearby: 23 · Same name has a Manx name elsewhere: 44 · Several Manx elements: 139 · One Manx element: 454</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
       <tbody>
+      <tr>
+        <td>Baldhoon</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal and dhoo. Baldhoon Road, 43 m away, has the Manx name Bayr Vall Dowin.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/296946959">Bayr Vall Dowin</a> <span class="muted">Baldhoon Road</span></td><td><a href="https://www.openstreetmap.org/node/475392948">node 475392948</a></td>
+      </tr>
+      <tr>
+        <td>Ballacross Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballacross Road, 753 m away, has the Manx name Raad Valley Cross.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1013324824">Raad Valley Cross</a> <span class="muted">Ballacross Road</span></td><td><a href="https://www.openstreetmap.org/node/475395230">node 475395230</a></td>
+      </tr>
+      <tr>
+        <td>Ballafesson</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballafesson Road, 199 m away, has the Manx name Raad Balley Phesson.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1192127184">Raad Balley Phesson</a> <span class="muted">Ballafesson Road</span></td><td><a href="https://www.openstreetmap.org/node/283500163">node 283500163</a></td>
+      </tr>
+      <tr>
+        <td>Ballafletcher Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballafletcher Road, 38 m away, has the Manx name Raad Balley Fletcher.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1197121688">Raad Balley Fletcher</a> <span class="muted">Ballafletcher Road</span></td><td><a href="https://www.openstreetmap.org/node/475393784">node 475393784</a></td>
+      </tr>
+      <tr>
+        <td>Ballagawne Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal and lag. Ballagawne Road, 71 m away, has the Manx name Raad Balley Gawne. Another place of this name has the Manx name Balley Gawne.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/159859334">Raad Balley Gawne</a> <span class="muted">Ballagawne Road</span></td><td><a href="https://www.openstreetmap.org/node/475395161">node 475395161</a></td>
+      </tr>
+      <tr>
+        <td>Ballaoates Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballaoates Road, 229 m away, has the Manx name Raad Balley Oates.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1148916622">Raad Balley Oates</a> <span class="muted">Ballaoates Road</span></td><td><a href="https://www.openstreetmap.org/node/475394011">node 475394011</a></td>
+      </tr>
+      <tr>
+        <td>Ballaquane</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballaquane Road, 338 m away, has the Manx name Raad Balley Quane.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25989546">Raad Balley Quane</a> <span class="muted">Ballaquane Road</span></td><td><a href="https://www.openstreetmap.org/node/475394369">node 475394369</a></td>
+      </tr>
+      <tr>
+        <td>Ballaragh</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballaragh Road, 27 m away, has the Manx name Bayr Vallaragh.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/235063247">Bayr Vallaragh</a> <span class="muted">Ballaragh Road</span></td><td><a href="https://www.openstreetmap.org/node/283478940">node 283478940</a></td>
+      </tr>
+      <tr>
+        <td>Ballastrooan</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Ballastrooan, 9 m away, has the Manx name Ballastrooan.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25986274">Ballastrooan</a> <span class="muted">Ballastrooan</span></td><td><a href="https://www.openstreetmap.org/node/475394486">node 475394486</a></td>
+      </tr>
+      <tr>
+        <td>Balleira Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. Balleira Road, 77 m away, has the Manx name Bayr ny Balleira.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/113048303">Bayr ny Balleira</a> <span class="muted">Balleira Road</span></td><td><a href="https://www.openstreetmap.org/node/475393705">node 475393705</a></td>
+      </tr>
+      <tr>
+        <td>Begoade</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains beg. Begoade Road, 90 m away, has the Manx name Bayr Bygoad.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25988499">Bayr Bygoad</a> <span class="muted">Begoade Road</span></td><td><a href="https://www.openstreetmap.org/node/475393600">node 475393600</a></td>
+      </tr>
+      <tr>
+        <td>Begoade Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains beg. Begoade Road, 176 m away, has the Manx name Bayr Bygoad.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25988499">Bayr Bygoad</a> <span class="muted">Begoade Road</span></td><td><a href="https://www.openstreetmap.org/node/475394605">node 475394605</a></td>
+      </tr>
+      <tr>
+        <td>Corlea</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains cor. Corlea Road, 1290 m away, has the Manx name Bayr Corlea.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25987051">Bayr Corlea</a> <span class="muted">Corlea Road</span></td><td><a href="https://www.openstreetmap.org/node/475394532">node 475394532</a></td>
+      </tr>
+      <tr>
+        <td>Corlea Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains cor. Corlea Road, 1267 m away, has the Manx name Bayr Corlea.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25987051">Bayr Corlea</a> <span class="muted">Corlea Road</span></td><td><a href="https://www.openstreetmap.org/node/475395145">node 475395145</a></td>
+      </tr>
+      <tr>
+        <td>Dreemskerry Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains ker. Dreemskerry Road, 194 m away, has the Manx name Bayr Dreeymskerry. Another place of this name has the Manx name Dreemskerry.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25987113">Bayr Dreeymskerry</a> <span class="muted">Dreemskerry Road</span></td><td><a href="https://www.openstreetmap.org/node/475394614">node 475394614</a></td>
+      </tr>
+      <tr>
+        <td>Fistard</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains ard. Fistard Road, 7 m away, has the Manx name Raad Fistard.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/230512670">Raad Fistard</a> <span class="muted">Fistard Road</span></td><td><a href="https://www.openstreetmap.org/node/9382502048">node 9382502048</a></td>
+      </tr>
+      <tr>
+        <td>Grenaby</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains gren. Grenaby Road, 199 m away, has the Manx name Bayr ny Grenaby.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25988718">Bayr ny Grenaby</a> <span class="muted">Grenaby Road</span></td><td><a href="https://www.openstreetmap.org/node/475394065">node 475394065</a></td>
+      </tr>
+      <tr>
+        <td>Niarbyl</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Niarbyl Road, 28 m away, has the Manx name Bayr Niarbyl.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25988385">Bayr Niarbyl</a> <span class="muted">Niarbyl Road</span></td><td><a href="https://www.openstreetmap.org/node/283522771">node 283522771</a></td>
+      </tr>
+      <tr>
+        <td>Rencell</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains ren. Rencell Hill, 251 m away, has the Manx name Ughtagh Rheynn Shellee.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1198636133">Ughtagh Rheynn Shellee</a> <span class="muted">Rencell Hill</span></td><td><a href="https://www.openstreetmap.org/node/8381031986">node 8381031986</a></td>
+      </tr>
+      <tr>
+        <td>Spaldrick</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Spaldrick Avenue, 96 m away, has the Manx name Aslyl Spaldrick.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25987768">Aslyl Spaldrick</a> <span class="muted">Spaldrick Avenue</span></td><td><a href="https://www.openstreetmap.org/node/8398345463">node 8398345463</a></td>
+      </tr>
+      <tr>
+        <td>Staarvey</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Staarvey Road, 30 m away, has the Manx name Bayr ny Staarvey.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25989423">Bayr ny Staarvey</a> <span class="muted">Staarvey Road</span></td><td><a href="https://www.openstreetmap.org/node/475393328">node 475393328</a></td>
+      </tr>
+      <tr>
+        <td>Trollaby Farm</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Trollaby Lane, 499 m away, has the Manx name Lhoan Trollaby.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/172089720">Lhoan Trollaby</a> <span class="muted">Trollaby Lane</span></td><td><a href="https://www.openstreetmap.org/node/475393490">node 475393490</a></td>
+      </tr>
+      <tr>
+        <td>Tromode</td><td>In the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Tromode Road, 12 m away, has the Manx name Raad Tromode.<br><code>place=village</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/165339598">Raad Tromode</a> <span class="muted">Tromode Road</span></td><td><a href="https://www.openstreetmap.org/node/11193059835">node 11193059835</a></td>
+      </tr>
       <tr>
         <td>Baldrine Farm</td><td>Same name has a Manx name elsewhere</td><td></td>
         <td>No Manx name mapped, but the name contains bal. Another place of this name has the Manx name Balley Drine.<br><code>place=farm</code></td>
@@ -24383,11 +24498,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475394185">node 475394185</a></td>
       </tr>
       <tr>
-        <td>Ballagawne Farm</td><td>Same name has a Manx name elsewhere</td><td></td>
-        <td>No Manx name mapped, but the name contains bal and lag. Another place of this name has the Manx name Balley Gawne.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475395161">node 475395161</a></td>
-      </tr>
-      <tr>
         <td>Ballakilley</td><td>Same name has a Manx name elsewhere</td><td></td>
         <td>No Manx name mapped, but the name contains bal. Another place of this name has the Manx name Balley Killey.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475392828">node 475392828</a></td>
@@ -24463,11 +24573,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475394259">node 475394259</a></td>
       </tr>
       <tr>
-        <td>Dreemskerry Farm</td><td>Same name has a Manx name elsewhere</td><td></td>
-        <td>No Manx name mapped, but the name contains ker. Another place of this name has the Manx name Dreemskerry.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394614">node 475394614</a></td>
-      </tr>
-      <tr>
         <td>Gretchvane</td><td>Same name has a Manx name elsewhere</td><td></td>
         <td>No Manx name mapped, but the name contains vane. Another place of this name has the Manx name Gretchvane.<br><code>place=locality</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/11204989596">node 11204989596</a></td>
@@ -24506,11 +24611,6 @@
         <td>Traie Vane</td><td>Same name has a Manx name elsewhere</td><td></td>
         <td>No Manx name mapped, but the name contains vane. Another place of this name has the Manx name Traie Vane.<br><code>place=locality</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/8398345465">node 8398345465</a></td>
-      </tr>
-      <tr>
-        <td>Baldhoon</td><td>Several Manx elements</td><td></td>
-        <td>No Manx name mapped, but the name contains bal and dhoo.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475392948">node 475392948</a></td>
       </tr>
       <tr>
         <td>Ballabane</td><td>Several Manx elements</td><td></td>
@@ -25593,11 +25693,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475394629">node 475394629</a></td>
       </tr>
       <tr>
-        <td>Ballacross Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475395230">node 475395230</a></td>
-      </tr>
-      <tr>
         <td>Ballacrye</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/10683492836">node 10683492836</a></td>
@@ -25673,19 +25768,9 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475394459">node 475394459</a></td>
       </tr>
       <tr>
-        <td>Ballafesson</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=hamlet</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/283500163">node 283500163</a></td>
-      </tr>
-      <tr>
         <td>Ballafletcher</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475393384">node 475393384</a></td>
-      </tr>
-      <tr>
-        <td>Ballafletcher Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475393784">node 475393784</a></td>
       </tr>
       <tr>
         <td>Ballafodda</td><td>One Manx element</td><td></td>
@@ -26080,22 +26165,12 @@
       <tr>
         <td>Ballaoates Farm</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394011">node 475394011</a></td>
-      </tr>
-      <tr>
-        <td>Ballaoates Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475394443">node 475394443</a></td>
       </tr>
       <tr>
         <td>Ballaquaggan Farm</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475393657">node 475393657</a></td>
-      </tr>
-      <tr>
-        <td>Ballaquane</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394369">node 475394369</a></td>
       </tr>
       <tr>
         <td>Ballaquane</td><td>One Manx element</td><td></td>
@@ -26151,11 +26226,6 @@
         <td>Ballaquinney Farm</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475394291">node 475394291</a></td>
-      </tr>
-      <tr>
-        <td>Ballaragh</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=hamlet</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/283478940">node 283478940</a></td>
       </tr>
       <tr>
         <td>Ballargey</td><td>One Manx element</td><td></td>
@@ -26256,11 +26326,6 @@
         <td>Ballastroke</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475393933">node 475393933</a></td>
-      </tr>
-      <tr>
-        <td>Ballastrooan</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394486">node 475394486</a></td>
       </tr>
       <tr>
         <td>Ballateare</td><td>One Manx element</td><td></td>
@@ -26453,11 +26518,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475393139">node 475393139</a></td>
       </tr>
       <tr>
-        <td>Balleira Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475393705">node 475393705</a></td>
-      </tr>
-      <tr>
         <td>Ballelby Farm</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains bal.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475394734">node 475394734</a></td>
@@ -26526,16 +26586,6 @@
         <td>Beary Pairk</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains eary.<br><code>natural=peak</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/283502236">node 283502236</a></td>
-      </tr>
-      <tr>
-        <td>Begoade</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains beg.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475393600">node 475393600</a></td>
-      </tr>
-      <tr>
-        <td>Begoade Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains beg.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394605">node 475394605</a></td>
       </tr>
       <tr>
         <td>Bibaloe Glen</td><td>One Manx element</td><td></td>
@@ -26686,16 +26736,6 @@
         <td>Cooilslieu</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains cooil.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475395184">node 475395184</a></td>
-      </tr>
-      <tr>
-        <td>Corlea</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains cor.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394532">node 475394532</a></td>
-      </tr>
-      <tr>
-        <td>Corlea Farm</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains cor.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475395145">node 475395145</a></td>
       </tr>
       <tr>
         <td>Corley</td><td>One Manx element</td><td></td>
@@ -26958,11 +26998,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/node/475393930">node 475393930</a></td>
       </tr>
       <tr>
-        <td>Fistard</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains ard.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/9382502048">node 9382502048</a></td>
-      </tr>
-      <tr>
         <td>Focronk</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains cronk.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475394482">node 475394482</a></td>
@@ -27026,11 +27061,6 @@
         <td>Grenaby</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains gren.<br><code>place=hamlet</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/283514634">node 283514634</a></td>
-      </tr>
-      <tr>
-        <td>Grenaby</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains gren.<br><code>place=farm</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/475394065">node 475394065</a></td>
       </tr>
       <tr>
         <td>Grenaby Farm</td><td>One Manx element</td><td></td>
@@ -27306,11 +27336,6 @@
         <td>Regaby Veg</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains veg.<br><code>place=farm</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475393587">node 475393587</a></td>
-      </tr>
-      <tr>
-        <td>Rencell</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains ren.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/8381031986">node 8381031986</a></td>
       </tr>
       <tr>
         <td>Renscault Cottage</td><td>One Manx element</td><td></td>

@@ -318,11 +318,17 @@ TASKS = [
         "mode": "remote",
         "colour": "#b2182b",
         "sources": ["osm"],
-        "datasets": ["osm:named-places", "osm:named-natural"],
+        "datasets": ["osm:named-places", "osm:named-natural", "osm:named-highways"],
         "summary": "Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common "
                    "part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These "
                    "are the possible Manx names in the <a href=\"../manx-place-names/index.html\">Manx place "
-                   "names</a> report.",
+                   "names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and "
+                   "<code>Raad Fistard</code>, are first, and include a few without a common part.",
+        "tips": {
+            "road": "The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have "
+                    "changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of "
+                    "<em>Balley</em> Cross.",
+        },
         "how": "If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as "
                "the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows "
                "Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are "
