@@ -4,7 +4,7 @@
     "title": "Add the postcode to an address",
     "mode": "remote",
     "ask": false,
-    "suggestions": 1935,
+    "suggestions": 1945,
     "datasets": [
       "osm:addresses",
       "osm:postcodes",
@@ -34,7 +34,7 @@
     "title": "Fix the street name of an address",
     "mode": "remote",
     "ask": false,
-    "suggestions": 22,
+    "suggestions": 23,
     "datasets": [
       "osm:addresses",
       "osm:named-highways"
@@ -81,7 +81,7 @@
     "title": "Resolve a note",
     "mode": "remote",
     "ask": false,
-    "suggestions": 470,
+    "suggestions": 475,
     "datasets": [
       "osm:notes",
       "osm:fixme",
@@ -93,7 +93,7 @@
     "title": "Read the Manx name on the street sign",
     "mode": "survey",
     "ask": true,
-    "suggestions": 39,
+    "suggestions": 38,
     "datasets": [
       "osm:manx-names-signed"
     ]
@@ -103,7 +103,7 @@
     "title": "Check a street sign for a Manx name",
     "mode": "survey",
     "ask": true,
-    "suggestions": 1218,
+    "suggestions": 1217,
     "datasets": [
       "osm:named-highways",
       "osm:manx-names-signed",
@@ -157,7 +157,7 @@
     "title": "Check how a construction site is getting on",
     "mode": "survey",
     "ask": true,
-    "suggestions": 45,
+    "suggestions": 47,
     "datasets": [
       "osm:construction",
       "mapillary:sequences"
