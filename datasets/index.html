@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Isle of Man open data, under a photo of a cottage, path and shore traced over like shapes on a map">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Open datasets for the Isle of Man to download as CSV and GeoJSON files.">
-  <link rel="stylesheet" href="../reports/assets/style.css?v=982d4805cc">
+  <link rel="stylesheet" href="../reports/assets/style.css?v=1a2a511871">
 </head>
 <body>
   <header class="site-header">
@@ -31,7 +31,7 @@
   </header>
   <main class="page">
     <h1>Datasets</h1>
-    <p>Each dataset is a CSV or GeoJSON file in the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data">GitHub repository</a>. Follow a format to download it, or the <span class="preview" role="img" aria-label="preview"></span> beside it to preview it as a table or map. <a href="../viewer/index.html">Preview any other file in the repository</a>. Where a dataset's name is a link, it leads to details of what's in it.</p>
+    <p>Most datasets are CSV or GeoJSON files, and all are in the <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data">GitHub repository</a>. Follow a format to download it, or the <span class="preview" role="img" aria-label="preview"></span> beside a CSV or GeoJSON file to preview it as a table or map. <a href="../viewer/index.html">Preview any other file in the repository</a>. Where a dataset's name is a link, it leads to details of what's in it.</p>
 
     <h3 id="datasets-govim"><span class="badge badge-govim">Isle of Man Government</span></h3>
     <ul class="cards">
@@ -639,6 +639,31 @@
         </div>
         <div class="tile-foot">
           <div class="tile-group"><div class="tile-label">Report</div><div class="tile-link"><a href="../reports/registered-buildings/index.html">Registered buildings</a></div></div>
+        </div>
+      </li>
+    </ul>
+
+    <h3 id="datasets-copernicus"><span class="badge badge-copernicus">Copernicus</span></h3>
+    <ul class="cards">
+      <li class="tile" id="datasets-copernicus-elevation">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/copernicus/README.md">Elevation</a>
+        </div>
+        <div class="tile-body">
+          <p>The height of the Island&#x27;s surface about every 30 metres, including buildings and trees, for GIS software.</p>
+          <p class="files"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/copernicus/outputs/elevation/elevation.tif">GeoTIFF</a> <span class="size">1.2 MB</span></span></p>
+        </div>
+      </li>
+      <li class="tile" id="datasets-copernicus-hillshade">
+        <div class="tile-head">
+          <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/copernicus/README.md">Hill shading</a>
+        </div>
+        <div class="tile-body">
+          <p>The shadows of the Island&#x27;s hills and valleys, as a picture for GIS software and as see-through tiles to lay over a web map.</p>
+          <p class="files list"><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/copernicus/outputs/hillshade/hillshade.tif">GeoTIFF</a> <span class="size">457 KB</span></span><span class="file"><a href="https://raw.githubusercontent.com/dankarran/isleofman-opendata/main/data/copernicus/outputs/hillshade/hillshade.pmtiles">PMTiles</a> <span class="size">888 KB</span></span></p>
+        </div>
+        <div class="tile-foot">
+          <div class="tile-group"><div class="tile-label">Example project</div><div class="tile-link"><a href="https://kaart.im">Kaart Çheerey</a></div></div>
         </div>
       </li>
     </ul>

@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Isle of Man open data, under a photo of a cottage, path and shore traced over like shapes on a map">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="New data products built from open data for the Isle of Man.">
-  <link rel="stylesheet" href="reports/assets/style.css?v=982d4805cc">
+  <link rel="stylesheet" href="reports/assets/style.css?v=1a2a511871">
 </head>
 <body>
   <header class="site-header">
@@ -80,7 +80,7 @@
       <a id="datasets" href="datasets/index.html">
         <h2>Datasets</h2>
         <p>Cleaned and combined data to download as CSV and GeoJSON files, for your own maps, apps and research.</p>
-        <p class="count">49 datasets from 5 providers</p>
+        <p class="count">51 datasets from 6 providers</p>
       </a>
     </div>
 
@@ -91,13 +91,15 @@
       <li><a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a></li>
       <li><a href="https://www.mapillary.com">Mapillary</a></li>
       <li><a href="https://www.wikidata.org">Wikidata</a></li>
+      <li><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus</a></li>
     </ul>
     <p class="licences">
         Contains public sector information licensed under the <a href="https://www.gov.im/about-this-site/open-government-licence/">Isle of Man Open Government Licence</a>.
         Contains data from OpenStreetMap licensed under the <a href="https://www.openstreetmap.org/copyright">Open Database License</a>.
         Contains data from Microsoft licensed under the Open Data Commons <a href="https://opendatacommons.org/licenses/odbl/">Open Database License</a> (ODbL).
         Contains data from <a href="https://www.mapillary.com">Mapillary</a> licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
-        Contains data from <a href="https://www.wikidata.org">Wikidata</a>, available under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</p>
+        Contains data from <a href="https://www.wikidata.org">Wikidata</a>, available under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.
+        Contains elevation data and hill shading <a href="https://github.com/dankarran/isleofman-opendata/blob/main/data/copernicus/README.md#license">produced using Copernicus WorldDEM-30</a> © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</p>
   </main>
   <script>
     if (location.hash.startsWith("#datasets-")) location.replace("datasets/index.html" + location.hash);
