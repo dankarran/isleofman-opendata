@@ -14,7 +14,7 @@ Share what you know about a place, tell us about a mistake, or add to the map fr
 
 **[View the datasets](https://dankarran.github.io/isleofman-opendata/datasets/)**
 
-CSV and GeoJSON files, with a summary of each dataset, download links and further details.
+CSV and GeoJSON files (and GeoTIFF and PMTiles for elevation), with a summary of each dataset, download links and further details.
 
 To look inside a file without downloading it, open it in the [data viewer](https://dankarran.github.io/isleofman-opendata/viewer/), which shows it as a table or map that you can filter.
 
@@ -42,6 +42,11 @@ To look inside a file without downloading it, open it in the [data viewer](https
   * [Country names in Manx](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-country-names)
   * [Manx place names](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-manx-place-names)
   * [Registered buildings](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-wikidata-registered-buildings)
+
+**Copernicus**
+
+  * [Elevation](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-copernicus-elevation)
+  * [Hill shading](https://dankarran.github.io/isleofman-opendata/datasets/#datasets-copernicus-hillshade)
 
 ## Reports
 
@@ -82,6 +87,7 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
   * [Microsoft](https://github.com/microsoft/GlobalMLBuildingFootprints)
   * [Mapillary](https://www.mapillary.com)
   * [Wikidata](https://www.wikidata.org)
+  * [Copernicus](https://registry.opendata.aws/copernicus-dem/)
 
 ## Projects using Isle of Man open data
 (not necessarily from this project)
@@ -107,3 +113,4 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
   * Contains data from Microsoft licensed under the Open Data Commons [Open Database License](https://opendatacommons.org/licenses/odbl/) (ODbL).
   * Contains data from [Mapillary](https://www.mapillary.com) licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
   * Contains data from [Wikidata](https://www.wikidata.org), available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+  * Contains elevation data and hill shading [produced using Copernicus WorldDEM-30](data/copernicus/README.md#license) © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.

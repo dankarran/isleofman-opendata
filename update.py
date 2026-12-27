@@ -9,6 +9,7 @@ from src.openstreetmap import openstreetmap, generate_postcode_boundaries, print
 from src.osm_notes import openstreetmap_notes
 from src.global_ml_building_footprints import global_ml_building_footprints
 from src.mapillary import mapillary
+from src.elevation import elevation
 from src.wikidata_datasets import wikidata
 from src.reports import reports
 from src.helpers import log
@@ -78,6 +79,9 @@ if __name__ == '__main__':
 
     parser.add_argument('--mapillary', action='store_true',
                         help='Run the Mapillary image sequences update (needs MAPILLARY_ACCESS_TOKEN)')
+
+    parser.add_argument('--elevation', action='store_true',
+                        help='Download the Copernicus elevation data and make the hill shading from it')
 
     parser.add_argument('--wikidata', action='store_true',
                         help='Run the Wikidata update: country names in Manx, Manx place names and registered buildings')
@@ -172,6 +176,11 @@ if __name__ == '__main__':
     if args.mapillary or run_all:
         log('Updating Mapillary sequences...')
         mapillary(interactive=interactive)
+
+    # Elevation and hill shading: after OpenStreetMap, for its coastline
+    if args.elevation or run_all:
+        log('Updating elevation and hill shading...')
+        elevation(interactive=interactive)
 
     # Wikidata
     if args.wikidata or run_all:

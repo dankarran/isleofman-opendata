@@ -1,0 +1,31 @@
+{
+  "provider": {
+    "key": "copernicus",
+    "name": "Copernicus",
+    "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "attribution": "Contains elevation data and hill shading <a href=\"https://github.com/dankarran/isleofman-opendata/blob/main/data/copernicus/README.md#license\">produced using Copernicus WorldDEM-30</a> © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30."
+  },
+  "order": 6,
+  "datasets": [
+    {
+      "slug": "elevation",
+      "title": "Elevation",
+      "summary": "The height of the Island's surface about every 30 metres, including buildings and trees, for GIS software.",
+      "readme": "README.md",
+      "files": [
+        {"path": "outputs/elevation/elevation.tif"}
+      ]
+    },
+    {
+      "slug": "hillshade",
+      "title": "Hill shading",
+      "summary": "The shadows of the Island's hills and valleys, as a picture for GIS software and as see-through tiles to lay over a web map.",
+      "readme": "README.md",
+      "projects": [{"name": "Kaart Çheerey", "url": "https://kaart.im"}],
+      "files": [
+        {"path": "outputs/hillshade/hillshade.tif"},
+        {"path": "outputs/hillshade/hillshade.pmtiles"}
+      ]
+    }
+  ]
+}

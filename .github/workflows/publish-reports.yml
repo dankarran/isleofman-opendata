@@ -17,6 +17,8 @@ on:
       - "data/*/datasets.json"
       - "data/**.csv"
       - "data/**.geojson"
+      - "data/**.tif"
+      - "data/**.pmtiles"
       - "CONTRIBUTING.md"
       - ".github/scripts/contributing_page.py"
       - "src/page_layout.py"

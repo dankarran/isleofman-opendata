@@ -39,7 +39,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from src.page_layout import SITE_NAME, page_title, site_footer, site_header
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "dankarran/isleofman-opendata")
-FORMATS = {".csv": "CSV", ".geojson": "GeoJSON"}
+FORMATS = {".csv": "CSV", ".geojson": "GeoJSON", ".tif": "GeoTIFF", ".pmtiles": "PMTiles"}
+PREVIEWED = (".csv", ".geojson")  # the formats the data viewer opens
 # the largest file the data viewer opens, in bytes, as larger ones are slow to download and filter in a browser
 MAX_PREVIEW = 10_000_000
 
@@ -97,7 +98,7 @@ def dataset_tile(main, provider, dataset, reports, tasks):
         text = html.escape(f"{f['label']} {fmt}" if f.get("label") else fmt)
         url = f"https://raw.githubusercontent.com/{REPO}/main/{base}/{f['path']}"
         extra = f' <span class="size">{size(local)}</span>' if os.path.isfile(local) else ""
-        if os.path.isfile(local) and os.path.getsize(local) <= MAX_PREVIEW:
+        if f["path"].endswith(PREVIEWED) and os.path.isfile(local) and os.path.getsize(local) <= MAX_PREVIEW:
             path = os.path.normpath(f"{base}/{f['path']}")
             extra += f' <a class="preview" href="../viewer/index.html#{quote(path)}" title="Preview {text}" aria-label="Preview {text}"></a>'
         links.append(f'<span class="file"><a href="{url}">{text}</a>{extra}</span>')
@@ -148,9 +149,9 @@ def dataset_tile(main, provider, dataset, reports, tasks):
 
 
 def datasets_html(main, providers, reports, tasks):
-    parts = ['    <p>Each dataset is a CSV or GeoJSON file in the '
+    parts = ['    <p>Most datasets are CSV or GeoJSON files, and all are in the '
              f'<a href="https://github.com/{REPO}/tree/main/data">GitHub repository</a>. '
-             'Follow a format to download it, or the <span class="preview" role="img" aria-label="preview"></span> beside it to preview it as a table or map. '
+             'Follow a format to download it, or the <span class="preview" role="img" aria-label="preview"></span> beside a CSV or GeoJSON file to preview it as a table or map. '
              '<a href="../viewer/index.html">Preview any other file in the repository</a>. Where a dataset\'s name is a link, it leads to details of what\'s in it.</p>']
     for p in providers:
         info = p["provider"]
