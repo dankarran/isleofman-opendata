@@ -91,7 +91,7 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
   * [Manx Property Prices](https://propertyprices.im) - listing of property transactions (finance)
   * [Kivoon](https://wiki.openstreetmap.org/wiki/Kivoon) - public transport app (mobile app)
   * [themap.im](https://themap.im) - full-screen map of the Isle of Man, in English and Manx, from OpenStreetMap (map)
-  * [Kaart Çheerey](https://kaart.im) - world map with country names in Manx, from Wikidata (map)
+  * [Kaart Çheerey](https://kaart.im) - world map with country names in Manx, and the Isle of Man's places, roads and natural features, from Wikidata and OpenStreetMap (map)
 
 ## Other resources
 
