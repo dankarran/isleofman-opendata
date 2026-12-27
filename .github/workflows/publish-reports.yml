@@ -2,7 +2,9 @@ name: Publish reports to GitHub Pages
 
 # Copies reports/ from main onto the gh-pages branch, and writes the site's
 # other pages there. Runs when reports, the data viewer or the dataset lists
-# (data/*/datasets.json) change, or by hand.
+# (data/*/datasets.json) change, or by hand. Also runs when data files change,
+# as the dataset tiles give their sizes and only link to previews of files that
+# exist, and the data viewer lists them.
 on:
   push:
     branches: [main]
@@ -13,6 +15,8 @@ on:
       - ".github/scripts/cache_bust.py"
       - ".github/scripts/site_pages.py"
       - "data/*/datasets.json"
+      - "data/**.csv"
+      - "data/**.geojson"
       - "CONTRIBUTING.md"
       - ".github/scripts/contributing_page.py"
       - "src/page_layout.py"
