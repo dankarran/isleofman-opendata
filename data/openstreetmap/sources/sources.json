@@ -250,6 +250,16 @@
       "sort_columns": ["ref:registered_building", "osm_id"]
     },
     {
+      "label": "roads",
+      "title": "Roads",
+      "group": "Transport",
+      "summary": "Every public road and street, whether or not it has a name, with its names in English and Manx and road number. A road is split into many pieces.",
+      "query": "way['highway'~'^((trunk|primary|secondary|tertiary)(_link)?|unclassified|residential|living_street|pedestrian)$'](54,-5,54.5,-4);",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["ref", "name", "name:en", "name:gv", "highway"],
+      "sort_columns": ["ref", "name", "osm_id"]
+    },
+    {
       "label": "shops",
       "title": "Shops",
       "group": "Places to visit",

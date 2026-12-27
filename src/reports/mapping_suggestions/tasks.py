@@ -20,7 +20,8 @@ To add a task, add an entry to TASKS:
   photo_tip   optional: how to use the Mapillary photos (HTML), shown after how with suggestions that have some
   ask         optional: for tasks someone local may know the answer to without editing the map, {"question", "note"}:
               what to ask them, and the start of an OpenStreetMap note for them to finish (text, with {title}
-              for the suggestion's title, {link} for its first feature's address and {fixme} for its fixme tag).
+              for the suggestion's title, {link} for its first feature's address, {fixme} for its fixme tag and
+              {road} for the Manx name of the road in its evidence).
               Shown with a link to leave a note at that spot
   asks        optional: {status: an ask}, for a task where only the suggestions of some statuses have a question,
               or each status has its own
@@ -323,11 +324,17 @@ TASKS = [
                    "part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These "
                    "are the possible Manx names in the <a href=\"../manx-place-names/index.html\">Manx place "
                    "names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and "
-                   "<code>Raad Fistard</code>, are first, and include a few without a common part.",
+                   "<code>Raad Fistard</code>, are first, and include a few without a common part. "
+                   "Next are places with an English name that a road's Manx name translates, such as Mount Rule and "
+                   "<code>Raad Cronk Rule</code>.",
         "tips": {
             "road": "The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have "
                     "changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of "
                     "<em>Balley</em> Cross.",
+            "translated": "The road's Manx name translates this place's name, so may have its Manx name in it, after "
+                          "the words for the road: Mount Murray Back Road is Raad Cooyl <em>Cronk Murray</em>. Its "
+                          "first letter may have changed after them: Raad <em>Vradda</em> Heear is the road of "
+                          "<em>Bradda</em> West.",
         },
         "how": "If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as "
                "the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows "
@@ -335,6 +342,9 @@ TASKS = [
                "English names that happen to contain a Manx element: leave those as they are.",
         "ask": {"question": "Is {title} a Manx name? If so, how is it spelt in Manx?",
                 "note": "Manx spelling of {title} (or not a Manx name), and how I know: "},
+        "asks": {"translated": {
+            "question": "The road here is called {road} in Manx. What is {title} called in Manx?",
+            "note": "Manx name of {title}, and how I know: "}},
         "statuses": possible_manx.STATUSES,
         "find": possible_manx.find,
         "options": {},
