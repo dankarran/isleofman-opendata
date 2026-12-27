@@ -65,6 +65,8 @@ function photoLinks(photos) {
 // note page can't be given any text) and a link to leave the note, with its marker at the suggestion
 function askHtml(s, ask) {
   const values = {title: s.title, fixme: (s.current || {}).fixme || (s.current || {}).FIXME || ""};
+  const road = (s.evidence || []).find((e) => e.source === "Road");
+  if (road) values.road = road.text;
   if (s.elements.length) values.link = `https://osm.org/${s.elements[0].type}/${s.elements[0].id}`;
   const fill = (text) => text.replace(/\{(\w+)\}/g, (all, key) => values[key] ?? all);
   const url = `${OSM}/note/new?lat=${s.lat}&lon=${s.lon}#map=19/${s.lat}/${s.lon}`;

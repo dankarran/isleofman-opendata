@@ -31,7 +31,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,241 suggestions for improving OpenStreetMap from 13 tasks: 4,222 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,251 suggestions for improving OpenStreetMap from 13 tasks: 4,232 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">land transactions</a>,
@@ -73,7 +73,7 @@
         <td class="num">1,217</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
         <td><a href="index.html#manx-name-unknown">Map</a> · <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-possible">Check a possible Manx place name</a></td><td>Remote</td>
-        <td class="num">660</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part.</td>
+        <td class="num">670</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</td>
         <td><a href="index.html#manx-name-possible">Map</a> · <a href="tasks/manx-name-possible.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#rural-building">Find the name of a rural building</a></td><td>In person</td>
         <td class="num">953</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>), or in the grounds of a school, shop, sports centre, campsite, quarry or other such site.</td>
@@ -24281,11 +24281,11 @@
       </tbody>
     </table>
     <h2 id="manx-name-possible">Check a possible Manx place name <span class="badge ms-mode-remote">Remote</span></h2>
-    <p>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part.</p>
-    <ul class="muted"><li>In the Manx name of a road nearby: The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of <em>Balley</em> Cross.</li></ul><p class="muted">If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are English names that happen to contain a Manx element: leave those as they are.</p>
-    <p>660 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
+    <p>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</p>
+    <ul class="muted"><li>In the Manx name of a road nearby: The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of <em>Balley</em> Cross.</li><li>Translated in the Manx name of a road nearby: The road's Manx name translates this place's name, so may have its Manx name in it, after the words for the road: Mount Murray Back Road is Raad Cooyl <em>Cronk Murray</em>. Its first letter may have changed after them: Raad <em>Vradda</em> Heear is the road of <em>Bradda</em> West.</li></ul><p class="muted">If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are English names that happen to contain a Manx element: leave those as they are.</p>
+    <p>670 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
       <a href="tasks/manx-name-possible.geojson">GeoJSON</a></p>
-    <p>In the Manx name of a road nearby: 23 · Same name has a Manx name elsewhere: 44 · Several Manx elements: 139 · One Manx element: 454</p>
+    <p>In the Manx name of a road nearby: 23 · Translated in the Manx name of a road nearby: 11 · Same name has a Manx name elsewhere: 44 · Several Manx elements: 139 · One Manx element: 453</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -24404,6 +24404,61 @@
         <td>Tromode</td><td>In the Manx name of a road nearby</td><td></td>
         <td>No Manx name mapped. Tromode Road, 12 m away, has the Manx name Raad Tromode.<br><code>place=village</code></td>
         <td>Road: <a href="https://www.openstreetmap.org/way/165339598">Raad Tromode</a> <span class="muted">Tromode Road</span></td><td><a href="https://www.openstreetmap.org/node/11193059835">node 11193059835</a></td>
+      </tr>
+      <tr>
+        <td>Bradda West</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Bradda West Road, 233 m away, has the Manx name Raad Vradda Heear.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25985950">Raad Vradda Heear</a> <span class="muted">Bradda West Road</span></td><td><a href="https://www.openstreetmap.org/node/283505417">node 283505417</a></td>
+      </tr>
+      <tr>
+        <td>East Baldwin</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped, but the name contains bal. East Baldwin Road, 1263 m away, has the Manx name Raad Boayldyn Hiar.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25986615">Raad Boayldyn Hiar</a> <span class="muted">East Baldwin Road</span></td><td><a href="https://www.openstreetmap.org/node/10687993263">node 10687993263</a></td>
+      </tr>
+      <tr>
+        <td>Kallow Point</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Kallow Point Road, 9 m away, has the Manx name Raad Gob Callow.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1192199704">Raad Gob Callow</a> <span class="muted">Kallow Point Road</span></td><td><a href="https://www.openstreetmap.org/node/727802288">node 727802288</a></td>
+      </tr>
+      <tr>
+        <td>Mount Gawne</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Mount Gawne Road, 50 m away, has the Manx name Raad Slieau Gawne.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/25986402">Raad Slieau Gawne</a> <span class="muted">Mount Gawne Road</span></td><td><a href="https://www.openstreetmap.org/node/475395093">node 475395093</a></td>
+      </tr>
+      <tr>
+        <td>Mount Murray</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Mount Murray Back Road, 151 m away, has the Manx name Raad Cooyl Cronk Murray.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/161614774">Raad Cooyl Cronk Murray</a> <span class="muted">Mount Murray Back Road</span></td><td><a href="https://www.openstreetmap.org/node/480447916">node 480447916</a></td>
+      </tr>
+      <tr>
+        <td>Mount Rule</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Mount Rule Road, 704 m away, has the Manx name Raad Cronk Rule.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/167025112">Raad Cronk Rule</a> <span class="muted">Mount Rule Road</span></td><td><a href="https://www.openstreetmap.org/node/475393735">node 475393735</a></td>
+      </tr>
+      <tr>
+        <td>Mount Rule Farm</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Mount Rule Road, 379 m away, has the Manx name Raad Cronk Rule.<br><code>place=farm</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/167025112">Raad Cronk Rule</a> <span class="muted">Mount Rule Road</span></td><td><a href="https://www.openstreetmap.org/node/14506105452">node 14506105452</a></td>
+      </tr>
+      <tr>
+        <td>Perwick Bay</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Perwick Bay, 470 m away, has the Manx name Baie Pherwick.<br><code>natural=bay</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/158617624">Baie Pherwick</a> <span class="muted">Perwick Bay</span></td><td><a href="https://www.openstreetmap.org/node/441984177">node 441984177</a></td>
+      </tr>
+      <tr>
+        <td>Poortown</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Poortown Road, 37 m away, has the Manx name Raad Balley Poer.<br><code>place=hamlet</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/1203500459">Raad Balley Poer</a> <span class="muted">Poortown Road</span></td><td><a href="https://www.openstreetmap.org/node/283504075">node 283504075</a></td>
+      </tr>
+      <tr>
+        <td>Port Soderick</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Port Soderick Glen Road, 252 m away, has the Manx name Bayr Glion Purt Soderick.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/229979027">Bayr Glion Purt Soderick</a> <span class="muted">Port Soderick Glen Road</span></td><td><a href="https://www.openstreetmap.org/node/475395130">node 475395130</a></td>
+      </tr>
+      <tr>
+        <td>Tromode Park</td><td>Translated in the Manx name of a road nearby</td><td></td>
+        <td>No Manx name mapped. Tromode Park, 136 m away, has the Manx name Pairk Tromode.<br><code>place=locality</code></td>
+        <td>Road: <a href="https://www.openstreetmap.org/way/528717345">Pairk Tromode</a> <span class="muted">Tromode Park</span></td><td><a href="https://www.openstreetmap.org/node/13573360941">node 13573360941</a></td>
       </tr>
       <tr>
         <td>Baldrine Farm</td><td>Same name has a Manx name elsewhere</td><td></td>
@@ -26989,11 +27044,6 @@
         <td>Earystane</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains eary.<br><code>place=locality</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/475393131">node 475393131</a></td>
-      </tr>
-      <tr>
-        <td>East Baldwin</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains bal.<br><code>place=locality</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/10687993263">node 10687993263</a></td>
       </tr>
       <tr>
         <td>Ellan Rhennee</td><td>One Manx element</td><td></td>
