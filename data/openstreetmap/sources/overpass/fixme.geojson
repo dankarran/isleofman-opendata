@@ -1726,22 +1726,6 @@
     },
     {
       "type": "Feature",
-      "id": 11065340020,
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -4.741158,
-          54.072004
-        ]
-      },
-      "properties": {
-        "fixme": "Continues",
-        "osm_timestamp": "2026-12-26T16:34:09Z",
-        "osm_version": 2
-      }
-    },
-    {
-      "type": "Feature",
       "id": 11076671543,
       "geometry": {
         "type": "Point",
@@ -8463,79 +8447,6 @@
         "website": "http://www.callowsyard.com",
         "osm_timestamp": "2023-04-28T18:27:21Z",
         "osm_version": 13
-      }
-    },
-    {
-      "type": "Feature",
-      "id": 101784748,
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -4.737761,
-            54.071458
-          ],
-          [
-            -4.737666,
-            54.071399
-          ],
-          [
-            -4.737797,
-            54.071327
-          ],
-          [
-            -4.737762,
-            54.071305
-          ],
-          [
-            -4.737814,
-            54.071276
-          ],
-          [
-            -4.737849,
-            54.071298
-          ],
-          [
-            -4.737881,
-            54.071281
-          ],
-          [
-            -4.737976,
-            54.07134
-          ],
-          [
-            -4.73783,
-            54.071421
-          ],
-          [
-            -4.737855,
-            54.071437
-          ],
-          [
-            -4.737805,
-            54.071464
-          ],
-          [
-            -4.73778,
-            54.071448
-          ],
-          [
-            -4.737761,
-            54.071458
-          ]
-        ]
-      },
-      "properties": {
-        "addr:city": "Port Saint Mary",
-        "addr:country": "IM",
-        "addr:housename": "Davenport",
-        "addr:postcode": "IM9 5EU",
-        "addr:street": "Queens Road",
-        "building": "house",
-        "fixme": "Split between Anchorage and Davenport",
-        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-12-26T16:34:09Z",
-        "osm_version": 8
       }
     },
     {
@@ -24504,12 +24415,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.739421,
-            54.072252
+            -4.739227,
+            54.072376
           ],
           [
-            -4.738983,
-            54.07197
+            -4.73945,
+            54.072264
+          ],
+          [
+            -4.739442,
+            54.072232
+          ],
+          [
+            -4.738943,
+            54.071925
+          ],
+          [
+            -4.738717,
+            54.072045
           ]
         ]
       },
@@ -24519,8 +24442,37 @@
         "name": "The Paddocks",
         "name:gv": "Ny Faaieghyn",
         "name:gv:signed": "yes",
-        "osm_timestamp": "2026-12-26T16:34:09Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-27T00:25:40Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1597816081,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.739375,
+            54.072469
+          ],
+          [
+            -4.739227,
+            54.072376
+          ],
+          [
+            -4.738717,
+            54.072045
+          ]
+        ]
+      },
+      "properties": {
+        "fixme": "Check connections",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name:gv:signed": "yes",
+        "osm_timestamp": "2026-12-27T00:25:40Z",
+        "osm_version": 1
       }
     }
   ]

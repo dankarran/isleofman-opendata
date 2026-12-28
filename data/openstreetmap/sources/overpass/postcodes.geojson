@@ -2631,8 +2631,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -4.73713,
-          54.069336
+          -4.737084,
+          54.069368
         ]
       },
       "properties": {
@@ -2643,8 +2643,8 @@
         "amenity": "restaurant",
         "name": "Pavilion Restaurant",
         "website": "https://psmpavilion.im",
-        "osm_timestamp": "2023-02-17T23:12:23Z",
-        "osm_version": 3
+        "osm_timestamp": "2026-12-27T00:48:25Z",
+        "osm_version": 4
       }
     },
     {
@@ -13431,6 +13431,27 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-23T00:57:30Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14523408303,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.74094,
+          54.072048
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Tresco",
+        "addr:postcode": "IM9 5HF",
+        "addr:street": "Fistard Road",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 3
       }
     },
     {
@@ -30471,32 +30492,32 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.73734,
-            54.06939
+            -4.737294,
+            54.069422
           ],
           [
-            -4.737204,
-            54.069472
+            -4.737159,
+            54.069504
           ],
           [
-            -4.737044,
-            54.069381
+            -4.736998,
+            54.069412
           ],
           [
-            -4.737065,
-            54.069368
+            -4.737019,
+            54.0694
           ],
           [
-            -4.736999,
-            54.06933
+            -4.736953,
+            54.069362
           ],
           [
-            -4.737113,
-            54.069261
+            -4.737067,
+            54.069293
           ],
           [
-            -4.73734,
-            54.06939
+            -4.737294,
+            54.069422
           ]
         ]
       },
@@ -60088,6 +60109,50 @@
     },
     {
       "type": "Feature",
+      "id": 101784709,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.73827,
+            54.072355
+          ],
+          [
+            -4.738289,
+            54.072404
+          ],
+          [
+            -4.738478,
+            54.072371
+          ],
+          [
+            -4.738437,
+            54.072331
+          ],
+          [
+            -4.738392,
+            54.072331
+          ],
+          [
+            -4.73827,
+            54.072355
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "The Old Paint Shop",
+        "addr:postcode": "IM9 5DS",
+        "addr:street": "Athol Street",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101784710,
       "geometry": {
         "type": "LineString",
@@ -60488,12 +60553,12 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.737761,
-            54.071458
+            -4.73787,
+            54.071399
           ],
           [
-            -4.737666,
-            54.071399
+            -4.737776,
+            54.071339
           ],
           [
             -4.737797,
@@ -60520,38 +60585,20 @@
             54.07134
           ],
           [
-            -4.73783,
-            54.071421
-          ],
-          [
-            -4.737855,
-            54.071437
-          ],
-          [
-            -4.737805,
-            54.071464
-          ],
-          [
-            -4.73778,
-            54.071448
-          ],
-          [
-            -4.737761,
-            54.071458
+            -4.73787,
+            54.071399
           ]
         ]
       },
       "properties": {
         "addr:city": "Port Saint Mary",
-        "addr:country": "IM",
         "addr:housename": "Davenport",
         "addr:postcode": "IM9 5EU",
         "addr:street": "Queens Road",
         "building": "house",
-        "fixme": "Split between Anchorage and Davenport",
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
-        "osm_timestamp": "2026-12-26T16:34:09Z",
-        "osm_version": 8
+        "osm_timestamp": "2026-12-27T00:35:20Z",
+        "osm_version": 9
       }
     },
     {
@@ -60941,6 +60988,46 @@
     },
     {
       "type": "Feature",
+      "id": 101790141,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.738039,
+            54.076645
+          ],
+          [
+            -4.737836,
+            54.07675
+          ],
+          [
+            -4.73795,
+            54.076825
+          ],
+          [
+            -4.738153,
+            54.07672
+          ],
+          [
+            -4.738039,
+            54.076645
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Rocklands",
+        "addr:postcode": "IM9 5AQ",
+        "addr:street": "Bay View Road",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:07:45Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101790146,
       "geometry": {
         "type": "LineString",
@@ -61197,9 +61284,8 @@
         "addr:street": "Shore Road/The Underway",
         "building": "house",
         "building:levels": "5",
-        "name": "Harbour Cottage",
-        "osm_timestamp": "2024-06-09T19:37:21Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-27T00:35:20Z",
+        "osm_version": 5
       }
     },
     {
@@ -63189,6 +63275,46 @@
     },
     {
       "type": "Feature",
+      "id": 101875047,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736363,
+            54.070478
+          ],
+          [
+            -4.736233,
+            54.0704
+          ],
+          [
+            -4.736326,
+            54.070347
+          ],
+          [
+            -4.736456,
+            54.070425
+          ],
+          [
+            -4.736363,
+            54.070478
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Kenavo",
+        "addr:postcode": "IM9 5EP",
+        "addr:street": "Queens Road",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 5
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101875078,
       "geometry": {
         "type": "LineString",
@@ -63516,6 +63642,50 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2023-02-16T20:07:56Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101875109,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737321,
+            54.07156
+          ],
+          [
+            -4.737196,
+            54.071532
+          ],
+          [
+            -4.737061,
+            54.071498
+          ],
+          [
+            -4.73709,
+            54.071454
+          ],
+          [
+            -4.73735,
+            54.071516
+          ],
+          [
+            -4.737321,
+            54.07156
+          ]
+        ]
+      },
+      "properties": {
+        "addr:country": "IM",
+        "addr:housenumber": "1",
+        "addr:postcode": "IM9 5EB",
+        "addr:street": "Loch Road",
+        "building": "yes",
+        "old_name": "The Boathouse",
+        "was:amenity": "restaurant",
+        "osm_timestamp": "2026-12-27T00:28:12Z",
+        "osm_version": 6
       }
     },
     {
@@ -63913,6 +64083,46 @@
     },
     {
       "type": "Feature",
+      "id": 101878299,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.736312,
+            54.070013
+          ],
+          [
+            -4.736197,
+            54.069944
+          ],
+          [
+            -4.736328,
+            54.06987
+          ],
+          [
+            -4.736442,
+            54.069939
+          ],
+          [
+            -4.736312,
+            54.070013
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Craiglands",
+        "addr:postcode": "IM9 5EN",
+        "addr:street": "Queens Road",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101878303,
       "geometry": {
         "type": "LineString",
@@ -64123,6 +64333,70 @@
     },
     {
       "type": "Feature",
+      "id": 101954644,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.741348,
+            54.07104
+          ],
+          [
+            -4.741202,
+            54.071038
+          ],
+          [
+            -4.741206,
+            54.070958
+          ],
+          [
+            -4.741162,
+            54.070957
+          ],
+          [
+            -4.741165,
+            54.070898
+          ],
+          [
+            -4.741329,
+            54.0709
+          ],
+          [
+            -4.741326,
+            54.070974
+          ],
+          [
+            -4.741293,
+            54.070974
+          ],
+          [
+            -4.741292,
+            54.070989
+          ],
+          [
+            -4.74135,
+            54.070989
+          ],
+          [
+            -4.741348,
+            54.07104
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "The Orchard",
+        "addr:postcode": "IM9 5HB",
+        "addr:street": "Clifton Road North",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954663,
       "geometry": {
         "type": "LineString",
@@ -64298,6 +64572,86 @@
     },
     {
       "type": "Feature",
+      "id": 101954717,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.742134,
+            54.071586
+          ],
+          [
+            -4.742189,
+            54.071523
+          ],
+          [
+            -4.741876,
+            54.071428
+          ],
+          [
+            -4.741895,
+            54.071406
+          ],
+          [
+            -4.741834,
+            54.071388
+          ],
+          [
+            -4.741883,
+            54.071333
+          ],
+          [
+            -4.741848,
+            54.071322
+          ],
+          [
+            -4.741862,
+            54.071306
+          ],
+          [
+            -4.741734,
+            54.071267
+          ],
+          [
+            -4.741603,
+            54.071416
+          ],
+          [
+            -4.741704,
+            54.071447
+          ],
+          [
+            -4.741734,
+            54.071413
+          ],
+          [
+            -4.741823,
+            54.07144
+          ],
+          [
+            -4.741787,
+            54.071481
+          ],
+          [
+            -4.742134,
+            54.071586
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housename": "Applegate",
+        "addr:postcode": "IM9 5HD",
+        "addr:street": "Fistard Road",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:02:06Z",
+        "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101954722,
       "geometry": {
         "type": "LineString",
@@ -64383,6 +64737,46 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-18T20:08:08Z",
         "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101954740,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.73885,
+            54.071183
+          ],
+          [
+            -4.738778,
+            54.071223
+          ],
+          [
+            -4.738694,
+            54.071172
+          ],
+          [
+            -4.738765,
+            54.071131
+          ],
+          [
+            -4.73885,
+            54.071183
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM9 5ET",
+        "addr:street": "St Mary's Avenue",
+        "building": "yes",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "osm_timestamp": "2026-12-27T16:05:12Z",
+        "osm_version": 3
       }
     },
     {
@@ -162355,6 +162749,51 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-19T21:24:14Z",
         "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1146103929,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.732046,
+            54.081938
+          ],
+          [
+            -4.731915,
+            54.08194
+          ],
+          [
+            -4.731912,
+            54.081885
+          ],
+          [
+            -4.732044,
+            54.081883
+          ],
+          [
+            -4.732046,
+            54.081938
+          ]
+        ]
+      },
+      "properties": {
+        "addr:city": "Port St Mary",
+        "addr:country": "IM",
+        "addr:housename": "Cott ny Greiney",
+        "addr:postcode": "IM9 5NF",
+        "addr:street": "Beach Road",
+        "building": "house",
+        "listed_status": "Registered",
+        "ref:registered_building": "7",
+        "roof:material": "thatch",
+        "source:addr:postcode": "Isle of Man Government Companies Registry",
+        "url:registered_building": "https://www.gov.im/media/1381280/rb7-cott-ny-greiney-beach-road-uploaded-301123_compressed.pdf",
+        "wikidata": "Q118188803",
+        "osm_timestamp": "2026-12-27T16:01:26Z",
+        "osm_version": 4
       }
     },
     {

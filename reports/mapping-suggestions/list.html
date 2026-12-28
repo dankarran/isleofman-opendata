@@ -18,7 +18,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,251 suggestions for improving OpenStreetMap from 13 tasks: 4,232 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,243 suggestions for improving OpenStreetMap from 13 tasks: 4,226 can be done from home (armchair mapping) and 3,017 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="../../data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="../../data/gov.im/land-transactions/">land transactions</a>,
@@ -33,13 +33,13 @@
       <thead><tr><th>Task</th><th>Where</th><th class="num">Suggestions</th><th>What it finds</th><th></th></tr></thead>
       <tbody>
       <tr><td><a href="#address-postcode">Add the postcode to an address</a></td><td>Remote</td>
-        <td class="num">1,945</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
+        <td class="num">1,942</td><td>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</td>
         <td><a href="index.html#address-postcode">Map</a> · <a href="tasks/address-postcode.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#address-postcode-check">Check the postcode of an address</a></td><td>Remote</td>
         <td class="num">60</td><td>Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning applications or companies' registered addresses, where neighbours on the street have the datasets' postcode too.</td>
         <td><a href="index.html#address-postcode-check">Map</a> · <a href="tasks/address-postcode-check.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#address-street">Fix the street name of an address</a></td><td>Remote</td>
-        <td class="num">23</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
+        <td class="num">22</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
         <td><a href="index.html#address-street">Map</a> · <a href="tasks/address-street.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#street-name-variant">Check a street name spelt two ways</a></td><td>Remote</td>
         <td class="num">1</td><td>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</td>
@@ -51,13 +51,13 @@
         <td class="num">1,034</td><td>Farms mapped as a <code>place=farm</code> node (often from the 1:25,000 map, which didn't always make clear which buildings a name was for), checked against the farmyards (<code>landuse=farmyard</code>) and the government datasets with addresses: name a farmyard the node is in or next to, draw a farmyard where there's none, add a postcode or a full address found under the farm's name (with or without "Farm") near where the farm is, and draw the buildings in farmyards that have none.</td>
         <td><a href="index.html#farm">Map</a> · <a href="tasks/farm.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#resolve-note">Resolve a note</a></td><td>Remote</td>
-        <td class="num">475</td><td>Open notes left on OpenStreetMap by anyone who spotted something to check or fix (also in the <a href="../openstreetmap-notes/index.html">OpenStreetMap notes</a> report, with all their replies), and nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag, left by a mapper about something they weren't sure of or couldn't finish. The same fixme on features close together is one suggestion. The oldest of each are listed first, as the most likely to have been dealt with but not closed or removed.</td>
+        <td class="num">473</td><td>Open notes left on OpenStreetMap by anyone who spotted something to check or fix (also in the <a href="../openstreetmap-notes/index.html">OpenStreetMap notes</a> report, with all their replies), and nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag, left by a mapper about something they weren't sure of or couldn't finish. The same fixme on features close together is one suggestion. The oldest of each are listed first, as the most likely to have been dealt with but not closed or removed.</td>
         <td><a href="index.html#resolve-note">Map</a> · <a href="tasks/resolve-note.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-signed">Read the Manx name on the street sign</a></td><td>In person</td>
-        <td class="num">38</td><td>Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx name, but with no <code>name:gv</code> yet.</td>
+        <td class="num">39</td><td>Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx name, but with no <code>name:gv</code> yet.</td>
         <td><a href="index.html#manx-name-signed">Map</a> · <a href="tasks/manx-name-signed.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-unknown">Check a street sign for a Manx name</a></td><td>In person</td>
-        <td class="num">1,217</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
+        <td class="num">1,216</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
         <td><a href="index.html#manx-name-unknown">Map</a> · <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-possible">Check a possible Manx place name</a></td><td>Remote</td>
         <td class="num">670</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</td>
@@ -66,7 +66,7 @@
         <td class="num">953</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>), or in the grounds of a school, shop, sports centre, campsite, quarry or other such site.</td>
         <td><a href="index.html#rural-building">Map</a> · <a href="tasks/rural-building.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#urban-house-numbers">Add house numbers or names along a street</a></td><td>In person</td>
-        <td class="num">764</td><td>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first. Each says how far the numbers go at least, from the addresses of companies, planning applications and land transactions. Where those only have house names, it's to check the names instead, and streets with neither are left out.</td>
+        <td class="num">762</td><td>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first. Each says how far the numbers go at least, from the addresses of companies, planning applications and land transactions. Where those only have house names, it's to check the names instead, and streets with neither are left out.</td>
         <td><a href="index.html#urban-house-numbers">Map</a> · <a href="tasks/urban-house-numbers.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#construction-site">Check how a construction site is getting on</a></td><td>In person</td>
         <td class="num">47</td><td>Areas mapped as <code>landuse=construction</code>, which need updating once the work is finished: any whose <code>opening_date</code> has passed first, then those that haven't been edited or checked (<code>check_date</code>) for longest.</td>
@@ -77,9 +77,9 @@
     <h2 id="address-postcode">Add the postcode to an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>OpenStreetMap addresses with no <code>addr:postcode</code> that match the address of a land transaction, a planning application or a company's registered address, near features that already have that postcode (or, for a postcode not yet mapped, others in its sector).</p>
     <ul class="muted"><li>New postcode: This postcode isn't in OpenStreetMap yet, so adding it puts it on the map. The confidence is from how close others in the same sector are, and whether neighbours are matched to it too.</li><li>High confidence: Other features with this postcode, or neighbours matched to it too, are close by, so it's likely to be right.</li><li>Conflicting postcodes: The datasets disagree about this postcode, so check another source before adding one.</li></ul><p class="muted">Check the address matches, then add <code>addr:postcode</code>, with <code>source:addr:postcode</code> naming the dataset. <code>addr:city</code> and <code>addr:country</code> are included where it doesn't have them: the town is the one its neighbours have, or failing that the one in the dataset.</p>
-    <p>1,945 suggestions · <a href="index.html#address-postcode">Map</a> ·
+    <p>1,942 suggestions · <a href="index.html#address-postcode">Map</a> ·
       <a href="tasks/address-postcode.geojson">GeoJSON</a></p>
-    <p>High confidence: 1,852 (69 new postcode) · Medium confidence: 33 (22 new postcode) · Low confidence: 18 (13 new postcode) · Conflicting postcodes: 42</p>
+    <p>High confidence: 1,851 (76 new postcode) · Medium confidence: 31 (20 new postcode) · Low confidence: 18 (13 new postcode) · Conflicting postcodes: 42</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -93,6 +93,11 @@
         <td>1, Cronk Y Berry</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM2 6EX</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM2 6EX isn&#x27;t in OpenStreetMap yet; 81 m from one in IM2 6E.</td>
         <td>Land transaction: Completed 04 Mar 2011 <span class="muted">Plot Of Land Adjoining, 1 Cronk Y Berry, Douglas, IM2 6EX</span></td><td><a href="https://www.openstreetmap.org/node/13733575722">node 13733575722</a></td>
+      </tr>
+      <tr>
+        <td>1, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 20 m from one in IM9 5E.</td>
+        <td>Land transaction: Completed 14 Nov 2006 <span class="muted">1 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523394699">node 14523394699</a></td>
       </tr>
       <tr>
         <td>1, Sydney Street</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 3JB</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -180,6 +185,11 @@
         <td>Land transaction: Completed 17 Jan 2023 <span class="muted">19 Factory Lane, Peel, IM5 1NA</span></td><td><a href="https://www.openstreetmap.org/way/147183475">way 147183475</a></td>
       </tr>
       <tr>
+        <td>2, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 28 m from one in IM9 5E.</td>
+        <td>Land transaction: Completed 03 Aug 2020 <span class="muted">2 Endfield Avenue, Port St Mary, IM9 5EW</span><br>Land transaction: Completed 20 Dec 2021 <span class="muted">Armolia, 2 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523408306">node 14523408306</a></td>
+      </tr>
+      <tr>
         <td>2, Sydney Street</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 3JB</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3JB isn&#x27;t in OpenStreetMap yet; 83 m from one in IM1 3J.</td>
         <td>Land transaction: Completed 13 Oct 2017 <span class="muted">2 Sydney Street, Douglas, IM1 3JB</span></td><td><a href="https://www.openstreetmap.org/way/1465372883">way 1465372883</a></td>
@@ -255,6 +265,11 @@
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=elMHJwcu4jhMU91%2bAD%2fYTA%3d%3d">KITCHEN WRAPS IOM</a> <span class="muted">3 DALTON STREET, DOUGLAS, IM1 3JT</span></td><td><a href="https://www.openstreetmap.org/way/1465374910">way 1465374910</a></td>
       </tr>
       <tr>
+        <td>3, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 38 m from one in IM9 5E.</td>
+        <td>Land transaction: Completed 12 Jun 2025 <span class="muted">Auden, 3 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14524286146">node 14524286146</a></td>
+      </tr>
+      <tr>
         <td>3, Windsor Court</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 3JA</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3JA isn&#x27;t in OpenStreetMap yet; 63 m from one in IM1 3J.</td>
         <td>Land transaction: Completed 11 Sep 2019 <span class="muted">3 Windsor Court, Windsor Road, Douglas, IM1 3JA</span><br>Land transaction: Completed 28 Sep 2019 <span class="muted">Shared Area In Relation To, 3 Windsor Court, Windsor Road, Douglas, IM1 3JA</span></td><td><a href="https://www.openstreetmap.org/node/14163539284">node 14163539284</a></td>
@@ -310,6 +325,11 @@
         <td>Land transaction: Completed 22 Jul 2016 <span class="muted">5 Dalton Street, Douglas, IM1 3JT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=CMOi%2fS58OnitmHm97Slbgg%3d%3d">R.J.D. CARPENTRY I.O.M</a> <span class="muted">5 Dalton Street, Douglas, IM1 3JT</span></td><td><a href="https://www.openstreetmap.org/way/1465374911">way 1465374911</a></td>
       </tr>
       <tr>
+        <td>5, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 25 m from one in IM9 5E.</td>
+        <td>Land transaction: Completed 08 Jan 2013 <span class="muted">5 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523408308">node 14523408308</a></td>
+      </tr>
+      <tr>
         <td>5, Sydney Street</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 3JB</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM1 3JB isn&#x27;t in OpenStreetMap yet; 67 m from one in IM1 3J.</td>
         <td>Land transaction: Completed 12 Nov 2015 <span class="muted">5 Sydney Street, Douglas, IM1 3JB</span></td><td><a href="https://www.openstreetmap.org/way/1154142832">way 1154142832</a></td>
@@ -360,11 +380,6 @@
         <td>Land transaction: Completed 03 Jul 2025 <span class="muted">Norwood, 9 Windsor Road, Douglas, IM1 3LD</span></td><td><a href="https://www.openstreetmap.org/way/1154142815">way 1154142815</a></td>
       </tr>
       <tr>
-        <td>Applegate, Fistard Road</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5HD</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. IM9 5HD isn&#x27;t in OpenStreetMap yet; 117 m from one in IM9 5H.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=BYdSNZwd0w4P7%2fxKtKtZNw%3d%3d">Anda Properties Limited</a> <span class="muted">Applegate, Fistard Road, Port St Mary, IM9 5HD</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=ziD3UZQvBN1oquGKzzEsMg%3d%3d">Danton Holdings Limited</a> <span class="muted">Applegate, Fistard Road, Port St Mary, IM9 5HD</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2fDHDr361tmPhocKpm34%2bfA%3d%3d">JAMES PROPERTY HOLDING LIMITED</a> <span class="muted">APPLEGATE, FISTARD ROAD, FISTARD, PORT ST. MARY, IM9 5HD</span></td><td><a href="https://www.openstreetmap.org/way/101954717">way 101954717</a></td>
-      </tr>
-      <tr>
         <td>Barnston Cottage, Glen Road, Laxey</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 36 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 08 Jun 2026 <span class="muted">Barnston Cottage, Glen Road, Laxey, IM4 7AJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rL6Zg2aFdAH0IhxXbeuI6w%3d%3d">STUDIO MIKLA</a> <span class="muted">BARNSTON COTTAGE, GLEN ROAD, LAXEY, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533719">way 1199533719</a></td>
@@ -373,6 +388,16 @@
         <td>Barnston House, Glen Road</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>addr:city=Laxey</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 46 m from one in IM4 7A.</td>
         <td>Land transaction: Completed 31 Aug 2016 <span class="muted">Barnston House, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533720">way 1199533720</a></td>
+      </tr>
+      <tr>
+        <td>Beulah, Fistard Road</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5HE</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 5HE isn&#x27;t in OpenStreetMap yet; 78 m from one in IM9 5H.</td>
+        <td>Land transaction: Completed 03 Mar 2025 <span class="muted">Beulah, Fistard Road, Port St Mary, IM9 5HE</span></td><td><a href="https://www.openstreetmap.org/way/101954760">way 101954760</a></td>
+      </tr>
+      <tr>
+        <td>Brookgreen, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>Matched on house name. IM9 5EW isn&#x27;t in OpenStreetMap yet; 56 m from one in IM9 5E.</td>
+        <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=T9VI9JIPI1400">26/00082/B</a> <span class="muted">Brookgreen Endfield Avenue Port St Mary IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/way/101881715">way 101881715</a></td>
       </tr>
       <tr>
         <td>Burnside, Glen Road, Laxey</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -385,7 +410,7 @@
         <td>Land transaction: Completed 08 Apr 2025 <span class="muted">1 Daisy Bank, Cronk Road, Port St Mary, IM9 5AS</span></td><td><a href="https://www.openstreetmap.org/node/14519261002">node 14519261002</a></td>
       </tr>
       <tr>
-        <td>Dreswick, Linden Avenue</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5ER</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Dreswick, Linden Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5ER</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM9 5ER isn&#x27;t in OpenStreetMap yet; 31 m from one in IM9 5E.</td>
         <td>Land transaction: Completed 28 Jul 2022 <span class="muted">Dreswick, Linden Avenue, Port St Mary, IM9 5ER</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=STU44YIPK8H00">25/90338/B</a> <span class="muted">Dreswick Linden Avenue Port St Mary IM9 5ER</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=gQZUbZhfGiTrwjKEZ%2bfflA%3d%3d">Danny Shimmin Projects Limited</a> <span class="muted">DRESWICK, LINDEN AVENUE, PORT ST. MARY, IM9 5ER</span></td><td><a href="https://www.openstreetmap.org/way/101954568">way 101954568</a></td>
       </tr>
@@ -410,9 +435,24 @@
         <td>Land transaction: Completed 20 May 2025 <span class="muted">Gumtree Cottage, 2 Osborne Cottages, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533731">way 1199533731</a></td>
       </tr>
       <tr>
+        <td>Linden Lea, Linden Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5ER</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
+        <td>Matched on house name. IM9 5ER isn&#x27;t in OpenStreetMap yet; 83 m from one in IM9 5E.</td>
+        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=4R8981uEEejxRBsKL5HpdQ%3d%3d">IOM REPERTORY THEATRE COMPANY (IOM REP)</a> <span class="muted">Linden Lea, Linden Avenue, Port St Mary, IM9 5ER</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=cnIsXtrx2pFp%2btQQM1XRlw%3d%3d">SAPPSUMA (IOM)</a> <span class="muted">Linden Lea, Linden Avenue, Port St Mary, IM9 5ER</span></td><td><a href="https://www.openstreetmap.org/way/101881723">way 101881723</a></td>
+      </tr>
+      <tr>
+        <td>Radleigh, Fistard Road</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5HE</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 5HE isn&#x27;t in OpenStreetMap yet; 75 m from one in IM9 5H.</td>
+        <td>Land transaction: Completed 30 Aug 2022 <span class="muted">Radleigh, Fistard Road, Port St Mary, IM9 5HE</span></td><td><a href="https://www.openstreetmap.org/way/101954610">way 101954610</a></td>
+      </tr>
+      <tr>
         <td>Shearwater, 5, Perwick Bay, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5PD</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 5PD isn&#x27;t in OpenStreetMap yet; 79 m from one in IM9 5P.</td>
         <td>Land transaction: Completed 27 Mar 2019 <span class="muted">Perwick House, 5 Perwick Bay, Port St Mary, IM9 5PD</span></td><td><a href="https://www.openstreetmap.org/way/102283086">way 102283086</a></td>
+      </tr>
+      <tr>
+        <td>Sunrise, Linden Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5ER</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. IM9 5ER isn&#x27;t in OpenStreetMap yet; 49 m from one in IM9 5E.</td>
+        <td>Land transaction: Completed 04 Feb 2021 <span class="muted">Sunrise, Linden Avenue, Port St Mary, IM9 5ER</span></td><td><a href="https://www.openstreetmap.org/way/101954704">way 101954704</a></td>
       </tr>
       <tr>
         <td>Trafalgar House, 25, Nelson Street, Douglas</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 2AN</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
@@ -423,11 +463,6 @@
         <td>Tynwald Court , Tynwald Street, Douglas</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM1 1BH</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. IM1 1BH isn&#x27;t in OpenStreetMap yet; 31 m from one in IM1 1B.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=8njBjxEvg04uxJ5BRX9XhQ%3d%3d">Studio 5</a> <span class="muted">FLAT 1, TYNWALD COURT, TYNWALD STREET, DOUGLAS, IM1 1BH</span></td><td><a href="https://www.openstreetmap.org/way/82674340">way 82674340</a></td>
-      </tr>
-      <tr>
-        <td>Willoughby, Fistard Road</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5HD</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 5HD isn&#x27;t in OpenStreetMap yet; 102 m from one in IM9 5H.</td>
-        <td>Land transaction: Completed 19 Nov 2026 <span class="muted">Willoughby, Fistard Road, Port St Mary, IM9 5HD</span></td><td><a href="https://www.openstreetmap.org/way/101954789">way 101954789</a></td>
       </tr>
       <tr>
         <td>1 Clifton Terrace, Ballaquayle Road</td><td>High confidence</td><td><code>addr:postcode=IM2 3HU</code><br><code>addr:city=Douglas</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -561,18 +596,13 @@
       </tr>
       <tr>
         <td>1, Kallow Point Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EJ</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. 40 m from a feature with IM9 5EJ.</td>
+        <td>Matched on house number. 43 m from a feature with IM9 5EJ.</td>
         <td>Land transaction: Completed 14 Jan 2008 <span class="muted">1 Kallow Point Road, Port St Mary, IM9 5EJ</span></td><td><a href="https://www.openstreetmap.org/way/101959620">way 101959620</a></td>
       </tr>
       <tr>
         <td>1, Kitterland Lane</td><td>High confidence</td><td><code>addr:postcode=IM9 6DX</code><br><code>addr:city=Port Erin</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. 40 m from a feature with IM9 6DX. Check the town, as it&#x27;s only from the dataset.</td>
         <td>Land transaction: Completed 22 Jun 2017 <span class="muted">1 Kitterland Lane, Port Erin, IM9 6DX</span></td><td><a href="https://www.openstreetmap.org/way/1489462345">way 1489462345</a></td>
-      </tr>
-      <tr>
-        <td>1, Loch Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EB</code><br><code>addr:city=Port Saint Mary</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. 0 m from a feature with IM9 5EB.</td>
-        <td>Land transaction: Completed 20 Aug 2025 <span class="muted">Braeside, 1 Loch Road, Port St Mary, IM9 5EB</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=BTwg6NSFqEdNy44banzxzQ%3d%3d">The Boathouse Port St Mary</a> <span class="muted">1 Loch Road, Port St Mary, IM9 5EB</span></td><td><a href="https://www.openstreetmap.org/way/101875109">way 101875109</a></td>
       </tr>
       <tr>
         <td>1, Loch Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EB</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -2810,11 +2840,6 @@
         <td>Land transaction: Completed 23 Dec 2009 <span class="muted">Hollycot, 2 Springfield Terrace, Higher Foxdale, IM4 3HG</span></td><td><a href="https://www.openstreetmap.org/way/217428500">way 217428500</a></td>
       </tr>
       <tr>
-        <td>2, St Mary&#x27;s Avenue, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5ET</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. 36 m from a feature with IM9 5ET.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=HkKJUYsIK6r%2fhaOlOqOIHw%3d%3d">Perfectly Polished Cleaning Services</a> <span class="muted">2 ST MARY&#x27;S AVENUE, PORT ST MARY, IM9 5ET</span></td><td><a href="https://www.openstreetmap.org/way/101954740">way 101954740</a></td>
-      </tr>
-      <tr>
         <td>2, Station Court, Castletown</td><td>High confidence</td><td><code>addr:postcode=IM9 1DZ</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. 59 m from a feature with IM9 1DZ.</td>
         <td>Land transaction: Completed 27 Mar 2023 <span class="muted">2 Station Court, The Meadows, Castletown, IM9 1DZ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rVlzOqjEdlURAb%2bms6tplw%3d%3d">Make IT Global Limited</a> <span class="muted">2 STATION COURT, THE MEADOWS, CASTLETOWN, IM9 1DZ</span></td><td><a href="https://www.openstreetmap.org/way/1145694254">way 1145694254</a></td>
@@ -4131,7 +4156,7 @@
       </tr>
       <tr>
         <td>3, Kallow Point Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EJ</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. 44 m from a feature with IM9 5EJ.</td>
+        <td>Matched on house number. 48 m from a feature with IM9 5EJ.</td>
         <td>Land transaction: Completed 20 Aug 2026 <span class="muted">3 Kallow Point Road, Port St Mary, IM9 5EJ</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=THYK20IPM8R00">26/00668/B</a> <span class="muted">3 Kallow Point Road Port St Mary IM9 5EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=3bKqBVHnyDUy4yRWbbGvpA%3d%3d">DIGITAL SATELLITE SERVICES LIMITED</a> <span class="muted">3 CALLOW POINT ROAD, PORT ST. MARY, IM9 5EJ</span></td><td><a href="https://www.openstreetmap.org/way/101959633">way 101959633</a></td>
       </tr>
       <tr>
@@ -5691,7 +5716,7 @@
       </tr>
       <tr>
         <td>5, Kallow Point Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EJ</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house number. 55 m from a feature with IM9 5EJ.</td>
+        <td>Matched on house number. 59 m from a feature with IM9 5EJ.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=7lBnA4A7yt9AwTaUoJRg%2bQ%3d%3d">HOUNDS HYDRO LTD</a> <span class="muted">5 KALLOW POINT ROAD, PORT ST MARY, IM9 5EJ</span></td><td><a href="https://www.openstreetmap.org/way/101959617">way 101959617</a></td>
       </tr>
       <tr>
@@ -7846,7 +7871,7 @@
       </tr>
       <tr>
         <td>Avia, Fistard Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5HF</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 58 m from a feature with IM9 5HF.</td>
+        <td>Matched on house name. 20 m from a feature with IM9 5HF.</td>
         <td>Land transaction: Completed 13 Sep 2012 <span class="muted">Avia, Fistard Road, Port St Mary, IM9 5HF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=yh876MgSb19UvSpHgXv9jA%3d%3d">BREITHORN LTD.</a> <span class="muted">AVIA, FISTARD ROAD, PORT ST MARY, IM9 5HF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Q%2b2sYT2GVloFlzPsNeldaw%3d%3d">Evrensel Gold Services Ltd</a> <span class="muted">AVIA, FISTARD ROAD, FISTARD, PORT ST. MARY, IM9 5HF</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=IhUj3aqqgEm2VcShAKBoRA%3d%3d">Rogers Services Limited</a> <span class="muted">AVIA, FISTARD ROAD, FISTARD, PORT ST. MARY, IM9 5HF</span></td><td><a href="https://www.openstreetmap.org/way/101954695">way 101954695</a></td>
       </tr>
       <tr>
@@ -8081,7 +8106,7 @@
       </tr>
       <tr>
         <td>Conamur, Athol Street, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5DS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 33 m from a feature with IM9 5DS.</td>
+        <td>Matched on house name. 5 m from a feature with IM9 5DS.</td>
         <td>Land transaction: Completed 22 Mar 2024 <span class="muted">Conamur, Athol Street, Port St Mary, IM9 5DS</span></td><td><a href="https://www.openstreetmap.org/way/1115558648">way 1115558648</a></td>
       </tr>
       <tr>
@@ -8105,16 +8130,6 @@
         <td>Land transaction: Completed 30 Sep 2024 <span class="muted">Corvette, Glen Road, Laxey, IM4 7AP</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=rymrxCyLPTzT7UO5OvpnzA%3d%3d">Isle of Box Limited</a> <span class="muted">CORVETTE, 2 GLEN ROAD, LAXEY, IM4 7AP</span></td><td><a href="https://www.openstreetmap.org/way/1126205374">way 1126205374</a></td>
       </tr>
       <tr>
-        <td>Cott ny Greiney, Beach Road, Port St Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5NF</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 72 m from a feature with IM9 5NF.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=1X39Icg7O2vrufuOcL5eIQ%3d%3d">Mental Health Building Blocks</a> <span class="muted">COTT NY GREINEY, BEACH ROAD, PORT ST MARY, IM9 5NF</span></td><td><a href="https://www.openstreetmap.org/way/1146103929">way 1146103929</a></td>
-      </tr>
-      <tr>
-        <td>Craiglands, Queens Road, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5EN</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 33 m from a feature with IM9 5EN.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=BSpRLVaAKSMptVFUpHISnQ%3d%3d">Denwood Limited</a> <span class="muted">CRAIGLANDS, QUEENS ROAD, PORT ST. MARY, IM9 5EN</span></td><td><a href="https://www.openstreetmap.org/way/101878299">way 101878299</a></td>
-      </tr>
-      <tr>
         <td>Cree Jeig, 13, Albany Road, Peel</td><td>High confidence</td><td><code>addr:postcode=IM5 1JS</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. 12 m from a feature with IM5 1JS.</td>
         <td>Land transaction: Completed 18 Jan 2005 <span class="muted">13 Albany Road, Peel, IM5 1JS</span></td><td><a href="https://www.openstreetmap.org/way/147860319">way 147860319</a></td>
@@ -8126,7 +8141,7 @@
       </tr>
       <tr>
         <td>Crofton, Athol Street, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5DS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 35 m from a feature with IM9 5DS.</td>
+        <td>Matched on house name. 16 m from a feature with IM9 5DS.</td>
         <td>Land transaction: Completed 21 Oct 2014 <span class="muted">Crofton, Athol Street, Port St Mary, IM9 5DS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=jY3PUynOyKMlOw5VwdOt1Q%3d%3d">Manx Time - Clock Repairs</a> <span class="muted">CROFTON, ATHOL STREET, PORT ST MARY, IM9 5DS</span></td><td><a href="https://www.openstreetmap.org/way/101784711">way 101784711</a></td>
       </tr>
       <tr>
@@ -8246,7 +8261,7 @@
       </tr>
       <tr>
         <td>Galean, Athol Street, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5DS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 38 m from a feature with IM9 5DS.</td>
+        <td>Matched on house name. 10 m from a feature with IM9 5DS.</td>
         <td>Land transaction: Completed 27 Jun 2023 <span class="muted">Galean, Athol Street, Port St Mary, IM9 5DS</span></td><td><a href="https://www.openstreetmap.org/way/101784735">way 101784735</a></td>
       </tr>
       <tr>
@@ -8361,7 +8376,7 @@
       </tr>
       <tr>
         <td>Harbour View, Athol Street, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5DS</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 29 m from a feature with IM9 5DS.</td>
+        <td>Matched on house name. 23 m from a feature with IM9 5DS.</td>
         <td>Land transaction: Completed 09 Jan 2018 <span class="muted">Harbour View, Athol Street, Port St Mary, IM9 5DS</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=Iyd8Q21nbhN8aZLkmk734w%3d%3d">Henderson Property Management</a> <span class="muted">HARBOUR VIEW, ATHOL STREET, PORT ST. MARY, IM9 5DS</span></td><td><a href="https://www.openstreetmap.org/way/101784703">way 101784703</a></td>
       </tr>
       <tr>
@@ -8381,7 +8396,7 @@
       </tr>
       <tr>
         <td>Heatherlea, Clifton Road North, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5HB</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 60 m from a feature with IM9 5HB.</td>
+        <td>Matched on house name. 52 m from a feature with IM9 5HB.</td>
         <td>Land transaction: Completed 22 Oct 2021 <span class="muted">Heatherlea, Clifton Road North, Port St Mary, IM9 5HB</span></td><td><a href="https://www.openstreetmap.org/way/101954591">way 101954591</a></td>
       </tr>
       <tr>
@@ -8473,11 +8488,6 @@
         <td>Kelburn, Douglas Road, Ballasalla</td><td>High confidence</td><td><code>addr:postcode=IM9 2ER</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. 114 m from a feature with IM9 2ER.</td>
         <td>Land transaction: Completed 12 Oct 2018 <span class="muted">Kelburn, Douglas Road, Ballasalla, IM9 2ER</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=OhGSbvxzWRDod9Dkkb187w%3d%3d">HYDRO-PRO LIMITED</a> <span class="muted">Kelburn, Douglas Road, Ballasalla, IM9 2ER</span></td><td><a href="https://www.openstreetmap.org/way/956432790">way 956432790</a></td>
-      </tr>
-      <tr>
-        <td>Kenavo, Queens Road, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5EP</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 39 m from a feature with IM9 5EP.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xsjHat048kd1119B%2fl35lA%3d%3d">KALLOW POINT SEAFOODS</a> <span class="muted">Kenavo, Queens Road, Port St. Mary, IM9 5EP</span></td><td><a href="https://www.openstreetmap.org/way/101875047">way 101875047</a></td>
       </tr>
       <tr>
         <td>Keristal, 69, Port-E-Chee-Avenue, Douglas</td><td>High confidence</td><td><code>addr:postcode=IM2 5EU</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -8576,7 +8586,7 @@
       </tr>
       <tr>
         <td>Mayfield, Kallow Point Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EJ</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 55 m from a feature with IM9 5EJ.</td>
+        <td>Matched on house name. 54 m from a feature with IM9 5EJ.</td>
         <td>Land transaction: Completed 08 Sep 2015 <span class="muted">Mayfield, Kallow Point Road, Port St Mary, IM9 5EJ</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2bjxdeKBGZkGarUeJx8R7Dw%3d%3d">Bulldog and the Rose Limited</a> <span class="muted">MAYFIELD, KALLOW POINT ROAD, PORT ST. MARY, IM9 5EJ</span></td><td><a href="https://www.openstreetmap.org/way/101878252">way 101878252</a></td>
       </tr>
       <tr>
@@ -8761,7 +8771,7 @@
       </tr>
       <tr>
         <td>Rivelio, 9, Kallow Point Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EJ</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house number. 78 m from a feature with IM9 5EJ.</td>
+        <td>Matched on house number. 82 m from a feature with IM9 5EJ.</td>
         <td>Land transaction: Completed 19 Jun 2025 <span class="muted">Rivelin, 9 Kallow Point Road, Port St Mary, IM9 5EJ</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SQUH5XIPJ9C00">25/90105/B</a> <span class="muted">Rivelin 9 Kallow Point Road Port St Mary IM9 5EJ</span></td><td><a href="https://www.openstreetmap.org/way/101959661">way 101959661</a></td>
       </tr>
       <tr>
@@ -8773,11 +8783,6 @@
         <td>Riverside, Glen Road</td><td>High confidence</td><td><code>addr:postcode=IM4 7AN</code><br><code>addr:city=Laxey</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. 20 m from a feature with IM4 7AN.</td>
         <td>Land transaction: Completed 30 Jul 2026 <span class="muted">Riverside, Glen Road, Laxey, IM4 7AN</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=TB9I9XIPIPA00">26/00163/B</a> <span class="muted">Riverside Glen Road Laxey IM4 7AN</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=ghSZvZ6a4W6wbOVyG8PkCg%3d%3d">Diverse Minds Coaching By Sue Powell</a> <span class="muted">RIVERSIDE, GLEN ROAD, LAXEY, IM4 7AN</span></td><td><a href="https://www.openstreetmap.org/way/1199533717">way 1199533717</a></td>
-      </tr>
-      <tr>
-        <td>Rocklands, Bay View Road, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5AQ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 42 m from a feature with IM9 5AQ.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=trO6MExcZUp8OLGY%2f6%2fYHQ%3d%3d">BIGGER PICTURE PEOPLE</a> <span class="muted">ROCKLANDS, BAY VIEW ROAD, PORT ST. MARY, IM9 5AQ</span></td><td><a href="https://www.openstreetmap.org/way/101790141">way 101790141</a></td>
       </tr>
       <tr>
         <td>Rose Cottage, Rhencullen, Kirk Michael</td><td>High confidence</td><td><code>addr:postcode=IM6 2HA</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -8871,7 +8876,7 @@
       </tr>
       <tr>
         <td>Seaward, Fistard Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5HF</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. 73 m from a feature with IM9 5HF.</td>
+        <td>Matched on house name. 6 m from a feature with IM9 5HF.</td>
         <td>Land transaction: Completed 30 Jun 2016 <span class="muted">Seaward, Fistard Road, Port St Mary, IM9 5HF</span></td><td><a href="https://www.openstreetmap.org/node/14523408301">node 14523408301</a></td>
       </tr>
       <tr>
@@ -9050,11 +9055,6 @@
         <td>Land transaction: Completed 24 Sep 2021 <span class="muted">The Old Coach House, Parliament Square, Castletown, IM9 1LD</span></td><td><a href="https://www.openstreetmap.org/way/1013187022">way 1013187022</a></td>
       </tr>
       <tr>
-        <td>The Old Paint Shop, Athol Street, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5DS</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 28 m from a feature with IM9 5DS.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=VqjPosWtQUp4QFPghcmeeg%3d%3d">Jak Martin Physiotherapy &amp; Wellbeing</a> <span class="muted">THE OLD PAINT SHOP, CONA MUR, ATHOL STREET, PORT ST. MARY, IM9 5DS</span></td><td><a href="https://www.openstreetmap.org/way/101784709">way 101784709</a></td>
-      </tr>
-      <tr>
         <td>The Old Police Station, New Road, Laxey</td><td>High confidence</td><td><code>addr:postcode=IM4 7BG</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. 91 m from a feature with IM4 7BG.</td>
         <td>Land transaction: Completed 06 Aug 2008 <span class="muted">The Old Police Station, 23 New Road, Laxey, IM4 7BG</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=xPwMhqESJ6bk4SRvKNatFg%3d%3d">FIBARO</a> <span class="muted">THE OLD POLICE STATION, 23 NEW ROAD, LAXEY, IM4 7BG</span></td><td><a href="https://www.openstreetmap.org/way/1126112640">way 1126112640</a></td>
@@ -9068,11 +9068,6 @@
         <td>The Old Vicarage, Church Road, Santon</td><td>High confidence</td><td><code>addr:postcode=IM4 1EZ</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. 121 m from a feature with IM4 1EZ.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=XNho2UHGBLBCY%2bAU3Zcfcw%3d%3d">IRIDESCENT-ANGEL</a> <span class="muted">THE OLD VICARAGE, CHURCH ROAD, SANTON, IM4 1EZ</span></td><td><a href="https://www.openstreetmap.org/way/1098901465">way 1098901465</a></td>
-      </tr>
-      <tr>
-        <td>The Orchard, Clifton Road North, Port Saint Mary</td><td>High confidence</td><td><code>addr:postcode=IM9 5HB</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 88 m from a feature with IM9 5HB.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=BfLWV3s4ILQCnRLnuRe%2fSg%3d%3d">Padgate Limited</a> <span class="muted">THE ORCHARD, CLIFTON ROAD NORTH, PORT ST. MARY, IM9 5HB</span></td><td><a href="https://www.openstreetmap.org/way/101954644">way 101954644</a></td>
       </tr>
       <tr>
         <td>The Ropewalk, College Green, Castletown</td><td>High confidence</td><td><code>addr:postcode=IM9 1BE</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -9193,11 +9188,6 @@
         <td>Transport Headquarters, Bank&#x27;s Circus, Douglas</td><td>High confidence</td><td><code>addr:postcode=IM1 5PT</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. 0 m from a feature with IM1 5PT.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=bQ0nGSvh8sfd%2f6pVIEi1Jw%3d%3d">BLOW AWAY THE COBWEBS</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=RWLaK97CLAE9Ye2QWUBzxg%3d%3d">BUS VANNIN</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=5DChY41KAuLJos0%2fo%2br1DA%3d%3d">ISLE OF MAN HERITAGE RAILWAYS</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=QgwR6bnsQHQpgcIbdwXgqg%3d%3d">ISLE OF MAN STEAM RAILWAYS</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=wb13VhnQq%2b3Rsd7ToVo6%2fA%3d%3d">LAXEY STATION CAFE</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=%2b3sBmKAarGOcxKHkjFnt1A%3d%3d">PIE IN THE SKY</a> <span class="muted">Transport Headquarters, Banks Circus, Douglas, IM1 5PT</span><br><span class="muted">and 6 more</span></td><td><a href="https://www.openstreetmap.org/way/59384735">way 59384735</a></td>
-      </tr>
-      <tr>
-        <td>Tresco, Fistard Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5HF</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
-        <td>Matched on house name. 78 m from a feature with IM9 5HF.</td>
-        <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=ZoEFin%2bQerId5b0cAStLVw%3d%3d">ACCESS NETWORK SERVICES</a> <span class="muted">TRESCO, FISTARD ROAD, FISTARD, PORT ST. MARY, IM9 5HF</span></td><td><a href="https://www.openstreetmap.org/node/14523408303">node 14523408303</a></td>
       </tr>
       <tr>
         <td>Troodos, 32, Mill Street, Castletown</td><td>High confidence</td><td><code>addr:postcode=IM9 1AG</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
@@ -9335,6 +9325,11 @@
         <td>Land transaction: Completed 23 May 2019 <span class="muted">Westway, Lazy Hill, Peel Road, Douglas, IM1 4NN</span></td><td><a href="https://www.openstreetmap.org/way/82466850">way 82466850</a></td>
       </tr>
       <tr>
+        <td>Willoughby, Fistard Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5HD</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>Matched on house name. 39 m from a feature with IM9 5HD.</td>
+        <td>Land transaction: Completed 19 Nov 2026 <span class="muted">Willoughby, Fistard Road, Port St Mary, IM9 5HD</span></td><td><a href="https://www.openstreetmap.org/way/101954789">way 101954789</a></td>
+      </tr>
+      <tr>
         <td>Windy Rig, Clifton Road</td><td>High confidence</td><td><code>addr:postcode=IM9 5EL</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Companies Registry</code></td>
         <td>Matched on house name. 235 m from a feature with IM9 5EL.</td>
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=o3hw1w3w5xPMONvUlOzNuA%3d%3d">RROCH LIMITED</a> <span class="muted">WINDY RIG, CLIFTON ROAD, PORT ST MARY, IM9 5EL</span></td><td><a href="https://www.openstreetmap.org/way/101959604">way 101959604</a></td>
@@ -9390,11 +9385,6 @@
         <td>Land transaction: Completed 30 Jul 2008 <span class="muted">Ballaveen, Croit E Caley, Colby, IM9 4AR</span></td><td><a href="https://www.openstreetmap.org/way/105051029">way 105051029</a></td>
       </tr>
       <tr>
-        <td>Beulah, Fistard Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 5HE</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 5HE isn&#x27;t in OpenStreetMap yet; 182 m from one in IM9 5H.</td>
-        <td>Land transaction: Completed 03 Mar 2025 <span class="muted">Beulah, Fistard Road, Port St Mary, IM9 5HE</span></td><td><a href="https://www.openstreetmap.org/way/101954760">way 101954760</a></td>
-      </tr>
-      <tr>
         <td>Carnanes, Station Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 5BF</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house name. IM9 5BF isn&#x27;t in OpenStreetMap yet; 166 m from one in IM9 5B.</td>
         <td>Land transaction: Completed 27 Jan 2021 <span class="muted">Carnanes, Station Road, Port St Mary, IM9 5BF</span></td><td><a href="https://www.openstreetmap.org/way/101799783">way 101799783</a></td>
@@ -9428,11 +9418,6 @@
         <td>Palm Lea, Glen Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM4 7AJ</code><br><code>addr:city=Laxey</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
         <td>Matched on house name. IM4 7AJ isn&#x27;t in OpenStreetMap yet; 41 m from one in IM4 7A. Also given: IM4 7AU (1), against 2 for IM4 7AJ.</td>
         <td>Land transaction: Completed 23 Apr 2025 <span class="muted">Palm Lea, Glen Road, Laxey, IM4 7AU</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=SR49WTIPJCH00">25/90126/B</a> <span class="muted">Palm Lea Glen Road Laxey IM4 7AJ</span><br>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=STOPOOIPK6D00">25/90323/MCH</a> <span class="muted">Palm Lea Glen Road Laxey IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533727">way 1199533727</a></td>
-      </tr>
-      <tr>
-        <td>Radleigh, Fistard Road</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM9 5HE</code><br><code>addr:city=Port Saint Mary</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
-        <td>Matched on house name. IM9 5HE isn&#x27;t in OpenStreetMap yet; 174 m from one in IM9 5H.</td>
-        <td>Land transaction: Completed 30 Aug 2022 <span class="muted">Radleigh, Fistard Road, Port St Mary, IM9 5HE</span></td><td><a href="https://www.openstreetmap.org/way/101954610">way 101954610</a></td>
       </tr>
       <tr>
         <td>Thorny Cottage, Thorny Road, Douglas</td><td>Medium confidence, new postcode</td><td><code>addr:postcode=IM2 5EA</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
@@ -10126,9 +10111,9 @@
     <h2 id="address-street">Fix the street name of an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</p>
     <ul class="muted"><li>Nearly matches a street nearby: The street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, once you're sure it's the same street.</li><li>No street of that name nearby: The street may be unmapped, unnamed or named differently, or the address may be wrong: check imagery or other sources.</li><li>No street given: Add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.</li></ul>
-    <p>23 suggestions · <a href="index.html#address-street">Map</a> ·
+    <p>22 suggestions · <a href="index.html#address-street">Map</a> ·
       <a href="tasks/address-street.geojson">GeoJSON</a></p>
-    <p>Nearly matches a street nearby: 0 · No street of that name nearby: 8 · No street given: 15</p>
+    <p>Nearly matches a street nearby: 0 · No street of that name nearby: 8 · No street given: 14</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -10192,11 +10177,6 @@
         <td>3 addresses near Victoria Avenue with no street</td><td>No street given</td><td></td>
         <td>House number but no addr:street or addr:place. Nearest street: Victoria Avenue.<br><code>addr:housenumber=3, 5, 7</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/981865460">way 981865460</a>, <a href="https://www.openstreetmap.org/way/1595969919">way 1595969919</a>, <a href="https://www.openstreetmap.org/way/1595969920">way 1595969920</a></td>
-      </tr>
-      <tr>
-        <td>5 addresses near Endfield Avenue with no street</td><td>No street given</td><td></td>
-        <td>House number but no addr:street or addr:place. Nearest street: Endfield Avenue.<br><code>addr:housenumber=1, 2, 5, 6, 7</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/14523394699">node 14523394699</a>, <a href="https://www.openstreetmap.org/node/14523408306">node 14523408306</a>, <a href="https://www.openstreetmap.org/node/14523408307">node 14523408307</a>, <a href="https://www.openstreetmap.org/node/14523408308">node 14523408308</a>, <a href="https://www.openstreetmap.org/way/101881721">way 101881721</a></td>
       </tr>
       <tr>
         <td>6 addresses near Vollan Crescent with no street</td><td>No street given</td><td></td>
@@ -10374,7 +10354,7 @@
       </tr>
       <tr>
         <td>Residential area by Maine Road</td><td>Under a quarter of a hectare</td><td></td>
-        <td>0.12 hectares, with no buildings mapped. Nearest street: Maine Road, 6 m away. Last edited 2022-01-03, 4 years 11 months ago.<br><code>landuse=residential</code><br><code>note=5x Dandara terrace</code></td>
+        <td>0.12 hectares, with no buildings mapped. Nearest street: Maine Road, 6 m away. Last edited 2022-01-03, 4 years 12 months ago.<br><code>landuse=residential</code><br><code>note=5x Dandara terrace</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1017868207">way 1017868207</a></td>
       </tr>
       <tr>
@@ -15584,9 +15564,9 @@
     <h2 id="resolve-note">Resolve a note <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Open notes left on OpenStreetMap by anyone who spotted something to check or fix (also in the <a href="../openstreetmap-notes/index.html">OpenStreetMap notes</a> report, with all their replies), and nodes and ways with a <code>fixme</code> (or <code>FIXME</code>) tag, left by a mapper about something they weren't sure of or couldn't finish. The same fixme on features close together is one suggestion. The oldest of each are listed first, as the most likely to have been dealt with but not closed or removed.</p>
     <ul class="muted"><li>Open note: Read the whole note on OpenStreetMap, as it may have been answered or closed since. Make any change to the map, then close the note, saying what you did. If it can't be resolved yet, reply with what you found and leave it open.</li><li>Fixme tag: Fix what the note asks, then remove the <code>fixme</code> tag. If it can't be resolved yet, leave it, adding to the note what you found.</li></ul><p class="muted">Use imagery or other open data, or a visit when it needs one (a name, a sign, whether something is still there). The Mapillary photos may show the answer, more likely if they were taken since the note was opened.</p>
-    <p>475 suggestions · <a href="index.html#resolve-note">Map</a> ·
+    <p>473 suggestions · <a href="index.html#resolve-note">Map</a> ·
       <a href="tasks/resolve-note.geojson">GeoJSON</a></p>
-    <p>Open note: 93 · Fixme tag: 382</p>
+    <p>Open note: 93 · Fixme tag: 380</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -15858,7 +15838,7 @@
       </tr>
       <tr>
         <td>Protecction Paints</td><td>Open note</td><td></td>
-        <td>Opened 2024-10-29, 2 years 1 month ago. Reply on 2024-11-07: “Relevant details from Facebook: https://www.facebook.com/PROTECTIONPAINTS/ Name: Protection Paints Website: https://protectionpaints.com Address: Unit 12 Aalin court Balthane Ballasalla (Aalin Court looks to be south of here?) Photo: https://www.facebook.com/photo/?fbid=452194780919090&amp;set=pb.100083857146277.-2207520000”</td>
+        <td>Opened 2024-10-29, 2 years 2 months ago. Reply on 2024-11-07: “Relevant details from Facebook: https://www.facebook.com/PROTECTIONPAINTS/ Name: Protection Paints Website: https://protectionpaints.com Address: Unit 12 Aalin court Balthane Ballasalla (Aalin Court looks to be south of here?) Photo: https://www.facebook.com/photo/?fbid=452194780919090&amp;set=pb.100083857146277.-2207520000”</td>
         <td></td><td><a href="https://www.openstreetmap.org/note/4499420">note 4499420</a></td>
       </tr>
       <tr>
@@ -16033,7 +16013,7 @@
       </tr>
       <tr>
         <td>Is there a pavement connection here between Rheast Mooar Lane and…</td><td>Open note</td><td></td>
-        <td>“Is there a pavement connection here between Rheast Mooar Lane and Royal Park?” Opened 2026-06-01, 6 months ago.</td>
+        <td>“Is there a pavement connection here between Rheast Mooar Lane and Royal Park?” Opened 2026-06-01, 7 months ago.</td>
         <td></td><td><a href="https://www.openstreetmap.org/note/5321461">note 5321461</a></td>
       </tr>
       <tr>
@@ -16128,7 +16108,7 @@
       </tr>
       <tr>
         <td>Feature</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “light;shape”. Last edited 2021-01-03, 5 years 11 months ago (version 1).<br><code>fixme=light;shape</code></td>
+        <td>Fixme: “light;shape”. Last edited 2021-01-03, 5 years 12 months ago (version 1).<br><code>fixme=light;shape</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/8287581098">node 8287581098</a></td>
       </tr>
       <tr>
@@ -16193,7 +16173,7 @@
       </tr>
       <tr>
         <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Survey river flow direction”. Last edited 2021-10-30, 5 years 1 month ago (version 6).<br><code>fixme=Survey river flow direction</code></td>
+        <td>Fixme: “Survey river flow direction”. Last edited 2021-10-30, 5 years 2 months ago (version 6).<br><code>fixme=Survey river flow direction</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/283478924">node 283478924</a></td>
       </tr>
       <tr>
@@ -16498,7 +16478,7 @@
       </tr>
       <tr>
         <td>Post box</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “is this box still in use?”. Last edited 2023-06-02, 3 years 6 months ago (version 4).<br><code>fixme=is this box still in use?</code><br><code>amenity=post_box</code><br><code>source=streetside</code></td>
+        <td>Fixme: “is this box still in use?”. Last edited 2023-06-02, 3 years 7 months ago (version 4).<br><code>fixme=is this box still in use?</code><br><code>amenity=post_box</code><br><code>source=streetside</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/283500648">node 283500648</a></td>
       </tr>
       <tr>
@@ -16808,7 +16788,7 @@
       </tr>
       <tr>
         <td>Track</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?”. Last edited 2024-05-02, 2 years 7 months ago (version 3).<br><code>fixme=sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?</code><br><code>highway=track</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Fixme: “sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?”. Last edited 2024-05-02, 2 years 8 months ago (version 3).<br><code>fixme=sign on streetside suggests it&#x27;s designated footpath, but does it go anywhere?</code><br><code>highway=track</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/59995970">way 59995970</a></td>
       </tr>
       <tr>
@@ -17018,7 +16998,7 @@
       </tr>
       <tr>
         <td>Ballamona Road</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “maybe a grassy sidewalk?”. Last edited 2024-09-29, 2 years 2 months ago (version 4).<br><code>fixme=maybe a grassy sidewalk?</code><br><code>name=Ballamona Road</code><br><code>highway=primary</code></td>
+        <td>Fixme: “maybe a grassy sidewalk?”. Last edited 2024-09-29, 2 years 3 months ago (version 4).<br><code>fixme=maybe a grassy sidewalk?</code><br><code>name=Ballamona Road</code><br><code>highway=primary</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1163466743">way 1163466743</a></td>
       </tr>
       <tr>
@@ -17198,7 +17178,7 @@
       </tr>
       <tr>
         <td>Office</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “postcode may be IM9 2RB according to Paradise Papers”. Last edited 2025-01-02, 1 year 11 months ago (version 3).<br><code>fixme=postcode may be IM9 2RB according to Paradise Papers</code><br><code>building=office</code><br><code>addr:housename=Global House</code><br><code>addr:street=Station Road</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Fixme: “postcode may be IM9 2RB according to Paradise Papers”. Last edited 2025-01-02, 1 year 12 months ago (version 3).<br><code>fixme=postcode may be IM9 2RB according to Paradise Papers</code><br><code>building=office</code><br><code>addr:housename=Global House</code><br><code>addr:street=Station Road</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/79122801">way 79122801</a></td>
       </tr>
       <tr>
@@ -17528,7 +17508,7 @@
       </tr>
       <tr>
         <td>Ashley Hill School</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “approximate geometry”. Last edited 2026-03-03, 9 months ago (version 7).<br><code>fixme=approximate geometry</code><br><code>name=Ashley Hill School</code><br><code>amenity=school</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
+        <td>Fixme: “approximate geometry”. Last edited 2026-03-03, 10 months ago (version 7).<br><code>fixme=approximate geometry</code><br><code>name=Ashley Hill School</code><br><code>amenity=school</code><br><code>source=Isle of Man Government aerial imagery (2001)</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/77963984">way 77963984</a></td>
       </tr>
       <tr>
@@ -17952,26 +17932,16 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/102153810">way 102153810</a></td>
       </tr>
       <tr>
-        <td>House</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Split between Anchorage and Davenport”. Last edited 2026-12-26, under a month ago (version 8).<br><code>fixme=Split between Anchorage and Davenport</code><br><code>building=house</code><br><code>addr:housename=Davenport</code><br><code>addr:street=Queens Road</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/101784748">way 101784748</a></td>
-      </tr>
-      <tr>
-        <td>The Paddocks</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Check connections”. Last edited 2026-12-26, under a month ago (version 2).<br><code>fixme=Check connections</code><br><code>name=The Paddocks</code><br><code>highway=path</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/1597339923">way 1597339923</a></td>
-      </tr>
-      <tr>
-        <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Continues”. Last edited 2026-12-26, under a month ago (version 2).<br><code>fixme=Continues</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/11065340020">node 11065340020</a></td>
+        <td>The Paddocks (2 features)</td><td>Fixme tag</td><td></td>
+        <td>Fixme: “Check connections”. Last edited 2026-12-27, under a month ago.<br><code>fixme=Check connections</code><br><code>name=The Paddocks</code><br><code>highway=path</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1597339923">way 1597339923</a>, <a href="https://www.openstreetmap.org/way/1597816081">way 1597816081</a></td>
       </tr>
       </tbody>
     </table>
     <h2 id="manx-name-signed">Read the Manx name on the street sign <span class="badge ms-mode-survey">In person</span></h2>
     <p>Streets and other features tagged <code>name:gv:signed=yes</code>, so the sign shows a Manx name, but with no <code>name:gv</code> yet.</p>
     <p class="muted">Read the Manx name on the sign and add it as <code>name:gv</code>, spelt as signed. A photo helps others check it. If the sign has no Manx name, set <code>name:gv:signed=no</code>.</p>
-    <p>38 suggestions · <a href="index.html#manx-name-signed">Map</a> ·
+    <p>39 suggestions · <a href="index.html#manx-name-signed">Map</a> ·
       <a href="tasks/manx-name-signed.geojson">GeoJSON</a></p>
     
     <table class="pb-table ms-table">
@@ -18164,6 +18134,11 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/204910616">way 204910616</a></td>
       </tr>
       <tr>
+        <td>way 1597816081</td><td></td>
+        <td>Signed with a Manx name, which isn&#x27;t mapped yet.<br><code>highway=footway</code></td>
+        <td></td><td><a href="https://www.openstreetmap.org/way/1597816081">way 1597816081</a></td>
+      </tr>
+      <tr>
         <td>Woodbourne Road Lane</td><td></td>
         <td>Signed with a Manx name, which isn&#x27;t mapped yet.<br><code>highway=service</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25987542">way 25987542</a></td>
@@ -18173,9 +18148,9 @@
     <h2 id="manx-name-unknown">Check a street sign for a Manx name <span class="badge ms-mode-survey">In person</span></h2>
     <p>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</p>
     <p class="muted">Look at the street's name signs. If one shows a Manx name, add it as <code>name:gv</code>, spelt as signed, with <code>name:gv:signed=yes</code>. If none does, add <code>name:gv:signed=no</code>, so the street isn't checked again. A photo helps others check it. The Mapillary photos may show the sign: check when they were taken, and only add <code>name:gv:signed=no</code> from one if you can read the whole sign.</p>
-    <p>1,217 suggestions · <a href="index.html#manx-name-unknown">Map</a> ·
+    <p>1,216 suggestions · <a href="index.html#manx-name-unknown">Map</a> ·
       <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></p>
-    <p>Near streets with a Manx name: 754 · Other streets: 463</p>
+    <p>Near streets with a Manx name: 753 · Other streets: 463</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -18952,7 +18927,7 @@
       </tr>
       <tr>
         <td>Castle Street</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Love Lane (Bayr ny Graih), which has a Manx name.<br><code>highway=unclassified</code></td>
+        <td>Next to Crown Street (Straid yn Attey), which has a Manx name.<br><code>highway=unclassified</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.224256&amp;lng=-4.697132&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North-west end, at Crown Street (Straid yn Attey)</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25989020">way 25989020</a>, <a href="https://www.openstreetmap.org/way/1305383732">way 1305383732</a>, <a href="https://www.openstreetmap.org/way/1305434969">way 1305434969</a></td>
       </tr>
       <tr>
@@ -19002,7 +18977,7 @@
       </tr>
       <tr>
         <td>Christian Street</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Bridge Street (Straid ny Droghad), which has a Manx name.<br><code>highway=primary</code></td>
+        <td>Next to Church Street (Straaid ny Keeilley), which has a Manx name.<br><code>highway=primary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.22317&amp;lng=-4.689485&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">East end, at Peveril Road</a> <span class="muted">31 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.222812&amp;lng=-4.69197&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">West end, at Atholl Place / Bridge Street (Straid ny Droghad)</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986649">way 25986649</a>, <a href="https://www.openstreetmap.org/way/38777437">way 38777437</a></td>
       </tr>
       <tr>
@@ -19127,7 +19102,7 @@
       </tr>
       <tr>
         <td>Coast Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Ramsey Road (Raad Rhumsaa), which has a Manx name.<br><code>highway=trunk</code></td>
+        <td>Next to Bayr Balleyleigh, which has a Manx name.<br><code>highway=trunk</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.281162&amp;lng=-4.587981&amp;z=18&amp;dateFrom=2026-08-26&amp;dateTo=2026-08-26">North-east end, at Douglas Road / Kirk Michael Main Road</a> <span class="muted">26 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.227051&amp;lng=-4.675792&amp;z=18&amp;dateFrom=2026-08-26&amp;dateTo=2026-08-26">South-west end, at Ramsey Road (Raad Rhumsaa)</a> <span class="muted">26 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986202">way 25986202</a>, <a href="https://www.openstreetmap.org/way/25987368">way 25987368</a>, <a href="https://www.openstreetmap.org/way/38744181">way 38744181</a>, <a href="https://www.openstreetmap.org/way/38744182">way 38744182</a>, <a href="https://www.openstreetmap.org/way/40997377">way 40997377</a>, <a href="https://www.openstreetmap.org/way/40997378">way 40997378</a>, <a href="https://www.openstreetmap.org/way/40998725">way 40998725</a>, <a href="https://www.openstreetmap.org/way/40998727">way 40998727</a>, <a href="https://www.openstreetmap.org/way/118610662">way 118610662</a>, <a href="https://www.openstreetmap.org/way/118610665">way 118610665</a>, <a href="https://www.openstreetmap.org/way/157490065">way 157490065</a>, <a href="https://www.openstreetmap.org/way/157490067">way 157490067</a>, <a href="https://www.openstreetmap.org/way/165791930">way 165791930</a>, <a href="https://www.openstreetmap.org/way/165792255">way 165792255</a>, <a href="https://www.openstreetmap.org/way/165792258">way 165792258</a>, <a href="https://www.openstreetmap.org/way/167271681">way 167271681</a>, <a href="https://www.openstreetmap.org/way/167271682">way 167271682</a>, <a href="https://www.openstreetmap.org/way/167271696">way 167271696</a>, <a href="https://www.openstreetmap.org/way/167271697">way 167271697</a>, <a href="https://www.openstreetmap.org/way/1150471524">way 1150471524</a>, <a href="https://www.openstreetmap.org/way/1199241303">way 1199241303</a>, <a href="https://www.openstreetmap.org/way/1199241307">way 1199241307</a>, <a href="https://www.openstreetmap.org/way/1199241308">way 1199241308</a>, <a href="https://www.openstreetmap.org/way/1199241310">way 1199241310</a>, <a href="https://www.openstreetmap.org/way/1528875932">way 1528875932</a></td>
       </tr>
       <tr>
@@ -19292,7 +19267,7 @@
       </tr>
       <tr>
         <td>Dalby Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Sound Road (Bayr Y Cheyllys), which has a Manx name.<br><code>highway=primary</code></td>
+        <td>Next to Niarbyl Road (Bayr Niarbyl), which has a Manx name.<br><code>highway=primary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.183615&amp;lng=-4.705143&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North end, at Glen Maye Hill / Shore Road (Bayre y Traie)</a> <span class="muted">31 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.148489&amp;lng=-4.686174&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">South-east end, at Ronague Road / Shoulder Road</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986841">way 25986841</a>, <a href="https://www.openstreetmap.org/way/25988145">way 25988145</a>, <a href="https://www.openstreetmap.org/way/27022294">way 27022294</a>, <a href="https://www.openstreetmap.org/way/38789331">way 38789331</a>, <a href="https://www.openstreetmap.org/way/81453861">way 81453861</a>, <a href="https://www.openstreetmap.org/way/81453864">way 81453864</a>, <a href="https://www.openstreetmap.org/way/159381719">way 159381719</a>, <a href="https://www.openstreetmap.org/way/159381720">way 159381720</a>, <a href="https://www.openstreetmap.org/way/165267589">way 165267589</a>, <a href="https://www.openstreetmap.org/way/165267597">way 165267597</a>, <a href="https://www.openstreetmap.org/way/165795644">way 165795644</a>, <a href="https://www.openstreetmap.org/way/165795645">way 165795645</a>, <a href="https://www.openstreetmap.org/way/167271677">way 167271677</a>, <a href="https://www.openstreetmap.org/way/167271678">way 167271678</a>, <a href="https://www.openstreetmap.org/way/167316223">way 167316223</a>, <a href="https://www.openstreetmap.org/way/167316225">way 167316225</a></td>
       </tr>
       <tr>
@@ -19427,7 +19402,7 @@
       </tr>
       <tr>
         <td>East Quay</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Crown Street (Straid yn Attey), which has a Manx name.<br><code>highway=unclassified</code></td>
+        <td>Next to Mill Road (Bayr y Wyllin), which has a Manx name.<br><code>highway=unclassified</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.224705&amp;lng=-4.697391&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North end, at Victoria Road (Raad Barriaght)</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25987963">way 25987963</a>, <a href="https://www.openstreetmap.org/way/25988991">way 25988991</a>, <a href="https://www.openstreetmap.org/way/1198062386">way 1198062386</a></td>
       </tr>
       <tr>
@@ -19712,7 +19687,7 @@
       </tr>
       <tr>
         <td>Glen Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Captain&#x27;s Hill (Cronk y Chaptan), which has a Manx name.<br><code>highway=secondary</code></td>
+        <td>Next to Minorca Hill (Cronk Minorca), which has a Manx name.<br><code>highway=secondary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.231206&amp;lng=-4.404533&amp;z=18&amp;dateFrom=2021-03-01&amp;dateTo=2021-03-01">North-west end, at Captain&#x27;s Hill (Cronk y Chaptan) / Church Hill (Cronk Ny Killey)</a> <span class="muted">1 March 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.231083&amp;lng=-4.404592&amp;z=18&amp;dateFrom=2025-08-25&amp;dateTo=2025-08-25">North-west end, at Lower Rencell</a> <span class="muted">25 August 2025</span></td><td><a href="https://www.openstreetmap.org/way/25985970">way 25985970</a>, <a href="https://www.openstreetmap.org/way/25988092">way 25988092</a>, <a href="https://www.openstreetmap.org/way/25989211">way 25989211</a>, <a href="https://www.openstreetmap.org/way/71521259">way 71521259</a>, <a href="https://www.openstreetmap.org/way/117105497">way 117105497</a>, <a href="https://www.openstreetmap.org/way/233925324">way 233925324</a></td>
       </tr>
       <tr>
@@ -19727,7 +19702,7 @@
       </tr>
       <tr>
         <td>Glencrutchery Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Dukes Avenue (Astyl Duke), which has a Manx name.<br><code>highway=trunk</code></td>
+        <td>Next to Bray Hill (Cronk Bray), which has a Manx name.<br><code>highway=trunk</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.171763&amp;lng=-4.467945&amp;z=18&amp;dateFrom=2025-08-28&amp;dateTo=2025-08-28">North-east end</a> <span class="muted">28 August 2025</span><br><a href="https://www.mapillary.com/app/?lat=54.165269&amp;lng=-4.483925&amp;z=18&amp;dateFrom=2025-08-27&amp;dateTo=2025-08-27">South-west end, at Ballanard Road / Ballaquayle Road (Bayr Valley &#x27;c Phaayl) / Bray Hill (Cronk Bray)</a> <span class="muted">27 August 2025</span></td><td><a href="https://www.openstreetmap.org/way/25987047">way 25987047</a>, <a href="https://www.openstreetmap.org/way/39187486">way 39187486</a>, <a href="https://www.openstreetmap.org/way/136360189">way 136360189</a>, <a href="https://www.openstreetmap.org/way/436480087">way 436480087</a>, <a href="https://www.openstreetmap.org/way/1196319696">way 1196319696</a>, <a href="https://www.openstreetmap.org/way/1196319697">way 1196319697</a></td>
       </tr>
       <tr>
@@ -20037,7 +20012,7 @@
       </tr>
       <tr>
         <td>Jurby Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Garey Road (Bayr Garee), which has a Manx name.<br><code>highway=primary</code></td>
+        <td>Next to Gardener&#x27;s Lane (Bayr yn Ghareyder), which has a Manx name.<br><code>highway=primary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.32797&amp;lng=-4.391069&amp;z=18&amp;dateFrom=2026-08-26&amp;dateTo=2026-08-26">East end, at Bowring Road</a> <span class="muted">26 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.340634&amp;lng=-4.469657&amp;z=18&amp;dateFrom=2021-09-15&amp;dateTo=2021-09-15">West end, at Bayr Yude Noo</a> <span class="muted">15 September 2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/25987993">way 25987993</a>, <a href="https://www.openstreetmap.org/way/25988059">way 25988059</a>, <a href="https://www.openstreetmap.org/way/1203162547">way 1203162547</a>, <a href="https://www.openstreetmap.org/way/1203162548">way 1203162548</a>, <a href="https://www.openstreetmap.org/way/1203162552">way 1203162552</a>, <a href="https://www.openstreetmap.org/way/1203162553">way 1203162553</a>, <a href="https://www.openstreetmap.org/way/1203162554">way 1203162554</a></td>
       </tr>
       <tr>
@@ -20337,7 +20312,7 @@
       </tr>
       <tr>
         <td>Market Hill</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Chapel Row (Strane Ny Cabbal), which has a Manx name.<br><code>highway=unclassified</code></td>
+        <td>Next to Lord Street (Straid Y Chiarn), which has a Manx name.<br><code>highway=unclassified</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.148498&amp;lng=-4.478827&amp;z=18&amp;dateFrom=2021-09-24&amp;dateTo=2021-09-24">North end, at Duke Street / Lord Street (Straid Y Chiarn)</a> <span class="muted">24 September 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.147827&amp;lng=-4.478673&amp;z=18&amp;dateFrom=2023-06-20&amp;dateTo=2023-06-20">South end, at North Quay</a> <span class="muted">20 June 2023</span></td><td><a href="https://www.openstreetmap.org/way/25988859">way 25988859</a>, <a href="https://www.openstreetmap.org/way/29042219">way 29042219</a>, <a href="https://www.openstreetmap.org/way/1306574428">way 1306574428</a></td>
       </tr>
       <tr>
@@ -20357,7 +20332,7 @@
       </tr>
       <tr>
         <td>Market Street</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Love Lane (Bayr ny Graih), which has a Manx name.<br><code>highway=residential</code></td>
+        <td>Next to Charles Street (Straid Chalse), which has a Manx name.<br><code>highway=residential</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.224211&amp;lng=-4.695686&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North end, at Shore Road</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25988791">way 25988791</a>, <a href="https://www.openstreetmap.org/way/1305383729">way 1305383729</a>, <a href="https://www.openstreetmap.org/way/1305383742">way 1305383742</a>, <a href="https://www.openstreetmap.org/way/1305383743">way 1305383743</a>, <a href="https://www.openstreetmap.org/way/1305383745">way 1305383745</a></td>
       </tr>
       <tr>
@@ -20577,7 +20552,7 @@
       </tr>
       <tr>
         <td>North Quay</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Harris Lane (Lhoan Harris), which has a Manx name.<br><code>highway=secondary</code></td>
+        <td>Next to Heywood Place (Kerrin Heywood), which has a Manx name.<br><code>highway=secondary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.147727&amp;lng=-4.476845&amp;z=18&amp;dateFrom=2025-08-23&amp;dateTo=2025-08-23">East end, at Double Corner</a> <span class="muted">23 August 2025</span><br><a href="https://www.mapillary.com/app/?lat=54.147408&amp;lng=-4.484591&amp;z=18&amp;dateFrom=2020-12-14&amp;dateTo=2020-12-14">West end, at Bank&#x27;s Circus / Bridge Road</a> <span class="muted">14 December 2020, 360°</span></td><td><a href="https://www.openstreetmap.org/way/25988243">way 25988243</a>, <a href="https://www.openstreetmap.org/way/26968267">way 26968267</a>, <a href="https://www.openstreetmap.org/way/26987234">way 26987234</a>, <a href="https://www.openstreetmap.org/way/1163930726">way 1163930726</a>, <a href="https://www.openstreetmap.org/way/1163930727">way 1163930727</a>, <a href="https://www.openstreetmap.org/way/1163930728">way 1163930728</a>, <a href="https://www.openstreetmap.org/way/1163930729">way 1163930729</a>, <a href="https://www.openstreetmap.org/way/1197028807">way 1197028807</a></td>
       </tr>
       <tr>
@@ -20687,7 +20662,7 @@
       </tr>
       <tr>
         <td>Palatine Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to York Road (Raad York), which has a Manx name.<br><code>highway=residential</code></td>
+        <td>Next to Ballaquayle Road (Bayr Valley &#x27;c Phaayl), which has a Manx name.<br><code>highway=residential</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.161834&amp;lng=-4.482436&amp;z=18&amp;dateFrom=2021-09-24&amp;dateTo=2021-09-24">North-east end, at Ballaquayle Road (Bayr Valley &#x27;c Phaayl) / Withington Road</a> <span class="muted">24 September 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.15971&amp;lng=-4.484317&amp;z=18&amp;dateFrom=2021-06-11&amp;dateTo=2021-06-11">South-west end, at Murrays Road</a> <span class="muted">11 June 2021</span></td><td><a href="https://www.openstreetmap.org/way/25988486">way 25988486</a></td>
       </tr>
       <tr>
@@ -20727,7 +20702,7 @@
       </tr>
       <tr>
         <td>Peel Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Drinkwater Street Lane (Lhoan Straid Drinkwater), which has a Manx name.<br><code>highway=trunk</code></td>
+        <td>Next to Lord Street (Straid Y Chiarn), which has a Manx name.<br><code>highway=trunk</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.148121&amp;lng=-4.484742&amp;z=18&amp;dateFrom=2021-09-23&amp;dateTo=2021-09-23">South-east end, at Athol Street / Bank Hill / Lord Street (Straid Y Chiarn)</a> <span class="muted">23 September 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.155715&amp;lng=-4.501318&amp;z=18&amp;dateFrom=2026-08-27&amp;dateTo=2026-08-27">North-west end, at Quarterbridge</a> <span class="muted">27 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986488">way 25986488</a>, <a href="https://www.openstreetmap.org/way/25987354">way 25987354</a>, <a href="https://www.openstreetmap.org/way/25988484">way 25988484</a>, <a href="https://www.openstreetmap.org/way/28708923">way 28708923</a>, <a href="https://www.openstreetmap.org/way/170936308">way 170936308</a>, <a href="https://www.openstreetmap.org/way/186060138">way 186060138</a>, <a href="https://www.openstreetmap.org/way/289707424">way 289707424</a>, <a href="https://www.openstreetmap.org/way/289707425">way 289707425</a>, <a href="https://www.openstreetmap.org/way/1101185707">way 1101185707</a>, <a href="https://www.openstreetmap.org/way/1101185708">way 1101185708</a>, <a href="https://www.openstreetmap.org/way/1101185709">way 1101185709</a>, <a href="https://www.openstreetmap.org/way/1105315348">way 1105315348</a>, <a href="https://www.openstreetmap.org/way/1163678480">way 1163678480</a>, <a href="https://www.openstreetmap.org/way/1192707683">way 1192707683</a>, <a href="https://www.openstreetmap.org/way/1192707684">way 1192707684</a></td>
       </tr>
       <tr>
@@ -20742,7 +20717,7 @@
       </tr>
       <tr>
         <td>Peveril Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Walpole Road (Raad Walpole), which has a Manx name.<br><code>highway=trunk</code></td>
+        <td>Next to Ramsey Road (Raad Rhumsaa), which has a Manx name.<br><code>highway=trunk</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.225376&amp;lng=-4.680853&amp;z=18&amp;dateFrom=2026-08-26&amp;dateTo=2026-08-26">North-east end, at Ramsey Road (Raad Rhumsaa)</a> <span class="muted">26 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.22317&amp;lng=-4.689485&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">South-west end, at Christian Street</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/436673357">way 436673357</a>, <a href="https://www.openstreetmap.org/way/436677006">way 436677006</a>, <a href="https://www.openstreetmap.org/way/1203510603">way 1203510603</a>, <a href="https://www.openstreetmap.org/way/1296414906">way 1296414906</a></td>
       </tr>
       <tr>
@@ -20837,7 +20812,7 @@
       </tr>
       <tr>
         <td>Quarterbridge Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Devonshire Road (Raad Devonshire), which has a Manx name.<br><code>highway=trunk</code></td>
+        <td>Next to Tromode Road (Raad Tromode), which has a Manx name.<br><code>highway=trunk</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.161534&amp;lng=-4.490034&amp;z=18&amp;dateFrom=2026-08-27&amp;dateTo=2026-08-27">North-east end, at Bray Hill (Cronk Bray) / Stoney Road / Tromode Road (Raad Tromode)</a> <span class="muted">27 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.155693&amp;lng=-4.501265&amp;z=18&amp;dateFrom=2026-08-27&amp;dateTo=2026-08-27">South-west end, at Peel Road</a> <span class="muted">27 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25989313">way 25989313</a>, <a href="https://www.openstreetmap.org/way/39187493">way 39187493</a>, <a href="https://www.openstreetmap.org/way/528717350">way 528717350</a>, <a href="https://www.openstreetmap.org/way/1105363649">way 1105363649</a>, <a href="https://www.openstreetmap.org/way/1105363650">way 1105363650</a>, <a href="https://www.openstreetmap.org/way/1196319695">way 1196319695</a></td>
       </tr>
       <tr>
@@ -20937,7 +20912,7 @@
       </tr>
       <tr>
         <td>Rheast Lane</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Tynwald Road (Bayr Tinvaal), which has a Manx name.<br><code>highway=residential</code></td>
+        <td>Next to Queens Drive (Imman y Venrein), which has a Manx name.<br><code>highway=residential</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.219386&amp;lng=-4.689456&amp;z=18&amp;dateFrom=2026-08-30&amp;dateTo=2026-08-30">South-east end, at Tynwald Road (Bayr Tinvaal)</a> <span class="muted">30 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.22126&amp;lng=-4.692696&amp;z=18&amp;dateFrom=2026-08-28&amp;dateTo=2026-08-28">North-west end, at Tynwald Road (Bayr Tinvaal)</a> <span class="muted">28 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986468">way 25986468</a>, <a href="https://www.openstreetmap.org/way/168817258">way 168817258</a></td>
       </tr>
       <tr>
@@ -20954,11 +20929,6 @@
         <td>Rheast Mooar Lane</td><td>Near streets with a Manx name</td><td></td>
         <td>80 m from Thornhill Close (Close ny Cronk Drine), which has a Manx name.<br><code>highway=residential</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.332493&amp;lng=-4.393823&amp;z=18&amp;dateFrom=2021-08-24&amp;dateTo=2021-08-24">West end, at Andreas Road</a> <span class="muted">24 August 2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/25986234">way 25986234</a>, <a href="https://www.openstreetmap.org/way/25987954">way 25987954</a></td>
-      </tr>
-      <tr>
-        <td>Rhenwyllan Close</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Beach Road (Raad Ny Traie), which has a Manx name.<br><code>highway=unclassified</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.080055&amp;lng=-4.737694&amp;z=18&amp;dateFrom=2024-08-14&amp;dateTo=2024-08-14">West end, at Beach Road (Raad Ny Traie)</a> <span class="muted">14 August 2024</span></td><td><a href="https://www.openstreetmap.org/way/25988081">way 25988081</a>, <a href="https://www.openstreetmap.org/way/25989047">way 25989047</a>, <a href="https://www.openstreetmap.org/way/102283685">way 102283685</a></td>
       </tr>
       <tr>
         <td>Rhowin Road</td><td>Near streets with a Manx name</td><td></td>
@@ -21162,7 +21132,7 @@
       </tr>
       <tr>
         <td>Selborne Drive</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Alexander Drive (Imman Alexander), which has a Manx name.<br><code>highway=unclassified</code></td>
+        <td>Next to Eleanora Drive (Bayr Eleanora), which has a Manx name.<br><code>highway=unclassified</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.156255&amp;lng=-4.489441&amp;z=18&amp;dateFrom=2021-09-24&amp;dateTo=2021-09-24">South-east end, at Alexander Drive (Imman Alexander) / Selborne Road</a> <span class="muted">24 September 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.159714&amp;lng=-4.493806&amp;z=18&amp;dateFrom=2026-08-27&amp;dateTo=2026-08-27">North-west end, at Quarterbridge Road</a> <span class="muted">27 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986494">way 25986494</a>, <a href="https://www.openstreetmap.org/way/1276212512">way 1276212512</a></td>
       </tr>
       <tr>
@@ -21377,7 +21347,7 @@
       </tr>
       <tr>
         <td>Station Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Patrick Road (Bayr Keeill Pherick), which has a Manx name.<br><code>highway=primary</code></td>
+        <td>Next to Magher Vay, which has a Manx name.<br><code>highway=primary</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.203218&amp;lng=-4.642416&amp;z=18&amp;dateFrom=2026-08-30&amp;dateTo=2026-08-30">North end, at St Johns Main Road</a> <span class="muted">30 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.200475&amp;lng=-4.641904&amp;z=18&amp;dateFrom=2026-08-28&amp;dateTo=2026-08-28">South end, at Foxdale Road / Patrick Road (Bayr Keeill Pherick)</a> <span class="muted">28 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25987675">way 25987675</a>, <a href="https://www.openstreetmap.org/way/165795028">way 165795028</a>, <a href="https://www.openstreetmap.org/way/165795029">way 165795029</a>, <a href="https://www.openstreetmap.org/way/165795030">way 165795030</a>, <a href="https://www.openstreetmap.org/way/165795031">way 165795031</a>, <a href="https://www.openstreetmap.org/way/1181505321">way 1181505321</a></td>
       </tr>
       <tr>
@@ -21407,7 +21377,7 @@
       </tr>
       <tr>
         <td>Stowell Place</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Rheast Barrule, which has a Manx name.<br><code>highway=residential</code></td>
+        <td>Next to Bayr Grianagh, which has a Manx name.<br><code>highway=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986659">way 25986659</a>, <a href="https://www.openstreetmap.org/way/220371619">way 220371619</a></td>
       </tr>
       <tr>
@@ -21897,7 +21867,7 @@
       </tr>
       <tr>
         <td>William Proctor Court</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to William Proctor Lane (Lhoan William Proctor), which has a Manx name.<br><code>highway=living_street</code></td>
+        <td>Next to Thomas Keig Road (Raad Thomas Keig), which has a Manx name.<br><code>highway=living_street</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.172157&amp;lng=-4.486585&amp;z=18&amp;dateFrom=2025-08-25&amp;dateTo=2025-08-25">South end</a> <span class="muted">25 August 2025</span></td><td><a href="https://www.openstreetmap.org/way/25989257">way 25989257</a>, <a href="https://www.openstreetmap.org/way/164066810">way 164066810</a>, <a href="https://www.openstreetmap.org/way/170515401">way 170515401</a>, <a href="https://www.openstreetmap.org/way/170515402">way 170515402</a></td>
       </tr>
       <tr>
@@ -21927,7 +21897,7 @@
       </tr>
       <tr>
         <td>Withington Road</td><td>Near streets with a Manx name</td><td></td>
-        <td>Next to Lancaster Road (Raad Lancaster), which has a Manx name.<br><code>highway=unclassified</code></td>
+        <td>Next to Ballaquayle Road (Bayr Valley &#x27;c Phaayl), which has a Manx name.<br><code>highway=unclassified</code></td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.161834&amp;lng=-4.482436&amp;z=18&amp;dateFrom=2021-09-24&amp;dateTo=2021-09-24">South-east end, at Ballaquayle Road (Bayr Valley &#x27;c Phaayl) / Palatine Road</a> <span class="muted">24 September 2021, 360°</span><br><a href="https://www.mapillary.com/app/?lat=54.162608&amp;lng=-4.485119&amp;z=18&amp;dateFrom=2021-01-11&amp;dateTo=2021-01-11">North-west end, at Lancaster Road (Raad Lancaster) / Somerset Road</a> <span class="muted">11 January 2021, 360°</span></td><td><a href="https://www.openstreetmap.org/way/25987497">way 25987497</a>, <a href="https://www.openstreetmap.org/way/1451064218">way 1451064218</a></td>
       </tr>
       <tr>
@@ -32409,9 +32379,9 @@
     <h2 id="urban-house-numbers">Add house numbers or names along a street <span class="badge ms-mode-survey">In person</span></h2>
     <p>Streets mostly inside the mapped urban land use areas, with at least 3 buildings within 50 m, but fewer than 3 addresses mapped on them (addresses with <code>addr:housenumber</code> or <code>addr:housename</code>, and that <code>addr:street</code>, or another name of the street such as its <code>alt_name</code>), those with the most buildings first. Each says how far the numbers go at least, from the addresses of companies, planning applications and land transactions. Where those only have house names, it's to check the names instead, and streets with neither are left out.</p>
     <ul class="muted"><li>House names only: Check whether the houses have numbers at all, or only names.</li></ul><p class="muted">Walk the street noting the number or name on each door or gate, then add <code>addr:housenumber</code> or <code>addr:housename</code>, and <code>addr:street</code>, to each building (or an address point for each flat or unit). Numbers usually run odd on one side and even on the other, so a few readings can fill in the rest. The ones known are only those in the records, so there may be more.</p>
-    <p>764 suggestions · <a href="index.html#urban-house-numbers">Map</a> ·
+    <p>762 suggestions · <a href="index.html#urban-house-numbers">Map</a> ·
       <a href="tasks/urban-house-numbers.geojson">GeoJSON</a></p>
-    <p>No addresses: 595 · 1 or 2 addresses: 123 · House names only: 46</p>
+    <p>No addresses: 593 · 1 or 2 addresses: 124 · House names only: 45</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -33045,11 +33015,6 @@
         <td>Manor Drive</td><td>No addresses</td><td></td>
         <td>Numbered up to at least 42: 20 numbers known, 7 odd (3 to 23) and 13 even (2 to 42). 50 buildings within 50 m; no addresses mapped.<br><code>highway=residential</code></td>
         <td>Company address: Number 42 <span class="muted">42 MANOR DRIVE, DOUGLAS, IM2 2NS</span></td><td><a href="https://www.openstreetmap.org/way/25986756">way 25986756</a>, <a href="https://www.openstreetmap.org/way/165339432">way 165339432</a>, <a href="https://www.openstreetmap.org/way/171722305">way 171722305</a></td>
-      </tr>
-      <tr>
-        <td>Rhenwyllan Close</td><td>No addresses</td><td></td>
-        <td>Numbered up to at least 34: 25 numbers known, 10 odd (1 to 33) and 15 even (2 to 34). 50 buildings within 50 m; no addresses mapped.<br><code>highway=unclassified</code></td>
-        <td>Land transaction: Number 34 <span class="muted">34 Rhenwyllan Close, Port St Mary, IM9 5NJ</span></td><td><a href="https://www.openstreetmap.org/way/25988081">way 25988081</a>, <a href="https://www.openstreetmap.org/way/25989047">way 25989047</a>, <a href="https://www.openstreetmap.org/way/102283685">way 102283685</a></td>
       </tr>
       <tr>
         <td>Saddle Mews</td><td>No addresses</td><td></td>
@@ -34255,11 +34220,6 @@
         <td>Elm Avenue</td><td>No addresses</td><td></td>
         <td>Numbered up to at least 17: 14 and 17 are known. 25 buildings within 50 m; no addresses mapped.<br><code>highway=residential</code></td>
         <td>Company address: Number 17 <span class="muted">17 ELM AVENUE, DOUGLAS, IM2 1EU</span></td><td><a href="https://www.openstreetmap.org/way/25986484">way 25986484</a>, <a href="https://www.openstreetmap.org/way/160058075">way 160058075</a>, <a href="https://www.openstreetmap.org/way/1498198393">way 1498198393</a></td>
-      </tr>
-      <tr>
-        <td>Endfield Avenue</td><td>No addresses</td><td></td>
-        <td>Numbered up to at least 5: 1, 2, 3 and 5 are known. 3 house names are known without a number too. 25 buildings within 50 m; no addresses mapped.<br><code>highway=residential</code></td>
-        <td>Planning application: Number 5 <span class="muted">5 Endfield Avenue Port St. Mary IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/way/25989377">way 25989377</a></td>
       </tr>
       <tr>
         <td>Fuchsia Lane</td><td>No addresses</td><td></td>
@@ -35647,6 +35607,11 @@
         <td>Company address: Number 17 <span class="muted">17A Orchard Road, Port Erin, IM9 6AJ</span></td><td><a href="https://www.openstreetmap.org/way/25988725">way 25988725</a>, <a href="https://www.openstreetmap.org/way/25989355">way 25989355</a>, <a href="https://www.openstreetmap.org/way/1095502005">way 1095502005</a>, <a href="https://www.openstreetmap.org/way/1191622499">way 1191622499</a></td>
       </tr>
       <tr>
+        <td>Rhenwyllan Close</td><td>1 or 2 addresses</td><td></td>
+        <td>Numbered up to at least 34: 26 numbers known, 10 odd (1 to 33) and 16 even (2 to 34). 50 buildings within 50 m; mapped: house numbers 22.<br><code>highway=unclassified</code></td>
+        <td>Land transaction: Number 34 <span class="muted">34 Rhenwyllan Close, Port St Mary, IM9 5NJ</span></td><td><a href="https://www.openstreetmap.org/way/25988081">way 25988081</a>, <a href="https://www.openstreetmap.org/way/25989047">way 25989047</a>, <a href="https://www.openstreetmap.org/way/102283685">way 102283685</a></td>
+      </tr>
+      <tr>
         <td>East Quay</td><td>1 or 2 addresses</td><td></td>
         <td>Numbered up to at least 5: 1 and 5 are known. 6 house names are known without a number too. 49 buildings within 50 m; mapped: house names Shipdesign House.<br><code>highway=unclassified</code></td>
         <td>Land transaction: Number 5 <span class="muted">1-5 East Quay, Ramsey, IM8 1DN</span></td><td><a href="https://www.openstreetmap.org/way/25989123">way 25989123</a>, <a href="https://www.openstreetmap.org/way/1544578759">way 1544578759</a></td>
@@ -36097,11 +36062,6 @@
         <td></td><td><a href="https://www.openstreetmap.org/way/111719181">way 111719181</a>, <a href="https://www.openstreetmap.org/way/111719245">way 111719245</a>, <a href="https://www.openstreetmap.org/way/1177973823">way 1177973823</a>, <a href="https://www.openstreetmap.org/way/1181506207">way 1181506207</a>, <a href="https://www.openstreetmap.org/way/1181506208">way 1181506208</a>, <a href="https://www.openstreetmap.org/way/1193220413">way 1193220413</a>, <a href="https://www.openstreetmap.org/way/1193220414">way 1193220414</a>, <a href="https://www.openstreetmap.org/way/1193220415">way 1193220415</a></td>
       </tr>
       <tr>
-        <td>Linden Avenue</td><td>House names only</td><td></td>
-        <td>No house numbers known, but 9 house names, such as Linden Cottage, Dreswick, Keelham. 39 buildings within 50 m; mapped: house names Dreswick, Oriana.<br><code>highway=residential</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/25986380">way 25986380</a>, <a href="https://www.openstreetmap.org/way/25988529">way 25988529</a></td>
-      </tr>
-      <tr>
         <td>Walpole Drive</td><td>House names only</td><td></td>
         <td>No house numbers known, but 16 house names, such as Cooil Rea, Elsdon, Cheriton. 38 buildings within 50 m; mapped: house names Keill Voirrey.<br><code>highway=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986499">way 25986499</a>, <a href="https://www.openstreetmap.org/way/25986911">way 25986911</a>, <a href="https://www.openstreetmap.org/way/25988687">way 25988687</a>, <a href="https://www.openstreetmap.org/way/1146543428">way 1146543428</a></td>
@@ -36487,7 +36447,7 @@
     </table>
   </main>
   <footer class="site-footer">
-    <span>Last updated 27 December 2026 <span class="wide">(date the page was generated)</span></span>
+    <span>Last updated 28 December 2026 <span class="wide">(date the page was generated)</span></span>
     <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
   </footer>
 </body>
