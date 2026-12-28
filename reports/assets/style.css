@@ -439,14 +439,14 @@ h2 .badge { vertical-align: middle; }
 .hero .footpath { fill: #ff3020; }
 .hero mask path { stroke: #fff; stroke-width: 24; }
 .hero #hero-coast path { stroke-width: 12; }
-/* the footpath leads to the building, which goes up from its base, and the coast is traced alongside */
+/* the coast is traced first, then the footpath leads to the building, which goes up from its base */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .draw { stroke-dasharray: 1 1; animation: hero-draw 1.6s 0.4s ease-in-out backwards; }
-  .hero .building .draw { animation-duration: 0.6s; animation-delay: 1.8s; }
-  .hero .building .walls { animation-delay: 2.3s; }
-  .hero .building .roof { animation-delay: 2.8s; }
-  .hero .building .fill { animation: hero-fade 0.8s 3.2s backwards; }
-  .hero #hero-coast .draw { animation-duration: 3.4s; }
+  .hero .draw { stroke-dasharray: 1 1; animation: hero-draw 2.4s 0.3s ease-in-out backwards; }
+  .hero #hero-path .draw { animation-duration: 1.3s; animation-delay: 2.6s; }
+  .hero .building .draw { animation-duration: 0.5s; animation-delay: 3.8s; }
+  .hero .building .walls { animation-delay: 4.2s; }
+  .hero .building .roof { animation-delay: 4.6s; }
+  .hero .building .fill { animation: hero-fade 0.8s 5s backwards; }
 }
 /* hidden at the start, as a line of no length still shows its round end */
 @keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 5% { opacity: 1; } to { stroke-dashoffset: 0; } }
