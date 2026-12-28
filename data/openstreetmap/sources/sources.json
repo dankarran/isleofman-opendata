@@ -382,6 +382,18 @@
       "sort_columns": ["natural", "landuse", "name"]
     },
     {
+      "label": "rural-landuse",
+      "title": "Rural land use areas",
+      "group": "Land use",
+      "summary": "Meadows, farmland, farmyards, forestry, orchards, allotments, nurseries and areas of grass, with any names.",
+      "tags": {"landuse": ["meadow", "farmland", "farmyard", "forest", "orchard", "allotments", "greenhouse_horticulture", "plant_nursery", "animal_keeping", "grass", "village_green"]},
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["landuse", "meadow", "crop", "name", "name:en", "name:gv", "access", "operator", "wikidata"],
+      "sort_columns": ["landuse", "name"]
+    },
+    {
       "label": "urban-landuse",
       "title": "Urban land use areas",
       "group": "Land use",
