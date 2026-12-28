@@ -54,6 +54,20 @@
       ]
     },
     {
+      "slug": "beaches",
+      "title": "Beaches",
+      "group": "Land use",
+      "summary": "Beaches of sand, shingle, pebbles or rock, with what they're made of and any names.",
+      "files": [
+        {
+          "path": "outputs/beaches/beaches.csv"
+        },
+        {
+          "path": "outputs/beaches/beaches.geojson"
+        }
+      ]
+    },
+    {
       "slug": "buildings",
       "title": "Buildings",
       "group": "Land use",
@@ -547,6 +561,20 @@
         },
         {
           "path": "outputs/urban-landuse/urban-landuse.geojson"
+        }
+      ]
+    },
+    {
+      "slug": "water",
+      "title": "Water",
+      "group": "Land use",
+      "summary": "Reservoirs, lakes, ponds, harbours, marinas and wide stretches of river, with any names.",
+      "files": [
+        {
+          "path": "outputs/water/water.csv"
+        },
+        {
+          "path": "outputs/water/water.geojson"
         }
       ]
     }

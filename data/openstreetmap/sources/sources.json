@@ -310,6 +310,18 @@
       "sort_columns": ["name"]
     },
     {
+      "label": "beaches",
+      "title": "Beaches",
+      "group": "Land use",
+      "summary": "Beaches of sand, shingle, pebbles or rock, with what they're made of and any names.",
+      "tags": {"natural": ["beach", "shingle"]},
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["natural", "surface", "name", "name:en", "name:gv", "access", "tidal", "wikidata"],
+      "sort_columns": ["name"]
+    },
+    {
       "label": "facilities",
       "title": "Facilities and sites",
       "group": "Land use",
@@ -356,6 +368,25 @@
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["landuse", "industrial", "name", "name:en", "name:gv", "religion", "operator", "wikidata"],
       "sort_columns": ["landuse", "name"]
+    },
+    {
+      "label": "water",
+      "title": "Water",
+      "group": "Land use",
+      "summary": "Reservoirs, lakes, ponds, harbours, marinas and wide stretches of river, with any names.",
+      "any_tags": {
+        "natural": ["water"],
+        "water": null,
+        "waterway": ["dock", "riverbank"],
+        "landuse": ["basin", "reservoir"],
+        "leisure": ["marina"],
+        "harbour": null
+      },
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["natural", "water", "waterway", "landuse", "leisure", "harbour", "name", "name:en", "name:gv", "tidal", "intermittent", "access", "wikidata"],
+      "sort_columns": ["name"]
     }
   ],
   "relations": [
