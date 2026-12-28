@@ -21,6 +21,7 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
     * Beaches :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/beaches/beaches.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/beaches/beaches.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/beaches/beaches.geojson)
     * Facilities and sites :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/facilities/facilities.geojson)
     * Farmyards :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson)
+    * Natural areas :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/natural-areas/natural-areas.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/natural-areas/natural-areas.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/natural-areas/natural-areas.geojson)
     * Urban land use areas :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson)
     * Water :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.geojson)
     * Waterways :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.geojson)
@@ -80,6 +81,12 @@ Rivers and streams are lines in the `waterways` dataset, whether or not they hav
 The `beaches` dataset has `natural=beach` and `natural=shingle` areas. The coastline is drawn at the high water mark, so most beaches are mainly outside the `coastline` dataset's land.
 
 The `water` and `beaches` areas are polygons with an `@id`, made in the same way as the urban land use areas.
+
+## Natural areas
+
+The `natural-areas` dataset has natural land cover, whether or not it has a name: `natural=heath`, `moor`, `fell`, `wood`, `scrub`, `grassland`, `wetland`, `bare_rock`, `rock`, `reef`, `scree`, `sand`, `mud` and `shoal`, and `landuse=forest`. Woodland can be mapped as either `natural=wood` or `landuse=forest`. Some areas overlap, so they shouldn't be added up. Coastal rock can be on both sides of the coastline, which is drawn at the high water mark.
+
+Beaches and water are in their own datasets. These are also polygons with an `@id`, made in the same way as the urban land use areas.
 
 ## Open notes
 

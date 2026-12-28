@@ -367,6 +367,21 @@
       "sort_columns": ["name"]
     },
     {
+      "label": "natural-areas",
+      "title": "Natural areas",
+      "group": "Land use",
+      "summary": "Heath, woodland, scrub, grassland, wetland, bare rock and other natural land cover, with any names. Beaches and water are in their own datasets.",
+      "any_tags": {
+        "natural": ["heath", "moor", "fell", "wood", "scrub", "grassland", "wetland", "bare_rock", "rock", "reef", "scree", "sand", "mud", "shoal"],
+        "landuse": ["forest"]
+      },
+      "ways": true,
+      "bbox": [54, -5, 54.5, -4],
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["natural", "landuse", "leaf_type", "wetland", "name", "name:en", "name:gv", "tidal", "access", "wikidata"],
+      "sort_columns": ["natural", "landuse", "name"]
+    },
+    {
       "label": "urban-landuse",
       "title": "Urban land use areas",
       "group": "Land use",
