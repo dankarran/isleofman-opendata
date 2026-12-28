@@ -278,6 +278,16 @@
       "output_formats": ["geojson", "csv"],
       "csv_columns": ["name", "name:en", "name:gv", "tourism", "wikidata", "website", "contact:website", "phone", "contact:phone", "contact:fax", "contact:email", "contact:facebook"],
       "sort_columns": ["name", "osm_id"]
+    },
+    {
+      "label": "waterways",
+      "title": "Waterways",
+      "group": "Land use",
+      "summary": "Rivers, streams, canals, drains and ditches as lines, whether or not they have a name, with their names in English and Manx. A river is split into many pieces.",
+      "query": "way['waterway'~'^(river|stream|canal|drain|ditch)$'](54,-5,54.5,-4);",
+      "output_formats": ["geojson", "csv"],
+      "csv_columns": ["name", "name:en", "name:gv", "waterway", "tunnel", "intermittent", "wikidata"],
+      "sort_columns": ["name", "osm_id"]
     }
   ],
   "boundaries": [

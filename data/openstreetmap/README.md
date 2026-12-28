@@ -23,6 +23,7 @@ A variety of Isle of Man datasets extracted from OpenStreetMap.
     * Farmyards :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/farmyards/farmyards.geojson)
     * Urban land use areas :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/urban-landuse/urban-landuse.geojson)
     * Water :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/water/water.geojson)
+    * Waterways :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/waterways/waterways.geojson)
   * Transport
     * Bus stops :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/bus-stops/bus-stops.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/bus-stops/bus-stops.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/bus-stops/bus-stops.geojson)
     * Charging stations :spiral_notepad: [CSV](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/charging-stations/charging-stations.csv) [GeoJSON](https://github.com/dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/charging-stations/charging-stations.geojson) :link: [view on geojson.io](https://geojson.io/#id=github:dankarran/isleofman-opendata/blob/main/data/openstreetmap/outputs/charging-stations/charging-stations.geojson)
@@ -70,13 +71,15 @@ Coastline in OpenStreetMap is drawn at the high water mark. St Patrick's Isle an
 
 The `urban-landuse` dataset has the built-up kinds of `landuse=*` area: `residential`, `commercial`, `retail`, `industrial`, `construction`, `brownfield`, `garages`, `depot`, `railway`, `religious`, `education`, `institutional` and `healthcare`. Rural and natural kinds (such as meadow, farmland, grass and forest) are left out. Each area is a polygon rather than a line: closed ways and multipolygon relations (with their inner rings cut out), each a `MultiPolygon` with the area's tags and `@id` (such as `way/25987625` or `relation/123`). Area datasets like this are listed under `areas` in `sources/sources.json`, where the `landuse` values are listed, and built in the same way as the boundaries (`src/osm_boundaries.py`). The CSV has a point inside each area for `lat` and `lon`, sorted by `landuse` then `name`.
 
-## Water and beaches
+## Water, waterways and beaches
 
-The `water` dataset has areas of water, whether or not they have a name: `natural=water` (such as reservoirs, lakes, ponds, harbours and wide stretches of river), and anything with a `water` or `harbour` tag, `waterway=dock` or `riverbank`, `landuse=basin` or `reservoir`, or `leisure=marina`. Some are inside others, such as a marina in a harbour, so their areas shouldn't be added up. The sea, and rivers and streams mapped only as lines, aren't included.
+The `water` dataset has areas of water, whether or not they have a name: `natural=water` (such as reservoirs, lakes, ponds, harbours and wide stretches of river), and anything with a `water` or `harbour` tag, `waterway=dock` or `riverbank`, `landuse=basin` or `reservoir`, or `leisure=marina`. Some are inside others, such as a marina in a harbour, so their areas shouldn't be added up. The sea isn't included.
+
+Rivers and streams are lines in the `waterways` dataset, whether or not they have a name: `waterway=river`, `stream`, `canal`, `drain` and `ditch`. They run through any areas of water on their way. Parts underground, such as under a road, have a `tunnel` tag.
 
 The `beaches` dataset has `natural=beach` and `natural=shingle` areas. The coastline is drawn at the high water mark, so most beaches are mainly outside the `coastline` dataset's land.
 
-Both are polygons with an `@id`, made in the same way as the urban land use areas.
+The `water` and `beaches` areas are polygons with an `@id`, made in the same way as the urban land use areas.
 
 ## Open notes
 

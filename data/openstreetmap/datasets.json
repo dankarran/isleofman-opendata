@@ -577,6 +577,20 @@
           "path": "outputs/water/water.geojson"
         }
       ]
+    },
+    {
+      "slug": "waterways",
+      "title": "Waterways",
+      "group": "Land use",
+      "summary": "Rivers, streams, canals, drains and ditches as lines, whether or not they have a name, with their names in English and Manx. A river is split into many pieces.",
+      "files": [
+        {
+          "path": "outputs/waterways/waterways.csv"
+        },
+        {
+          "path": "outputs/waterways/waterways.geojson"
+        }
+      ]
     }
   ]
 }
