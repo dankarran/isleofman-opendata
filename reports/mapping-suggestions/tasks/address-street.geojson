@@ -396,6 +396,42 @@
      54.16886
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-street",
+    "title": "Address near The Underway with no street",
+    "note": "House number but no addr:street or addr:place. Nearest street: The Underway.",
+    "osm": "node/14528251417",
+    "status": "missing",
+    "current:addr:housenumber": "22"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.738105,
+     54.072988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-street",
+    "title": "Address near The Underway with no street",
+    "note": "House number but no addr:street or addr:place. Nearest street: The Underway.",
+    "osm": "way/101790089",
+    "status": "missing",
+    "current:addr:housenumber": "3"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.738058,
+     54.074657
+    ]
+   }
   }
  ]
 }

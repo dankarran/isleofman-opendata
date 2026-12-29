@@ -1297,28 +1297,6 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
-    "title": "Beulah, Fistard Road",
-    "note": "Matched on house name. IM9 5HE isn't in OpenStreetMap yet; 78 m from one in IM9 5H.",
-    "osm": "way/101954760",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5HE",
-    "tag:addr:city": "Port Saint Mary",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.742712,
-     54.071943
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
     "title": "Brookgreen, Endfield Avenue, Port Saint Mary",
     "note": "Matched on house name. IM9 5EW isn't in OpenStreetMap yet; 56 m from one in IM9 5E.",
     "osm": "way/101881715",
@@ -1353,48 +1331,6 @@
     "coordinates": [
      -4.399263,
      54.228536
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Daisy Bank, Cronk Road, Port Saint Mary",
-    "note": "Matched on house name. IM9 5AS isn't in OpenStreetMap yet; 63 m from one in IM9 5A.",
-    "osm": "node/14519261002",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5AS",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.739087,
-     54.075783
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Dreswick, Linden Avenue, Port Saint Mary",
-    "note": "Matched on house name. IM9 5ER isn't in OpenStreetMap yet; 31 m from one in IM9 5E.",
-    "osm": "way/101954568",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5ER",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.737507,
-     54.070615
     ]
    }
   },
@@ -1479,91 +1415,6 @@
     "coordinates": [
      -4.399785,
      54.228479
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Linden Lea, Linden Avenue, Port Saint Mary",
-    "note": "Matched on house name. IM9 5ER isn't in OpenStreetMap yet; 83 m from one in IM9 5E.",
-    "osm": "way/101881723",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5ER",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Companies Registry"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.737837,
-     54.070012
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Radleigh, Fistard Road",
-    "note": "Matched on house name. IM9 5HE isn't in OpenStreetMap yet; 75 m from one in IM9 5H.",
-    "osm": "way/101954610",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5HE",
-    "tag:addr:city": "Port Saint Mary",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.742532,
-     54.071995
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Shearwater, 5, Perwick Bay, Port Saint Mary",
-    "note": "Matched on house number. IM9 5PD isn't in OpenStreetMap yet; 79 m from one in IM9 5P.",
-    "osm": "way/102283086",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5PD",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.745613,
-     54.071878
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Sunrise, Linden Avenue, Port Saint Mary",
-    "note": "Matched on house name. IM9 5ER isn't in OpenStreetMap yet; 49 m from one in IM9 5E.",
-    "osm": "way/101954704",
-    "status": "high",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5ER",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.737916,
-     54.070367
     ]
    }
   },
@@ -32034,7 +31885,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Croit-e-Caley House, Croit E Caley",
-    "note": "Matched on house name. 75 m from a feature with IM9 4AW. Check the town, as it's only from the dataset.",
+    "note": "Matched on house name. 75 m from a feature with IM9 4AW.",
     "osm": "way/105051237",
     "status": "high",
     "tag:addr:postcode": "IM9 4AW",
@@ -33510,6 +33361,26 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
+    "title": "Linden Lea, Linden Avenue, Port Saint Mary",
+    "note": "Matched on house name. 70 m from a feature with IM9 5ER.",
+    "osm": "way/101881723",
+    "status": "high",
+    "tag:addr:postcode": "IM9 5ER",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Companies Registry"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.737837,
+     54.070012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
     "title": "Little Cove, 39, The Promenade, Castletown",
     "note": "Matched on house number. 21 m from a feature with IM9 1BG.",
     "osm": "way/91347996",
@@ -33783,7 +33654,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Meadowfield House, Croit E Caley",
-    "note": "Matched on house name. 23 m from a feature with IM9 4AW. Check the town, as it's only from the dataset.",
+    "note": "Matched on house name. 23 m from a feature with IM9 4AW.",
     "osm": "way/828897174",
     "status": "high",
     "tag:addr:postcode": "IM9 4AW",
@@ -34292,7 +34163,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Railway Cottage, Croit E Caley",
-    "note": "Matched on house name. 17 m from a feature with IM9 4AW. Check the town, as it's only from the dataset.",
+    "note": "Matched on house name. 17 m from a feature with IM9 4AW.",
     "osm": "way/105051105",
     "status": "high",
     "tag:addr:postcode": "IM9 4AW",
@@ -35175,7 +35046,7 @@
    "properties": {
     "task": "address-postcode",
     "title": "Strawberry Cottage, Croit E Caley",
-    "note": "Matched on house name. 128 m from a feature with IM9 4AW. Check the town, as it's only from the dataset.",
+    "note": "Matched on house name. 128 m from a feature with IM9 4AW.",
     "osm": "way/105051034",
     "status": "high",
     "tag:addr:postcode": "IM9 4AW",
@@ -35209,6 +35080,26 @@
     "coordinates": [
      -4.401334,
      54.229316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
+    "title": "Sunrise, Linden Avenue, Port Saint Mary",
+    "note": "Matched on house name. 38 m from a feature with IM9 5ER.",
+    "osm": "way/101954704",
+    "status": "high",
+    "tag:addr:postcode": "IM9 5ER",
+    "tag:addr:country": "IM",
+    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.737916,
+     54.070367
     ]
    }
   },
@@ -36634,27 +36525,6 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
-    "title": "Willoughby, Fistard Road",
-    "note": "Matched on house name. 39 m from a feature with IM9 5HD.",
-    "osm": "way/101954789",
-    "status": "high",
-    "tag:addr:postcode": "IM9 5HD",
-    "tag:addr:city": "Port Saint Mary",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.741527,
-     54.071725
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
     "title": "Windy Rig, Clifton Road",
     "note": "Matched on house name. 235 m from a feature with IM9 5EL.",
     "osm": "way/101959604",
@@ -36861,115 +36731,6 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
-    "title": "Ballaveen, Croit E Caley",
-    "note": "Matched on house name. IM9 4AR isn't in OpenStreetMap yet; 196 m from one in IM9 4A. Check the town, as it's only from the dataset.",
-    "osm": "way/105051029",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4AR",
-    "tag:addr:city": "Colby",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.720142,
-     54.090021
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Carnanes, Station Road",
-    "note": "Matched on house name. IM9 5BF isn't in OpenStreetMap yet; 166 m from one in IM9 5B.",
-    "osm": "way/101799783",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5BF",
-    "tag:addr:city": "Port Saint Mary",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.739793,
-     54.078145
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Fuchsia Cottage, Castletown Road",
-    "note": "Matched on house name. IM9 5LT isn't in OpenStreetMap yet; 174 m from one in IM9 5L. Check the town, as it's only from the dataset.",
-    "osm": "way/101423801",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5LT",
-    "tag:addr:city": "Port Saint Mary",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.740781,
-     54.083869
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "High View, Ballakillowey Road",
-    "note": "Matched on house name. IM9 4BN isn't in OpenStreetMap yet; 263 m from one in IM9 4B. Check the town, as it's only from the dataset.",
-    "osm": "way/104864113",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4BN",
-    "tag:addr:city": "Colby",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.730876,
-     54.096586
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Lhiondaig, Croit E Caley",
-    "note": "Matched on house name. IM9 4AP isn't in OpenStreetMap yet; 210 m from one in IM9 4A. Check the town, as it's only from the dataset.",
-    "osm": "way/105050993",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4AP",
-    "tag:addr:city": "Colby",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.71953,
-     54.090051
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
     "title": "Mauna Kea, Ramsey Road, Laxey",
     "note": "Matched on house name. IM4 7PY isn't in OpenStreetMap yet; 234 m from one in IM4 7P.",
     "osm": "node/11123466016",
@@ -36984,26 +36745,6 @@
     "coordinates": [
      -4.401998,
      54.231351
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Maycroft, Honna Road, Ballafesson",
-    "note": "Matched on house name. IM9 6TF isn't in OpenStreetMap yet; 273 m from one in IM9 6T.",
-    "osm": "way/1193129194",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 6TF",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.74398,
-     54.094448
     ]
    }
   },
@@ -37047,28 +36788,6 @@
     "coordinates": [
      -4.486328,
      54.160244
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Tyn-Rhoss, Croit E Caley",
-    "note": "Matched on house name. IM9 4AR isn't in OpenStreetMap yet; 207 m from one in IM9 4A. Check the town, as it's only from the dataset.",
-    "osm": "way/105051136",
-    "status": "medium",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4AR",
-    "tag:addr:city": "Colby",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.719874,
-     54.089979
     ]
    }
   },
@@ -37148,6 +36867,25 @@
     "coordinates": [
      -4.486377,
      54.150687
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "task": "address-postcode",
+    "title": "25, High Street, Port Saint Mary",
+    "note": "Matched on house number. 483 m from a feature with IM9 5PD.",
+    "osm": "way/1115565549",
+    "status": "medium",
+    "tag:addr:postcode": "IM9 5PD",
+    "tag:source:addr:postcode": "Isle of Man Government Companies Registry"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.738707,
+     54.07344
     ]
    }
   },
@@ -37351,26 +37089,6 @@
    "type": "Feature",
    "properties": {
     "task": "address-postcode",
-    "title": "25, High Street, Port Saint Mary",
-    "note": "Matched on house number. IM9 5PD isn't in OpenStreetMap yet; 376 m from one in IM9 5P.",
-    "osm": "way/1115565549",
-    "status": "low",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 5PD",
-    "tag:source:addr:postcode": "Isle of Man Government Companies Registry"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.738707,
-     54.07344
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
     "title": "3, James Street, Douglas",
     "note": "Matched on house number. IM1 2DB isn't in OpenStreetMap yet; 33 m from one in sector IM1 2.",
     "osm": "way/186691554",
@@ -37424,28 +37142,6 @@
     "coordinates": [
      -4.483646,
      54.152796
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "6, Strawberry Fields",
-    "note": "Matched on house number. IM9 4BZ isn't in OpenStreetMap yet; 600 m from one in IM9 4B. Check the town, as it's only from the dataset.",
-    "osm": "way/105051144",
-    "status": "low",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4BZ",
-    "tag:addr:city": "Colby",
-    "tag:addr:country": "IM",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.720587,
-     54.090728
     ]
    }
   },
@@ -37572,26 +37268,6 @@
     "coordinates": [
      -4.403419,
      54.228925
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "properties": {
-    "task": "address-postcode",
-    "title": "Walton Cottage, Ballakillowey Road",
-    "note": "Matched on house name. IM9 4BN isn't in OpenStreetMap yet; 316 m from one in IM9 4B.",
-    "osm": "way/104864201",
-    "status": "low",
-    "flags": "new-postcode",
-    "tag:addr:postcode": "IM9 4BN",
-    "tag:source:addr:postcode": "Isle of Man Government Land Registry Land Transactions"
-   },
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -4.730383,
-     54.097146
     ]
    }
   },
