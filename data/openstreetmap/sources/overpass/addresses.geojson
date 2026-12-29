@@ -25144,10 +25144,13 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Daisy Bank",
+        "addr:postcode": "IM9 5AS",
         "addr:street": "Cronk Road",
-        "osm_timestamp": "2026-12-24T17:47:56Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 2
       }
     },
     {
@@ -25362,6 +25365,86 @@
         "addr:housenumber": "4",
         "addr:street": "Endfield Avenue",
         "osm_timestamp": "2026-12-27T00:48:25Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14528251417,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.738105,
+          54.072988
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "22",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14528251418,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.729857,
+          54.079123
+        ]
+      },
+      "properties": {
+        "addr:housename": "Gansey Point Cottage",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14528251419,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.738107,
+          54.073326
+        ]
+      },
+      "properties": {
+        "addr:housename": "Thie Ny Marrey",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14528759825,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.729847,
+          54.078939
+        ]
+      },
+      "properties": {
+        "addr:housename": "Gansey Point House",
+        "osm_timestamp": "2026-12-28T16:42:31Z",
+        "osm_version": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14528759826,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.729876,
+          54.079035
+        ]
+      },
+      "properties": {
+        "addr:housename": "Gansey Beg Cottage",
+        "osm_timestamp": "2026-12-28T16:42:31Z",
         "osm_version": 1
       }
     },
@@ -97822,11 +97905,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Fuchsia Cottage",
+        "addr:postcode": "IM9 5LT",
         "addr:street": "Castletown Road",
         "building": "yes",
-        "osm_timestamp": "2024-08-22T17:47:43Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T18:32:13Z",
+        "osm_version": 3
       }
     },
     {
@@ -101509,6 +101596,49 @@
     },
     {
       "type": "Feature",
+      "id": 101790089,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.738038,
+            54.074599
+          ],
+          [
+            -4.73797,
+            54.074682
+          ],
+          [
+            -4.738082,
+            54.074714
+          ],
+          [
+            -4.738138,
+            54.074645
+          ],
+          [
+            -4.738104,
+            54.074635
+          ],
+          [
+            -4.738116,
+            54.074621
+          ],
+          [
+            -4.738038,
+            54.074599
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housenumber": "3",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101790091,
       "geometry": {
         "type": "LineString",
@@ -102232,6 +102362,61 @@
     },
     {
       "type": "Feature",
+      "id": 101790138,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737566,
+            54.075245
+          ],
+          [
+            -4.737461,
+            54.075226
+          ],
+          [
+            -4.737475,
+            54.075201
+          ],
+          [
+            -4.737448,
+            54.075193
+          ],
+          [
+            -4.737518,
+            54.075049
+          ],
+          [
+            -4.737611,
+            54.075067
+          ],
+          [
+            -4.73763,
+            54.075086
+          ],
+          [
+            -4.73762,
+            54.075111
+          ],
+          [
+            -4.737644,
+            54.075116
+          ],
+          [
+            -4.737566,
+            54.075245
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Sea View Cottage",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101790141,
       "geometry": {
         "type": "LineString",
@@ -102324,6 +102509,57 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2023-02-17T23:12:23Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101790150,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737868,
+            54.074735
+          ],
+          [
+            -4.737945,
+            54.074673
+          ],
+          [
+            -4.73801,
+            54.074702
+          ],
+          [
+            -4.738001,
+            54.074709
+          ],
+          [
+            -4.73803,
+            54.074722
+          ],
+          [
+            -4.73798,
+            54.074762
+          ],
+          [
+            -4.737957,
+            54.074752
+          ],
+          [
+            -4.73794,
+            54.074766
+          ],
+          [
+            -4.737868,
+            54.074735
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Shenvalla",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
       }
     },
     {
@@ -102576,6 +102812,57 @@
     },
     {
       "type": "Feature",
+      "id": 101790176,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.738154,
+            54.074457
+          ],
+          [
+            -4.738091,
+            54.074534
+          ],
+          [
+            -4.738168,
+            54.074556
+          ],
+          [
+            -4.738203,
+            54.074513
+          ],
+          [
+            -4.73822,
+            54.074518
+          ],
+          [
+            -4.738244,
+            54.074489
+          ],
+          [
+            -4.738218,
+            54.074481
+          ],
+          [
+            -4.738222,
+            54.074477
+          ],
+          [
+            -4.738154,
+            54.074457
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Willow Cottage",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101790177,
       "geometry": {
         "type": "LineString",
@@ -102745,6 +103032,65 @@
     },
     {
       "type": "Feature",
+      "id": 101799658,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.732384,
+            54.078087
+          ],
+          [
+            -4.732385,
+            54.07802
+          ],
+          [
+            -4.732214,
+            54.078019
+          ],
+          [
+            -4.732212,
+            54.078124
+          ],
+          [
+            -4.732254,
+            54.078125
+          ],
+          [
+            -4.732255,
+            54.078086
+          ],
+          [
+            -4.732289,
+            54.078086
+          ],
+          [
+            -4.732289,
+            54.078114
+          ],
+          [
+            -4.732355,
+            54.078115
+          ],
+          [
+            -4.732355,
+            54.078087
+          ],
+          [
+            -4.732384,
+            54.078087
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Greg-Vaih",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101799666,
       "geometry": {
         "type": "LineString",
@@ -102793,6 +103139,41 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2026-12-19T21:43:11Z",
         "osm_version": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 101799669,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.730535,
+            54.078687
+          ],
+          [
+            -4.730429,
+            54.078649
+          ],
+          [
+            -4.73067,
+            54.078421
+          ],
+          [
+            -4.730775,
+            54.07846
+          ],
+          [
+            -4.730535,
+            54.078687
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Langdale",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
       }
     },
     {
@@ -103010,6 +103391,81 @@
     },
     {
       "type": "Feature",
+      "id": 101799704,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.729684,
+            54.078887
+          ],
+          [
+            -4.729915,
+            54.078881
+          ],
+          [
+            -4.729931,
+            54.079022
+          ],
+          [
+            -4.729961,
+            54.079159
+          ],
+          [
+            -4.729826,
+            54.079169
+          ],
+          [
+            -4.7298,
+            54.079063
+          ],
+          [
+            -4.729826,
+            54.079062
+          ],
+          [
+            -4.729813,
+            54.079014
+          ],
+          [
+            -4.729754,
+            54.079014
+          ],
+          [
+            -4.729757,
+            54.079
+          ],
+          [
+            -4.729698,
+            54.079003
+          ],
+          [
+            -4.729676,
+            54.078992
+          ],
+          [
+            -4.729679,
+            54.078975
+          ],
+          [
+            -4.729703,
+            54.078963
+          ],
+          [
+            -4.729684,
+            54.078887
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Gansey Point House",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101799744,
       "geometry": {
         "type": "LineString",
@@ -103144,6 +103600,41 @@
     },
     {
       "type": "Feature",
+      "id": 101799774,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.732405,
+            54.078016
+          ],
+          [
+            -4.732553,
+            54.078019
+          ],
+          [
+            -4.732548,
+            54.078102
+          ],
+          [
+            -4.7324,
+            54.078099
+          ],
+          [
+            -4.732405,
+            54.078016
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Gansey Villa",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
+      }
+    },
+    {
+      "type": "Feature",
       "id": 101799781,
       "geometry": {
         "type": "LineString",
@@ -103227,11 +103718,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Carnanes",
+        "addr:postcode": "IM9 5BF",
         "addr:street": "Station Road",
         "building": "yes",
-        "osm_timestamp": "2026-09-08T19:10:32Z",
-        "osm_version": 2
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 3
       }
     },
     {
@@ -110206,11 +110701,14 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Dreswick",
+        "addr:postcode": "IM9 5ER",
         "addr:street": "Linden Avenue",
         "building": "yes",
-        "osm_timestamp": "2026-12-27T00:48:25Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 4
       }
     },
     {
@@ -110664,11 +111162,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Radleigh",
+        "addr:postcode": "IM9 5HE",
         "addr:street": "Fistard Road",
         "building": "yes",
-        "osm_timestamp": "2026-12-26T17:36:56Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 4
       }
     },
     {
@@ -112413,11 +112915,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Beulah",
+        "addr:postcode": "IM9 5HE",
         "addr:street": "Fistard Road",
         "building": "yes",
-        "osm_timestamp": "2026-12-26T17:36:56Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 4
       }
     },
     {
@@ -112783,11 +113289,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Willoughby",
+        "addr:postcode": "IM9 5HD",
         "addr:street": "Fistard Road",
         "building": "yes",
-        "osm_timestamp": "2026-12-26T17:36:56Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 5
       }
     },
     {
@@ -116596,12 +117106,15 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Shearwater",
         "addr:housenumber": "5",
+        "addr:postcode": "IM9 5PD",
         "addr:street": "Perwick Bay",
         "building": "yes",
-        "osm_timestamp": "2026-12-26T17:58:46Z",
-        "osm_version": 4
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:30:58Z",
+        "osm_version": 5
       }
     },
     {
@@ -139741,12 +140254,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
         "addr:country": "IM",
         "addr:housename": "High View",
+        "addr:postcode": "IM9 4BN",
         "addr:street": "Ballakillowey Road",
         "building": "house",
-        "osm_timestamp": "2023-07-29T13:18:03Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T18:35:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -139961,12 +140477,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
         "addr:country": "IM",
         "addr:housename": "Walton Cottage",
+        "addr:postcode": "IM9 4BN",
         "addr:street": "Ballakillowey Road",
         "building": "house",
-        "osm_timestamp": "2023-07-29T13:18:03Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T18:35:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -141463,11 +141982,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
+        "addr:country": "IM",
         "addr:housename": "Lhiondaig",
+        "addr:postcode": "IM9 4AP",
         "addr:street": "Croit E Caley",
         "building": "house",
-        "osm_timestamp": "2025-08-27T23:30:35Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:35:18Z",
+        "osm_version": 4
       }
     },
     {
@@ -141607,11 +142130,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
+        "addr:country": "IM",
         "addr:housename": "Ballaveen",
+        "addr:postcode": "IM9 4AR",
         "addr:street": "Croit E Caley",
         "building": "house",
-        "osm_timestamp": "2025-08-27T23:30:35Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:35:18Z",
+        "osm_version": 4
       }
     },
     {
@@ -141771,11 +142298,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
+        "addr:country": "IM",
         "addr:housename": "Tyn-Rhoss",
+        "addr:postcode": "IM9 4AR",
         "addr:street": "Croit E Caley",
         "building": "house",
-        "osm_timestamp": "2025-08-27T23:30:35Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:35:18Z",
+        "osm_version": 4
       }
     },
     {
@@ -141807,11 +142338,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Colby",
+        "addr:country": "IM",
         "addr:housenumber": "6",
+        "addr:postcode": "IM9 4BZ",
         "addr:street": "Strawberry Fields",
         "building": "house",
-        "osm_timestamp": "2025-08-27T23:30:35Z",
-        "osm_version": 3
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:35:18Z",
+        "osm_version": 4
       }
     },
     {
@@ -328875,10 +329410,12 @@
         "addr:city": "Ballafesson",
         "addr:country": "IM",
         "addr:housename": "Maycroft",
+        "addr:postcode": "IM9 6TF",
         "addr:street": "Honna Road",
         "building": "house",
-        "osm_timestamp": "2023-07-29T13:18:03Z",
-        "osm_version": 1
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-28T01:36:17Z",
+        "osm_version": 2
       }
     },
     {
@@ -379525,6 +380062,69 @@
         "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
         "osm_timestamp": "2024-10-18T16:41:55Z",
         "osm_version": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 1307694599,
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.737776,
+            54.074884
+          ],
+          [
+            -4.737792,
+            54.074903
+          ],
+          [
+            -4.737673,
+            54.074939
+          ],
+          [
+            -4.737657,
+            54.07492
+          ],
+          [
+            -4.737587,
+            54.074941
+          ],
+          [
+            -4.737567,
+            54.074918
+          ],
+          [
+            -4.737547,
+            54.074924
+          ],
+          [
+            -4.737523,
+            54.074897
+          ],
+          [
+            -4.737543,
+            54.074891
+          ],
+          [
+            -4.737535,
+            54.074881
+          ],
+          [
+            -4.737662,
+            54.074844
+          ],
+          [
+            -4.737776,
+            54.074884
+          ]
+        ]
+      },
+      "properties": {
+        "addr:housename": "Thorncliff Cottage",
+        "building": "yes",
+        "osm_timestamp": "2026-12-28T13:27:04Z",
+        "osm_version": 2
       }
     },
     {
