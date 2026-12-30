@@ -143741,9 +143741,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2011-02-26T17:05:17Z",
-        "osm_version": 1
+        "building": "garage",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
@@ -143783,10 +143783,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housenumber": "3",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:postcode": "IM9 5DZ",
+        "addr:street": "The Underway",
+        "addr:substreet": "Willow Terrace",
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -144712,9 +144719,17 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2011-02-26T17:05:28Z",
-        "osm_version": 1
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
+        "addr:housenumber": "2",
+        "addr:postcode": "IM9 5DZ",
+        "addr:street": "The Underway",
+        "addr:substreet": "Willow Terrace",
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
@@ -144938,12 +144953,12 @@
             54.074823
           ],
           [
-            -4.737811,
-            54.074781
+            -4.737778,
+            54.07477
           ],
           [
-            -4.737868,
-            54.074735
+            -4.73784,
+            54.074728
           ],
           [
             -4.73794,
@@ -145066,24 +145081,24 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.737868,
-            54.074735
+            -4.73784,
+            54.074728
           ],
           [
-            -4.737945,
-            54.074673
+            -4.737903,
+            54.074683
+          ],
+          [
+            -4.73795,
+            54.074699
+          ],
+          [
+            -4.737943,
+            54.074706
           ],
           [
             -4.73801,
-            54.074702
-          ],
-          [
-            -4.738001,
-            54.074709
-          ],
-          [
-            -4.73803,
-            54.074722
+            54.07473
           ],
           [
             -4.73798,
@@ -145098,16 +145113,22 @@
             54.074766
           ],
           [
-            -4.737868,
-            54.074735
+            -4.73784,
+            54.074728
           ]
         ]
       },
       "properties": {
-        "addr:housename": "Shenvalla",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:city": "Port Saint Mary",
+        "addr:housename": "Shen Valla",
+        "addr:housenumber": "4",
+        "addr:postcode": "IM9 5DZ",
+        "addr:street": "The Underway",
+        "addr:substreet": "Willow Terrace",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -145633,10 +145654,17 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Willow Cottage",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:postcode": "IM9 5DZ",
+        "addr:street": "The Underway",
+        "addr:substreet": "Willow Terrace",
+        "building": "house",
+        "house": "terraced",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -146067,10 +146095,13 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Greg-Vaih",
+        "addr:place": "Gansey",
         "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -146250,32 +146281,60 @@
         "type": "LineString",
         "coordinates": [
           [
-            -4.730535,
-            54.078687
+            -4.730536,
+            54.07869
           ],
           [
-            -4.730429,
-            54.078649
+            -4.730402,
+            54.078642
           ],
           [
-            -4.73067,
-            54.078421
+            -4.730577,
+            54.078472
           ],
           [
-            -4.730775,
-            54.07846
+            -4.7306,
+            54.07848
           ],
           [
-            -4.730535,
-            54.078687
+            -4.730646,
+            54.078435
+          ],
+          [
+            -4.730759,
+            54.078475
+          ],
+          [
+            -4.73068,
+            54.078552
+          ],
+          [
+            -4.730787,
+            54.078589
+          ],
+          [
+            -4.73069,
+            54.078685
+          ],
+          [
+            -4.730581,
+            54.078646
+          ],
+          [
+            -4.730536,
+            54.07869
           ]
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housename": "Langdale",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:place": "Gansey Point",
+        "addr:postcode": "IM9 5LA",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -146870,10 +146929,9 @@
         ]
       },
       "properties": {
-        "addr:housename": "Gansey Point House",
         "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -147052,9 +147110,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2011-02-26T17:41:20Z",
-        "osm_version": 1
+        "building": "house",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
@@ -147643,10 +147701,14 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
         "addr:housename": "Gansey Villa",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:place": "Gansey",
+        "addr:postcode": "IM9 5LA",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -147898,9 +147960,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2025-10-02T13:44:24Z",
-        "osm_version": 2
+        "building": "semidetached_house",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -165181,10 +165243,10 @@
         "addr:housename": "Craiglands",
         "addr:postcode": "IM9 5EN",
         "addr:street": "Queens Road",
-        "building": "yes",
+        "building": "house",
         "source:addr:postcode": "Isle of Man Government Companies Registry",
-        "osm_timestamp": "2026-12-27T16:05:12Z",
-        "osm_version": 4
+        "osm_timestamp": "2026-12-29T12:23:37Z",
+        "osm_version": 5
       }
     },
     {
@@ -165705,11 +165767,12 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Brookgreen",
         "addr:street": "Endfield Avenue",
-        "building": "yes",
-        "osm_timestamp": "2026-12-27T00:48:25Z",
-        "osm_version": 3
+        "building": "house",
+        "osm_timestamp": "2026-12-29T12:23:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -165840,9 +165903,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2011-02-27T00:48:49Z",
-        "osm_version": 1
+        "building": "house",
+        "osm_timestamp": "2026-12-29T12:23:37Z",
+        "osm_version": 2
       }
     },
     {
@@ -165941,11 +166004,12 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housenumber": "7",
         "addr:street": "Endfield Avenue",
-        "building": "yes",
-        "osm_timestamp": "2026-12-27T00:48:25Z",
-        "osm_version": 3
+        "building": "house",
+        "osm_timestamp": "2026-12-29T12:23:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -166150,11 +166214,12 @@
       },
       "properties": {
         "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Mylvoirrey",
         "addr:street": "Endfield Avenue",
-        "building": "yes",
-        "osm_timestamp": "2026-12-27T00:48:25Z",
-        "osm_version": 3
+        "building": "house",
+        "osm_timestamp": "2026-12-29T12:23:37Z",
+        "osm_version": 4
       }
     },
     {
@@ -1127340,10 +1127405,15 @@
         ]
       },
       "properties": {
+        "addr:city": "Port Saint Mary",
+        "addr:country": "IM",
         "addr:housename": "Thorncliff Cottage",
-        "building": "yes",
-        "osm_timestamp": "2026-12-28T13:27:04Z",
-        "osm_version": 2
+        "addr:postcode": "IM9 5DZ",
+        "addr:street": "The Underway",
+        "building": "house",
+        "source:addr:postcode": "Isle of Man Government Land Registry Land Transactions",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 3
       }
     },
     {
@@ -1193846,9 +1193916,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2025-10-02T13:44:24Z",
-        "osm_version": 1
+        "building": "semidetached_house",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
@@ -1193888,9 +1193958,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2025-10-02T13:44:24Z",
-        "osm_version": 1
+        "building": "semidetached_house",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
@@ -1193930,9 +1194000,9 @@
         ]
       },
       "properties": {
-        "building": "yes",
-        "osm_timestamp": "2025-10-02T13:44:24Z",
-        "osm_version": 1
+        "building": "semidetached_house",
+        "osm_timestamp": "2026-12-29T12:20:42Z",
+        "osm_version": 2
       }
     },
     {
