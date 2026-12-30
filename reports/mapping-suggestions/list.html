@@ -31,7 +31,7 @@
   <main class="page wide">
     <p class="crumbs"><a href="../index.html">Reports</a> / <a href="index.html">Mapping suggestions</a></p>
     <h1>Mapping suggestions</h1>
-    <p>7,216 suggestions for improving OpenStreetMap from 13 tasks: 4,197 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
+    <p>7,214 suggestions for improving OpenStreetMap from 13 tasks: 4,195 can be done from home (armchair mapping) and 3,019 need a visit, to check something on the ground. Pick one to see where it is, what to change and why, with links to edit it. Some ask a question, which you can answer with a note instead, without an account.</p>
     <p class="muted">Sources: OpenStreetMap (the datasets in
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/openstreetmap/outputs/">data/openstreetmap/outputs</a>), and the addresses of
       <a href="https://github.com/dankarran/isleofman-opendata/tree/main/data/gov.im/land-transactions/">land transactions</a>,
@@ -52,7 +52,7 @@
         <td class="num">60</td><td>Addresses whose <code>addr:postcode</code> isn't the one in land transactions, planning applications or companies' registered addresses, where neighbours on the street have the datasets' postcode too.</td>
         <td><a href="index.html#address-postcode-check">Map</a> · <a href="tasks/address-postcode-check.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#address-street">Fix the street name of an address</a></td><td>Remote</td>
-        <td class="num">24</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
+        <td class="num">23</td><td>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</td>
         <td><a href="index.html#address-street">Map</a> · <a href="tasks/address-street.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#street-name-variant">Check a street name spelt two ways</a></td><td>Remote</td>
         <td class="num">1</td><td>Streets whose ways are named in two nearly identical ways where they meet, such as a letter missing or doubled, or a space in one but not the other.</td>
@@ -73,7 +73,7 @@
         <td class="num">1,216</td><td>Named streets with no Manx name (<code>name:gv</code>) and nothing yet recorded about whether their sign shows one (<code>name:gv:signed</code>), those near streets that already have a Manx name first, as signs are often put up across an area at once.</td>
         <td><a href="index.html#manx-name-unknown">Map</a> · <a href="tasks/manx-name-unknown.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#manx-name-possible">Check a possible Manx place name</a></td><td>Remote</td>
-        <td class="num">656</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</td>
+        <td class="num">655</td><td>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</td>
         <td><a href="index.html#manx-name-possible">Map</a> · <a href="tasks/manx-name-possible.geojson">GeoJSON</a></td></tr>
       <tr><td><a href="#rural-building">Find the name of a rural building</a></td><td>In person</td>
         <td class="num">955</td><td>Buildings outside the mapped urban land use areas, within 200 m of a named road, with no name or address in OpenStreetMap, nor an address on a point inside them. Buildings within 50 m of each other are one suggestion. Garages, sheds, barns and other buildings that don't usually have an address are left out, and so are those in a farmyard, which are part of the farm (see <a href="#farm">Improve the mapping of a farm</a>), or in the grounds of a school, shop, sports centre, campsite, quarry or other such site.</td>
@@ -108,7 +108,7 @@
         <td>Land transaction: Completed 04 Mar 2011 <span class="muted">Plot Of Land Adjoining, 1 Cronk Y Berry, Douglas, IM2 6EX</span></td><td><a href="https://www.openstreetmap.org/node/13733575722">node 13733575722</a></td>
       </tr>
       <tr>
-        <td>1, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>1, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 20 m from one in IM9 5E.</td>
         <td>Land transaction: Completed 14 Nov 2006 <span class="muted">1 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523394699">node 14523394699</a></td>
       </tr>
@@ -198,7 +198,7 @@
         <td>Land transaction: Completed 17 Jan 2023 <span class="muted">19 Factory Lane, Peel, IM5 1NA</span></td><td><a href="https://www.openstreetmap.org/way/147183475">way 147183475</a></td>
       </tr>
       <tr>
-        <td>2, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>2, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 28 m from one in IM9 5E.</td>
         <td>Land transaction: Completed 03 Aug 2020 <span class="muted">2 Endfield Avenue, Port St Mary, IM9 5EW</span><br>Land transaction: Completed 20 Dec 2021 <span class="muted">Armolia, 2 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523408306">node 14523408306</a></td>
       </tr>
@@ -278,7 +278,7 @@
         <td>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=elMHJwcu4jhMU91%2bAD%2fYTA%3d%3d">KITCHEN WRAPS IOM</a> <span class="muted">3 DALTON STREET, DOUGLAS, IM1 3JT</span></td><td><a href="https://www.openstreetmap.org/way/1465374910">way 1465374910</a></td>
       </tr>
       <tr>
-        <td>3, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>3, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 38 m from one in IM9 5E.</td>
         <td>Land transaction: Completed 12 Jun 2025 <span class="muted">Auden, 3 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14524286146">node 14524286146</a></td>
       </tr>
@@ -338,7 +338,7 @@
         <td>Land transaction: Completed 22 Jul 2016 <span class="muted">5 Dalton Street, Douglas, IM1 3JT</span><br>Company: <a href="https://services.gov.im/ded/services/companiesregistry/viewcompany.iom?Id=CMOi%2fS58OnitmHm97Slbgg%3d%3d">R.J.D. CARPENTRY I.O.M</a> <span class="muted">5 Dalton Street, Douglas, IM1 3JT</span></td><td><a href="https://www.openstreetmap.org/way/1465374911">way 1465374911</a></td>
       </tr>
       <tr>
-        <td>5, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
+        <td>5, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>source:addr:postcode=Isle of Man Government Land Registry Land Transactions</code></td>
         <td>Matched on house number. IM9 5EW isn&#x27;t in OpenStreetMap yet; 25 m from one in IM9 5E.</td>
         <td>Land transaction: Completed 08 Jan 2013 <span class="muted">5 Endfield Avenue, Port St Mary, IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/node/14523408308">node 14523408308</a></td>
       </tr>
@@ -403,7 +403,7 @@
         <td>Land transaction: Completed 31 Aug 2016 <span class="muted">Barnston House, Glen Road, Laxey, IM4 7AJ</span></td><td><a href="https://www.openstreetmap.org/way/1199533720">way 1199533720</a></td>
       </tr>
       <tr>
-        <td>Brookgreen, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>addr:country=IM</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
+        <td>Brookgreen, Endfield Avenue, Port Saint Mary</td><td>High confidence, new postcode</td><td><code>addr:postcode=IM9 5EW</code><br><code>source:addr:postcode=Isle of Man Government Planning Applications</code></td>
         <td>Matched on house name. IM9 5EW isn&#x27;t in OpenStreetMap yet; 56 m from one in IM9 5E.</td>
         <td>Planning application: <a href="https://pbc.gov.im/online-applications/applicationDetails.do?activeTab=summary&amp;keyVal=T9VI9JIPI1400">26/00082/B</a> <span class="muted">Brookgreen Endfield Avenue Port St Mary IM9 5EW</span></td><td><a href="https://www.openstreetmap.org/way/101881715">way 101881715</a></td>
       </tr>
@@ -10049,9 +10049,9 @@
     <h2 id="address-street">Fix the street name of an address <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Addresses whose <code>addr:street</code> isn't the name of any street within 500 m (nor another name of one: its <code>alt_name</code>, <code>name:en</code> or <code>name:gv</code>, as addresses often use the English name of a street signed in Manx), and addresses with a house number but no <code>addr:street</code> or <code>addr:place</code>. Addresses with the same street close together are one suggestion.</p>
     <ul class="muted"><li>Nearly matches a street nearby: The street nearby is spelt nearly the same, so correct <code>addr:street</code> to match it, once you're sure it's the same street.</li><li>No street of that name nearby: The street may be unmapped, unnamed or named differently, or the address may be wrong: check imagery or other sources.</li><li>No street given: Add <code>addr:street</code> (or <code>addr:place</code>) for the street the house is on.</li></ul>
-    <p>24 suggestions · <a href="index.html#address-street">Map</a> ·
+    <p>23 suggestions · <a href="index.html#address-street">Map</a> ·
       <a href="tasks/address-street.geojson">GeoJSON</a></p>
-    <p>Nearly matches a street nearby: 0 · No street of that name nearby: 8 · No street given: 16</p>
+    <p>Nearly matches a street nearby: 0 · No street of that name nearby: 8 · No street given: 15</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -10171,11 +10171,6 @@
         <td>House number but no addr:street or addr:place. Nearest street: The Underway.<br><code>addr:housenumber=22</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/14528251417">node 14528251417</a></td>
       </tr>
-      <tr>
-        <td>Address near The Underway with no street</td><td>No street given</td><td></td>
-        <td>House number but no addr:street or addr:place. Nearest street: The Underway.<br><code>addr:housenumber=3</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/way/101790089">way 101790089</a></td>
-      </tr>
       </tbody>
     </table>
     <h2 id="street-name-variant">Check a street name spelt two ways <span class="badge ms-mode-remote">Remote</span></h2>
@@ -10257,7 +10252,7 @@
       </tr>
       <tr>
         <td>Residential area by Yn Aittin Vooar</td><td>A quarter to 1 hectare</td><td></td>
-        <td>0.54 hectares, with no buildings mapped. Nearest street: Yn Aittin Vooar. Last edited 2020-08-03, 6 years 4 months ago.<br><code>landuse=residential</code></td>
+        <td>0.54 hectares, with no buildings mapped. Nearest street: Yn Aittin Vooar. Last edited 2020-08-03, 6 years 5 months ago.<br><code>landuse=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/833611719">way 833611719</a></td>
       </tr>
       <tr>
@@ -15536,7 +15531,7 @@
       </tr>
       <tr>
         <td>Should TT course relation be routed around here? Not sure how best to…</td><td>Open note</td><td></td>
-        <td>“Should TT course relation be routed around here? Not sure how best to do it without breaking the roundabout one way rules...” Opened 2023-05-05, 3 years 7 months ago. Reply on 2023-05-08: “It&#x27;s not a roundabout during the TT.”</td>
+        <td>“Should TT course relation be routed around here? Not sure how best to do it without breaking the roundabout one way rules...” Opened 2023-05-05, 3 years 8 months ago. Reply on 2023-05-08: “It&#x27;s not a roundabout during the TT.”</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.172164&amp;lng=-4.468158&amp;z=18&amp;dateFrom=2025-08-28&amp;dateTo=2025-08-28">40 m from the note</a> <span class="muted">28 August 2025, since the note was opened</span></td><td><a href="https://www.openstreetmap.org/note/3676060">note 3676060</a></td>
       </tr>
       <tr>
@@ -15661,22 +15656,22 @@
       </tr>
       <tr>
         <td>There are historic plaques on either side of the beach entrance here…</td><td>Open note</td><td></td>
-        <td>“There are historic plaques on either side of the beach entrance here - one for the original opening of the Mooragh Park and Mooragh Promenade, and the other for the reopening of the Mooragh Promenade after refurbishment (post-WWII)” Opened 2024-09-01, 2 years 3 months ago.</td>
+        <td>“There are historic plaques on either side of the beach entrance here - one for the original opening of the Mooragh Park and Mooragh Promenade, and the other for the reopening of the Mooragh Promenade after refurbishment (post-WWII)” Opened 2024-09-01, 2 years 4 months ago.</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.326563&amp;lng=-4.381785&amp;z=18&amp;dateFrom=2026-08-26&amp;dateTo=2026-08-26">25 m from the note</a> <span class="muted">26 August 2026, since the note was opened</span></td><td><a href="https://www.openstreetmap.org/note/4413004">note 4413004</a></td>
       </tr>
       <tr>
         <td>Gladstone Park building</td><td>Open note</td><td></td>
-        <td>Opened 2024-09-01, 2 years 3 months ago. 3 replies, the last on 2024-09-20: “Is this _really_ a separate building?”</td>
+        <td>Opened 2024-09-01, 2 years 4 months ago. 3 replies, the last on 2024-09-20: “Is this _really_ a separate building?”</td>
         <td></td><td><a href="https://www.openstreetmap.org/note/4413012">note 4413012</a></td>
       </tr>
       <tr>
         <td>&quot;Jadar&quot;. Former telephone exchange for Ramsey. Later home to TT racer…</td><td>Open note</td><td></td>
-        <td>“&quot;Jadar&quot;. Former telephone exchange for Ramsey. Later home to TT racer and promoter Dennis Brew, who ran the garage next door to it.” Opened 2024-09-01, 2 years 3 months ago. Reply on 2024-09-02: “Address and exchange info tagged.”</td>
+        <td>“&quot;Jadar&quot;. Former telephone exchange for Ramsey. Later home to TT racer and promoter Dennis Brew, who ran the garage next door to it.” Opened 2024-09-01, 2 years 4 months ago. Reply on 2024-09-02: “Address and exchange info tagged.”</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.321155&amp;lng=-4.385366&amp;z=18&amp;dateFrom=2026-08-25&amp;dateTo=2026-08-25">17 m from the note</a> <span class="muted">25 August 2026, since the note was opened</span></td><td><a href="https://www.openstreetmap.org/note/4413015">note 4413015</a></td>
       </tr>
       <tr>
         <td>Flat block at the back is Kermode House</td><td>Open note</td><td></td>
-        <td>Opened 2024-09-01, 2 years 3 months ago. 2 replies, the last on 2024-09-08: “It&#x27;s the back of what was Skillicorn&#x27;s House (the lower building). They extended the building and added a flat block to the back.”</td>
+        <td>Opened 2024-09-01, 2 years 4 months ago. 2 replies, the last on 2024-09-08: “It&#x27;s the back of what was Skillicorn&#x27;s House (the lower building). They extended the building and added a flat block to the back.”</td>
         <td></td><td><a href="https://www.openstreetmap.org/note/4413017">note 4413017</a></td>
       </tr>
       <tr>
@@ -15811,12 +15806,12 @@
       </tr>
       <tr>
         <td>Is this Cowells Terrace?</td><td>Open note</td><td></td>
-        <td>Opened 2025-01-04, 1 year 11 months ago.</td>
+        <td>Opened 2025-01-04, 1 year 12 months ago.</td>
         <td></td><td><a href="https://www.openstreetmap.org/note/4575065">note 4575065</a></td>
       </tr>
       <tr>
         <td>This is the Staarvey Road. &quot;Road of the shallow ford&quot; is a contrived…</td><td>Open note</td><td></td>
-        <td>“This is the Staarvey Road. &quot;Road of the shallow ford&quot; is a contrived translation of the name” Opened 2025-04-04, 1 year 8 months ago. Reply on 2025-07-29: “Is the contrived version printed on a sign at the end of the road though? There are a number of roads like this where there is a locally accepted name which differs from the name displayed on a sign at the end of the road. I&#x27;m not sure we have a consistent way of mapping them currently. I&#x27;d be in favour of switching to displaying the locally accepted name as the main one, and relegating the signed name as an alternative, as long as we keep both versions in the data.”</td>
+        <td>“This is the Staarvey Road. &quot;Road of the shallow ford&quot; is a contrived translation of the name” Opened 2025-04-04, 1 year 9 months ago. Reply on 2025-07-29: “Is the contrived version printed on a sign at the end of the road though? There are a number of roads like this where there is a locally accepted name which differs from the name displayed on a sign at the end of the road. I&#x27;m not sure we have a consistent way of mapping them currently. I&#x27;d be in favour of switching to displaying the locally accepted name as the main one, and relegating the signed name as an alternative, as long as we keep both versions in the data.”</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.220502&amp;lng=-4.638155&amp;z=18&amp;dateFrom=2020-09-11&amp;dateTo=2020-09-11">1 m from the note</a> <span class="muted">11 September 2020</span></td><td><a href="https://www.openstreetmap.org/note/4696421">note 4696421</a></td>
       </tr>
       <tr>
@@ -15856,7 +15851,7 @@
       </tr>
       <tr>
         <td>Unable to answer &quot;What are the opening hours here?&quot; – Derby Castle…</td><td>Open note</td><td></td>
-        <td>“Unable to answer &quot;What are the opening hours here?&quot; – Derby Castle Terminus (Light Rail Station) – https://osm.org/way/433774879 via StreetComplete 61.3: Station is physically open all the time, there are no doors. But trams run seasonally” Opened 2025-09-01, 1 year 3 months ago.</td>
+        <td>“Unable to answer &quot;What are the opening hours here?&quot; – Derby Castle Terminus (Light Rail Station) – https://osm.org/way/433774879 via StreetComplete 61.3: Station is physically open all the time, there are no doors. But trams run seasonally” Opened 2025-09-01, 1 year 4 months ago.</td>
         <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.166872&amp;lng=-4.460635&amp;z=18&amp;dateFrom=2025-08-25&amp;dateTo=2025-08-25">32 m from the note</a> <span class="muted">25 August 2025</span></td><td><a href="https://www.openstreetmap.org/note/4940390">note 4940390</a></td>
       </tr>
       <tr>
@@ -16006,22 +16001,22 @@
       </tr>
       <tr>
         <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 5 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/7781783633">node 7781783633</a></td>
       </tr>
       <tr>
         <td>Untagged node</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 5 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/7781783657">node 7781783657</a></td>
       </tr>
       <tr>
         <td>Untagged node (2 features)</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago.<br><code>fixme=what&#x27;s this?</code></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 5 months ago.<br><code>fixme=what&#x27;s this?</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/7779625113">node 7779625113</a>, <a href="https://www.openstreetmap.org/way/833373658">way 833373658</a></td>
       </tr>
       <tr>
         <td>Untagged way</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 4 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
+        <td>Fixme: “what&#x27;s this?”. Last edited 2020-08-03, 6 years 5 months ago (version 1).<br><code>fixme=what&#x27;s this?</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/833373659">way 833373659</a></td>
       </tr>
       <tr>
@@ -16201,7 +16196,7 @@
       </tr>
       <tr>
         <td>Service</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “is road still here?”. Last edited 2022-12-31, 3 years 12 months ago (version 3).<br><code>fixme=is road still here?</code><br><code>highway=service</code></td>
+        <td>Fixme: “is road still here?”. Last edited 2022-12-31, 4 years ago (version 3).<br><code>fixme=is road still here?</code><br><code>highway=service</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986944">way 25986944</a></td>
       </tr>
       <tr>
@@ -16726,12 +16721,12 @@
       </tr>
       <tr>
         <td>BallaKarran Meat Company</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check position within farm”. Last edited 2024-05-04, 2 years 7 months ago (version 2).<br><code>fixme=check position within farm</code><br><code>name=BallaKarran Meat Company</code><br><code>shop=butcher</code><br><code>addr:housename=Cronk Beg</code><br><code>source=Isle of Man Government Companies Registry</code></td>
+        <td>Fixme: “check position within farm”. Last edited 2024-05-04, 2 years 8 months ago (version 2).<br><code>fixme=check position within farm</code><br><code>name=BallaKarran Meat Company</code><br><code>shop=butcher</code><br><code>addr:housename=Cronk Beg</code><br><code>source=Isle of Man Government Companies Registry</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/11878969755">node 11878969755</a></td>
       </tr>
       <tr>
         <td>Gorselands Holiday Cottage</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check whether it&#x27;s the cottage or the house”. Last edited 2024-05-04, 2 years 7 months ago (version 1).<br><code>fixme=check whether it&#x27;s the cottage or the house</code><br><code>name=Gorselands Holiday Cottage</code><br><code>tourism=chalet</code><br><code>addr:housename=Gorselands</code><br><code>addr:street=Foxdale Road</code><br><code>source=streetside;Isle of Man Government Companies Registry</code></td>
+        <td>Fixme: “check whether it&#x27;s the cottage or the house”. Last edited 2024-05-04, 2 years 8 months ago (version 1).<br><code>fixme=check whether it&#x27;s the cottage or the house</code><br><code>name=Gorselands Holiday Cottage</code><br><code>tourism=chalet</code><br><code>addr:housename=Gorselands</code><br><code>addr:street=Foxdale Road</code><br><code>source=streetside;Isle of Man Government Companies Registry</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/11879076094">node 11879076094</a></td>
       </tr>
       <tr>
@@ -17061,27 +17056,27 @@
       </tr>
       <tr>
         <td>Service</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “is this foot only at the top end?”. Last edited 2024-11-30, 2 years ago (version 5).<br><code>fixme=is this foot only at the top end?</code><br><code>highway=service</code></td>
+        <td>Fixme: “is this foot only at the top end?”. Last edited 2024-11-30, 2 years 1 month ago (version 5).<br><code>fixme=is this foot only at the top end?</code><br><code>highway=service</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/264245247">way 264245247</a></td>
       </tr>
       <tr>
         <td>Building (2 features)</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 1 year 12 months ago.<br><code>fixme=approximate geometry</code><br><code>building=yes</code></td>
+        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 2 years ago.<br><code>fixme=approximate geometry</code><br><code>building=yes</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1242533944">way 1242533944</a>, <a href="https://www.openstreetmap.org/way/1309085783">way 1309085783</a></td>
       </tr>
       <tr>
         <td>Footway</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 1 year 12 months ago (version 1).<br><code>fixme=approximate geometry</code><br><code>highway=footway</code></td>
+        <td>Fixme: “approximate geometry”. Last edited 2024-12-30, 2 years ago (version 1).<br><code>fixme=approximate geometry</code><br><code>highway=footway</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1347293991">way 1347293991</a></td>
       </tr>
       <tr>
         <td>Grenaby Studios</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “check site layout”. Last edited 2024-12-30, 1 year 12 months ago (version 1).<br><code>fixme=check site layout</code><br><code>name=Grenaby Studios</code><br><code>shop=art</code><br><code>addr:housename=Grenaby Studios</code><br><code>addr:street=Grenaby Road</code></td>
+        <td>Fixme: “check site layout”. Last edited 2024-12-30, 2 years ago (version 1).<br><code>fixme=check site layout</code><br><code>name=Grenaby Studios</code><br><code>shop=art</code><br><code>addr:housename=Grenaby Studios</code><br><code>addr:street=Grenaby Road</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/12462845529">node 12462845529</a></td>
       </tr>
       <tr>
         <td>Hampton Farm Road</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “Check Manx spelling”. Last edited 2024-12-30, 1 year 12 months ago (version 9).<br><code>fixme=Check Manx spelling </code><br><code>name=Hampton Farm Road</code><br><code>highway=residential</code><br><code>source=survey;legislation</code></td>
+        <td>Fixme: “Check Manx spelling”. Last edited 2024-12-30, 2 years ago (version 9).<br><code>fixme=Check Manx spelling </code><br><code>name=Hampton Farm Road</code><br><code>highway=residential</code><br><code>source=survey;legislation</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/164539377">way 164539377</a></td>
       </tr>
       <tr>
@@ -17201,7 +17196,7 @@
       </tr>
       <tr>
         <td>Bradda West Lane</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “this part may be Bradda West Road based on addresses on houses?”. Last edited 2025-10-31, 1 year 1 month ago (version 12).<br><code>fixme=this part may be Bradda West Road based on addresses on houses?</code><br><code>name=Bradda West Lane</code><br><code>highway=residential</code></td>
+        <td>Fixme: “this part may be Bradda West Road based on addresses on houses?”. Last edited 2025-10-31, 1 year 2 months ago (version 12).<br><code>fixme=this part may be Bradda West Road based on addresses on houses?</code><br><code>name=Bradda West Lane</code><br><code>highway=residential</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/25986935">way 25986935</a></td>
       </tr>
       <tr>
@@ -17501,7 +17496,7 @@
       </tr>
       <tr>
         <td>Government House</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “better tag than garden? does path along western edge go inside or outside estate?”. Last edited 2026-04-04, 8 months ago (version 2).<br><code>fixme=better tag than garden? does path along western edge go inside or outside estate?</code><br><code>name=Government House</code><br><code>leisure=garden</code></td>
+        <td>Fixme: “better tag than garden? does path along western edge go inside or outside estate?”. Last edited 2026-04-04, 9 months ago (version 2).<br><code>fixme=better tag than garden? does path along western edge go inside or outside estate?</code><br><code>name=Government House</code><br><code>leisure=garden</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1271586404">way 1271586404</a></td>
       </tr>
       <tr>
@@ -17551,7 +17546,7 @@
       </tr>
       <tr>
         <td>Building</td><td>Fixme tag</td><td></td>
-        <td>Fixme: “also 36 King Edward Road? sign visible on Mapillary”. Last edited 2026-05-04, 7 months ago (version 3).<br><code>fixme=also 36 King Edward Road? sign visible on Mapillary</code><br><code>building=yes</code><br><code>addr:housenumber=66</code><br><code>addr:street=Harbour Road</code><br><code>source=microsoft/BuildingFootprints</code></td>
+        <td>Fixme: “also 36 King Edward Road? sign visible on Mapillary”. Last edited 2026-05-04, 8 months ago (version 3).<br><code>fixme=also 36 King Edward Road? sign visible on Mapillary</code><br><code>building=yes</code><br><code>addr:housenumber=66</code><br><code>addr:street=Harbour Road</code><br><code>source=microsoft/BuildingFootprints</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/way/1128332885">way 1128332885</a></td>
       </tr>
       <tr>
@@ -19206,7 +19201,7 @@
       <tr>
         <td>Dalby Road</td><td>Near streets with a Manx name</td><td></td>
         <td>Next to Niarbyl Road (Bayr Niarbyl), which has a Manx name.<br><code>highway=primary</code></td>
-        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.183615&amp;lng=-4.705143&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North end, at Glen Maye Hill / Shore Road (Bayre y Traie)</a> <span class="muted">31 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.148489&amp;lng=-4.686174&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">South-east end, at Ronague Road / Shoulder Road</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986841">way 25986841</a>, <a href="https://www.openstreetmap.org/way/25988145">way 25988145</a>, <a href="https://www.openstreetmap.org/way/27022294">way 27022294</a>, <a href="https://www.openstreetmap.org/way/38789331">way 38789331</a>, <a href="https://www.openstreetmap.org/way/81453861">way 81453861</a>, <a href="https://www.openstreetmap.org/way/81453864">way 81453864</a>, <a href="https://www.openstreetmap.org/way/159381719">way 159381719</a>, <a href="https://www.openstreetmap.org/way/159381720">way 159381720</a>, <a href="https://www.openstreetmap.org/way/165267589">way 165267589</a>, <a href="https://www.openstreetmap.org/way/165267597">way 165267597</a>, <a href="https://www.openstreetmap.org/way/165795644">way 165795644</a>, <a href="https://www.openstreetmap.org/way/165795645">way 165795645</a>, <a href="https://www.openstreetmap.org/way/167271677">way 167271677</a>, <a href="https://www.openstreetmap.org/way/167271678">way 167271678</a>, <a href="https://www.openstreetmap.org/way/167316223">way 167316223</a>, <a href="https://www.openstreetmap.org/way/167316225">way 167316225</a></td>
+        <td>Mapillary photos:<br><a href="https://www.mapillary.com/app/?lat=54.183615&amp;lng=-4.705143&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">North end, at Glen Maye Hill / Shore Road (Bayre y Traie)</a> <span class="muted">31 August 2026</span><br><a href="https://www.mapillary.com/app/?lat=54.148489&amp;lng=-4.686174&amp;z=18&amp;dateFrom=2026-08-31&amp;dateTo=2026-08-31">South-east end, at Ronague Road / Shoulder Road</a> <span class="muted">31 August 2026</span></td><td><a href="https://www.openstreetmap.org/way/25986841">way 25986841</a>, <a href="https://www.openstreetmap.org/way/25988145">way 25988145</a>, <a href="https://www.openstreetmap.org/way/27022294">way 27022294</a>, <a href="https://www.openstreetmap.org/way/38789331">way 38789331</a>, <a href="https://www.openstreetmap.org/way/81453861">way 81453861</a>, <a href="https://www.openstreetmap.org/way/81453864">way 81453864</a>, <a href="https://www.openstreetmap.org/way/159381719">way 159381719</a>, <a href="https://www.openstreetmap.org/way/159381720">way 159381720</a>, <a href="https://www.openstreetmap.org/way/165267589">way 165267589</a>, <a href="https://www.openstreetmap.org/way/165267597">way 165267597</a>, <a href="https://www.openstreetmap.org/way/165795644">way 165795644</a>, <a href="https://www.openstreetmap.org/way/165795645">way 165795645</a>, <a href="https://www.openstreetmap.org/way/167271677">way 167271677</a>, <a href="https://www.openstreetmap.org/way/167271678">way 167271678</a>, <a href="https://www.openstreetmap.org/way/167316223">way 167316223</a>, <a href="https://www.openstreetmap.org/way/167316225">way 167316225</a>, <a href="https://www.openstreetmap.org/way/1598324140">way 1598324140</a>, <a href="https://www.openstreetmap.org/way/1598324141">way 1598324141</a></td>
       </tr>
       <tr>
         <td>Dandy Hill</td><td>Near streets with a Manx name</td><td></td>
@@ -24178,9 +24173,9 @@
     <h2 id="manx-name-possible">Check a possible Manx place name <span class="badge ms-mode-remote">Remote</span></h2>
     <p>Places and natural features with no Manx name (<code>name:gv</code>) whose name contains a common part of Manx names, such as <code>bal</code> or <code>cronk</code>, so may already be one. These are the possible Manx names in the <a href="../manx-place-names/index.html">Manx place names</a> report. Those with the name in the Manx name of a road nearby, such as Fistard and <code>Raad Fistard</code>, are first, and include a few without a common part. Next are places with an English name that a road's Manx name translates, such as Mount Rule and <code>Raad Cronk Rule</code>.</p>
     <ul class="muted"><li>In the Manx name of a road nearby: The road's Manx name suggests this one is Manx, and how it's spelt. Its first letter may have changed after a word like Raad or Bayr: Raad <em>Valley</em> Cross is the road of <em>Balley</em> Cross.</li><li>Translated in the Manx name of a road nearby: The road's Manx name translates this place's name, so may have its Manx name in it, after the words for the road: Mount Murray Back Road is Raad Cooyl <em>Cronk Murray</em>. Its first letter may have changed after them: Raad <em>Vradda</em> Heear is the road of <em>Bradda</em> West.</li></ul><p class="muted">If the name is Manx, add it as <code>name:gv</code>, in its Manx spelling. That's often the same as the name on the map, but not always: Ballakilley is Balley Killey. Check with someone who knows Manx or a source that OpenStreetMap can use, rather than copying the name across. Some are English names that happen to contain a Manx element: leave those as they are.</p>
-    <p>656 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
+    <p>655 suggestions · <a href="index.html#manx-name-possible">Map</a> ·
       <a href="tasks/manx-name-possible.geojson">GeoJSON</a></p>
-    <p>In the Manx name of a road nearby: 23 · Translated in the Manx name of a road nearby: 11 · Same name has a Manx name elsewhere: 44 · Several Manx elements: 135 · One Manx element: 443</p>
+    <p>In the Manx name of a road nearby: 23 · Translated in the Manx name of a road nearby: 11 · Same name has a Manx name elsewhere: 44 · Several Manx elements: 135 · One Manx element: 442</p>
     <table class="pb-table ms-table">
       <thead><tr><th>Feature</th><th>Status</th><th>Add</th><th>Why</th>
         <th>Evidence</th><th>OpenStreetMap</th></tr></thead>
@@ -27299,11 +27294,6 @@
         <td>Shellag Point</td><td>One Manx element</td><td></td>
         <td>No Manx name mapped, but the name contains lag.<br><code>natural=cape</code></td>
         <td></td><td><a href="https://www.openstreetmap.org/node/11204975121">node 11204975121</a></td>
-      </tr>
-      <tr>
-        <td>Slieau Freoaghane</td><td>One Manx element</td><td></td>
-        <td>No Manx name mapped, but the name contains slieau.<br><code>natural=peak</code></td>
-        <td></td><td><a href="https://www.openstreetmap.org/node/283520669">node 283520669</a></td>
       </tr>
       <tr>
         <td>Solomon&#x27;s Corner</td><td>One Manx element</td><td></td>
@@ -36088,7 +36078,7 @@
       <tbody>
       <tr>
         <td>Proposed stable yard and equestrian arena</td><td>Not updated for over 2 years</td><td></td>
-        <td>Last edited 2013-10-04, 13 years 2 months ago (version 2).</td>
+        <td>Last edited 2013-10-04, 13 years 3 months ago (version 2).</td>
         <td></td><td><a href="https://www.openstreetmap.org/way/240512013">way 240512013</a></td>
       </tr>
       <tr>
@@ -36325,7 +36315,7 @@
     </table>
   </main>
   <footer class="site-footer">
-    <span>Last updated 29 December 2026 <span class="wide">(date the page was generated)</span></span>
+    <span>Last updated 30 December 2026 <span class="wide">(date the page was generated)</span></span>
     <a href="../../index.html#sources"><span class="wide">Data providers and licences</span><span class="narrow">Data sources</span></a>
   </footer>
 </body>
