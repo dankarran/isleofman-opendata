@@ -92,12 +92,13 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
 ## Projects using Isle of Man open data
 (not necessarily from this project)
 
-  * [Manx Theft Auto](https://manxtheftauto.com) Grand Theft Auto equivalent for the Isle of Man (game)
-  * [Raad - The daily road across the Isle of Man](https://play.billey.im/) map-based quiz (game)
-  * [Manx Property Prices](https://propertyprices.im) - listing of property transactions (finance)
-  * [Kivoon](https://wiki.openstreetmap.org/wiki/Kivoon) - public transport app (mobile app)
   * [themap.im](https://themap.im) - full-screen map of the Isle of Man, in English and Manx, from OpenStreetMap (map)
   * [Kaart Çheerey](https://kaart.im) - world map with country names in Manx, and the Isle of Man's places, roads and natural features, from Wikidata and OpenStreetMap (map)
+  * [Manx Theft Auto](https://manxtheftauto.com) - Grand Theft Auto equivalent for the Isle of Man (game)
+  * [Raad - The daily road across the Isle of Man](https://play.billey.im/) - map-based quiz (game)
+  * [Drive the Isle of Man](https://drivearoundtheisleofman.com) - explore the island on a bike or a Peel P50 (game)
+  * [Manx Property Prices](https://propertyprices.im) - listing of property transactions (finance)
+  * [Kivoon](https://wiki.openstreetmap.org/wiki/Kivoon) - public transport app (mobile app)
 
 ## Other resources
 
