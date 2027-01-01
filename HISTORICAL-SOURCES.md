@@ -296,10 +296,14 @@ These have short entries for the Island's towns, parishes and villages.
 
 Later editions of Bartholomew's gazetteer are also on the Internet Archive, but don't assume they have expired.
 
-The [GB1900 gazetteer](https://www.visionofbritain.org.uk/data/) is a good model for what could be done here. Volunteers transcribed the names and other text on the Ordnance Survey's second edition six inch maps, published between 1888 and 1914. It covers Great Britain, so probably leaves out the Island. It comes in two forms:
+The [GB1900 gazetteer](https://www.visionofbritain.org.uk/data/) is a good model for what could be done here. Volunteers transcribed the names and other text on the Ordnance Survey's second edition six inch maps, published between 1888 and 1914. It doesn't cover the Island: we checked the July 2018 files, and none of the 2.67 million locations are there. It comes in two forms:
 
-  * the raw data, which is CC0, but can't be reused under the name "GB1900 Gazetteer" if it's changed
+  * the raw data, which is CC0
   * complete and abridged gazetteers, with one agreed name for each place, which are CC BY-SA: credit the project, and share under the same licence
+
+The files for both say that anything made from them can't have "GB1900" in its name.
+
+Its method would suit a Manx version: each name was pinned to its place on the map and normally typed in by at least two people, and unresolved ones were checked by hand. The files include notes on how the text was tidied up, such as standard forms for abbreviations.
 
 ### iMuseum (Manx National Heritage)
 
