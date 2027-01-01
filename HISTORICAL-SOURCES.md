@@ -86,6 +86,13 @@ Other Government sites, such as the [online archives catalogue](https://archives
 
 The best starting point for maps, with the clearest licence.
 
+Everything here is an image: a scan of a printed map. None of it is vector data, so names, roads and boundaries have to be traced or typed out. The maps come in two forms:
+
+  * **Scanned sheets**, viewed one at a time. These have no position information of their own.
+  * **Georeferenced layers**, where the sheets have been lined up with a modern map and joined together. These are served as map tiles, which OpenStreetMap editors and mapping software can use as a background.
+
+#### Scanned sheets
+
 | Series | Isle of Man coverage |
 | --- | --- |
 | [25 inch to the mile](https://maps.nls.uk/os/25inch-england-and-wales/isle-of-man.html) | Surveyed about 1866 to 1869, mostly published around 1870 |
@@ -94,9 +101,50 @@ The best starting point for maps, with the clearest licence.
 | One inch, Popular Edition, sheet 17 | War Office reissue printed in 1942, from mapping of about 1920 |
 | [One inch, Seventh Series](https://maps.nls.uk/os/one-inch-seventh-series/), sheet 87 | [A edition](https://maps.nls.uk/view/91576387) 1957, B edition 1963, C edition 1970 |
 
-**How to access them:** browse the lists above, or open the [1868 map in the map finder](https://maps.nls.uk/geo/find/#zoom=10&lat=54.2672&lon=-4.6542&layers=101&b=1&z=1&point=54.0988,-4.4870). The [georeferenced map viewer](https://maps.nls.uk/geo/explore/) overlays some series on a modern map, and gives tile addresses for some layers to use in mapping software.
+We haven't found working tile addresses for the 1860s 25 inch and six inch maps, the Popular Edition or the Seventh Series. That doesn't mean there are none: look for them in the [georeferenced map viewer](https://maps.nls.uk/geo/explore/), as described below.
 
-**Copyright:** Crown copyright, which has ended by 50 years after publication at the latest. Every edition listed above has expired.
+#### Georeferenced tile layers
+
+We requested tiles from these layers on 1 January 2027, and looked at samples to check that they show the Island in roughly the right place.
+
+| Layer | Isle of Man coverage | Deepest zoom |
+| --- | --- | --- |
+| One inch, early edition | Whole Island | 16 |
+| Bartholomew half inch, 1897 to 1907 | Whole Island | 15 |
+| War Office 1:25,000 (GSGS 3906), 1940 to 1943 | **Part**: the far north, and the centre and south including Douglas and Castletown. Ramsey, Peel, Kirk Michael and Laxey are missing | 16 |
+| Six inch (1:10,560) National Grid, 1940s to 1960s | Whole Island | 16 |
+| 25 inch (1:2,500) National Grid, double sheets | **Part**: small areas at Ramsey, Peel, Castletown and Port St Mary | 19 |
+| 25 inch (1:2,500) National Grid, single sheets | **Part**: small areas around Ramsey, Peel, Port Erin, Castletown and Ballasalla | 19 |
+| 50 inch (1:1,250) National Grid | **Part**: Douglas and Onchan | 20 |
+
+The dates are for each series across Britain, not for the Isle of Man sheets. The one inch layer shows a golf course at Peel, so it's later than the 1873 edition.
+
+The tile addresses, in the same order:
+
+```
+https://mapseries-tilesets.s3.amazonaws.com/1inch_2nd_ed/{z}/{x}/{y}.png
+https://mapseries-tilesets.s3.amazonaws.com/bartholomew_great_britain/{z}/{x}/{y}.png
+https://mapseries-tilesets.s3.amazonaws.com/gsgs3906/{z}/{x}/{y}.png
+https://mapseries-tilesets.s3.amazonaws.com/os/britain10knatgrid/{z}/{x}/{y}.png
+https://geo.nls.uk/mapdata2/os/2500_A_1D/{z}/{x}/{y}.png
+https://geo.nls.uk/maps/os/2500_A_1S/{z}/{x}/{y}.png
+https://geo.nls.uk/mapdata3/os/1250_A_1/{z}/{x}/{y}.png
+```
+
+**To use one in an OpenStreetMap editor:**
+
+  * **iD**, the editor on the OpenStreetMap website: open the background settings, choose the custom background, and paste in the address.
+  * **JOSM**: add it as a TMS layer in the imagery preferences, with `tms:` and the deepest zoom in front, such as `tms[16]:https://...`.
+
+Editors also have a built-in list of backgrounds. In the [shared list](https://github.com/osmlab/editor-layer-index) that many of them use, the Bartholomew, War Office and Seventh Series entries still had older addresses, which returned nothing for the Island when we tried them. The six inch and larger National Grid entries aren't listed as covering the Island. Use the addresses above instead.
+
+Old maps, and the way they've been lined up, can be several metres out. Compare the layer with recent imagery before tracing from it, and adjust its position if needed.
+
+#### Access and terms
+
+**How to access them:** browse the lists of scanned sheets above, or open the [1868 map in the map finder](https://maps.nls.uk/geo/find/#zoom=10&lat=54.2672&lon=-4.6542&layers=101&b=1&z=1&point=54.0988,-4.4870). To find other tile layers, open the [georeferenced map viewer](https://maps.nls.uk/geo/explore/), pick a map and choose "Overlay" at the bottom. The Library has guides to [finding layer addresses](https://maps.nls.uk/guides/georeferencing/layers-urls/) and [using them in OpenStreetMap](https://maps.nls.uk/guides/georeferencing/osm/).
+
+**Copyright:** the Ordnance Survey and War Office maps were Crown copyright, which has ended by 50 years after publication at the latest. Every edition in the list of scanned sheets has expired. For the National Grid layers, check the publication date on the sheet you're using. The Bartholomew map is old enough to be out of copyright.
 
 **Licence:** the Library shows the terms beside each map. Many Ordnance Survey maps say "Re-use: CC-BY (NLS)". Some of its other collections are [non-commercial](https://maps.nls.uk/copyright.html), so check each one.
 
@@ -104,13 +152,14 @@ The best starting point for maps, with the clearest licence.
 
   * copy, publish and adapt it, including commercially
   * trace features or transcribe names from it, and publish the results
-  * use it for [OpenStreetMap](https://wiki.openstreetmap.org/wiki/National_Library_of_Scotland), whose wiki records the Library's permission
+  * use it for [OpenStreetMap](https://wiki.openstreetmap.org/wiki/National_Library_of_Scotland) and OpenHistoricalMap. CC BY isn't enough for this on its own, but the Library [confirmed in April 2026](https://community.openstreetmap.org/t/national-library-of-scotland-historical-maps/141181) that credit is all it asks for on layers marked "CC-BY (NLS)". The wiki suggests the source tag `source=NLS Historic Maps`
 
 **You can't**:
 
   * leave out the credit: "Reproduced with the permission of the National Library of Scotland". This also has to go in the documentation of anything you make from the map. The Library asks for a link to its [map images website](https://maps.nls.uk) in online publications, and CC BY itself asks for a link to the licence and a note of any changes
   * rely on "CC-BY" alone where another organisation is named after it. The Library's [terms](https://maps.nls.uk/copyright.html) say some of these, such as "CC-BY (BL)" for British Library maps, still need that organisation's permission
-  * assume the same terms cover the modern background maps in the viewer, or the Library's [map tile services](https://maps.nls.uk/projects/api/), which have their own
+  * assume the same terms cover the modern background maps in the viewer
+  * assume you can use the tile addresses in your own website or app. The OpenStreetMap wiki asks people to contact the Library first, and the Library's [map tile services](https://maps.nls.uk/projects/api/) have their own terms
 
 ### Woods' Atlas (1867)
 
@@ -348,6 +397,6 @@ If you're adding something from these sources to this project, or to OpenStreetM
   * **iMuseum images of items that are out of copyright**: whether Manx National Heritage would allow open reuse.
   * **The 1860s Object Name Books**: whether they survive, and where.
   * **Ordnance Survey New Popular Edition.** A [2008 blog post](https://web.archive.org/web/20130424233903/http://www.dankarran.com/blog/2008/07/isle-of-man-gets-free-map-data) mentions these one inch maps, from the 1940s, being used to map the Island. We couldn't find an Isle of Man sheet in the National Library of Scotland's collection, so its number, date and location need checking.
-  * **National Library of Scotland coverage** of the 1950s to 1970s six inch and larger scale maps of the Island.
+  * **National Library of Scotland tile layers.** The Library's site blocks automated checks, so we tested addresses listed elsewhere and a few guesses. Still to confirm in its map viewer: whether the 1860s 25 inch and six inch maps, the Popular Edition and the Seventh Series have tile layers covering the Island, which edition the one inch layer shows, and the publication dates and licence labels of the Isle of Man sheets in each layer.
 
 Corrections are welcome: [tell us on GitHub](https://github.com/dankarran/isleofman-opendata/issues/new).
