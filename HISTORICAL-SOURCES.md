@@ -2,7 +2,7 @@
 
 Where to find old maps, gazetteers and place name books for the Isle of Man, whether they're still in copyright, and what you can do with them.
 
-This is a research aid, not legal advice. It was last checked on 31 December 2026. Points we couldn't confirm are listed under [Still to check](#still-to-check).
+This is a research aid, not legal advice. It was last checked on 1 January 2027. Points we couldn't confirm are listed under [Still to check](#still-to-check).
 
 ## Two questions to ask
 
@@ -244,20 +244,20 @@ Frances Coakley's [Manx Notebook](https://www.isle-of-man.com/manxnotebook/) is 
 
 **Copyright:** most of the original texts are out of copyright, though not all: see [W. W. Gill](#place-name-books) below.
 
-**Licence:** the site's [copyright page](https://www.isle-of-man.com/manxnotebook/cpyright.htm) agrees that the scanned library texts are out of copyright, but claims copyright in the web editions and in the editor's own pages. It doesn't allow pages to be printed for distribution, or sections to be used on other websites, without permission.
+**Licence:** the site's [copyright page](https://www.isle-of-man.com/manxnotebook/cpyright.htm) agrees that the scanned library texts are out of copyright, but claims copyright in the web editions and in the editor's own pages. It doesn't allow pages to be printed for sale or distribution, or sections to be used on other websites, without permission.
 
 **You can**:
 
-  * read it, cite it and link to its `.htm` pages
+  * read it, cite it and link to its `.htm` pages, making clear whose they are if they're shown in a frame
   * use it to find out which book or map has what you need, then work from a scan of the original
 
 **You can't**, without permission:
 
-  * copy its transcriptions into a dataset, or automatically download them
+  * copy its transcriptions into a dataset
   * reuse its indexes or gazetteer, which are the editor's own compilations, not transcriptions
   * use its images on another site
 
-Whether a plain transcription really has a new copyright [is open to question](#scans-transcriptions-and-databases). We suggest respecting the claim: the site is one person's work over many years, and permission would settle the matter. There is a [contact page](https://www.isle-of-man.com/manxnotebook/contact.htm).
+Whether a plain transcription really has a new copyright [is open to question](#scans-transcriptions-and-databases). We suggest respecting the claim: the site is one person's work over many years, and permission would settle the matter. There is a [contact page](https://www.isle-of-man.com/manxnotebook/contact.htm). The site also blocked our automated requests, so don't plan on downloading it in bulk.
 
 ### Place name books
 
@@ -291,12 +291,15 @@ These have short entries for the Island's towns, parishes and villages.
 | Source | Copyright | Copy and terms |
 | --- | --- | --- |
 | Pigot and Co.'s directory for Scotland and the Isle of Man (1837) | Expired | [Internet Archive](https://archive.org/details/pigotcosnational1837dire), scanned by the National Library of Scotland. Marked [CC BY-NC-SA 2.5 Scotland](https://creativecommons.org/licenses/by-nc-sa/2.5/scotland/): credit, no commercial use, and share under the same licence |
-| John Bartholomew, *Gazetteer of the British Isles* (1887) | Expired | [Vision of Britain](https://www.visionofbritain.org.uk/place/26159). We didn't find terms specific to this text |
+| John Bartholomew, *Gazetteer of the British Isles* (1887) | Expired | [Vision of Britain](https://www.visionofbritain.org.uk/place/26159), which has pages for places on the Island too. No licence is given for this text. The site [claims copyright](https://www.visionofbritain.org.uk/about/credits/4) in "the resource as a whole", and says its material has a variety of licences, so ask, or work from a scan of the book. The transcription we read had errors, such as "Castle Eushen" for Castle Rushen |
 | J. G. Bartholomew, *Survey Gazetteer of the British Isles* (1904) | Expired (died 1920) | [Internet Archive](https://archive.org/details/surveygazetteero00bartuoft), marked not in copyright in the US |
 
 Later editions of Bartholomew's gazetteer are also on the Internet Archive, but don't assume they have expired.
 
-The [GB1900 gazetteer](https://www.visionofbritain.org.uk/data/) of names on six inch maps is a good model for what could be done here. Its raw data is CC0, and its cleaned versions are CC BY-SA. It covers Great Britain, so probably leaves out the Island.
+The [GB1900 gazetteer](https://www.visionofbritain.org.uk/data/) is a good model for what could be done here. Volunteers transcribed the names and other text on the Ordnance Survey's second edition six inch maps, published between 1888 and 1914. It covers Great Britain, so probably leaves out the Island. It comes in two forms:
+
+  * the raw data, which is CC0, but can't be reused under the name "GB1900 Gazetteer" if it's changed
+  * complete and abridged gazetteers, with one agreed name for each place, which are CC BY-SA: credit the project, and share under the same licence
 
 ### iMuseum (Manx National Heritage)
 
@@ -335,7 +338,8 @@ If you're adding something from these sources to this project, or to OpenStreetM
   * **The licence for the 2001 aerial imagery and 2007 map.** As far as we know, no formal licence was issued, so the permission rests on the department supplying the data for this purpose, and on the blog post and wiki page. If a covering letter or emails can be found, check what they say about use and credit. Otherwise, the Government could be asked to confirm the terms in writing.
   * **What was added to the 1970 reprint of Kneen**, and who wrote it.
   * **Labels on individual National Library of Scotland maps.** We have read the Library's general terms, but not the label shown beside each Isle of Man map.
-  * **Manx Notebook and Vision of Britain pages.** We couldn't open these sites with automated checks, so their terms and contents are taken from search results. Read the pages before relying on them.
+  * **The contents of the Manx Notebook.** We couldn't open the site with automated checks, so the details of its books and indexes are taken from search results. We have read its copyright page, but not the other pages linked here.
+  * **Vision of Britain's current terms.** We read archived copies from February and March 2025.
   * **The files on the Woods' Atlas page.** We opened three of the 937 PDFs, and saw no separate terms on the pages we looked at. Check the one you're using, as the default licence only applies where nothing else is stated.
   * **iMuseum images of items that are out of copyright**: whether Manx National Heritage would allow open reuse.
   * **The 1860s Object Name Books**: whether they survive, and where.
