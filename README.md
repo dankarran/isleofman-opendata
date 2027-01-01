@@ -102,6 +102,7 @@ Maps and tables built from the datasets. Follow the "more" link beside a report 
 
 ## Other resources
 
+  * [Historical maps and gazetteers](HISTORICAL-SOURCES.md) - where to find out of copyright maps, gazetteers and place name books, and what they can be used for
   * [Humanitarian Data Exchange (HDX)](https://data.humdata.org)
     * [Isle of Man datasets](https://data.humdata.org/group/imn)
   * [Traveline National Dataset (TNDS)](https://www.travelinedata.org.uk/traveline-open-data/traveline-national-dataset/) - bus timetable data
